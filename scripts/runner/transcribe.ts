@@ -11,6 +11,9 @@ const arg = (k: string, d = "") => { const i = process.argv.indexOf("--" + k); r
 const id = arg("id"), page = arg("page"), model = arg("model", "small");
 const from = Number(arg("from", "0")), minutes = Number(arg("minutes", "0"));
 const out = arg("out", "out");
+const shard = arg("shard", "");
+const beam = arg("beam", "5");
+const name = shard ? `${id}.${shard}` : id;
 const threads = Number(arg("threads", String(navigator.hardwareConcurrency || 4)));
 if (!id || !page) throw new Error("--id and --page are required");
 mkdirSync(out, { recursive: true });
@@ -45,7 +48,7 @@ const media = await qcMedia(page);
 if (!media) throw new Error("no player config at " + page);
 const source = media.hls ? await lowestVariant(media.hls) : media.mp4;
 if (!source) throw new Error("no stream");
-const wav = join(tmp, `${id}.wav`);
+const wav = join(tmp, `${name}.wav`);
 const ff = ["ffmpeg", "-nostdin", "-loglevel", "error", "-y"];
 if (from) ff.push("-ss", String(from));
 ff.push("-i", source);
@@ -58,13 +61,13 @@ console.log(`audio ${(audioSec / 60).toFixed(1)} min fetched in ${dl.sec.toFixed
 const bin = join(homedir(), "whisper/bin/whisper-cli");
 const w = await run([
   bin, "-m", join(homedir(), `models/kb-whisper-${model}-q5_0.bin`), "-f", wav, "-l", "sv", "-t", String(threads),
-  "--vad", "-vm", join(homedir(), "models/ggml-silero-v5.1.2.bin"), "-oj", "-of", join(out, id), "-np",
+  "--vad", "-vm", join(homedir(), "models/ggml-silero-v5.1.2.bin"), "-bs", beam, "-oj", "-of", join(out, name), "-np",
 ], "whisper");
 const rtf = w.sec / audioSec;
-console.log(`whisper ${model}: ${w.sec.toFixed(0)} s for ${(audioSec / 60).toFixed(1)} min, ${(1 / rtf).toFixed(1)}x real time`);
+console.log(`whisper ${model} beam ${beam}: ${w.sec.toFixed(0)} s for ${(audioSec / 60).toFixed(1)} min, ${(1 / rtf).toFixed(1)}x real time`);
 
-await Bun.write(join(out, `${id}.meta.json`), JSON.stringify({
-  id, page: media.page, mediaid: media.mediaid, title: media.title, description: media.description,
+await Bun.write(join(out, `${name}.meta.json`), JSON.stringify({
+  id, shard, beam: Number(beam), page: media.page, mediaid: media.mediaid, title: media.title, description: media.description,
   chapters: media.chapters, captions: media.captions, poster: media.poster, from, audioSec, model,
   whisperSec: Math.round(w.sec), fetchSec: Math.round(dl.sec), transcribedAt: new Date().toISOString(),
 }, null, 1));

@@ -18,6 +18,9 @@ on:
       minutes:
         description: 'Only this many minutes, 0 = all (benchmarks)'
         default: '0'
+      beam:
+        description: 'Beam size; 1 = greedy'
+        default: '5'
 
 permissions:
   contents: read
@@ -65,15 +68,17 @@ jobs:
       - name: Transcribe
         env:
           ID: ${{ matrix.id }}
+          SHARD: ${{ matrix.shard }}
           PAGE: ${{ matrix.page }}
           MODEL: ${{ inputs.model }}
-          FROM: ${{ inputs.from }}
-          MINUTES: ${{ inputs.minutes }}
-        run: bun scripts/runner/transcribe.ts --id "$ID" --page "$PAGE" --model "$MODEL" --from "$FROM" --minutes "$MINUTES" --out out | tee -a "$GITHUB_STEP_SUMMARY"
+          BEAM: ${{ inputs.beam }}
+          FROM: ${{ matrix.from || inputs.from }}
+          MINUTES: ${{ matrix.minutes || inputs.minutes }}
+        run: bun scripts/runner/transcribe.ts --id "$ID" --shard "$SHARD" --page "$PAGE" --model "$MODEL" --beam "$BEAM" --from "$FROM" --minutes "$MINUTES" --out out | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: t-${{ matrix.id }}
+          name: t-${{ matrix.id }}${{ matrix.shard && format('.{0}', matrix.shard) || '' }}-${{ inputs.model }}-b${{ inputs.beam }}
           path: out/
           retention-days: 30
           if-no-files-found: warn

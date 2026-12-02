@@ -1,0 +1,32 @@
+// Topics for agenda items. Titles decide; debate text only adds a topic when it is said often.
+export type Topic = { slug: string; label: string; title: RegExp; text?: RegExp };
+
+export const TOPICS: Topic[] = [
+  { slug: "budget", label: "Budget och skatt", title: /budget|skattesats|skatte|ekonomisk plan|delårsrapport|årsredovisning|bokslut|ombudgeter|investering|låneram|borgen|taxa|taxor|avgift|tilläggsanslag/i },
+  { slug: "skola", label: "Skola och förskola", title: /skol|förskol|gymnasi|elev|utbildning|fritidshem|vuxenutbildning|komvux/i, text: /\b(skolan|förskolan|eleverna|lärarna)\b/gi },
+  { slug: "omsorg", label: "Äldreomsorg och omsorg", title: /äldre|särskilt boende|hemtjänst|omsorg|\bLSS\b|funktionsned|vård/i, text: /\b(äldreomsorgen|hemtjänsten|äldreboende)\b/gi },
+  { slug: "socialtjanst", label: "Socialtjänst", title: /socialtjänst|ekonomiskt bistånd|försörjningsstöd|barn och unga|individ- och familj|missbruk/i },
+  { slug: "bostader", label: "Bostäder och byggande", title: /detaljplan|bostad|bostäder|bygg|exploater|översiktsplan|planprogram|markanvisning|fastighet|stadsbyggnad/i },
+  { slug: "trygghet", label: "Trygghet och brott", title: /trygg|brott|polis|kamera|ordningsvakt|våld|kriminal|narkotika|krisberedskap|räddningstjänst/i, text: /\b(tryggheten|brottsligheten|gängen|skjutningar)\b/gi },
+  { slug: "vindkraft", label: "Vindkraft", title: /vindkraft|vindbruk|vindpark|vindkraftverk|tillstyrk/i, text: /\bvindkraft\w*/gi },
+  { slug: "energi", label: "Energi och klimat", title: /energi|klimat|solcell|solpark|elnät|laddinfrastruktur|fjärrvärme|utsläpp|miljö|biogas|kärnkraft/i, text: /\b(klimatet|elpriset|kärnkraft\w*|solceller)\b/gi },
+  { slug: "trafik", label: "Trafik och kollektivtrafik", title: /trafik|buss|järnväg|\btåg|cykel|gata|gator|väg|parkering|hamn|flygplats/i },
+  { slug: "vatten", label: "Vatten och avlopp", title: /vatten|avlopp|\bVA\b|dagvatten|reningsverk|avfall|renhåll/i },
+  { slug: "naringsliv", label: "Näringsliv och jobb", title: /näringsliv|företag|arbetsmarknad|jobb|etablering|industri|turism|besöksnäring/i },
+  { slug: "kultur", label: "Kultur och fritid", title: /kultur|fritid|idrott|bibliotek|simhall|ishall|förening|museum|konst/i },
+  { slug: "integration", label: "Integration och migration", title: /integration|nyanlända|flykting|migration|språk|tiggeri|mottagande/i },
+  { slug: "gruvor", label: "Gruvor och mineraler", title: /gruv|mineral|\bLKAB\b|bergtäkt|täkt|stadsomvandling/i, text: /\b(gruvan|gruvbrytning\w*|LKAB)\b/gi },
+  { slug: "demokrati", label: "Demokrati och styrning", title: /arbetsordning|reglemente|partistöd|arvode|ansvarsfrihet|revision|valnämnd|demokrati|medborgardialog|förtroendevald|organisation|bolagsordning|ägardirektiv/i },
+];
+
+export const PROCEDURAL = /^(\d+(\.\d+)*\.?\s*)?(upprop|närvaro|val av justerare|val av protokolljusterare|justering|fastställande av föredragningslista|godkännande av dagordning|anmälan av|meddelanden|avsägelse|fyllnadsval|val av|vissa val|delgivning|inlämnade frågor|kungörelse|information om|tal till|sammanträdet|mötet|ajournering|paus)/i;
+export const PUBLIC_QUESTIONS = /allmänhetens frågestund|medborgarförslag.*(presentation|föredragning)|frågor från allmänheten/i;
+
+export function topicsFor(title: string, text: string): string[] {
+  const out = new Set<string>();
+  for (const t of TOPICS) {
+    if (t.title.test(title)) out.add(t.slug);
+    else if (t.text && (text.match(t.text)?.length ?? 0) >= 4) out.add(t.slug);
+  }
+  return [...out];
+}

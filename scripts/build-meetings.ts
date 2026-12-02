@@ -1,0 +1,123 @@
+// Turns runner output (whisper JSON + meta) into structured meetings:
+// agenda items from level-0 chapters, speaker turns from the speaker system's chapters,
+// whisper segments assigned by time, speakers matched to Valmyndigheten's members.
+// Output: data/meetings/<id>.json. Usage: bun scripts/build-meetings.ts [id ...]
+import { readdirSync, mkdirSync, existsSync } from "node:fs";
+import { matchSpeaker, type Member, type Speaker } from "./lib/people";
+import { topicsFor, PROCEDURAL, PUBLIC_QUESTIONS } from "./lib/topics";
+import { slugify } from "./lib/text";
+
+type Seg = { s: number; e: number; t: string };
+type Chapter = { title: string; start: number; level: number };
+export type Turn = { start: number; end: number; speaker: string | null; label: string | null; text: string; hidden?: "public" | "unidentified" };
+export type Item = { n: string | null; title: string; start: number; end: number; procedural: boolean; publicQuestions: boolean; topics: string[]; turns: Turn[] };
+export type Meeting = {
+  id: string; kommun: { code: string; name: string; slug: string }; date: string; title: string;
+  source: { platform: "quickchannel"; page: string; mediaid: string; poster: string | null };
+  durationSec: number; model: string; transcribedAt: string;
+  items: Item[]; speakers: Record<string, Speaker & { seconds: number; turns: number }>;
+};
+
+const members = JSON.parse(await Bun.file("data/ledamoter.json").text()) as Record<string, { kommun: string; people: Member[] }>;
+const recordings = JSON.parse(await Bun.file("data/recordings.json").text()) as any[];
+const kommuner = JSON.parse(await Bun.file("data/kommuner.json").text()) as { code: string; name: string }[];
+
+function segments(w: any): Seg[] {
+  const list = w.transcription ?? w.segments ?? [];
+  return list.map((x: any) => ({
+    s: (x.offsets?.from ?? x.start * 1000) / 1000,
+    e: (x.offsets?.to ?? x.end * 1000) / 1000,
+    t: String(x.text ?? "").replace(/\s+/g, " ").trim(),
+  })).filter((x: Seg) => x.t && !/^\[.*\]$|^\(.*\)$/.test(x.t));
+}
+
+// Whisper repeats itself on music and silence ("Tack. Tack. Tack."); drop runs of the same line.
+function dedupe(segs: Seg[]): Seg[] {
+  const out: Seg[] = [];
+  let run = 0;
+  for (const s of segs) {
+    const prev = out.at(-1);
+    if (prev && prev.t === s.t) { if (++run >= 2) continue; } else run = 0;
+    out.push(s);
+  }
+  return out;
+}
+
+function itemNumber(title: string): { n: string | null; title: string } {
+  const m = title.match(/^(\d+(?:\.\d+)*)\.?\s+(.*)$/) ?? title.match(/^§\s*(\d+)\s*(.*)$/);
+  return m ? { n: m[1], title: m[2].trim() } : { n: null, title };
+}
+
+function build(id: string): Meeting | null {
+  const metaPath = `data/transcripts/${id}.meta.json`, wPath = `data/transcripts/${id}.json`;
+  if (!existsSync(metaPath) || !existsSync(wPath)) return null;
+  const meta = JSON.parse(require("node:fs").readFileSync(metaPath, "utf8"));
+  const w = JSON.parse(require("node:fs").readFileSync(wPath, "utf8"));
+  const rec = recordings.find(r => r.mediaid === meta.mediaid) ?? recordings.find(r => r.page === meta.page);
+  const code = rec?.kommun;
+  if (!code) { console.error(`${id}: unknown kommun`); return null; }
+  const kName = kommuner.find(k => k.code === code)?.name ?? rec.kommunName;
+  const offset = meta.from ?? 0;
+  const segs = dedupe(segments(w).map(s => ({ ...s, s: s.s + offset, e: s.e + offset })));
+  const dur = Math.max(meta.audioSec + offset, segs.at(-1)?.e ?? 0);
+  const people = members[code]?.people ?? [];
+
+  // Split chapters into agenda items and speakers.
+  const chapters: Chapter[] = [...(meta.chapters ?? [])].sort((a, b) => a.start - b.start);
+  const spk: { start: number; sp: Speaker }[] = [];
+  const agenda: { start: number; raw: string }[] = [];
+  for (const c of chapters) {
+    const sp = c.level > 0 || /\([A-ZÅÄÖa-zåäö]{1,6}\)\s*$/.test(c.title) ? matchSpeaker(c.title, people) : null;
+    if (sp && !/^\d/.test(c.title)) spk.push({ start: c.start, sp });
+    else if (c.level === 0) agenda.push({ start: c.start, raw: c.title });
+  }
+  if (!agenda.length || agenda[0].start > 60) agenda.unshift({ start: 0, raw: "Inledning" });
+
+  const items: Item[] = agenda.map((a, i) => {
+    const { n, title } = itemNumber(a.raw);
+    const end = agenda[i + 1]?.start ?? dur;
+    return { n, title, start: a.start, end, procedural: PROCEDURAL.test(a.raw) && !/interpellation|motion/i.test(a.raw), publicQuestions: PUBLIC_QUESTIONS.test(a.raw), topics: [], turns: [] };
+  });
+
+  // Turn boundaries: every chapter start (speaker or agenda) ends the previous turn.
+  const bounds = [...new Set([...spk.map(x => x.start), ...agenda.map(x => x.start), dur])].sort((a, b) => a - b);
+  const speakers: Meeting["speakers"] = {};
+  for (const item of items) {
+    const inItem = (t: number) => t >= item.start && t < item.end;
+    const starts = [item.start, ...spk.filter(x => inItem(x.start) && x.start > item.start).map(x => x.start)];
+    for (let i = 0; i < starts.length; i++) {
+      const st = starts[i];
+      const en = Math.min(item.end, bounds.find(b => b > st) ?? item.end);
+      const sp = spk.find(x => x.start === st)?.sp ?? null;
+      const text = segs.filter(s => (s.s + s.e) / 2 >= st && (s.s + s.e) / 2 < en).map(s => s.t).join(" ").trim();
+      if (!text && !sp) continue;
+      const turn: Turn = { start: st, end: en, speaker: sp?.key ?? null, label: sp?.label ?? null, text };
+      if (item.publicQuestions && !sp?.matched) { turn.hidden = "public"; turn.text = ""; }
+      else if (sp && !sp.matched && !sp.party) { turn.hidden = "unidentified"; turn.text = ""; }
+      if (sp) {
+        const rec = (speakers[sp.key] ??= { ...sp, seconds: 0, turns: 0 });
+        rec.seconds += en - st; rec.turns++;
+      }
+      item.turns.push(turn);
+    }
+    item.topics = topicsFor(item.title, item.turns.map(t => t.text).join(" "));
+  }
+  // Text before the first chapter or between chapters with no speaker: keep it as the chair's/procedure turn (speaker null).
+  return {
+    id, kommun: { code, name: kName, slug: slugify(kName) }, date: rec.date ?? meta.title.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "",
+    title: meta.title, source: { platform: "quickchannel", page: rec.page ?? meta.page, mediaid: meta.mediaid, poster: meta.poster ?? null },
+    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, items, speakers,
+  };
+}
+
+mkdirSync("data/meetings", { recursive: true });
+const ids = process.argv.slice(2).length ? process.argv.slice(2)
+  : readdirSync("data/transcripts").filter(f => f.endsWith(".meta.json")).map(f => f.replace(".meta.json", ""));
+for (const id of ids) {
+  const m = build(id);
+  if (!m) continue;
+  await Bun.write(`data/meetings/${id}.json`, JSON.stringify(m));
+  const sp = Object.values(m.speakers);
+  const words = m.items.reduce((n, i) => n + i.turns.reduce((k, t) => k + (t.text ? t.text.split(" ").length : 0), 0), 0);
+  console.log(`${id}: ${m.items.length} items, ${sp.length} speakers (${sp.filter(s => s.matched).length} matched), ${words} words, topics ${[...new Set(m.items.flatMap(i => i.topics))].join(",")}`);
+}

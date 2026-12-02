@@ -1,0 +1,5777 @@
+[
+ {
+  "code": "0114",
+  "name": "Upplands Väsby",
+  "website": "https://www.upplandsvasby.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0115",
+  "name": "Vallentuna",
+  "website": "https://www.vallentuna.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.vallentuna.se/kommun-och-politik/moten-handlingar-och-beslut/sammantradeshandlingar-och-protokoll/webbsandningar-kommunfullmaktige"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://live.mediaflow.com/66QBBD0MZ8",
+    "https://play.mediaflow.com/ovp/11/58PBE163TJ",
+    "https://play.mediaflow.com/ovp/11/49PB314THZ",
+    "https://play.mediaflow.com/ovp/11/72PB01INA1",
+    "https://play.mediaflow.com/ovp/11/65PBL1QNB2",
+    "https://play.mediaflow.com/ovp/11/93PBN13N1G",
+    "https://play.mediaflow.com/ovp/11/86PBMPJV6Y",
+    "https://play.mediaflow.com/ovp/11/43QBUOSCJE",
+    "https://live.mediaflow.com/21PB8LCT7X",
+    "https://play.mediaflow.com/ovp/11/50PBAIT3QZ",
+    "https://play.mediaflow.com/ovp/11/77PB2IT329",
+    "https://play.mediaflow.com/ovp/11/30PBSIN311",
+    "https://play.mediaflow.com/ovp/11/83PBZI73F0",
+    "https://play.mediaflow.com/ovp/11/31PBOID3HQ",
+    "https://play.mediaflow.com/ovp/11/67PB0I73RQ",
+    "https://play.mediaflow.com/ovp/11/05PBDI13U4",
+    "https://play.mediaflow.com/ovp/11/14PBRI53FU",
+    "https://play.mediaflow.com/ovp/11/33PB9IZ3PB",
+    "https://play.mediaflow.com/ovp/11/35PBII9312",
+    "https://play.mediaflow.com/ovp/11/22PBMIX39B",
+    "https://play.mediaflow.com/ovp/11/40PBDID3OB",
+    "https://play.mediaflow.com/ovp/11/22PBJIM3HZ",
+    "https://play.mediaflow.com/ovp/11/33PBRIH3RV",
+    "https://play.mediaflow.com/ovp/11/94PBZIX3ZV",
+    "https://play.mediaflow.com/ovp/11/97PBLIZ3NV",
+    "https://play.mediaflow.com/ovp/11/98PB2IG335",
+    "https://play.mediaflow.com/ovp/11/99PBCIN7L8",
+    "https://play.mediaflow.com/ovp/11/11QBHY5IB0",
+    "https://play.mediaflow.com/ovp/11/49QBPYNIBZ",
+    "https://play.mediaflow.com/ovp/11/33QBXYH6WW",
+    "https://play.mediaflow.com/ovp/11/15QB4Y66XJ",
+    "https://play.mediaflow.com/ovp/11/77QBRY767K",
+    "https://play.mediaflow.com/ovp/11/23QBIYG6AP",
+    "https://play.mediaflow.com/ovp/11/94QBLY76SR",
+    "https://play.mediaflow.com/ovp/11/17QBPYPZSU",
+    "https://play.mediaflow.com/ovp/11/12QBJMFX7Z",
+    "https://play.mediaflow.com/ovp/11/02QBU2WT6P",
+    "https://play.mediaflow.com/ovp/11/34QB02XTUR",
+    "https://play.mediaflow.com/ovp/11/41QBA2ATGR",
+    "https://play.mediaflow.com/ovp/11/01QBN2PT6R"
+   ]
+  }
+ },
+ {
+  "code": "0117",
+  "name": "Österåker",
+  "website": "https://www.osteraker.se",
+  "sitemap": false,
+  "fetched": 3,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0120",
+  "name": "Värmdö",
+  "website": "https://www.varmdo.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.varmdo.se/kommunochpolitik/insynochdialog/webbsandningavkommunfullmaktige.4.18c983316e0536cb18bb2f9.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/watch?v=biwqKTpqIWI"
+   ]
+  }
+ },
+ {
+  "code": "0123",
+  "name": "Järfälla",
+  "website": "https://www.jarfalla.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.jarfalla.se/kommunochpolitik/politikochnamnder/kommunfullmaktige/webbtvfrankommunfullmaktige.4.5f709670131f722161c80004009.html",
+   "https://www.jarfalla.se/kommunochpolitik/politikochnamnder/kommunfullmaktige/kallelserochprotokollforkommunfullmaktige.4.50d4092415a02a2706dd937.html"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://live.mediaflow.com/13DFDQNFRS"
+   ],
+   "netpublicator": [
+    "https://docs.netpublicator.com/api/public/"
+   ]
+  }
+ },
+ {
+  "code": "0125",
+  "name": "Ekerö",
+  "website": "https://www.ekero.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.ekero.se/kalender/kalender/2026-11-17-kommunfullmaktige-7-december",
+   "https://www.ekero.se/kommun-politik/kommunens-organisation/kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/live/cFaObrtaLWk"
+   ],
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/def31ebd7978473c94f8b6e3bbc93717/board/befb6976-80f0-4746-9b40-380b72d62d6f"
+   ]
+  }
+ },
+ {
+  "code": "0126",
+  "name": "Huddinge",
+  "website": "https://www.huddinge.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0127",
+  "name": "Botkyrka",
+  "website": "https://www.botkyrka.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.botkyrka.se/stadsplanering-och-trafik/botkyrka-vaxer/hitta-projekt-efter-kommundel/projekt-i-tumba/byggprojekt/tumba-centrum/filmer-tumba-centrum",
+   "https://www.botkyrka.se/uppleva-och-gora/bibliotek-och-kultur/kulturhistoria/filmer-om-kulturhistoriska-platser-i-botkyrka"
+  ],
+  "platforms": {
+   "vimeo": [
+    "https://player.vimeo.com/video/1074619339",
+    "https://player.vimeo.com/video/1098792582",
+    "https://player.vimeo.com/video/1086046043",
+    "https://player.vimeo.com/video/1124119643",
+    "https://vimeo.com/1187287009",
+    "https://vimeo.com/1196248483",
+    "https://vimeo.com/1220209631",
+    "https://vimeo.com/1226962556",
+    "https://player.vimeo.com/video/436019428",
+    "https://player.vimeo.com/video/436019489",
+    "https://player.vimeo.com/video/436019521",
+    "https://player.vimeo.com/video/436019556",
+    "https://player.vimeo.com/video/436019619",
+    "https://player.vimeo.com/video/436019652",
+    "https://player.vimeo.com/video/622602990",
+    "https://player.vimeo.com/video/436019696"
+   ]
+  }
+ },
+ {
+  "code": "0128",
+  "name": "Salem",
+  "website": "https://www.salem.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://salem.se/kommunochpolitik/kommunensorganisation/kommunfullmaktige/webbsandning.4.566cf51e192955939b2646bc.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/watch?v=hSE4nEstOU4",
+    "https://www.youtube.com/watch?v=cnuenhYAEQM",
+    "https://www.youtube.com/watch?v=MNS_sHsncms",
+    "https://www.youtube.com/watch?v=M1TMSfngd40",
+    "https://www.youtube.com/watch?v=TJauTFwDPWY",
+    "https://www.youtube.com/watch?v=HWs3cp0rlo0",
+    "https://www.youtube.com/watch?v=Z-WwIPqkR30",
+    "https://www.youtube.com/watch?v=cQPeoYT4q1U",
+    "https://www.youtube.com/watch?v=RX7yePhDgp8",
+    "https://www.youtube.com/watch?v=Sw1KPzfZMYs",
+    "https://www.youtube.com/watch?v=acw9YVDnLqU",
+    "https://www.youtube.com/watch?v=RPciEO65fEg",
+    "https://www.youtube.com/watch?v=rMThl1oQg0A",
+    "https://www.youtube.com/@salemskommun5085"
+   ]
+  }
+ },
+ {
+  "code": "0136",
+  "name": "Haninge",
+  "website": "https://www.haninge.se",
+  "sitemap": true,
+  "fetched": 10,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0138",
+  "name": "Tyresö",
+  "website": "https://www.tyreso.se",
+  "platforms": {},
+  "pages": [],
+  "fetched": 0,
+  "errors": 1,
+  "sitemap": false
+ },
+ {
+  "code": "0139",
+  "name": "Upplands-Bro",
+  "website": "https://www.upplands-bro.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.upplands-bro.se/kommun-och-politik/politik-och-demokrati/kommunfullmaktige/se-kommunfullmaktiges-moten-i-webb-tv.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://play.quickchannel.com/play/4ub6fyc",
+    "https://play.quickchannel.com/play/f021w74",
+    "https://play.quickchannel.com/play/r3187xg",
+    "https://play.quickchannel.com/play/vuw3k7"
+   ],
+   "youtube": [
+    "https://youtu.be/zb6LCleoHD4",
+    "https://youtube.com/playlist?list=PLixAIpGU5yah1-VJdlOT4tg8X2AyMxEvb",
+    "https://youtube.com/playlist?list=PLixAIpGU5yahe5riVZHyPVIk7vjiOq3hm",
+    "https://youtube.com/playlist?list=PLixAIpGU5yagGn13d54R0fCUXSr-LIPoQ",
+    "https://youtube.com/playlist?list=PLixAIpGU5yaiYI7XNlSuAvWa0mjN2c30D",
+    "https://youtu.be/mLeo5myloDc",
+    "https://youtu.be/6BjNYCOJhoI",
+    "https://youtu.be/PpmHDZ7trWw",
+    "https://youtu.be/lyP8lbB14Po",
+    "https://youtu.be/HLIZUOBS1No",
+    "https://youtu.be/xBzhn5vpyE0",
+    "https://youtu.be/ITplQtlQNwc",
+    "https://youtu.be/U4jUORHB_9w",
+    "https://youtu.be/0PVobGlov0M",
+    "https://youtu.be/g7SWWyGyevk",
+    "https://www.youtube.com/watch?v=XuCH0xJTV70",
+    "https://www.youtube.com/watch?v=gy4QxvbLBIc",
+    "https://youtu.be/2nmoczVDEeU",
+    "https://youtu.be/7AlXRJULvsg",
+    "https://www.youtube.com/watch?v=Hvkuthc7TQg",
+    "https://youtu.be/NUm81ZKgGT0",
+    "https://youtu.be/90GW3fcEgiE",
+    "https://youtu.be/5_zUUhgAlEE"
+   ]
+  }
+ },
+ {
+  "code": "0140",
+  "name": "Nykvarn",
+  "website": "https://www.nykvarn.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0160",
+  "name": "Täby",
+  "website": "https://www.taby.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.taby.se/",
+   "https://www.taby.se/kommun-och-politik/politik-och-beslut/kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UClK-vn3hgkE_jYyn0VddJRg"
+   ],
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/eac940ec31584033a38636fa281e4b58"
+   ]
+  }
+ },
+ {
+  "code": "0162",
+  "name": "Danderyd",
+  "website": "https://www.danderyd.se",
+  "sitemap": true,
+  "fetched": 10,
+  "errors": 0,
+  "pages": [
+   "https://www.danderyd.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/webbsandning/"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/2r32xOanWuKsHb7HyEIpwA",
+    "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+    "https://qcnl.tv/p/2o-NMqOEXhNvmHrc9GtbGA",
+    "https://qcnl.tv/p/j7KPn58wJq5_OzZeAwnnHA",
+    "https://qcnl.tv/p/--rf4u4HWcuwfbkYvLvyZA",
+    "https://qcnl.tv/p/5AiKj5nc_rMnrDffr--Jbw",
+    "https://qcnl.tv/p/hhh1hq9Z5eSUdAEEyRzm3A",
+    "https://qcnl.tv/p/CY3gQKj98B__Ud2F0sXEow",
+    "https://qcnl.tv/p/grkufS9BOQQbwBbNLlLJjQ",
+    "https://qcnl.tv/p/nPozq72ZJR9eg9mXOOA19w",
+    "https://qcnl.tv/p/p2OyvMYhehfi2UxjUtYULw",
+    "https://qcnl.tv/p/8ThCa9I_KTM1yxIsI_Qm1A",
+    "https://play.quickchannel.com/play/4iicbbc",
+    "https://play.quickchannel.com/play/chh4duf",
+    "https://play.quickchannel.com/play/2teduqj",
+    "https://play.quickchannel.com/play/jkvak92",
+    "https://play.quickchannel.com/play/6p5eazp",
+    "https://play.quickchannel.com/play/r3w9wv7",
+    "https://play.quickchannel.com/play/y5pkfka",
+    "https://play.quickchannel.com/play/ai9wwha",
+    "https://play.quickchannel.com/play/kjb8rjt",
+    "https://play.quickchannel.com/play/ia4q4fd",
+    "https://play.quickchannel.com/play/hzcsj8r",
+    "https://play.quickchannel.com/play/jkv755p",
+    "https://play.quickchannel.com/play/8sgcifs",
+    "https://play.quickchannel.com/play/d778295",
+    "https://play.quickchannel.com/play/jkvva5p",
+    "https://play.quickchannel.com/play/zhh554q",
+    "https://play.quickchannel.com/play/zhv44az",
+    "https://play.quickchannel.com/play/t22kxxf",
+    "https://play.quickchannel.com/play/bxeafsr",
+    "https://play.quickchannel.com/play/5y6tib1",
+    "https://play.quickchannel.com/play/ewwa218",
+    "https://play.quickchannel.com/play/q1123u3",
+    "https://play.quickchannel.com/play/hzzi2y1",
+    "https://play.quickchannel.com/play/u45xp44",
+    "https://play.quickchannel.com/play/7dsxqgq",
+    "https://play.quickchannel.com/play/t231pwp",
+    "https://play.quickchannel.com/play/1qrqtgd",
+    "https://play.quickchannel.com/play/hzji26z"
+   ]
+  }
+ },
+ {
+  "code": "0163",
+  "name": "Sollentuna",
+  "website": "https://www.sollentuna.se",
+  "sitemap": true,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.sollentuna.se/kommun--politik/kommunfakta/arkiv/sollentunas-historia/filmer-om-sollentunas-historia/"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://play.mediaflowpro.com/ovp/11/60JBE7WUG1",
+    "https://play.mediaflowpro.com/ovp/11/80JBOX4JQQ",
+    "https://play.mediaflowpro.com/ovp/11/25JBAWGSNR",
+    "https://play.mediaflowpro.com/ovp/11/73JB1XKAR8",
+    "https://play.mediaflowpro.com/ovp/11/40JB0XCA8A",
+    "https://play.mediaflowpro.com/ovp/11/16GBMJQETK",
+    "https://play.mediaflowpro.com/ovp/11/22JBIXLAQ5",
+    "https://play.mediaflowpro.com/ovp/11/16JBQ7GQ24",
+    "https://play.mediaflowpro.com/ovp/11/10JBDX9K73",
+    "https://play.mediaflowpro.com/ovp/11/08JBVX3KWQ",
+    "https://play.mediaflowpro.com/ovp/11/37JB273Q0W",
+    "https://play.mediaflowpro.com/ovp/11/08JBQWZSPR"
+   ]
+  }
+ },
+ {
+  "code": "0180",
+  "name": "Stockholm",
+  "website": "https://start.stockholm",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0181",
+  "name": "Södertälje",
+  "website": "https://www.sodertalje.se",
+  "sitemap": true,
+  "fetched": 11,
+  "errors": 0,
+  "pages": [
+   "https://www.sodertalje.se/",
+   "https://www.sodertalje.se/kommun-och-politik/politisk-organisation/kommunfullmaktige/webbsandningar/",
+   "https://www.sodertalje.se/kommun-och-politik/jobba-hos-oss/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/Sodertaljekommun",
+    "https://www.youtube.com/user/sodertaljekommun"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/p/W-_wLxznDw5JF2cxXEKkJg",
+    "https://qcnl.tv/p/DTiVmOLVOP2X0b4G6hkvCw",
+    "https://qcnl.tv/p/Ff4WtJcrpd5KqN39IxY05w",
+    "https://qcnl.tv/p/Svud6TxcnXf_rGfDZqI74Q",
+    "https://qcnl.tv/p/Ogm41rXgjpmHbeLjP337_w",
+    "https://qcnl.tv/p/ymby26TYEI1D6kG9wIhVoA",
+    "https://qcnl.tv/p/E_hvCQjjLJ8TVwHiiXURGA",
+    "https://qcnl.tv/p/V-VrMRNLUqMa-jNVyuEByg",
+    "https://qcnl.tv/p/cPyz5kvN49fG9q6I0jaSjQ",
+    "https://qcnl.tv/p/NFcbunAaBtuFt14s_sLT7Q",
+    "https://qcnl.tv/p/xnkAshBw3vACr-aayu_1mA",
+    "https://qcnl.tv/p/9DMRrdfPss2EfPDAop2LNA",
+    "https://qcnl.tv/p/_BS8qtl-wwciPbPNxya8Yw",
+    "https://qcnl.tv/p/We7uv0YYOxkAmzAr2YOfzw",
+    "https://qcnl.tv/p/SaxoWYxS17lTBR29qiGAww",
+    "https://qcnl.tv/p/WwWOYoGm6j1FT4dUvz-fkdxHlE5kn-sJBgrJJOr7mXw",
+    "https://play.quickchannel.com/play/u4a4dv0",
+    "https://play.quickchannel.com/play/vcz12w2",
+    "https://play.quickchannel.com/play/4u6yujj",
+    "https://play.quickchannel.com/play/xbbuc61",
+    "https://play.quickchannel.com/play/g9k5h85",
+    "https://play.quickchannel.com/play/ai8w91a",
+    "https://play.quickchannel.com/play/u44345k",
+    "https://play.quickchannel.com/play/wequqfs",
+    "https://play.quickchannel.com/play/y55ph29",
+    "https://play.quickchannel.com/play/bxqdrpr",
+    "https://play.quickchannel.com/play/iapq5fy",
+    "https://play.quickchannel.com/play/ew1axpw",
+    "https://play.quickchannel.com/play/vcb1b30",
+    "https://play.quickchannel.com/play/r3z8xp7",
+    "https://play.quickchannel.com/play/y5gwahh",
+    "https://play.quickchannel.com/play/p67t134",
+    "https://play.quickchannel.com/play/g9tkva3",
+    "https://play.quickchannel.com/play/u4735p4",
+    "https://play.quickchannel.com/play/r3v195g",
+    "https://play.quickchannel.com/play/kjef1uj",
+    "https://play.quickchannel.com/play/hzqiqur",
+    "https://play.quickchannel.com/play/3rbudyy"
+   ],
+   "screen9": [
+    "https://api.screen9.com/preview/ClWlz9YXxCPJsvV49b278j4oETY58wFNUcBkPhboVVLdYyDLU64tZcsWGGVB2GdH",
+    "https://api.screen9.com/preview/SNH9jZZ2yqfmDCvPfJWxo5LGoyFu8y5sgzZIWMf8pPDN5o8poVgVvKOaJOE1C7I9",
+    "https://api.screen9.com/preview/ft2fnsrgqNULoU04nYxycqxuARx-xMr0UmG4DDo2S0JynXGqLAD2oKTh_IXMz8Mq",
+    "https://api.screen9.com/preview/BpbfmAEMpiE7kHjrc5yNn1xlEpc3syun19i8499kCatd3WrEzT8-2ann3TEAbmCf"
+   ]
+  }
+ },
+ {
+  "code": "0182",
+  "name": "Nacka",
+  "website": "https://www.nacka.se",
+  "sitemap": true,
+  "fetched": 13,
+  "errors": 5,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0183",
+  "name": "Sundbyberg",
+  "website": "https://www.sundbyberg.se",
+  "sitemap": false,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0184",
+  "name": "Solna",
+  "website": "https://www.solna.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.solna.se/om-solna-stad/politik-och-namnder/webbsandningar"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/aUsMLmvwjJH4ES_TBi1DgQ",
+    "https://qcnl.tv/p/UanO-JdxIp3RrVlWIfjNyw",
+    "https://qcnl.tv/p/iGbNxjdg1EL-Qx_qIXhc8A",
+    "https://qcnl.tv/p/3I3TCigfBe9eomBfF0DW9w",
+    "https://qcnl.tv/p/F0zuwRMZjsQeeg9bR_cvCw",
+    "https://qcnl.tv/p/8w8zn6gLjxRw16wxEaKLxA",
+    "https://qcnl.tv/p/T6zOWXCWyPh6tvbbJIIsSQ",
+    "https://qcnl.tv/p/IcmYQyegxlgxDpUI5qytqQ",
+    "https://qcnl.tv/p/RDeJLZUStJfnEcGqeGJtOQ",
+    "https://qcnl.tv/p/6k3rtC5dXwakJPu8c0uMMA",
+    "https://qcnl.tv/p/3Bdjz_5e9t21sg66Kb6zee1O-rDEhGkB8s_fGIffyZQ",
+    "https://qcnl.tv/p/6PNjnUoj4Oj0lHIwRcWUKg",
+    "https://play.quickchannel.com/play/zhvaqhr",
+    "https://play.quickchannel.com/play/0ffu3cj",
+    "https://play.quickchannel.com/play/4u66gzc",
+    "https://play.quickchannel.com/play/s87wu80",
+    "https://play.quickchannel.com/play/iaaxsga",
+    "https://play.quickchannel.com/play/3ruz9ig",
+    "https://play.quickchannel.com/play/d70v7vh",
+    "https://play.quickchannel.com/play/6ppzgzp",
+    "https://play.quickchannel.com/play/4uyqurf",
+    "https://play.quickchannel.com/play/9ggbqcq",
+    "https://play.quickchannel.com/play/u444h3k",
+    "https://play.quickchannel.com/play/jkk5e52",
+    "https://play.quickchannel.com/play/4uu2gj6",
+    "https://play.quickchannel.com/play/6pagrfs",
+    "https://play.quickchannel.com/play/6pseuxp"
+   ],
+   "screen9": [
+    "https://api.screen9.com/preview/TQyQp1S04xeOS-dj95KE1hGGmjFoICJuAANxMES1W60Xm9TPwyo6O43ltGRIWkAV",
+    "https://api.screen9.com/preview/Jv3rSl9eZjEX86DUCYWZqkHKZZyUC8yCXwEd5y_K14R5xl0R7Jx-qF2S9AGKzdZe",
+    "https://api.screen9.com/preview/pI5pKSqV0qTmFxf20qwAMBUmD_XWNP376CEr_5Bu5beeQLpbPw47fwE0-1k7eXPi",
+    "https://api.screen9.com/preview/9CBXQc8qsL_UvV_harX9qOVHz2mp1Ke2chxOJjKxsx-1IdwxXzh9Upb0lpZGQR-o",
+    "https://api.screen9.com/preview/G2BczCRF9npQDfsAUXCF2Fz6_uzYfK1ob58FvGwAPprQ_5kh7Frgm5qqeSGEczBo",
+    "https://api.screen9.com/preview/YCxWTVB5jbKGJZGPbuKy31K0q5b0-dRXU88vBwMIcHquUAJ0zNSXYFn3yiBUIHXf",
+    "https://api.screen9.com/preview/vhOyrDtO5A-ekQSjTX45dqvAopFL-AmXmNz4023aarNdNCA1jCZaMrqZFi2K2cIV",
+    "https://api.screen9.com/preview/o-wXlflxjeEzPXRRZpNrXHxdvhM4bvHYF6yvCAo_YPRhif_2OS-X29hsD6ik43hM",
+    "https://api.screen9.com/preview/xmjE5uSb9v6XiYf48M6oVsxzlHKPerX27V90nblTWOe8oiU41tIb1DPdN04UCbJz",
+    "https://api.screen9.com/preview/ZAlZSzD7BgC7nj6LcAX0RJgX7k-G1E9em7aM7M1IcScbZRBduwW-9kqtcjaWi4NO",
+    "https://api.screen9.com/preview/1AWlB9vUNMZK1QXuf3Q6_fDN2xdD0nMGZLemvQAu26y32FCBif0f1yWT4maOdeAu",
+    "https://api.screen9.com/preview/0gBBoJrcYT_EtIVVP75NShvb_wR_6OZi0IzXs6KbZzPDQzIP1ESzGWB7MEPq0QEr",
+    "https://api.screen9.com/preview/g2uQs6gx1yJB6RwhwgLWLc8-w1cW_SJ424hCoOF6w3rb8Va3AZB6VPHL6TG3YUD5",
+    "https://api.screen9.com/preview/GD8TN1IkBFQGXIfIsCZ2d_vGP7W7Q3t_7Msb2qvWKoUvHxXovTH90rJJRwvp2dbm"
+   ]
+  }
+ },
+ {
+  "code": "0186",
+  "name": "Lidingö",
+  "website": "https://www.lidingo.se",
+  "sitemap": true,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0187",
+  "name": "Vaxholm",
+  "website": "https://www.vaxholm.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0188",
+  "name": "Norrtälje",
+  "website": "https://www.norrtalje.se",
+  "platforms": {},
+  "pages": [],
+  "fetched": 0,
+  "errors": 1,
+  "sitemap": false
+ },
+ {
+  "code": "0191",
+  "name": "Sigtuna",
+  "website": "https://www.sigtuna.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.sigtuna.se/kommun-och-politik/handlingar-beslut-och-rattssakerhet/anslagstavla.html",
+   "https://www.sigtuna.se/kommun-och-politik/sa-styrs-vi/kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://static.netpublicator.com/js/bulletinboard/np-publicbulletinboard-v1.0.2.min.js",
+    "https://static.netpublicator.com/js/plugins/chosen/chosen.jquery.js"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/p/TPtEsmovGiqU6mHhB0OPYw",
+    "https://qcnl.tv/p/ljBAv23A_nIShnwMMBVstA",
+    "https://qcnl.tv/p/uuInGBSpIwgJMfxgrmL91A",
+    "https://qcnl.tv/p/ALmfuf903OugpsYEfst6Dw",
+    "https://qcnl.tv/p/KSad2eF-jB-SxPhPxyyxgw",
+    "https://qcnl.tv/p/a5bCkjIlk9Cv8pD8D4_W6w",
+    "https://qcnl.tv/p/pof7dTQw1FJzp2dPvbRdAg",
+    "https://qcnl.tv/p/arTFGA68UbrcuuJ43koaCA",
+    "https://qcnl.tv/p/3HXDqSWDyrjMSoeQUdjuFg"
+   ]
+  }
+ },
+ {
+  "code": "0192",
+  "name": "Nynäshamn",
+  "website": "https://www.nynashamn.se",
+  "sitemap": false,
+  "fetched": 10,
+  "errors": 0,
+  "pages": [
+   "https://nynashamn.se/service/organisation--styrning/politik-och-organisation/kommunfullmaktige/webbsandning-av-kommunfullmaktige"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://play.mediaflow.com/ovp/11/73KB37MWA4",
+    "https://play.mediaflow.com/ovp/11/20QB2NOU1X",
+    "https://play.mediaflow.com/ovp/11/96KBI7DW44",
+    "https://play.mediaflow.com/ovp/11/67KBO7GWF4",
+    "https://play.mediaflow.com/ovp/11/45KBJ7EWJ4",
+    "https://play.mediaflow.com/ovp/11/38KBG7XWI4",
+    "https://play.mediaflow.com/ovp/11/78KBJ7TWG4",
+    "https://play.mediaflow.com/ovp/11/83KBP7LWL4",
+    "https://play.mediaflow.com/ovp/11/27KBO7OWW4",
+    "https://play.mediaflow.com/ovp/11/56KBM7ZW4U",
+    "https://play.mediaflow.com/ovp/11/53HBMPI4IQ",
+    "https://play.mediaflow.com/ovp/11/31HBGPF41M",
+    "https://play.mediaflow.com/ovp/11/88HB9P04VK",
+    "https://play.mediaflow.com/ovp/11/30HBOPQ4BG",
+    "https://play.mediaflow.com/ovp/11/38HBMPDXOU",
+    "https://play.mediaflow.com/ovp/11/59HBSK9RQS",
+    "https://play.mediaflow.com/ovp/11/49HBKKRRRS",
+    "https://play.mediaflow.com/ovp/11/60GBXEYFG5",
+    "https://play.mediaflow.com/ovp/11/56GBCEIFSQ",
+    "https://play.mediaflow.com/ovp/11/71GBX3HCK6",
+    "https://play.mediaflow.com/ovp/11/84GB737CG6",
+    "https://play.mediaflow.com/ovp/11/72FBLZ1QUK",
+    "https://play.mediaflow.com/ovp/11/74FBVZ5QEY",
+    "https://play.mediaflow.com/ovp/11/13FBHYYTPL",
+    "https://play.mediaflow.com/ovp/11/81EBU2Q9EG",
+    "https://play.mediaflow.com/ovp/11/50EB42B93G"
+   ]
+  }
+ },
+ {
+  "code": "0305",
+  "name": "Håbo",
+  "website": "https://www.habo.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 1,
+  "pages": [
+   "https://www.habo.se/kommun-och-politik/moten-kallelser-och-protokoll/kommunfullmaktige/kommunfullmaktiges-webbsandningar.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/kKQyPbGscQ876UzZodALJg",
+    "https://qcnl.tv/p/WXmINWz4_9JsgdO-JqkqwQ",
+    "https://qcnl.tv/p/pKj9Yv45MYpCSmU9mffbrg",
+    "https://qcnl.tv/p/qBxueeWvUPqe-PncYXbDrg",
+    "https://qcnl.tv/p/aytHREgi0RBlJ-HqT9Kh5A",
+    "https://qcnl.tv/p/lG4mNIYsJ_hGVPbDOnrsIQ",
+    "https://play.quickchannel.com/play/56uzci1",
+    "https://qcnl.tv/p/uRoVSWQrR1bLVXPuoMjA3g"
+   ],
+   "mediaflow": [
+    "https://play.mediaflow.com/ovp/16/18PEMVBT6H",
+    "https://play.mediaflow.com/ovp/16/90SEKOMMZT",
+    "https://play.mediaflow.com/ovp/16/59NE34BUM5",
+    "https://play.mediaflow.com/ovp/16/13NEC9G14T",
+    "https://play.mediaflow.com/ovp/16/13OEXS90Y8",
+    "https://play.mediaflow.com/ovp/16/33OE1CFFGJ",
+    "https://play.mediaflow.com/ovp/16/07OEJITZVN"
+   ]
+  }
+ },
+ {
+  "code": "0319",
+  "name": "Älvkarleby",
+  "website": "https://www.alvkarleby.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.alvkarleby.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCFNtdtxb8ZX0vcFH58gdddQ"
+   ]
+  }
+ },
+ {
+  "code": "0330",
+  "name": "Knivsta",
+  "website": "https://www.knivsta.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0331",
+  "name": "Heby",
+  "website": "https://www.heby.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.heby.se/organisation-plats-och-politik/sammantraden-handlingar-och-styrande-dokument/livesandning-av-kommunfullmaktige"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://live.mediaflow.com/85PE7XB4CO"
+   ]
+  }
+ },
+ {
+  "code": "0360",
+  "name": "Tierp",
+  "website": "https://www.tierp.se",
+  "sitemap": false,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [
+   "https://www.tierp.se/tierp.se/kommun-och-politik/politik-och-beslut/moten-handlingar-och-protokoll/kommunfullmaktiges-moten/webb-tv-fran-kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/pElQE2Fu4lt6Du860H1yyg"
+   ]
+  }
+ },
+ {
+  "code": "0380",
+  "name": "Uppsala",
+  "website": "https://www.uppsala.se",
+  "sitemap": true,
+  "fetched": 14,
+  "errors": 0,
+  "pages": [
+   "https://www.uppsala.se/kommun-och-politik/organisation/ledning/kommunfullmaktige/webb-tv/"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/tRbS_OJpXoIrrVzxBByyZg",
+    "https://qcnl.tv/p/m72NPJxx0fahnW_VHPGRkw",
+    "https://qcnl.tv/p/RgIlpdiLrvsodpDMNvsAWg",
+    "https://qcnl.tv/p/owrKTgizUn7IOF4qc2wGrg",
+    "https://qcnl.tv/p/qRYUl4aichUdvowQhXr7kQ",
+    "https://qcnl.tv/p/0dj45_zP0hUmNNn3kuleiQ",
+    "https://qcnl.tv/p/F67pqTaV4SphdFmIqCS-PA",
+    "https://qcnl.tv/p/YknZ5zvrSuzXXcJPDM9lHQ",
+    "https://qcnl.tv/p/RYPBKJMKfz9SgMFmEl20yA",
+    "https://play.quickchannel.com/play/r3wy1w5",
+    "https://play.quickchannel.com/play/4u62yru",
+    "https://play.quickchannel.com/play/6p5vfjf",
+    "https://play.quickchannel.com/play/ia4xkvd",
+    "https://play.quickchannel.com/play/s80wwz8",
+    "https://play.quickchannel.com/play/0fduiuc",
+    "https://play.quickchannel.com/play/zhha5ad",
+    "https://play.quickchannel.com/play/q127097",
+    "https://play.quickchannel.com/play/2tefcjc",
+    "https://play.quickchannel.com/play/u4avhv0",
+    "https://qcnl.tv/p/SgjVVMMArnWpZxBXH2CYaw",
+    "https://play.quickchannel.com/play/jkhfxak",
+    "https://play.quickchannel.com/play/vcc6w02",
+    "https://play.quickchannel.com/play/y55r5hh",
+    "https://play.quickchannel.com/play/p6iw722",
+    "https://play.quickchannel.com/play/8sskfe6",
+    "https://play.quickchannel.com/play/g9kgka3",
+    "https://play.quickchannel.com/play/xbb7b9b",
+    "https://play.quickchannel.com/play/weqprst",
+    "https://play.quickchannel.com/play/t22t4v4",
+    "https://play.quickchannel.com/play/5y616z9",
+    "https://play.quickchannel.com/play/1qbdcqd",
+    "https://play.quickchannel.com/play/wexsbge",
+    "https://play.quickchannel.com/play/7daqyqq",
+    "https://play.quickchannel.com/play/f0y21pp",
+    "https://play.quickchannel.com/play/kj26tut",
+    "https://play.quickchannel.com/play/bxvdjgb",
+    "https://play.quickchannel.com/play/4u9jgj6",
+    "https://play.quickchannel.com/play/6pseuts",
+    "https://play.quickchannel.com/play/d7u3p1x",
+    "https://play.quickchannel.com/play/3r0z9cz"
+   ]
+  }
+ },
+ {
+  "code": "0381",
+  "name": "Enköping",
+  "website": "https://enkoping.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://enkoping.se/kommun-och-politik/kommunfullmaktige/kommunfullmaktiges-webbsandningar.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/watch?v=SMnT_l8-t78"
+   ],
+   "mediaflow": [
+    "https://play.mediaflow.com/ovp/16/20QE0H0HKB"
+   ]
+  }
+ },
+ {
+  "code": "0382",
+  "name": "Östhammar",
+  "website": "https://www.osthammar.se",
+  "sitemap": true,
+  "fetched": 13,
+  "errors": 0,
+  "pages": [
+   "https://www.osthammar.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/osthammarskommun"
+   ]
+  }
+ },
+ {
+  "code": "0428",
+  "name": "Vingåker",
+  "website": "https://www.vingaker.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0461",
+  "name": "Gnesta",
+  "website": "https://www.gnesta.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.gnesta.se/politikdemokrati/nyhetsarkivpolitikdemokrati/politikochdemokrati/kommunfullmaktige9november.5.6832c2f01a1bf43f579ca0.html"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://play.mediaflow.com/ovp/17/77DFW0ZFG5"
+   ]
+  }
+ },
+ {
+  "code": "0480",
+  "name": "Nyköping",
+  "website": "https://nykoping.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.nykoping.se/arkiv/nyheter/kommunfullmaktige-8-december/",
+   "https://www.nykoping.se/kommun--politik/politik-och-demokrati/kommunfullmaktige/"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://live.mediaflow.com/37SEJFXHW2",
+    "https://live.mediaflow.com/60SEAN7U3D"
+   ]
+  }
+ },
+ {
+  "code": "0481",
+  "name": "Oxelösund",
+  "website": "https://www.oxelosund.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.oxelosund.se/kommun-och-politik/moten-kallelser-och-protokoll/kommunfullmaktiges-webbsandningar"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://live.mediaflow.com/85PBP8Q0JX",
+    "https://live.mediaflow.com/19NBR2OVCK",
+    "https://live.mediaflow.com/51NB45A9MP",
+    "https://live.mediaflow.com/90KBLFJ97Z",
+    "https://live.mediaflow.com/84KBX7ZW3D",
+    "https://live.mediaflow.com/79IB2S8M33",
+    "https://live.mediaflow.com/62HBSZ7PQN",
+    "https://play.mediaflow.com/ovp/11/89GB6KN48Q",
+    "https://play.mediaflow.com/ovp/11/05FBJZH7VP",
+    "https://play.mediaflow.com/ovp/11/96FB1ZS74U",
+    "https://play.mediaflow.com/ovp/11/75FBH32KKT",
+    "https://play.mediaflow.com/ovp/11/85FBK84WKR",
+    "https://play.mediaflow.com/ovp/11/38EBHGUPV5",
+    "https://play.mediaflow.com/ovp/11/03EBCCR6DS"
+   ]
+  }
+ },
+ {
+  "code": "0482",
+  "name": "Flen",
+  "website": "https://flen.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://flen.se/nyheter/nyheter/2026-11-04-kommunfullmaktige-sammantrader-mandag-9-november",
+   "https://flen.se/kommun--politik/mat--maltider-i-flens-kommun"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/e/B4EPFYbaPO8nrLUCq_66LA",
+    "https://qcnl.tv/e/7Z8WgWdBAMYfUj4pQbYQrg"
+   ],
+   "screen9": [
+    "https://qcdn.screen9.com/acc/I/C/IC3piaKK68LX4jgtquOATA_image/144p.jpg?v=4",
+    "https://qcdn.screen9.com/acc/I/C/IC3piaKK68LX4jgtquOATA_image/240p.jpg?v=4",
+    "https://qcdn.screen9.com/acc/I/C/IC3piaKK68LX4jgtquOATA_image/360p.jpg?v=4",
+    "https://qcdn.screen9.com/acc/I/C/IC3piaKK68LX4jgtquOATA_image/480p.jpg?v=4",
+    "https://qcdn.screen9.com/acc/I/C/IC3piaKK68LX4jgtquOATA_image/720p.jpg?v=4",
+    "https://qcdn.screen9.com/acc/I/C/IC3piaKK68LX4jgtquOATA_image/thumb.jpg?v=4",
+    "https://qcdn.screen9.com/acc/I/C/IC3piaKK68LX4jgtquOATA_image/image.jpg?v=4"
+   ],
+   "youtube": [
+    "https://www.youtube.com/embed/i6_otQsrNFc",
+    "https://www.youtube.com/embed/nd-cAGSzzHg",
+    "https://www.youtube.com/embed/v1uzr5hdZqQ",
+    "https://www.youtube.com/embed/QaZLX0WVWoI"
+   ]
+  }
+ },
+ {
+  "code": "0483",
+  "name": "Katrineholm",
+  "website": "https://www.katrineholm.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.katrineholm.se/",
+   "https://www.katrineholm.se/kommun-och-politik/moten-kallelser-och-protokoll/kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://youtu.be/hYCIo59BmPs",
+    "https://youtu.be/N2_shSqRW78"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/p/hNHuc2d_dQSez6nSAsNW2w",
+    "https://qcnl.tv/p/QIFeAQE8W6EmDAIcg_y6fg",
+    "https://qcnl.tv/p/_CiuDEvRAw6rbS0KnB1ZXw",
+    "https://qcnl.tv/p/7XmawdiWdY57A9TswhF2uw",
+    "https://qcnl.tv/p/Qj3X86MGvwtnd-t9e9NMWw",
+    "https://qcnl.tv/p/R8STYqzfJxmSGAiHI-O4nA",
+    "https://qcnl.tv/p/xi1sGdLLTtc1I9ZJ02xt9Q",
+    "https://qcnl.tv/p/4ZUnsnLL9ZHwdBn6rzV6rg",
+    "https://qcnl.tv/p/kDQs_VIwQuHlDwQdGzjLiQ",
+    "https://qcnl.tv/p/0dvut5WYhEjWL1Xi9_JjUA",
+    "https://qcnl.tv/p/CZEtqBSguIiHoJuqVgCzzg",
+    "https://qcnl.tv/p/VnZ8qW1XC_NmC7FGQ3K4Og",
+    "https://qcnl.tv/p/FymRhgPn1NO-53PM7xyNvQ",
+    "https://qcnl.tv/p/Op6yhmSqSEzia8INsCHPyQ",
+    "https://qcnl.tv/p/8tl4WTxMR7oDwpT_oe3qhA",
+    "https://qcnl.tv/p/r7brzsKvSkWRO0-2AYEX0w",
+    "https://qcnl.tv/p/1-MSbzhmYyavL8QV8j0PXA",
+    "https://qcnl.tv/p/rnrX6yD6zTXjsXrEgIZ2_w",
+    "https://play.quickchannel.com/play/u4aeh2p",
+    "https://play.quickchannel.com/play/d77va3x",
+    "https://play.quickchannel.com/play/ia43szr",
+    "https://play.quickchannel.com/play/0fdsiuc",
+    "https://play.quickchannel.com/play/hzcc6iy",
+    "https://play.quickchannel.com/play/hzcbiby",
+    "https://play.quickchannel.com/play/d7701x1",
+    "https://play.quickchannel.com/play/1qqdh4b",
+    "https://play.quickchannel.com/play/jkha3p4",
+    "https://play.quickchannel.com/play/g9k4vh3",
+    "https://play.quickchannel.com/play/0ff0jjj",
+    "https://play.quickchannel.com/play/1qt6hsy",
+    "https://play.quickchannel.com/play/zhv95pq",
+    "https://play.quickchannel.com/play/1qtqsrz",
+    "https://play.quickchannel.com/play/weqqe5e",
+    "https://play.quickchannel.com/play/5yic6t3",
+    "https://play.quickchannel.com/play/6pavtzt",
+    "https://play.quickchannel.com/play/bxqyqpr",
+    "https://play.quickchannel.com/play/bxqrqqq",
+    "https://play.quickchannel.com/play/y544hah",
+    "https://play.quickchannel.com/play/7daegbq",
+    "https://play.quickchannel.com/play/s8ih1x2"
+   ],
+   "screen9": [
+    "https://api.screen9.com/preview/nkNtjaelkkjo_qfz75yWYLjuuh19JoQzOVt1cmksKrEXZ5C9zHhtzChyDCxwwzUJ",
+    "https://api.screen9.com/preview/pQO1UxhTivrDH1z8bPXdu9szq3Vl3d1g39wMXNTPB1EzhLemqCJ208wXLLCIvEye"
+   ]
+  }
+ },
+ {
+  "code": "0484",
+  "name": "Eskilstuna",
+  "website": "https://www.eskilstuna.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.eskilstuna.se/kommun-och-politik/fakta-statistik-och-kartor/kartor-och-geografisk-information",
+   "https://www.eskilstuna.se/kommun-och-politik/ta-del-av-beslut/sandning-av-kommunfullmaktige",
+   "https://www.eskilstuna.se/kommun-och-politik/ta-del-av-beslut/anslagstavla/justerade-protokoll/2026-11-12-sammantradesprotokoll-fran-kommunfullmaktige"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://play.mediaflow.com/playlist/nasavdu5icWHZEw2cd1iSM"
+   ],
+   "sitevision-video": [
+    "https://play.eskilstuna.se/"
+   ],
+   "netpublicator": [
+    "https://www.netpublicator.com/reader/r17895357#--chn-a00cde8c35aa389-c4d11d5827c79101570-a3f5d48b641510175873"
+   ]
+  }
+ },
+ {
+  "code": "0486",
+  "name": "Strängnäs",
+  "website": "https://www.strangnas.se",
+  "platforms": {},
+  "pages": [],
+  "fetched": 0,
+  "errors": 1,
+  "sitemap": false
+ },
+ {
+  "code": "0488",
+  "name": "Trosa",
+  "website": "https://www.trosa.se",
+  "sitemap": true,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0509",
+  "name": "Ödeshög",
+  "website": "https://www.odeshog.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 2,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0512",
+  "name": "Ydre",
+  "website": "https://www.ydre.se",
+  "sitemap": false,
+  "fetched": 10,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0513",
+  "name": "Kinda",
+  "website": "https://www.kinda.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.kinda.se/",
+   "https://www.kinda.se/kommunochpolitik/pressochinformationsmaterial/filmeromkinda.4.15d59a7c151bb4254b799e35.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/Kindakommun",
+    "https://www.youtube.com/embed/kNGHvy65Bqc"
+   ]
+  }
+ },
+ {
+  "code": "0560",
+  "name": "Boxholm",
+  "website": "https://www.boxholm.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0561",
+  "name": "Åtvidaberg",
+  "website": "https://www.atvidaberg.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.atvidaberg.se/",
+   "https://www.atvidaberg.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UC7MoHb1IytxNMnwMjKayLVg"
+   ],
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/6188c42d5b1749c08494d982a76bf6f0"
+   ]
+  }
+ },
+ {
+  "code": "0562",
+  "name": "Finspång",
+  "website": "https://www.finspang.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://finspang.se/kommunochpolitik/politik-och-paverkan/kommunfullmaktige/inspelade-moten-med-kommunfullmaktige"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/WZ6K6Yxv2D1VU1RiZCt09Q",
+    "https://qcnl.tv/p/FrcEV03bXw-8uJzS6_ERlA",
+    "https://qcnl.tv/p/yePQpb7dPtgTUa1IiRC1-Q",
+    "https://qcnl.tv/p/MXcyOY0Uhm2r98fjI6zvgw",
+    "https://qcnl.tv/p/na2xNowSZJZHLqy2YpAlOg",
+    "https://qcnl.tv/p/YUbtqtmiO5ACJWP6FtGwOA",
+    "https://qcnl.tv/p/H6_mriJCZ6eEs7y-nJHzZw",
+    "https://qcnl.tv/p/4_jh5mf_Rwms18aCaXsbew",
+    "https://qcnl.tv/p/HS_e4ggPAej36-8e8AZ27Q",
+    "https://qcnl.tv/p/YPk-yeOEzdhdpa-jz_JIYA",
+    "https://qcnl.tv/p/QWOXTQtr0vr2Yra3zb4XtA",
+    "https://qcnl.tv/p/U8Y11jGdujXLbDuNy8AYtQ",
+    "https://qcnl.tv/p/HuQpOYC7c2CGRDZR9qnw7A",
+    "https://qcnl.tv/p/39t4s6o17eQ6oQO4v9aIYQ",
+    "https://qcnl.tv/p/drzCjK2PxZYACxqy8bmqwg",
+    "https://qcnl.tv/p/4XVxkUV6iPwxaV9SVszd3w",
+    "https://qcnl.tv/p/nATDjBGoAXOxfW5AIRr0-g",
+    "https://qcnl.tv/p/cRySqmud4yvnM5Z8BMRRtQ",
+    "https://qcnl.tv/p/kHX4bu1ewE4qW1gOUqUGHQ",
+    "https://qcnl.tv/p/EovfwXuCj_lVZNoAFlGSkQ",
+    "https://qcnl.tv/p/RB20rBv2MGvqjUKSVbWwyA",
+    "https://play.quickchannel.com/play/eww90ww",
+    "https://play.quickchannel.com/play/cvxadrt",
+    "https://play.quickchannel.com/play/g9tgv4x",
+    "https://play.quickchannel.com/play/p67w914",
+    "https://play.quickchannel.com/play/y5grav9",
+    "https://play.quickchannel.com/play/1qk5efb",
+    "https://play.quickchannel.com/play/jkrfhap",
+    "https://play.quickchannel.com/play/u4fe4vp",
+    "https://play.quickchannel.com/play/2th4iju",
+    "https://play.quickchannel.com/play/zhedkaz"
+   ]
+  }
+ },
+ {
+  "code": "0563",
+  "name": "Valdemarsvik",
+  "website": "https://www.valdemarsvik.se",
+  "sitemap": true,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [
+   "https://www.valdemarsvik.se/kommun/kommun-politik/politik/webb-tv-fran-kommunfullmaktige/",
+   "https://www.valdemarsvik.se/blog/kommunfullmaktige-antog-budget-for-aren-2022-2024/"
+  ],
+  "platforms": {
+   "sitevision-video": [
+    "https://play.staylive.se/valdemarsvikskommun",
+    "https://play.staylive.se/valdemarsvikskommun/w/143551"
+   ]
+  }
+ },
+ {
+  "code": "0580",
+  "name": "Linköping",
+  "website": "https://www.linkoping.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.linkoping.se/aktuellt/aktuellt/2026-12-02-folj-kommunfullmaktiges-sammantrade-den-8-december",
+   "https://www.linkoping.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige",
+   "https://www.linkoping.se/kommun-och-politik/overklaga-beslut-rattssakerhet/kommunens-behandling-av-personuppgifter"
+  ],
+  "platforms": {
+   "sitevision-video": [
+    "https://play.linkoping.se/live/2521/",
+    "https://play.linkoping.se/"
+   ],
+   "vimeo": [
+    "https://vimeo.com/356138608"
+   ]
+  }
+ },
+ {
+  "code": "0581",
+  "name": "Norrköping",
+  "website": "https://www.norrkoping.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://norrkoping.se/",
+   "https://play.norrkoping.se/media/ZeJOGf2pJf74jofwK0LzLA/Kommunfullm%C3%A4ktige%2030%20november%202026"
+  ],
+  "platforms": {
+   "sitevision-video": [
+    "https://play.norrkoping.se/media/ZeJOGf2pJf74jofwK0LzLA/Kommunfullm%C3%A4ktige%2030%20november%202026",
+    "https://play.norrkoping.se/",
+    "https://play.norrkoping.se/media/ZeJOGf2pJf74jofwK0LzLA/Kommunfullmäktige%2030%20november%202026"
+   ],
+   "screen9": [
+    "https://cdn.screen9.com/players/iframe-api.js",
+    "https://qcdn.screen9.com/img/Z/e/ZeJOGf2pJf74jofwK0LzLA_image/image.jpg?v=2"
+   ]
+  }
+ },
+ {
+  "code": "0582",
+  "name": "Söderköping",
+  "website": "https://www.soderkoping.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.soderkoping.se/kommun-politik/politik-beslut/webb-tv-kommunfullmaktige/"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/U48Dqt3itV2dxah7A2Tl9g"
+   ]
+  }
+ },
+ {
+  "code": "0583",
+  "name": "Motala",
+  "website": "https://www.motala.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0584",
+  "name": "Vadstena",
+  "website": "https://www.vadstena.se",
+  "sitemap": true,
+  "fetched": 13,
+  "errors": 1,
+  "pages": [
+   "https://www.vadstena.se/",
+   "https://www.vadstena.se/kommun-demokrati/politik-och-beslut/sa-styrs-vadstena/kommunfullmaktige/kommunfullmaktige-livesandning/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/nyfikenpavadstena"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/p/0fuen_GGL-1RqxChEGe-7g"
+   ],
+   "screen9": [
+    "https://vadstena.screen9.tv/videos/category/xSu-hrgZNyc--VA6mYd4yw"
+   ]
+  }
+ },
+ {
+  "code": "0586",
+  "name": "Mjölby",
+  "website": "https://www.mjolby.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0604",
+  "name": "Aneby",
+  "website": "http://www.aneby.se",
+  "platforms": {},
+  "pages": [],
+  "fetched": 0,
+  "errors": 1,
+  "sitemap": false
+ },
+ {
+  "code": "0617",
+  "name": "Gnosjö",
+  "website": "https://www.gnosjo.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0642",
+  "name": "Mullsjö",
+  "website": "https://www.mullsjo.se",
+  "sitemap": false,
+  "fetched": 9,
+  "errors": 1,
+  "pages": [
+   "https://www.mullsjo.se/kommun-och-politik"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/9d2611a2eaf749a1ab794120f854cafd"
+   ]
+  }
+ },
+ {
+  "code": "0643",
+  "name": "Habo",
+  "website": "https://www.habokommun.se",
+  "sitemap": false,
+  "fetched": 4,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0662",
+  "name": "Gislaved",
+  "website": "https://www.gislaved.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.gislaved.se/nyhetsarkiv/kommun-och-politik/2026-11-13-videosammanfattning-efter-kommunstyrelsens-sammantrade-11-november"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/e/ZhwTD1U3njH6hyOMmow2xQ"
+   ]
+  }
+ },
+ {
+  "code": "0665",
+  "name": "Vaggeryd",
+  "website": "https://www.vaggeryd.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://vaggerydplay.screen9.tv/"
+  ],
+  "platforms": {
+   "screen9": [
+    "https://cdn.screen9.com/players/iframe-api.js"
+   ]
+  }
+ },
+ {
+  "code": "0680",
+  "name": "Jönköping",
+  "website": "https://www.jonkoping.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.jonkoping.se/kommun--politik/kommunens-organisation/kommunfullmaktige/information-till-dig-som-fortroendevald"
+  ],
+  "platforms": {
+   "screen9": [
+    "https://api.screen9.com/preview/uL5AveqckpStqcnucWj8q8LpACuyn2hakD5NgKCu8IKGWsSdvxamB1TwJ3oKtYYm",
+    "https://api.screen9.com/preview/8j4yZBpnbLg5mdyud7vdaNv40BTxUccZC53iGUp_44BWDndPnhifHggyjKn9SRCD",
+    "https://api.screen9.com/preview/vGUWGW-L9NTSbXOeoCcldNhYMhpXUAS7zD8tYSvAOg1Ae-LhWPNjxsA3XOuFH5tb",
+    "https://api.screen9.com/preview/BRYfYEplJMBPpkQrvOyEwurRN_QaF7dd7WwAkcHQhDjiUDfCoeR2VGNv4aMcbmqn",
+    "https://api.screen9.com/preview/6caVEbCyI7pfPhgGluRaEjRo6EmeK3F7Pyr9bam9LtMrl0vD0Z4Oh7TQzB-TiCWv",
+    "https://api.screen9.com/preview/hOqZHfOewdhAn0a8XhQ68yOutiRA62Ha41ii78Anj9krvZWdP_2I0cMhf3LmGbKd",
+    "https://api.screen9.com/preview/c7f_SAY9imSuNRHSzpp5QRgq2rgKWxjlEtC40D6dsSY7dEkwMykOCM5GA9Ueve5o"
+   ],
+   "youtube": [
+    "https://youtu.be/HVVLE1VqS3w"
+   ]
+  }
+ },
+ {
+  "code": "0682",
+  "name": "Nässjö",
+  "website": "https://www.nassjo.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://nassjo.se/"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/gwH89a8xU8NMNdCwKXnTKwPn5ZEPvuku"
+   ]
+  }
+ },
+ {
+  "code": "0683",
+  "name": "Värnamo",
+  "website": "https://kommun.varnamo.se",
+  "sitemap": false,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [
+   "https://kommun.varnamo.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/webb-tv.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=pufb8k",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=g7har5",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=ywkav2",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=b0fsrd",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=yw7aae",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=e5hw07",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=hsj6bj",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=ptyy4k",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=ypvwa4",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=s95c8v",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=bkzszd",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=t1xxaa",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=q2b0kp",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=twwtar",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=yakrv2",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=5ijtui",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=r1802v",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=bhgfeq",
+    "http://play.quickchannel.com/qc/?play=15132",
+    "http://play.quickchannel.com/qc/?play=16281",
+    "http://play.quickchannel.com/qc/?play=16645",
+    "http://play.quickchannel.com/qc/?play=17195",
+    "https://secure.quickchannel.com/qc/?play=17657",
+    "https://secure.quickchannel.com/qc/?play=18484",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=bkdtty",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=uavehq",
+    "https://secure.quickchannel.com/Qc/create/mainshow.asp?id=t175kh",
+    "http://play.quickchannel.com/qc/?play=14738",
+    "http://play.quickchannel.com/qc/?play=14393",
+    "http://play.quickchannel.com/qc/?play=13918",
+    "http://play.quickchannel.com/Qc/create/mainshow.asp?play=12230",
+    "http://play.quickchannel.com/Qc/create/mainshow.asp?play=11964",
+    "http://play.quickchannel.com/Qc/create/mainshow.asp?play=10883",
+    "http://play.quickchannel.com/Qc/create/mainshow.asp?play=10366",
+    "http://play.quickchannel.com/Qc/create/mainshow.asp?play=9969"
+   ]
+  }
+ },
+ {
+  "code": "0684",
+  "name": "Sävsjö",
+  "website": "https://www.savsjo.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.savsjo.se/",
+   "https://www.savsjo.se/kommun-och-politik/politik-och-beslut/kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/F74VZXGZQQtge6KQw5vwPtD3Dv9Wk8Rv",
+    "https://www.netpublicator.com/elected/registry/F74VZXGZQQtge6KQw5vwPtD3Dv9Wk8Rv/board/6a622282-f069-4cbb-b72a-a310ed9b9f34"
+   ]
+  }
+ },
+ {
+  "code": "0685",
+  "name": "Vetlanda",
+  "website": "https://kommun.vetlanda.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://vetlanda.se/kommun-och-politik/engagera-dig-och-paverka/stall-en-fraga-till-kommunfullmaktige",
+   "https://vetlanda.se/kommun-och-politik/kommunens-organisation/forvaltningar/kontakta-oss",
+   "https://vetlandaplay.screen9.tv/"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/CTA6P29drGzqtbbg9eXLaVCdwjYskX3P/board/e697879b-f049-4f1f-96f0-18d4288248e9",
+    "https://www.netpublicator.com/elected/registry/CTA6P29drGzqtbbg9eXLaVCdwjYskX3P/politician/5c2a96f6-c2a0-4c7c-ab4c-563842de1a37",
+    "https://www.netpublicator.com/elected/registry/CTA6P29drGzqtbbg9eXLaVCdwjYskX3P/politician/5c4eec63-2ee3-40cc-9341-bd2bee63720e",
+    "https://www.netpublicator.com/elected/registry/CTA6P29drGzqtbbg9eXLaVCdwjYskX3P/politician/5fc2cb69-299c-4f6e-a7e4-031dd9f56e70",
+    "https://www.netpublicator.com/elected/registry/CTA6P29drGzqtbbg9eXLaVCdwjYskX3P/politician/12b48b2a-6961-4f2f-a415-58a8252a9e54",
+    "https://www.netpublicator.com/elected/registry/CTA6P29drGzqtbbg9eXLaVCdwjYskX3P/politician/7b0e0c0d-9299-46ba-b468-96fec96a6a48",
+    "https://www.netpublicator.com/elected/registry/CTA6P29drGzqtbbg9eXLaVCdwjYskX3P/politician/4bb1943e-ceed-4e14-85fa-10f636171bca",
+    "https://www.netpublicator.com/elected/registry/CTA6P29drGzqtbbg9eXLaVCdwjYskX3P/politician/080960a3-c577-47ac-9edd-02e8d08b6388",
+    "https://www.netpublicator.com/elected/registry/CTA6P29drGzqtbbg9eXLaVCdwjYskX3P/politician/e947ed70-5c00-4ecb-b3df-23791d1e9230",
+    "https://www.netpublicator.com/elected/registry/CTA6P29drGzqtbbg9eXLaVCdwjYskX3P/politician/34e92db4-aa32-4855-b5c0-d05400ce2481?origin=b84e7226-d349-11e6-b52e-5e7cc79ceeb8&path=2",
+    "https://www.netpublicator.com/elected/registry/CTA6P29drGzqtbbg9eXLaVCdwjYskX3P/"
+   ],
+   "screen9": [
+    "https://cdn.screen9.com/players/iframe-api.js"
+   ]
+  }
+ },
+ {
+  "code": "0686",
+  "name": "Eksjö",
+  "website": "https://www.eksjo.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://eksjo.se/kommun-och-politik/politik-och-demokrati/kommunfullmaktige-namnder-utskott-styrelser-och-revision/kommunfullmaktige",
+   "https://eksjo.se/kommun-och-politik/politik-och-demokrati/kommunfullmaktige-namnder-utskott-styrelser-och-revision/kommunstyrelsen",
+   "https://eksjoplay.screen9.tv/"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/90955e392d574c05937df63cc8624dff/board/d97686af-6ec9-4303-ae14-5889e41eb745",
+    "https://www.netpublicator.com/elected/registry/90955e392d574c05937df63cc8624dff/board/fb4f43b7-0a90-4a78-9886-3b25a2a14ce6",
+    "https://www.netpublicator.com/elected/registry/90955e392d574c05937df63cc8624dff/board/395dc736-9d05-461e-8d0e-27a5e6b309a2",
+    "https://www.netpublicator.com/elected/registry/90955e392d574c05937df63cc8624dff/board/d2209c13-b4a4-453e-a97e-a0f2f20b8a8f"
+   ],
+   "screen9": [
+    "https://cdn.screen9.com/players/iframe-api.js"
+   ]
+  }
+ },
+ {
+  "code": "0687",
+  "name": "Tranås",
+  "website": "https://www.tranas.se",
+  "sitemap": true,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://tranasplay.screen9.tv/"
+  ],
+  "platforms": {
+   "screen9": [
+    "https://cdn.screen9.com/players/iframe-api.js"
+   ]
+  }
+ },
+ {
+  "code": "0760",
+  "name": "Uppvidinge",
+  "website": "https://www.uppvidinge.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0761",
+  "name": "Lessebo",
+  "website": "https://www.lessebo.se",
+  "sitemap": false,
+  "fetched": 3,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0763",
+  "name": "Tingsryd",
+  "website": "https://tingsryd.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0764",
+  "name": "Alvesta",
+  "website": "https://www.alvesta.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0765",
+  "name": "Älmhult",
+  "website": "https://www.almhult.se",
+  "sitemap": false,
+  "fetched": 4,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0767",
+  "name": "Markaryd",
+  "website": "https://www.markaryd.se",
+  "platforms": {},
+  "pages": [],
+  "fetched": 0,
+  "errors": 1,
+  "sitemap": false
+ },
+ {
+  "code": "0780",
+  "name": "Växjö",
+  "website": "https://www.vaxjo.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0781",
+  "name": "Ljungby",
+  "website": "https://www.ljungby.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.ljungby.se/kommun-och-politik/politik-och-demokrati/kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/live/VptPkwPNYuw"
+   ]
+  }
+ },
+ {
+  "code": "0821",
+  "name": "Högsby",
+  "website": "https://www.hogsby.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0834",
+  "name": "Torsås",
+  "website": "https://www.torsas.se",
+  "sitemap": true,
+  "fetched": 16,
+  "errors": 4,
+  "pages": [
+   "https://www.torsas.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/Torsaskommun"
+   ]
+  }
+ },
+ {
+  "code": "0840",
+  "name": "Mörbylånga",
+  "website": "https://www.morbylanga.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0860",
+  "name": "Hultsfred",
+  "website": "https://www.hultsfred.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 2,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0861",
+  "name": "Mönsterås",
+  "website": "https://www.monsteras.se",
+  "sitemap": true,
+  "fetched": 9,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0862",
+  "name": "Emmaboda",
+  "website": "https://www.emmaboda.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.emmaboda.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/emmabodakommun"
+   ]
+  }
+ },
+ {
+  "code": "0880",
+  "name": "Kalmar",
+  "website": "https://kalmar.se",
+  "platforms": {},
+  "pages": [],
+  "fetched": 0,
+  "errors": 1,
+  "sitemap": false
+ },
+ {
+  "code": "0881",
+  "name": "Nybro",
+  "website": "https://www.nybro.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "0882",
+  "name": "Oskarshamn",
+  "website": "https://www.oskarshamn.se",
+  "sitemap": true,
+  "fetched": 11,
+  "errors": 0,
+  "pages": [
+   "https://www.oskarshamn.se/",
+   "https://www.oskarshamn.se/nyheter/kommunfullmaktige-beslutar-om-budget-2027/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCLq30DG02apcPPvtZ8BRJZw",
+    "https://www.youtube.com/watch?v=CyE2ZrA-0GQ"
+   ]
+  }
+ },
+ {
+  "code": "0883",
+  "name": "Västervik",
+  "website": "https://www.vastervik.se",
+  "sitemap": true,
+  "fetched": 12,
+  "errors": 0,
+  "pages": [
+   "https://www.vastervik.se/Kommun-och-politik/politik-och-demokrati/moten-handlingar-protokoll/Webbsandning-av-fullmaktiges-moten/"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/7TEGgDfcmKO64M3W3NOMMA",
+    "https://qcnl.tv/p/7Kmgl1X30vTiSWh8H59bvg",
+    "https://qcnl.tv/p/a70JIqK-RMqEUNdr8t5RYw",
+    "https://qcnl.tv/p/wo6LD7OAgdBUpxTupYNRkQ",
+    "https://qcnl.tv/p/QhTptPLNOnbSc_Td26KM6A",
+    "https://qcnl.tv/p/V-_qzbgkNgzVVXmpmxDLFw",
+    "https://qcnl.tv/p/w8wbeZNGxhEu6OJP6Zxl6Q",
+    "https://play.quickchannel.com/play/0fdizcj",
+    "https://play.quickchannel.com/play/ew372w2",
+    "https://play.quickchannel.com/play/9gseryi"
+   ]
+  }
+ },
+ {
+  "code": "0884",
+  "name": "Vimmerby",
+  "website": "https://www.vimmerby.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.vimmerby.se/kommun-och-politik/politik-och-demokrati/moten-kallelser-och-protokoll/kommunfullmaktige---kallelser-och-protokoll/sandning-av-kommunfullmaktige",
+   "https://www.vimmerby.se/kommun-och-politik/politik-och-demokrati/moten-kallelser-och-protokoll/kommunfullmaktige---kallelser-och-protokoll"
+  ],
+  "platforms": {
+   "screen9": [
+    "https://api.screen9.com/embed/_pGOyRs3h8IJLZmAB30WqtQCTimUHyDzbcScuOQ4lK3Y111JBCYL0CdZtfqRIvQS",
+    "https://bcdn.screen9.com/acc/b/8/b8qNdbJxLBuJOFd0MFVjfw_image/144p.jpg?v=0",
+    "https://bcdn.screen9.com/acc/b/8/b8qNdbJxLBuJOFd0MFVjfw_image/240p.jpg?v=0",
+    "https://bcdn.screen9.com/acc/b/8/b8qNdbJxLBuJOFd0MFVjfw_image/360p.jpg?v=0",
+    "https://bcdn.screen9.com/acc/b/8/b8qNdbJxLBuJOFd0MFVjfw_image/480p.jpg?v=0",
+    "https://bcdn.screen9.com/acc/b/8/b8qNdbJxLBuJOFd0MFVjfw_image/720p.jpg?v=0",
+    "https://bcdn.screen9.com/acc/b/8/b8qNdbJxLBuJOFd0MFVjfw_image/thumb.jpg?v=0",
+    "https://bcdn.screen9.com/acc/b/8/b8qNdbJxLBuJOFd0MFVjfw_image/image.jpg?v=0"
+   ],
+   "youtube": [
+    "https://www.youtube.com/@vimmerby_kommun"
+   ]
+  }
+ },
+ {
+  "code": "0885",
+  "name": "Borgholm",
+  "website": "https://www.borgholm.se",
+  "sitemap": true,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.borgholm.se/kommunfullmaktige/protokoll/",
+   "https://www.borgholm.se/webbsandningar/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/BorgholmKF",
+    "https://www.youtube.com/@BorgholmKF",
+    "https://www.youtube.com/@borgholmskommunks-rummet2617",
+    "https://www.youtube.com/channel/UCtOgnCfmBFziQGnz2YZg-bw",
+    "https://www.youtube.com/watch?v=G4GK5btFe-E",
+    "https://www.youtube.com/watch?v=EUpRVbHzCZ0",
+    "https://www.youtube.com/watch?v=nDxiFF1G-as",
+    "https://www.youtube.com/watch?v=zd1k3MlZUK0",
+    "https://www.youtube.com/channel/UC6MvL0YPugPN2Qt6bsDRqPQ",
+    "https://www.youtube.com/watch?v=QqrzsMcDNn4",
+    "https://www.youtube.com/watch?v=hEo-KLaSU1o",
+    "https://www.youtube.com/watch?v=wFozwmfdOjw",
+    "https://www.youtube.com/live/Prc2zQXih4U",
+    "https://www.youtube.com/live/H6pvX9r3BTE",
+    "https://www.youtube.com/live/Z_MksKxSR4w",
+    "https://youtu.be/uExrZ1EGszs"
+   ],
+   "mediaflow": [
+    "https://play.mediaflow.com/ovp/11/98EB9XJZ9P",
+    "https://share.mediaflow.com/sv/?O6EBHT8426",
+    "https://share.mediaflow.com/sv/?B6EBZSAIHM",
+    "https://play.mediaflowpro.com/ovp/11/48CBN1Y4UZ",
+    "https://play.mediaflowpro.com/ovp/11/08CB60Q0X8",
+    "https://play.mediaflowpro.com/ovp/11/82CBOUVPZU",
+    "https://play.mediaflowpro.com/ovp/11/52CBNB848S",
+    "https://play.mediaflowpro.com/ovp/11/34CBWJ8TCK",
+    "https://play.mediaflowpro.com/ovp/11/74CBXD7QAV",
+    "https://play.mediaflowpro.com/ovp/11/68CBED1YMV",
+    "https://play.mediaflowpro.com/ovp/11/55CB4G450A",
+    "https://play.mediaflowpro.com/ovp/11/25CBKGTMGU",
+    "https://play.mediaflowpro.com/ovp/11/64CBCE49XS",
+    "https://play.mediaflowpro.com/ovp/11/01CB7CDTI4",
+    "https://play.mediaflowpro.com/ovp/11/13CBTCRNOX",
+    "https://play.mediaflowpro.com/ovp/11/87CBEW6MR9",
+    "https://play.mediaflowpro.com/ovp/11/11CBFXKP0W",
+    "https://play.mediaflowpro.com/ovp/11/53CBYX4DOY",
+    "https://play.mediaflowpro.com/ovp/11/47CB9XETL7",
+    "https://play.mediaflowpro.com/ovp/11/34CB8791GZ",
+    "https://play.mediaflowpro.com/ovp/11/06CB37KGV4",
+    "https://play.mediaflowpro.com/ovp/11/14CB034JXB",
+    "https://play.mediaflowpro.com/ovp/11/17CB73R4HL"
+   ]
+  }
+ },
+ {
+  "code": "0980",
+  "name": "Gotland",
+  "website": "https://www.gotland.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1060",
+  "name": "Olofström",
+  "website": "https://www.olofstrom.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1080",
+  "name": "Karlskrona",
+  "website": "https://www.karlskrona.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1081",
+  "name": "Ronneby",
+  "website": "https://www.ronneby.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.ronneby.se/",
+   "https://www.ronneby.se/kommun--politik/kontakta-oss/kontaktcenter/flytta-till-ronneby.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/RonnebyKommun",
+    "https://www.youtube.com/watch?v=On0wEejLNwo"
+   ]
+  }
+ },
+ {
+  "code": "1082",
+  "name": "Karlshamn",
+  "website": "https://www.karlshamn.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1083",
+  "name": "Sölvesborg",
+  "website": "http://www.solvesborg.se",
+  "platforms": {},
+  "pages": [],
+  "fetched": 0,
+  "errors": 1,
+  "sitemap": false
+ },
+ {
+  "code": "1214",
+  "name": "Svalöv",
+  "website": "https://www.svalov.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1230",
+  "name": "Staffanstorp",
+  "website": "https://www.staffanstorp.se",
+  "sitemap": true,
+  "fetched": 12,
+  "errors": 0,
+  "pages": [
+   "https://www.staffanstorp.se/",
+   "https://staffanstorp.se/nyheter/valkommen-till-kommunfullmaktiges-sammantrade-mandag-den-9-november-kl-0900/",
+   "https://staffanstorp.se/nyheter/valkommen-till-kommunfullmaktiges-sammantrade-mandag-19-oktober-kl-18/",
+   "https://staffanstorp.se/nyheter/valkommen-till-kommunfullmaktiges-sammantrade-mandag-8-juni-klockan-18-00/",
+   "https://staffanstorp.se/nyheter/valkommen-till-kommunfullmaktiges-sammantrade-mandag-11-maj-klockan-18-00/",
+   "https://staffanstorp.se/nyheter/valkommen-till-kommunfullmaktiges-sammantrade-mandag-13-april-klockan-18-00/",
+   "https://staffanstorp.se/kommun-och-politik/demokrati-och-paverkan/kallelser-handlingar-och-protokoll/"
+  ],
+  "platforms": {
+   "vimeo": [
+    "https://vimeo.com/cookie_policy"
+   ],
+   "mediaflow": [
+    "https://www.mediaflow.com/integritetsinformation/"
+   ],
+   "netpublicator": [
+    "https://www.netpublicator.com/reader/r99471870#--chn-2fdb323dd6eb149-193c192c90ec404061-b9c575c238f710185326",
+    "https://www.netpublicator.com/reader/r99471870#--chn-2fdb323dd6eb149-193c192c90ec404061-4e79e183133b9644036-1048c5f8248710102653",
+    "https://www.netpublicator.com/reader/r99471870#--chn-2fdb323dd6eb149-193c192c90ec404061-ccdc2dd429d89737537",
+    "https://www.netpublicator.com/reader/r99471870#--chn-2fdb323dd6eb149-193c192c90ec404061-944a54e9ab239601934",
+    "https://www.netpublicator.com/reader/r99471870#--chn-2fdb323dd6eb149-193c192c90ec404061-8ca65796170a9485810",
+    "https://www.netpublicator.com/reader/r99471870"
+   ]
+  }
+ },
+ {
+  "code": "1231",
+  "name": "Burlöv",
+  "website": "https://burlov.se",
+  "sitemap": false,
+  "fetched": 11,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1233",
+  "name": "Vellinge",
+  "website": "https://www.vellinge.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1256",
+  "name": "Östra Göinge",
+  "website": "https://www.ostragoinge.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1257",
+  "name": "Örkelljunga",
+  "website": "https://www.orkelljunga.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.orkelljunga.se/"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://share.mediaflow.com/se/?HKCEAKN2PW"
+   ]
+  }
+ },
+ {
+  "code": "1260",
+  "name": "Bjuv",
+  "website": "https://www.bjuv.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.bjuv.se/kommun-och-politik/kallelser-och-protokoll/webbsandningar-fran-kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/Qw2_vdwrN2kCxetVJGVJNw",
+    "https://qcnl.tv/p/81i8tysvnN4guPvCobVMCQ",
+    "https://qcnl.tv/p/Yk6606pSlib7iet0xWhIWQ",
+    "https://qcnl.tv/p/T_dl5J46b4dhVyLWDoSq4w",
+    "https://qcnl.tv/p/y-_u9coNRyOeW5luXoWD4w",
+    "https://qcnl.tv/p/h42Sgpa5xZaO8MrYC_Zp3A",
+    "https://qcnl.tv/p/qs5msnEp9oQPHhg-PtaYTw",
+    "https://qcnl.tv/p/_Vuq0XqAgiVVGV6I8AgERA",
+    "https://qcnl.tv/p/gT6RcVVv61I5H1CToPC1XA",
+    "https://qcnl.tv/p/oosQsC4Txklnu_1lhDRnpw",
+    "https://qcnl.tv/p/O3s3hClvgUboBrAGlCgSJQ",
+    "https://play.quickchannel.com/play/kjbybfc",
+    "https://play.quickchannel.com/play/bxrfqyq",
+    "https://play.quickchannel.com/play/t21x8rf",
+    "https://play.quickchannel.com/play/9gsrdub",
+    "https://play.quickchannel.com/play/xbjiw61",
+    "https://play.quickchannel.com/play/8sgtqff",
+    "https://play.quickchannel.com/play/jkv54hp",
+    "https://play.quickchannel.com/play/3ri39ig",
+    "https://play.quickchannel.com/play/cvksfds",
+    "https://play.quickchannel.com/play/3rie9ez?fbclid=IwY2xjawGMf35leHRuA2FlbQIxMAABHQyKHCNvI6a35r9v6COLaZr3nyWekSm5xmbgCZ5ueg1PxQWBPHBvWfuePg_aem_4pbIvzUflub29-1yPnfv3Q",
+    "https://play.quickchannel.com/play/kjbzuut",
+    "https://play.quickchannel.com/play/g9xv4f5",
+    "https://play.quickchannel.com/play/jkvvx5k",
+    "https://play.quickchannel.com/play/d77088h",
+    "https://play.quickchannel.com/play/9gsfrsb",
+    "https://play.quickchannel.com/play/hzcizby",
+    "https://play.quickchannel.com/play/5y6j7t7",
+    "https://play.quickchannel.com/play/3ruzsci",
+    "https://play.quickchannel.com/play/hzz9zby",
+    "https://play.quickchannel.com/play/9ggcduz",
+    "https://play.quickchannel.com/play/vcc4w8k",
+    "https://play.quickchannel.com/play/kjjj1gu",
+    "https://play.quickchannel.com/play/0fgybb6",
+    "https://play.quickchannel.com/play/s881872",
+    "https://play.quickchannel.com/play/zhx9kaz",
+    "https://play.quickchannel.com/play/hzjccfb",
+    "https://play.quickchannel.com/play/t235khv",
+    "https://play.quickchannel.com/play/2thdzec",
+    "https://play.quickchannel.com/play/xb1fj0h"
+   ],
+   "youtube": [
+    "https://www.youtube.com/watch?v=HhFWu8INDek"
+   ]
+  }
+ },
+ {
+  "code": "1261",
+  "name": "Kävlinge",
+  "website": "https://www.kavlinge.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.kavlinge.se/kommun-och-politik/kommunfakta/kontakta-kavlinge-kommun",
+   "https://www.kavlinge.se/kommun-och-politik/livesandning-av-kommunfullmaktige"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/ceb696b02fa74f10bbab38714098c74e"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/e/SYOinGArjImuyk8OD9aFkg"
+   ]
+  }
+ },
+ {
+  "code": "1262",
+  "name": "Lomma",
+  "website": "https://lomma.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://lomma.se/",
+   "https://lomma.se/kommunochpolitik/politikochdemokrati/sandningarfrankommunfullmaktige.4092.html",
+   "https://lomma.se/kommunochpolitik/overklagabeslutrattssakerhet/anslagstavlaofficiell.1370.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCXTXirK-Wgco449Q93VAbmA",
+    "https://youtube.com/live/6uwl1z1fl0o",
+    "https://www.youtube.com/watch?v=VUi9G2__Ink",
+    "https://youtube.com/live/pVfhc9ABAOU",
+    "https://youtube.com/live/0BVl3nWSFmA",
+    "https://www.youtube.com/watch?v=3dnghqc-J4k",
+    "https://www.youtube.com/watch?v=rfu9WKvEYE4",
+    "https://youtube.com/live/mzjP6rUBFos",
+    "https://youtube.com/live/VL9VNrCfy10",
+    "https://youtube.com/live/LxGBu_4jvYU",
+    "https://youtube.com/live/J2r8UA0Yee4",
+    "https://youtube.com/live/RI2qdDwT7xE",
+    "https://www.youtube.com/live/1rC9ZU4iHCw",
+    "https://www.youtube.com/live/rG5rFdBokQM",
+    "https://www.youtube.com/live/OubQQYQOlFU",
+    "https://youtube.com/live/4oRnqIy0AH8",
+    "https://www.youtube.com/live/Va1ML2catI8",
+    "https://www.youtube.com/live/6ESPhJzNZ2A",
+    "https://www.youtube.com/watch?v=wPxN56H1qhA",
+    "https://www.youtube.com/live/f9h9tbP3NvU",
+    "https://www.youtube.com/live/uKksJ_aH5VM",
+    "https://www.youtube.com/live/Fm7d4KZFQ1M",
+    "https://www.youtube.com/live/J7rk3xt8YjY",
+    "https://www.youtube.com/live/Db_wK3fAM3Y",
+    "https://www.youtube.com/live/sk3pT8ylDRE"
+   ],
+   "netpublicator": [
+    "https://www.netpublicator.com/bulletinboard/public/59197884-5b86-40ff-928f-9410b17bae0d"
+   ]
+  }
+ },
+ {
+  "code": "1263",
+  "name": "Svedala",
+  "website": "https://www.svedala.se",
+  "sitemap": true,
+  "fetched": 16,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1264",
+  "name": "Skurup",
+  "website": "https://www.skurup.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.skurup.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/XsYxwbGkoBm5g6nAxGz8UQ"
+   ]
+  }
+ },
+ {
+  "code": "1265",
+  "name": "Sjöbo",
+  "website": "https://www.sjobo.se",
+  "platforms": {},
+  "pages": [],
+  "fetched": 0,
+  "errors": 1,
+  "sitemap": false
+ },
+ {
+  "code": "1266",
+  "name": "Hörby",
+  "website": "https://www.horby.se",
+  "sitemap": true,
+  "fetched": 10,
+  "errors": 2,
+  "pages": [
+   "https://www.horby.se/",
+   "https://www.horby.se/kommun-och-politik/politik-och-demokrati/moten-kallelser-och-protokoll/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://youtu.be/ZpYqpWPx4TE",
+    "https://youtu.be/p4iYbxOAPGk",
+    "https://youtu.be/qUIpQUUlQ4A",
+    "https://youtu.be/IJPWFaM8byc",
+    "https://youtube.com/playlist?list=PLIQNQFST1E9Lb-jCVGBkSLebKue6Bdfy3"
+   ]
+  }
+ },
+ {
+  "code": "1267",
+  "name": "Höör",
+  "website": "https://www.hoor.se",
+  "sitemap": true,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.hoor.se/"
+  ],
+  "platforms": {
+   "vimeo": [
+    "https://vimeo.com/cookie_policy"
+   ],
+   "mediaflow": [
+    "https://www.mediaflow.com/integritetsinformation/"
+   ]
+  }
+ },
+ {
+  "code": "1270",
+  "name": "Tomelilla",
+  "website": "https://www.tomelilla.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://tomelilla.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCsXyc3ASHhFrBOLJTJI3K3Q"
+   ]
+  }
+ },
+ {
+  "code": "1272",
+  "name": "Bromölla",
+  "website": "https://www.bromolla.se",
+  "sitemap": true,
+  "fetched": 8,
+  "errors": 2,
+  "pages": [
+   "https://www.bromolla.se/",
+   "https://www.bromolla.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/webbsandning/",
+   "https://www.bromolla.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/arvodesberedningen/",
+   "https://www.bromolla.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/kommunfullmaktiges-ledamoter-och-ersattare/",
+   "https://www.bromolla.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/tillfallig-beredning--framtagande-av-energiplan/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/@bromollakommun1892",
+    "https://www.youtube.com/watch?v=_zH_cRe8d74",
+    "https://www.youtube.com/watch?v=WLgf6EPyszw",
+    "https://www.youtube.com/playlist?list=PLMOKhbfYfsTJ7efGHh4h3kZgH2K0vxQru"
+   ],
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/180d6f0b-1fd2-4edc-aaca-447353a6748f",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/1ee42d5e-3858-4e75-83a7-74fa5dcc1013",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/f053ecf0-8c8c-44d0-82d9-1d9cc8a1742a",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/f513e538-1591-4471-8477-a650abb3c39b",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/d0bdffb7-fc5a-4c65-a396-31f6fb0bf1a4",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/8e743624-5d97-4c01-9bec-0bcb13bdaecc",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/c53eff70-1459-4101-8be5-2bb93ad51e45",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/7cf9a76b-ce9c-402c-8579-0a812260b5b7",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/64ca7853-c490-4072-8bd8-2bb16424a324",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/b5820799-10b3-462e-b58e-4775aa6da0b2",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/aabed34a-7273-45a4-832a-6ed64559b565",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/ce70792a-2a82-46c3-aaad-0b0d705a293e",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/4da1d6ec-23ae-4813-af02-c572eada20b5",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/ee457f66-38ab-48a9-a5b5-09105ff436c0",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/b74fb9af-3650-408d-be45-2f66db9b8db4",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/ad5b5678-73e1-43f5-9666-1f36251d8b6d",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/570c38c9-bebe-4b33-8f3a-19ea0a0b3ac9",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/bae24a26-754e-45bd-a4c1-15823fef0b98",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/42cae217-1ba0-4556-ac0c-7cdbda753e58",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/03efc7fb-d182-4ce7-a92e-bc7d6adb1d9c",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/9c0b2b93-38b5-4c19-be56-d83668127a6e",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/c035d9a9-b2ad-442d-bf6f-e2f6cd0a4bb6",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/c8f1b269-158c-455e-8df1-7b340b0e9fc5",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/924fed44-f649-4853-bbb4-911d9cf03f71",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/4df61ae2-ec9e-4993-a77e-ab85b61d8eb4",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/dc394e1d-fc4c-4058-9f16-4f46be1a43c1",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/001da13e-86cd-49a3-a8ef-84636e1dd465",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/0b125adf-f155-4285-bcd8-d3bd254be96b",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/5054c22c-aae1-4364-a841-3793229ba5fc",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/4425ecba-159f-40a1-8d56-98b70a735d80",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/27fee6ca-6926-4b56-ab70-38deee35d840",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/89833980-46f9-4f07-804d-ef2ebefc7226",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/8e195595-50c2-41a4-9d09-f0e1920ac871",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/1c030044-3a32-4a89-a050-294700546130",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/65d78b17-36a0-43e7-a202-26838dc270b4",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/9e88b187-987f-40e4-8f1c-3181f8446249",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/0380a5e2-62f5-4895-aada-3ceba100cff5",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/d1a595c4-98c2-4146-9504-a82d38a43b70",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/8ab46196-1901-44e8-b18d-b12914da30c5",
+    "https://www.netpublicator.com/elected/registry/98f18704cecc493082761b1333bcca92/politician/e3650833-9852-4870-adc7-2b2407ed3e1c"
+   ]
+  }
+ },
+ {
+  "code": "1273",
+  "name": "Osby",
+  "website": "https://www.osby.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.osby.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/Osbykommun1"
+   ]
+  }
+ },
+ {
+  "code": "1275",
+  "name": "Perstorp",
+  "website": "https://www.perstorp.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.perstorp.se/kommundemokrati.4.410d104315b88f5c6391e7.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/embed/XIP8J5S2O6w"
+   ]
+  }
+ },
+ {
+  "code": "1276",
+  "name": "Klippan",
+  "website": "https://www.klippan.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.klippan.se/",
+   "https://www.klippan.se/kommun--politik/kontakta-kommunen",
+   "https://www.klippan.se/kommun--politik/moten-handlingar--protokoll/kallelser-och-protokoll/webb-tv-fran-kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/klippanskommun",
+    "https://www.youtube.com/@klippanskommun",
+    "https://www.youtube.com/watch?v=PWLT8GM650E",
+    "https://www.youtube.com/playlist?list=PL541kiR5Lk-onhCwGYqRh5mqPusLRdfTB",
+    "https://www.youtube.com/playlist?list=PL541kiR5Lk-p1hKxpPEA65pxU1uuGiVBY",
+    "https://www.youtube.com/playlist?list=PL541kiR5Lk-ociCbM2o3zvVB4siviMY8L",
+    "https://www.youtube.com/playlist?list=PL541kiR5Lk-q5agjqCyC8VZZZxT1uGKza",
+    "https://www.youtube.com/playlist?list=PL541kiR5Lk-pQxL2DHUTHkTSe46s4E5K5",
+    "https://www.youtube.com/playlist?list=PL541kiR5Lk-pX_yL4OKnmfda1xQgT2WfN",
+    "https://www.youtube.com/playlist?list=PL541kiR5Lk-qxDQO57OcV8-ytynZbc_eF",
+    "https://www.youtube.com/playlist?list=PL541kiR5Lk-pIk9v5O6tlBaQiyXAX4kqV",
+    "https://www.youtube.com/playlist?list=PL541kiR5Lk-pKkMrE_RKrUXQFSx-R5LzZ",
+    "https://www.youtube.com/playlist?list=PL541kiR5Lk-rDBPdvjywBZsFsj-yMFR_X"
+   ]
+  }
+ },
+ {
+  "code": "1277",
+  "name": "Åstorp",
+  "website": "https://www.astorp.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://astorp.se/",
+   "https://astorp.se/kommun-och-politik/moten-handlingar-och-protokoll/webbsandningar-fran-kommunfullmaktige.html",
+   "https://astorp.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/bulletinboard/public/9983eebc-13d4-4671-bed2-c08a2e722635"
+   ],
+   "youtube": [
+    "https://www.youtube.com/watch?v=Uxge6hnAU1Y",
+    "https://www.youtube.com/playlist?list=PL0fkNj_VRrukkxqdNTzwThuU8aGaixUIM",
+    "https://www.youtube.com/@Astorpskommun"
+   ]
+  }
+ },
+ {
+  "code": "1278",
+  "name": "Båstad",
+  "website": "https://www.bastad.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.bastad.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/playlist?list=PLZ0H5bg9y0eQ1oQAUU9uJlAiq8y641S-D"
+   ]
+  }
+ },
+ {
+  "code": "1280",
+  "name": "Malmö",
+  "website": "https://www.malmo.se",
+  "sitemap": false,
+  "fetched": 2,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1281",
+  "name": "Lund",
+  "website": "https://www.lund.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://lund.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "http://www.youtube.com/user/lundskommun"
+   ]
+  }
+ },
+ {
+  "code": "1282",
+  "name": "Landskrona",
+  "website": "https://www.landskrona.se",
+  "sitemap": true,
+  "fetched": 12,
+  "errors": 1,
+  "pages": [
+   "https://www.landskrona.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/8b792631b4f4441391c00e34ed160401/board/2098efdd-05af-4395-920f-deb6736c87c1"
+   ]
+  }
+ },
+ {
+  "code": "1283",
+  "name": "Helsingborg",
+  "website": "https://www.helsingborg.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1284",
+  "name": "Höganäs",
+  "website": "https://www.hoganas.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.hoganas.se/kommun--ledning/kommunens-organisation/kommunfullmaktige.html",
+   "https://www.hoganas.se/kommun--ledning/press-och-media/film-och-youtube.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/hoganaskommun",
+    "https://www.youtube.com/channel/UC_8NL2AFTIv7QsnOTURbY5w"
+   ]
+  }
+ },
+ {
+  "code": "1285",
+  "name": "Eslöv",
+  "website": "https://www.eslov.se",
+  "sitemap": true,
+  "fetched": 14,
+  "errors": 2,
+  "pages": [
+   "https://eslov.se/kommun-politik/kommunens-organisation/kommunfullmaktige/"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/b4744ae1bd8148e1a08307642caee206/board/4cc77930-fa00-4f48-a22a-5ab981da7a32"
+   ]
+  }
+ },
+ {
+  "code": "1286",
+  "name": "Ystad",
+  "website": "https://www.ystad.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://ystad.se/kommun-och-politik/paverkan-och-inflytande/webbsandningar",
+   "https://ystad.se/kommun-och-politik/sa-styrs-ystads-kommun/den-politiska-styrningen/kommunfullmaktige-och-namnder"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/zulCrs_vXVyHREJ6QCudHg",
+    "https://qcnl.tv/p/m30ztkPv2C6CwOaJDtSe2Q",
+    "https://qcnl.tv/p/No9dcnMOjT9lZ97-9eXKcg",
+    "https://qcnl.tv/p/nxAZkeLtS4IJIg_m-R0-Kw",
+    "https://qcnl.tv/p/OT4tDMir_TdP2dvrTePB7g",
+    "https://qcnl.tv/p/4m30jy7ZT86YsSjZLlU47Q",
+    "https://qcnl.tv/p/SHawpcCfrZ4LHN4IlsjNVA",
+    "https://qcnl.tv/p/YuK1kRMFHr4rQ08kINyLbA",
+    "https://qcnl.tv/p/el7Lke8kHnrGH5uOQLmHNQ",
+    "https://qcnl.tv/p/l-HbYPtsqfXwy8JWij_rrg"
+   ],
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/d5090e5e4644480dac6cd42c7148f88f"
+   ]
+  }
+ },
+ {
+  "code": "1287",
+  "name": "Trelleborg",
+  "website": "https://www.trelleborg.se",
+  "sitemap": true,
+  "fetched": 12,
+  "errors": 0,
+  "pages": [
+   "https://www.trelleborg.se/",
+   "https://www.trelleborg.se/nyheter/kommunfullmaktige-med-fokus-pa-budget-och-detaljplan/",
+   "https://www.trelleborg.se/nyheter/dags-for-mandatperiodens-forsta-kommunfullmaktige/",
+   "https://www.trelleborg.se/kommun-politik/politik-och-demokrati/sammantradestider-protokoll-och-kallelser/kommunfullmaktiges-livesandningar"
+  ],
+  "platforms": {
+   "vimeo": [
+    "https://vimeo.com/cookie_policy"
+   ],
+   "mediaflow": [
+    "https://www.mediaflow.com/integritetsinformation/"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/p/ZwB2i7MaOcV0mnX2qa0NGw",
+    "https://qcnl.tv/p/oUkh1OwGFpaiExjyy_QSGg",
+    "https://qcnl.tv/p/JVQCbngFBXONhTb6dZCQ-g",
+    "https://qcnl.tv/p/HgHFJo_eiDuLR6BgbfOB6g",
+    "https://qcnl.tv/p/25AW-jQu6rDRoKi-N8UDzQ",
+    "https://qcnl.tv/p/Hm7AbnYmkyvkwSJv4LQZJQ",
+    "https://qcnl.tv/p/r9rRnpF6949PlXwHno6omA",
+    "https://qcnl.tv/p/U6nWRrvzRr0o1t6Og-FSAg",
+    "https://qcnl.tv/p/b-VIxvuieufPvM6bvQr9zQ",
+    "https://qcnl.tv/p/OFnxBr-P2PaaV8HOUR0hDg",
+    "https://qcnl.tv/p/v-niA8Y4hCxpOAPO_bOMNg",
+    "https://qcnl.tv/p/lSkjTcxkvtbtdr8wPVwuiQ",
+    "https://qcnl.tv/p/vas7T1DBRnyEty31n6iXJw",
+    "https://qcnl.tv/p/O63s16Cr7Eu7jv_a1hn-YA",
+    "https://qcnl.tv/p/Qz9lgRbIcU26h7zvVSbXGA",
+    "https://qcnl.tv/p/ZSM-ovIMTvzwnnW81QPgtQ",
+    "https://qcnl.tv/p/24_sr0f95-_b3N75ncX_Jg",
+    "https://play.quickchannel.com/play/s87w8ww",
+    "https://play.quickchannel.com/play/jkha292",
+    "https://play.quickchannel.com/play/r3w2v5x",
+    "https://play.quickchannel.com/play/p6ui982",
+    "https://play.quickchannel.com/play/vcz2002",
+    "https://play.quickchannel.com/play/y5ppv49",
+    "https://play.quickchannel.com/play/5y8b6c3",
+    "https://play.quickchannel.com/play/3ryuicz",
+    "https://play.quickchannel.com/play/p66u030",
+    "https://play.quickchannel.com/play/5yiyjz9",
+    "https://play.quickchannel.com/play/d79xwxx",
+    "https://play.quickchannel.com/play/d79zw31",
+    "https://play.quickchannel.com/play/t23hpxv",
+    "https://play.quickchannel.com/play/8sssit6",
+    "https://play.quickchannel.com/play/q11231z",
+    "https://play.quickchannel.com/play/vcc5w0w",
+    "https://play.quickchannel.com/play/0ff0zje",
+    "https://play.quickchannel.com/play/hz3sbby",
+    "https://play.quickchannel.com/play/jkrx54v",
+    "https://play.quickchannel.com/play/0fi0eue",
+    "https://play.quickchannel.com/play/4usqujj",
+    "https://play.quickchannel.com/play/4uscj1c"
+   ],
+   "screen9": [
+    "https://api.screen9.com/preview/-gfxIrjiGyZ_9GLrgbrvxnr6ixESQOSMqjnzrWfE8G1oIBJ3DzVwmU2PSgDPkiyE",
+    "https://api.screen9.com/preview/cNaRWdX8Gc3wleV31TbCXyqp_iexpcJEFbCBJya4CCa63vJUHaauEr9Pe8P_SH5K",
+    "https://api.screen9.com/preview/3iloOY6OGWrmE8qOpONERZbG8p1_Z1kFSXX3u28DeS6lwadFfmgTsXsA05Og1xwg",
+    "https://api.screen9.com/preview/PS-9JO32uwl_jDBNO1m5n5kZfxc_0KnUhtdCrOpPYR5JuNHG6YQyBUbWURhE11Im",
+    "https://api.screen9.com/preview/6LuXm1DE2lhLHJTy6AuNoR1fTeByi59_cfil_BZm7J0GHp4xABnhIlQLpciHCdQ_"
+   ]
+  }
+ },
+ {
+  "code": "1290",
+  "name": "Kristianstad",
+  "website": "https://www.kristianstad.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.kristianstad.se/kommunochpolitik/politikochdemokrati/motenochprotokoll/sandningarkommunfullmaktige.3891.html"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://live.mediaflow.com/57SEHHMOIC"
+   ]
+  }
+ },
+ {
+  "code": "1291",
+  "name": "Simrishamn",
+  "website": "https://www.simrishamn.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.simrishamn.se/politik-och-paverkan/anslagstavlan"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/reader/r36084898#--chn-a75b9520bead170-8f231d4c91f27801566",
+    "https://www.netpublicator.com/reader/r36084898#--chn-a75b9520bead170-6198569566206612228",
+    "https://www.netpublicator.com/reader/r36084898#--chn-a75b9520bead170-f3d1090e3b6d6260078",
+    "https://www.netpublicator.com/reader/r36084898#--chn-a75b9520bead170-5cf8dd5d322a6141800",
+    "https://www.netpublicator.com/reader/r36084898#--chn-a75b9520bead170-c9eed0d5340c5997140",
+    "https://www.netpublicator.com/reader/r36084898#--chn-a75b9520bead170-92e6486967e25878910",
+    "https://www.netpublicator.com/reader/r36084898#--chn-a75b9520bead170-7b399e1a3d7b5778158",
+    "https://www.netpublicator.com/reader/r36084898#--chn-a75b9520bead170-874662b100925700419",
+    "https://www.netpublicator.com/reader/r36084898#--chn-a75b9520bead170-4b432603e5385454968",
+    "https://www.netpublicator.com/reader/r36084898#--chn-a75b9520bead170-0869862066f05342513",
+    "https://www.netpublicator.com/reader/r36084898#--chn-a75b9520bead170-bcd3674491335224991"
+   ]
+  }
+ },
+ {
+  "code": "1292",
+  "name": "Ängelholm",
+  "website": "https://www.angelholm.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1293",
+  "name": "Hässleholm",
+  "website": "https://www.hassleholm.se",
+  "sitemap": true,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.hassleholm.se/",
+   "https://www.hassleholm.se/kommun-och-politik/sa-styrs-hassleholms-kommun/tv-och-radio-fran-kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/hassleholmse",
+    "https://youtube.com/playlist?list=PLU9tf2vWoygaJLIUDI7X1Bkv35pqj39fW",
+    "https://www.youtube.com/playlist?list=PLU9tf2vWoygaJLIUDI7X1Bkv35pqj39fW"
+   ]
+  }
+ },
+ {
+  "code": "1315",
+  "name": "Hylte",
+  "website": "https://www.hylte.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.hylte.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/webbsandning-av-kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCpdF5Jd0TYuFrpP04tmq-WA",
+    "https://www.youtube.com/embed/ZF971ovoopY",
+    "https://www.youtube.com/live/0hLaRNonuXk",
+    "https://www.youtube.com/live/iVBk2_zrYcg",
+    "https://www.youtube.com/watch?v=kBfA4pwgTJc",
+    "https://www.youtube.com/live/qAG1cnTcyIo",
+    "https://www.youtube.com/live/jYa0J-KnNx8",
+    "https://www.youtube.com/watch?v=d-g6eLcznBI",
+    "https://www.youtube.com/live/kKCIceH7FmI",
+    "https://www.youtube.com/live/P3lEBJ9_wps",
+    "https://www.youtube.com/watch?v=_mXuMxQriwQ",
+    "https://www.youtube.com/watch?v=HifaFfwybJo",
+    "https://www.youtube.com/live/tN5M3px-9Dg",
+    "https://www.youtube.com/watch?v=ZDh4DnrjQi0",
+    "https://www.youtube.com/watch?v=aQxWSftWMgo",
+    "https://www.youtube.com/watch?v=3V7Ts-KQfZc",
+    "https://www.youtube.com/live/5tWDKqD8yfk",
+    "https://www.youtube.com/live/VfGeuavMDsc",
+    "https://www.youtube.com/watch?v=8X0zC2gKzeA",
+    "https://www.youtube.com/watch?v=f11pUqTRvko",
+    "https://www.youtube.com/live/-3K56UF-AFs",
+    "https://www.youtube.com/watch?v=mXlpCrHmqaA",
+    "https://www.youtube.com/watch?v=tzWT_aw8lfM",
+    "https://www.youtube.com/live/30gdCwMur_c",
+    "https://www.youtube.com/watch?v=fPTcXoPXeRY",
+    "https://www.youtube.com/live/utfyPyVbHA8",
+    "https://www.youtube.com/live/jcC932Dv9bg",
+    "https://www.youtube.com/live/rz9W1b6jqho",
+    "https://www.youtube.com/live/kPraaGcIXK4",
+    "https://www.youtube.com/live/8X28zBKPicQ",
+    "https://www.youtube.com/live/wPSW-le6s7o",
+    "https://www.youtube.com/live/fryMkcDt2so",
+    "https://www.youtube.com/live/ldAFjLK9eLM",
+    "https://www.youtube.com/live/AiXsMbhyLX8",
+    "https://www.youtube.com/live/1TyJlv4VwCo",
+    "https://www.youtube.com/live/fiTKepO7CBs",
+    "https://www.youtube.com/@Hyltekommun"
+   ]
+  }
+ },
+ {
+  "code": "1380",
+  "name": "Halmstad",
+  "website": "https://www.halmstad.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.halmstad.se/",
+   "https://www.halmstad.se/kommunochpolitik/politikochdemokrati/kommunfullmaktige/direktsandningfrankommunfullmaktigessammantraden.n304.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/halmstadskommun"
+   ],
+   "screen9": [
+    "https://halmstad.screen9.tv/media/8g3O7sLTuCM7Ic1cAPDgfg/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/he2Y-cnu_5B1ObXDTB6JOw/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/nEnkNKBCLPz-I6HhM5h7uQ/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/2sYWgjqYxrRuVcH15lGrpQ/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/V8az6p_2mcA-NkJbE0wHnA/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/mQ3X2CdmVSRYK969OXyyBA/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/6AtqGq_jZds5p8qEScCg9A/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/shADHIXFqfhECLRQAVpTXg/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/B2vjpfuMCHOrNhL5vrQb0A/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/DM_96kGPP6ofSgcabYqVVw/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/-UihBDIcc_anORKrPnkrvw/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/7aPQgEKOK8dBhJG20QoE4A/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/P51pPg9p0ktR4ll3LrqLIQ/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/1CnhHbvyBEWDB190wXaerQ/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/KS_OJS2Xc-nkw3iq2aTIYQ/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/v_Ii4ZbvGwUjdj8HqYeB7Q/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/AZjP46mt99t7RqCwuSOulg/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/RBhJ-tubp-nVoN8VicTtDA/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/fXEokjqEQH2GllW7ElmsZw/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/iNvE1QwitIlEYcTYVO5HhQ/Kommunfullm%C3%A4ktige%20",
+    "https://halmstad.screen9.tv/media/rTEUAms908NrQgFMXJT47w/Kommunfullm%C3%A4ktige%20",
+    "https://halmstad.screen9.tv/media/2_rKtNMdmwsnPQeO5lnvVw/Kommunfullm%C3%A4ktige%20",
+    "https://halmstad.screen9.tv/media/JMzvaQV7DfWc_yLlk20x9A/Kommunfullm%C3%A4ktige%20",
+    "https://halmstad.screen9.tv/media/vZye9-rjESV30S2ndxJTgg/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/DkYb2d3at4HkUokH9Gq1Ww/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/_yWQFSa6KLo9fEbevzKevA/Kommunfullm%C3%A4ktige",
+    "https://halmstad.screen9.tv/media/n9hmzNQj1WJUuZtVHIAfyQ/kommunfullmaktige",
+    "https://halmstad.screen9.tv/media/U9rwJoP34n26QGdKBlw0GQ/kommunfullmaktige",
+    "https://halmstad.screen9.tv/media/bNaLLzJqW5IXtvBGcFX3eA/kommunfullmaktige",
+    "https://halmstad.screen9.tv/media/oV6Fwjxy0uH6sI4U9dWx9Q/kommunfullmaktige",
+    "https://halmstad.screen9.tv/media/9y2tWaxikxZuviBISvmDvQ/",
+    "https://halmstad.screen9.tv/media/1vvnVgEjxAiVwP_HNi6Vsg/kommunfullmaktige",
+    "https://halmstad.screen9.tv/media/j4S8lgMCmofWQcdnA_DvNA/kommunfullmaktige-2023-09-21"
+   ]
+  }
+ },
+ {
+  "code": "1381",
+  "name": "Laholm",
+  "website": "https://www.laholm.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://laholm.se/kommun-och-politik/webbsandningar"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/R5sVPSk0x7lVdbhnHEyrdw",
+    "https://qcnl.tv/p/MsN-hjcF9Emawhvvz0F9-w",
+    "https://qcnl.tv/p/58P_iOgRZggIeJCz-GFIdA",
+    "https://qcnl.tv/p/2NPizPn7lAA2erVfdNw6Rw",
+    "https://qcnl.tv/p/POgQhfNzJYqKGm90eDv1ng",
+    "https://qcnl.tv/p/_dm6pRXSvNTJlqeM-mb3Ag",
+    "https://qcnl.tv/p/wde6ZP6hVpAp926bkEnjAg",
+    "https://qcnl.tv/p/nty6vikrjvTWi-LPmnSf5w",
+    "https://qcnl.tv/p/b7IHYT6zfZ_kTVzIwTbc0w",
+    "https://qcnl.tv/p/dZvpjcw7mecwCaqBDOI6UA",
+    "https://qcnl.tv/p/YVHe9LMw3fD5whm2yHuunw",
+    "https://qcnl.tv/p/P7slc4EE7VAy23iPltTcNA",
+    "https://qcnl.tv/p/z2ZkUP8Gl6xo1AjPNZwQIA",
+    "https://qcnl.tv/p/xmGKWl5UV7dJVgGURrB6Vw",
+    "https://qcnl.tv/p/juhIKI9fAcA5MnuCdzJEEw",
+    "https://qcnl.tv/p/nkOsm03W3ytr2ERWvg2sRg",
+    "https://qcnl.tv/p/9ejkKa0WOnd9tjhzcH8SVg",
+    "https://qcnl.tv/p/izEz3m4ZZyQVVdpR2iCxrQ",
+    "https://play.quickchannel.com/play/5yybcu7",
+    "https://play.quickchannel.com/play/3ri3uib"
+   ]
+  }
+ },
+ {
+  "code": "1382",
+  "name": "Falkenberg",
+  "website": "https://kommun.falkenberg.se",
+  "sitemap": true,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://kommun.falkenberg.se/",
+   "https://kommun.falkenberg.se/om-kommunen/om-webbplatsen/webb-tv"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://youtube.com/user/FalkenbergsKommun",
+    "https://www.youtube.com/@FalkenbergsKommun",
+    "https://www.youtube.com/playlist?list=PLyKXfGvdDvGj5IDdS85z2pGyN6-xOsAi_",
+    "https://www.youtube.com/embed/r4QgB4OpFX4",
+    "https://www.youtube.com/embed/28O7d79-T5s"
+   ]
+  }
+ },
+ {
+  "code": "1383",
+  "name": "Varberg",
+  "website": "https://www.varberg.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://varberg.se/nyhetsarkiv/nyheter/2026-12-01-folj-kommunfullmaktige-i-direktsandning",
+   "https://varberg.se/kommun-och-politik/politik-och-demokrati/moten-och-protokoll/kommunfullmaktiges-protokoll-och-kallelser"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/dy1vLTpRJWwsB2Q3Oorrvw",
+    "https://qcnl.tv/p/evfBC6wKknpC9GQ8NzG2SA",
+    "https://qcnl.tv/p/V51WlbfhITxqcSyijO4IcQ",
+    "https://qcnl.tv/p/0NO7pbU-6XeIYafQO3Rwmw",
+    "https://qcnl.tv/p/y-4uwVjCNNqjlrdCgDcCWw",
+    "https://qcnl.tv/p/F8GSzq4pzU-jhDqojcxlzQ",
+    "https://qcnl.tv/p/PuHFNU0jg2ZKi976sFdmtg",
+    "https://qcnl.tv/p/n-hBs3UcieJX0u7gDo2T4w",
+    "https://qcnl.tv/p/AVa_T3AqxDLwbZFQxCrncQ",
+    "https://qcnl.tv/p/4eQYpuZLuVhXF-B3CyQymg",
+    "https://qcnl.tv/p/aumqu53BXnLtDbShpB7g_g",
+    "https://qcnl.tv/p/_48rLVE3pGPtcCLSNrXeFA",
+    "https://qcnl.tv/p/pzjRXLkxhWRJbg2fkoPUcQ",
+    "https://qcnl.tv/p/UM-f0Cx488DFaButa1EZXQ",
+    "https://qcnl.tv/p/aew2YTYQNae2cnhVw3pcGA",
+    "https://qcnl.tv/p/AN-lhia3tZMVQpoY3uSv-A",
+    "https://play.quickchannel.com/play/hzc6c8r",
+    "https://play.quickchannel.com/play/y5ph54a",
+    "https://play.quickchannel.com/play/6p5erff",
+    "https://play.quickchannel.com/play/1qqftdi",
+    "https://play.quickchannel.com/play/6p5qtrt",
+    "https://play.quickchannel.com/play/ai9b03a"
+   ]
+  }
+ },
+ {
+  "code": "1384",
+  "name": "Kungsbacka",
+  "website": "https://www.kungsbacka.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://kungsbacka.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/Kungsbackakommun"
+   ]
+  }
+ },
+ {
+  "code": "1401",
+  "name": "Härryda",
+  "website": "https://www.harryda.se",
+  "sitemap": false,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1402",
+  "name": "Partille",
+  "website": "https://www.partille.se",
+  "sitemap": true,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1407",
+  "name": "Öckerö",
+  "website": "https://www.ockero.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.ockero.se/",
+   "https://www.ockero.se/fritid-och-kultur/kultur/filmklubben"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UChTj6OTxt79ysBn_BiHJfxw",
+    "https://www.youtube.com/channel/UCBDEpWD39CQfQtBlP3CyEWg"
+   ]
+  }
+ },
+ {
+  "code": "1415",
+  "name": "Stenungsund",
+  "website": "https://www.stenungsund.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.stenungsund.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/webbsandningar-fran-kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/@kfstenungsund2989"
+   ]
+  }
+ },
+ {
+  "code": "1419",
+  "name": "Tjörn",
+  "website": "https://tjorn.se",
+  "sitemap": false,
+  "fetched": 10,
+  "errors": 2,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1421",
+  "name": "Orust",
+  "website": "https://www.orust.se",
+  "sitemap": false,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1427",
+  "name": "Sotenäs",
+  "website": "https://www.sotenas.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.sotenas.se/sidor/anvands-ej/snabbikoner/fullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/watch?v=T6UiZQ6bjvw"
+   ]
+  }
+ },
+ {
+  "code": "1430",
+  "name": "Munkedal",
+  "website": "https://www.munkedal.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.munkedal.se/arkiv/nyheter/nyheter-2026/2026-11-30-kommunfullmaktige-sammantrader-mandag-30-november"
+  ],
+  "platforms": {
+   "sitevision-video": [
+    "https://webbtv.munkedal.se/"
+   ]
+  }
+ },
+ {
+  "code": "1435",
+  "name": "Tanum",
+  "website": "https://www.tanum.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.tanum.se/",
+   "https://www.tanum.se/kommunpolitik/motenkallelserochprotokoll/webbsandningavkommunfullmaktige.4.18a4009114a72ab6c7f7af28.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/TanumsKommun"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/p/LLWLdGGLpuZtq97OnkvZfw",
+    "https://qcnl.tv/p/m3QF_lOK5qF5xNmNlJ_b7Q",
+    "https://qcnl.tv/p/hK9qiSda1Werj9vewK740Q",
+    "https://qcnl.tv/p/tXs30Ih3UOP_CEBsjm6Fng",
+    "https://qcnl.tv/p/GrZH1yXDm4p5LJpTAyE5pQ",
+    "https://qcnl.tv/p/e77cFMKieTr-_z9d0LK36w",
+    "https://qcnl.tv/p/ICiFgtivwwUCn_N3mSbJJw"
+   ]
+  }
+ },
+ {
+  "code": "1438",
+  "name": "Dals-Ed",
+  "website": "https://www.dalsed.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1439",
+  "name": "Färgelanda",
+  "website": "https://www.fargelanda.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1440",
+  "name": "Ale",
+  "website": "https://www.ale.se",
+  "sitemap": false,
+  "fetched": 10,
+  "errors": 0,
+  "pages": [
+   "https://ale.se/om-kommunen/kommunens-organisation/hitta-en-politiker.html"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/7f360f1c80e24d2b9715e4dc174c46c9"
+   ]
+  }
+ },
+ {
+  "code": "1441",
+  "name": "Lerum",
+  "website": "https://www.lerum.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://lerum.se/kommun-och-politik/om-webbplatsen/teckensprak",
+   "https://lerum.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige"
+  ],
+  "platforms": {
+   "screen9": [
+    "https://api.screen9.com/embed/JMhimKJAjEis1ZTtDoH1U97MhnFbh9Kpxkg8eK-39DLDtwECWdIOSsVEtWgr_EEO",
+    "https://qcdn.screen9.com/img/G/m/GmUOPNnZJMdm6YIlkej8LA_image/thumb.jpg?v=2",
+    "https://qcdn.screen9.com/img/G/m/GmUOPNnZJMdm6YIlkej8LA_image/144p.jpg?v=2",
+    "https://qcdn.screen9.com/img/G/m/GmUOPNnZJMdm6YIlkej8LA_image/240p.jpg?v=2",
+    "https://qcdn.screen9.com/img/G/m/GmUOPNnZJMdm6YIlkej8LA_image/360p.jpg?v=2",
+    "https://qcdn.screen9.com/img/G/m/GmUOPNnZJMdm6YIlkej8LA_image/480p.jpg?v=2",
+    "https://qcdn.screen9.com/img/G/m/GmUOPNnZJMdm6YIlkej8LA_image/720p.jpg?v=2",
+    "https://qcdn.screen9.com/img/G/m/GmUOPNnZJMdm6YIlkej8LA_image/image.jpg?v=2",
+    "https://api.screen9.com/embed/wiLc2SGKGzkn-M4pVlP9_DRUjPrLxB9aQZNOTZ62DdlF_JhShZq_Zu7uPriVKHVF",
+    "https://qcdn.screen9.com/img/I/2/I2Nec7XTGp4p05UXd9QEFg_image/thumb.jpg?v=2",
+    "https://qcdn.screen9.com/img/I/2/I2Nec7XTGp4p05UXd9QEFg_image/144p.jpg?v=2",
+    "https://qcdn.screen9.com/img/I/2/I2Nec7XTGp4p05UXd9QEFg_image/240p.jpg?v=2",
+    "https://qcdn.screen9.com/img/I/2/I2Nec7XTGp4p05UXd9QEFg_image/360p.jpg?v=2",
+    "https://qcdn.screen9.com/img/I/2/I2Nec7XTGp4p05UXd9QEFg_image/480p.jpg?v=2",
+    "https://qcdn.screen9.com/img/I/2/I2Nec7XTGp4p05UXd9QEFg_image/720p.jpg?v=2",
+    "https://qcdn.screen9.com/img/I/2/I2Nec7XTGp4p05UXd9QEFg_image/image.jpg?v=2",
+    "https://api.screen9.com/embed/z1fFytbFZOXBMYCLT6iSp7V00Cs8kNflTf0dIqZ-e02Wa3zyTCYFpaE55kjpfFzQ",
+    "https://qcdn.screen9.com/img/l/M/lMc3bqIlbmmV_TIvey3VnA_image/thumb.jpg?v=2",
+    "https://qcdn.screen9.com/img/l/M/lMc3bqIlbmmV_TIvey3VnA_image/144p.jpg?v=2",
+    "https://qcdn.screen9.com/img/l/M/lMc3bqIlbmmV_TIvey3VnA_image/240p.jpg?v=2",
+    "https://qcdn.screen9.com/img/l/M/lMc3bqIlbmmV_TIvey3VnA_image/360p.jpg?v=2",
+    "https://qcdn.screen9.com/img/l/M/lMc3bqIlbmmV_TIvey3VnA_image/480p.jpg?v=2",
+    "https://qcdn.screen9.com/img/l/M/lMc3bqIlbmmV_TIvey3VnA_image/720p.jpg?v=2",
+    "https://qcdn.screen9.com/img/l/M/lMc3bqIlbmmV_TIvey3VnA_image/image.jpg?v=2",
+    "https://api.screen9.com/embed/GlD1SuMpwR9FDqCgFQA6oXmkgmp1LNF42FSr09DgK9Btt_NvM4-00h0SyWs5S37_",
+    "https://qcdn.screen9.com/img/b/6/b6FIiG_HECNj10OqAmeWKA_image/thumb.jpg?v=2",
+    "https://qcdn.screen9.com/img/b/6/b6FIiG_HECNj10OqAmeWKA_image/144p.jpg?v=2",
+    "https://qcdn.screen9.com/img/b/6/b6FIiG_HECNj10OqAmeWKA_image/240p.jpg?v=2",
+    "https://qcdn.screen9.com/img/b/6/b6FIiG_HECNj10OqAmeWKA_image/360p.jpg?v=2",
+    "https://qcdn.screen9.com/img/b/6/b6FIiG_HECNj10OqAmeWKA_image/480p.jpg?v=2",
+    "https://qcdn.screen9.com/img/b/6/b6FIiG_HECNj10OqAmeWKA_image/720p.jpg?v=2",
+    "https://qcdn.screen9.com/img/b/6/b6FIiG_HECNj10OqAmeWKA_image/image.jpg?v=2",
+    "https://api.screen9.com/embed/78kHbDmebs-SCL2hOrNgWfY0aRGo-m-FrGnhAX1yDu7pP3kMStyb1C_XM_t1l88q",
+    "https://qcdn.screen9.com/img/V/c/VcbSKiLfmoE-8noOKh4dQA_image/thumb.jpg?v=2",
+    "https://qcdn.screen9.com/img/V/c/VcbSKiLfmoE-8noOKh4dQA_image/144p.jpg?v=2",
+    "https://qcdn.screen9.com/img/V/c/VcbSKiLfmoE-8noOKh4dQA_image/240p.jpg?v=2",
+    "https://qcdn.screen9.com/img/V/c/VcbSKiLfmoE-8noOKh4dQA_image/360p.jpg?v=2",
+    "https://qcdn.screen9.com/img/V/c/VcbSKiLfmoE-8noOKh4dQA_image/480p.jpg?v=2",
+    "https://qcdn.screen9.com/img/V/c/VcbSKiLfmoE-8noOKh4dQA_image/720p.jpg?v=2",
+    "https://qcdn.screen9.com/img/V/c/VcbSKiLfmoE-8noOKh4dQA_image/image.jpg?v=2"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/p/RGfDB_K9MBmVDsM4O0aG6Q",
+    "https://qcnl.tv/p/WYBM9a96B7cUDG3hlzGt8Q",
+    "https://qcnl.tv/p/_wB7H86DIpTuf4dx8sok_w",
+    "https://qcnl.tv/p/QJdxlvh1EszTp4XCDeQNDw",
+    "https://qcnl.tv/p/ygtWuYyyDjwiJjF3iUdg-w",
+    "https://qcnl.tv/p/EDgubgurkLjVqsuqWE2jXQ",
+    "https://qcnl.tv/p/v0lqGfomiNUCeHxSWco4ww",
+    "https://qcnl.tv/p/jYCxzi5-UAPb9scVm2A-6A",
+    "https://qcnl.tv/p/6mrUp8g4IAilE_jo3NyopQ",
+    "https://qcnl.tv/p/6jScMUrgbCMbyF9eHQdYaw",
+    "https://qcnl.tv/p/jBiPu62nNaHyBSA2fZN0Og",
+    "https://qcnl.tv/p/OB8aM0QZ8WB93trKMx8wiQ",
+    "https://qcnl.tv/p/h-_oaCPDsxoNKNZAJsYK1Q",
+    "https://qcnl.tv/p/oPfcsJnUcJEguvHr4sAPUQ",
+    "https://qcnl.tv/p/qaTfNtevhI8Y2et20U_5nw"
+   ]
+  }
+ },
+ {
+  "code": "1442",
+  "name": "Vårgårda",
+  "website": "https://www.vargarda.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1443",
+  "name": "Bollebygd",
+  "website": "https://www.bollebygd.se",
+  "sitemap": false,
+  "fetched": 4,
+  "errors": 0,
+  "pages": [
+   "https://www.bollebygd.se/ovrigt/kommunen-i-sociala-medier"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/BollebygdKommun"
+   ]
+  }
+ },
+ {
+  "code": "1444",
+  "name": "Grästorp",
+  "website": "https://www.grastorp.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1445",
+  "name": "Essunga",
+  "website": "https://www.essunga.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1446",
+  "name": "Karlsborg",
+  "website": "https://www.karlsborg.se",
+  "sitemap": true,
+  "fetched": 11,
+  "errors": 0,
+  "pages": [
+   "https://www.karlsborg.se/kultur--fritid/kulturstugan/skapa-med-kulturstugan/skapandevideos/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/embed/cF5t1Z706w0",
+    "https://www.youtube.com/embed/jbz5kaSLAcA",
+    "https://www.youtube.com/embed/ecSjcIm-rrY",
+    "https://www.youtube.com/embed/C0Ti0FZ2WLA",
+    "https://www.youtube.com/embed/GuvdC7z15JI",
+    "https://www.youtube.com/embed/EO3h2uU0tc0",
+    "https://www.youtube.com/embed/Ceu3gOybTcI",
+    "https://www.youtube.com/embed/h7TvTpsJFt4",
+    "https://www.youtube.com/embed/3siLHP-yY2c",
+    "https://www.youtube.com/embed/5SDON464mzM",
+    "https://www.youtube.com/embed/hdqxK-WgTSc",
+    "https://www.youtube.com/embed/zF9gz0xm5Qg",
+    "https://www.youtube.com/embed/i9tYJyPaFGQ",
+    "https://www.youtube.com/embed/qfZClKVlbv0",
+    "https://www.youtube.com/embed/sDcrHa3R1yo",
+    "https://www.youtube.com/embed/XC4CxC_izrs",
+    "https://www.youtube.com/embed/VRtYj1H7nQY",
+    "https://www.youtube.com/embed/fygqiadKc1E",
+    "https://www.youtube.com/embed/e6Lh32PVP14",
+    "https://www.youtube.com/embed/10MTBashCfA",
+    "https://www.youtube.com/embed/35HSNRfhb1c",
+    "https://www.youtube.com/embed/nFmjO2W_ds8",
+    "https://www.youtube.com/embed/5ePMWsl_AGY",
+    "https://www.youtube.com/embed/yPS6TsyVIog",
+    "https://www.youtube.com/embed/DwjPJTDUq7A",
+    "https://www.youtube.com/embed/dqI9vrV784w",
+    "https://www.youtube.com/embed/_P8GdIK-icQ",
+    "https://www.youtube.com/embed/YDH4AUYxnZI"
+   ]
+  }
+ },
+ {
+  "code": "1447",
+  "name": "Gullspång",
+  "website": "https://gullspang.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://gullspang.se/kommun-och-politik/kommunens-organisation/politisk-organisation/kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/@gullspangskommun3984"
+   ]
+  }
+ },
+ {
+  "code": "1452",
+  "name": "Tranemo",
+  "website": "https://www.tranemo.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://tranemo.se/",
+   "https://tranemo.se/kommun--politik/politik-och-demokrati/moten-och-protokoll/kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/@Tranemokommun"
+   ],
+   "screen9": [
+    "https://api.screen9.com/preview/0SC_oWyLhyJv7zuT6mYofw",
+    "https://api.screen9.com/preview/AsfzoN-MCkU5cX4ZgCOpYg",
+    "https://api.screen9.com/preview/e7aTGonVlKeYivcXaFqOCA",
+    "https://api.screen9.com/preview/mD6uwGVjgJQbyLGhWOR43g",
+    "https://api.screen9.com/preview/rrEnoj_akVQgfjHAe2FQPw",
+    "https://api.screen9.com/preview/AaGA_wpfE2WirLsJ5KD3UQ",
+    "https://api.screen9.com/preview/TIM_kYa_SgUH_-mXyU-EJQ",
+    "https://api.screen9.com/preview/OdRCnYYJmhn8gy5NHWlcmA",
+    "https://api.screen9.com/preview/NqqC8OcfHmj_Kcoe63hc2w",
+    "https://api.screen9.com/preview/mHYycn4NTmu2j2uLe1U-nw"
+   ]
+  }
+ },
+ {
+  "code": "1460",
+  "name": "Bengtsfors",
+  "website": "https://www.bengtsfors.se",
+  "sitemap": false,
+  "fetched": 11,
+  "errors": 1,
+  "pages": [
+   "https://www.bengtsfors.se/kommun-och-politik/anslagstavla",
+   "https://www.bengtsfors.se/kommun-och-politik/sa-styrs-kommunen/mandatfordelning-i-kommunfullmaktige-2026-2030"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/reader/r26937924#--chn-93e97f0261d2378",
+    "https://www.netpublicator.com/bulletinboard/public/92b3fe49-30f9-47b7-985c-c23bc9da0285",
+    "https://www.netpublicator.com/elected/registry/b7d161d2b24c494492c3ccc43d090872/"
+   ]
+  }
+ },
+ {
+  "code": "1461",
+  "name": "Mellerud",
+  "website": "https://www.mellerud.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://mellerud.se/kommun-och-politik/demokrati-och-politik/politisk-organisation/kommunfullmaktige/webb-tv/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCIgWqvdDNDk9rPO6p3OJO3Q"
+   ]
+  }
+ },
+ {
+  "code": "1462",
+  "name": "Lilla Edet",
+  "website": "https://www.lillaedet.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://lillaedet.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCttMzKDaLBqNgwySBADMHZA"
+   ]
+  }
+ },
+ {
+  "code": "1463",
+  "name": "Mark",
+  "website": "https://www.mark.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1465",
+  "name": "Svenljunga",
+  "website": "https://www.svenljunga.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1466",
+  "name": "Herrljunga",
+  "website": "https://www.herrljunga.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 1,
+  "pages": [
+   "https://www.herrljunga.se/kommun-och-politik/kommunkalender/kommunkalender/2025-11-17-kommunfullmaktiges-mote-26-november"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCO7pBvzpYekfHZv7Z7BxSXw"
+   ]
+  }
+ },
+ {
+  "code": "1470",
+  "name": "Vara",
+  "website": "https://www.vara.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.vara.se/kommunochpolitik/politikochsammantraden/kommunfullmaktige.700.html"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://docs.netpublicator.com/api/public/"
+   ]
+  }
+ },
+ {
+  "code": "1471",
+  "name": "Götene",
+  "website": "https://www.gotene.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.gotene.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/gotenekommun"
+   ]
+  }
+ },
+ {
+  "code": "1472",
+  "name": "Tibro",
+  "website": "https://www.tibro.se",
+  "sitemap": true,
+  "fetched": 15,
+  "errors": 3,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1473",
+  "name": "Töreboda",
+  "website": "https://toreboda.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://toreboda.se/kommun-och-politik/politik-och-demokrati/demokrati-och-delaktighet/webbsandning-av-kommunfullmaktige",
+   "https://toreboda.se/uppleva-och-gora/kulturskolan/film-pa-kulturskolan"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/uBlza7Veqy5ioTur7FDsHA",
+    "https://qcnl.tv/p/aWKo3grrJHVvwEgtzdxcCA",
+    "https://qcnl.tv/p/7HezU17BYaaWKyBG3Ax5Qg",
+    "https://qcnl.tv/p/qzJ3_j8taz49Rgr1MD9MWw",
+    "https://qcnl.tv/p/m21GC3gbMmJMgEUOlqNb7w",
+    "https://qcnl.tv/p/OtIowkcoPYLUZqkXv3kt4g",
+    "https://qcnl.tv/p/EoVsTYRW2vC8tHa2_9SBkA",
+    "https://qcnl.tv/p/wHgSWk4Oe5sOJMBackz9GQ",
+    "https://qcnl.tv/p/uzVyepp9uR3dUVYYqEv46Q",
+    "https://qcnl.tv/p/beMqLKS3Nl1-XDxgL9MJYA",
+    "https://play.quickchannel.com/play/t1wvxp4",
+    "https://play.quickchannel.com/play/ew373wv",
+    "https://play.quickchannel.com/play/cvk5etf",
+    "https://play.quickchannel.com/play/r3w08t5",
+    "https://play.quickchannel.com/play/bxrsgpr",
+    "https://play.quickchannel.com/play/kjbiy7w",
+    "https://play.quickchannel.com/play/f083pgw",
+    "https://play.quickchannel.com/play/7dfetki",
+    "https://play.quickchannel.com/play/r33y8xx",
+    "https://play.quickchannel.com/play/6ppvrtu",
+    "https://play.quickchannel.com/play/d70z111",
+    "https://play.quickchannel.com/play/hzz96y1",
+    "https://play.quickchannel.com/play/ewwu782",
+    "https://play.quickchannel.com/play/3ru3bby",
+    "https://play.quickchannel.com/play/iaaqhtg",
+    "https://play.quickchannel.com/play/s87c112",
+    "https://play.quickchannel.com/play/6pseteu",
+    "https://play.quickchannel.com/play/d7u3w31",
+    "https://play.quickchannel.com/play/hz3yii1",
+    "https://play.quickchannel.com/play/ewc0802",
+    "https://play.quickchannel.com/play/3r0zczy",
+    "https://play.quickchannel.com/play/s8iw132",
+    "https://play.quickchannel.com/play/0f4u6y6",
+    "https://play.quickchannel.com/play/q1b790x",
+    "https://play.quickchannel.com/play/2thfbzs",
+    "https://play.quickchannel.com/play/u4fvkxs"
+   ],
+   "youtube": [
+    "https://www.youtube.com/watch?v=OAK9SevpSyI",
+    "https://www.youtube.com/watch?v=pI5c-PXk6Sc"
+   ]
+  }
+ },
+ {
+  "code": "1480",
+  "name": "Göteborg",
+  "website": "https://www.goteborg.se",
+  "sitemap": true,
+  "fetched": 4,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1481",
+  "name": "Mölndal",
+  "website": "https://www.molndal.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1482",
+  "name": "Kungälv",
+  "website": "https://www.kungalv.se",
+  "sitemap": true,
+  "fetched": 16,
+  "errors": 3,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1484",
+  "name": "Lysekil",
+  "website": "https://www.lysekil.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://lysekil.se/"
+  ],
+  "platforms": {
+   "sitevision-video": [
+    "https://webbtv.lysekil.se/"
+   ]
+  }
+ },
+ {
+  "code": "1485",
+  "name": "Uddevalla",
+  "website": "https://www.uddevalla.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.uddevalla.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCfaGk0BLKsSyxaVc4LZmcEA"
+   ]
+  }
+ },
+ {
+  "code": "1486",
+  "name": "Strömstad",
+  "website": "https://www.stromstad.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.stromstad.se/kommunochpolitik/motenhandlingarochprotokoll/webbsandningar.4.21512aa01468078d1316d844.html"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://live.mediaflow.com/69CCZIE3JW",
+    "https://live.mediaflow.com/51CCH9BD11",
+    "https://live.mediaflow.com/94CC218685",
+    "https://live.mediaflow.com/17CCF14LJP",
+    "https://live.mediaflow.com/05CCI0BERD",
+    "https://live.mediaflow.com/11CCVRDGA0",
+    "https://live.mediaflow.com/15CC9PQ1A6",
+    "https://play.mediaflow.com/ovp/14/90CCARHLLA",
+    "https://play.mediaflow.com/ovp/14/57CCBRBLDK",
+    "https://play.mediaflow.com/ovp/14/03CCMR0LZ2",
+    "https://play.mediaflow.com/ovp/14/58CCMRNLRB",
+    "https://play.mediaflow.com/ovp/14/38CC7RJL2B",
+    "https://play.mediaflow.com/ovp/14/73CC6RILGB",
+    "https://play.mediaflow.com/ovp/14/73CC9R3L34",
+    "https://play.mediaflow.com/ovp/14/47CCTRWLFQ"
+   ]
+  }
+ },
+ {
+  "code": "1487",
+  "name": "Vänersborg",
+  "website": "https://www.vanersborg.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://vanersborg.se/",
+   "https://vanersborg.se/kommun-och-politik/hallbar-utveckling/det-goda-livet-i-dalsland"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/c/V",
+    "https://youtu.be/eK8tPDWFE9A"
+   ]
+  }
+ },
+ {
+  "code": "1488",
+  "name": "Trollhättan",
+  "website": "https://www.trollhattan.se",
+  "sitemap": true,
+  "fetched": 11,
+  "errors": 0,
+  "pages": [
+   "https://www.trollhattan.se/startsida/",
+   "https://www.trollhattan.se/startsida/kommun-och-politik/kommunens-organisation/kommunfullmaktige/webbsandning-kommunfullmaktige/",
+   "https://www.trollhattan.se/startsida/kommun-och-politik/kommunens-organisation/kommunfullmaktige/",
+   "https://www.trollhattan.se/startsida/kommun-och-politik/diarium-och-arkiv/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/thnstad",
+    "https://www.youtube.com/playlist?list=PLBuIliiWf64s",
+    "https://www.youtube.com/playlist?list=PLVVVF2sPjRwtA6pFSiDwfSiKXKYhVwMDG"
+   ],
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/fb58e9d1017946f180379dad2c94b468/board/4fdf8c09-553f-4f40-9446-6c6a22cff74c",
+    "https://www.netpublicator.com/elected/registry/fb58e9d1017946f180379dad2c94b468"
+   ]
+  }
+ },
+ {
+  "code": "1489",
+  "name": "Alingsås",
+  "website": "https://www.alingsas.se",
+  "sitemap": true,
+  "fetched": 11,
+  "errors": 3,
+  "pages": [
+   "https://www.alingsas.se/kommun-och-politik/politik-och-beslut/kommunfullmaktige/webbsandningar/",
+   "https://www.alingsas.se/webbsandningar/kommunfullmaktige-4-11-2026/",
+   "https://www.alingsas.se/webbsandningar/kommunfullmaktige-21-10-2026/",
+   "https://www.alingsas.se/webbsandningar/kommunfullmaktige-30-9-2026/",
+   "https://www.alingsas.se/webbsandningar/kommunfullmaktige-10-juni/"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/H62A_7V61spfLJR2701jng&quot;]",
+    "https://qcnl.tv/p/H62A_7V61spfLJR2701jng",
+    "https://qcnl.tv/p/3eI8UmRZWsB6IWHt_3YQdQ",
+    "https://qcnl.tv/p/By_MS8WElfP2BOKM0ZS8Kw",
+    "https://qcnl.tv/p/RgkstlydwqGdZgzF6x5LuQ",
+    "https://qcnl.tv/p/CHQdhCdGFXNLCdMJQAlm3g"
+   ]
+  }
+ },
+ {
+  "code": "1490",
+  "name": "Borås",
+  "website": "https://www.boras.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.boras.se/",
+   "https://www.boras.se/kommunochpolitik/kommunensorganisation/kommunfullmaktige/kommunfullmaktige/kommunfullmaktigesammantrade202611261800.5.345c9d6b19a05133abccdbbf.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/borasstad"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/e/cwcPVODb0ikKCM4N78mASQ"
+   ]
+  }
+ },
+ {
+  "code": "1491",
+  "name": "Ulricehamn",
+  "website": "https://www.ulricehamn.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.ulricehamn.se/kommun-och-politik/politik-och-demokrati/moten-och-protokoll/webb-tv-fran-kommunfullmaktige"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/HyQ39X0FeQ89StITEBEgDw",
+    "https://qcnl.tv/p/U9es4ys5iQ4oCm3LAlCgzA",
+    "https://qcnl.tv/p/6dNvT0x2ATvrlK86YZACVQ",
+    "https://qcnl.tv/p/TiQ4hWps5HlJm5QtfkAs0w",
+    "https://qcnl.tv/p/ATRUImo0Za6vyoy6sHppig",
+    "https://qcnl.tv/p/RwZeVInGEv0Mxb1CJn-BRg",
+    "https://qcnl.tv/p/PxTJ2PpH1YHpCWOKv5nIgg",
+    "https://qcnl.tv/p/cqmEdnvTKb-WWLOFbHXjWg",
+    "https://qcnl.tv/p/HtNbLcAwtTppnvh2LQAa1Q",
+    "https://qcnl.tv/p/fVB9FhGvmulK4LZc6YpLJQ",
+    "https://qcnl.tv/p/Ieuwneaz73PzLWAnZAAfhw",
+    "https://qcnl.tv/p/EEl00DBMHpgzmSz3AWWJkw",
+    "https://qcnl.tv/p/VN4llKkrWdFn2zXKpQgQVA",
+    "https://qcnl.tv/p/j2OpztZ2zc5g_KHp7VMYUA",
+    "https://qcnl.tv/p/uWi9Fc9GAEH0jaeCHPuWUg",
+    "https://qcnl.tv/p/OTVlSB96B6psRjNuBVPvMQ",
+    "https://qcnl.tv/p/_cW5v24GnCODamnUO_EXIQ",
+    "https://qcnl.tv/p/mfjmuTFKw27dqKX9fAiQig",
+    "https://qcnl.tv/p/jin8BNLdi4AdiKRF84E4kg",
+    "https://qcnl.tv/p/G1MPvVBUSdfQLypOwpdzaQ",
+    "https://qcnl.tv/p/5E7uQh3SAJ9cE377W5rDxw",
+    "https://qcnl.tv/p/imegIXvjx2Tw6KN5anCeQQ",
+    "https://qcnl.tv/p/2jHuBEcs4dRKPmZIUlnLTg",
+    "https://qcnl.tv/p/TTva6AJ6D78o5-6C6hbe4Q",
+    "https://qcnl.tv/p/7W0LK73EOqPjqQUOSW7tyA",
+    "https://qcnl.tv/p/vRQmle6QHbEtSoxNy5Sq8Q",
+    "https://qcnl.tv/p/-hrQ1dGHgpGsg9qStdFknQ",
+    "https://qcnl.tv/p/sTZfiqEGaQu_RCKvU1ob_w",
+    "https://qcnl.tv/p/-RC-IJGMgsvDndIHQdFFHg"
+   ]
+  }
+ },
+ {
+  "code": "1492",
+  "name": "Åmål",
+  "website": "https://www.amal.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://amal.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/@amalskommun383"
+   ]
+  }
+ },
+ {
+  "code": "1493",
+  "name": "Mariestad",
+  "website": "https://mariestad.se/Mariestads-kommun.html",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1494",
+  "name": "Lidköping",
+  "website": "https://lidkoping.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://lidkoping.se/",
+   "https://lidkoping.se/kommun-och-politik/politik-och-demokrati/lyssna-och-titta-pa-kommunfullmaktige",
+   "https://lidkoping.se/kultur-och-fritid/ung-i-lidkoping/film-om-ung-i-lidkoping"
+  ],
+  "platforms": {
+   "vimeo": [
+    "https://vimeo.com/782580579",
+    "https://vimeo.com/863887087"
+   ],
+   "netpublicator": [
+    "https://www.netpublicator.com/reader/r28002453#--chn-1a63a6055ee2350-c5e7e6db229c4389399"
+   ],
+   "mediaflow": [
+    "https://play.mediaflow.com/ovp/16/68PEJ26CA4",
+    "https://play.mediaflow.com/ovp/16/79PE3PLPNB",
+    "https://play.mediaflow.com/ovp/16/77PEGIK49D",
+    "https://play.mediaflow.com/ovp/16/01QE6HIZ2W",
+    "https://play.mediaflow.com/ovp/16/98REDZF3JJ",
+    "https://play.mediaflow.com/ovp/16/33SEKLGL9N",
+    "https://play.mediaflow.com/ovp/16/48SE2E7VJG",
+    "https://play.mediaflow.com/ovp/16/84PE9WJ26K",
+    "https://play.mediaflow.com/ovp/16/05PEG3M3ZM",
+    "https://play.mediaflow.com/ovp/16/31OEQ64VVL",
+    "https://play.mediaflow.com/ovp/16/06OE70ON6X",
+    "https://play.mediaflow.com/ovp/16/24OEQXSSGT",
+    "https://play.mediaflow.com/ovp/16/19NEN6613I",
+    "https://play.mediaflow.com/ovp/16/53NEE0J0KN",
+    "https://play.mediaflow.com/ovp/16/74NE2BJ5UC"
+   ]
+  }
+ },
+ {
+  "code": "1495",
+  "name": "Skara",
+  "website": "https://www.skara.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.skara.se/"
+  ],
+  "platforms": {
+   "streamio": [
+    "https://streamio.com/c/skaraplay"
+   ]
+  }
+ },
+ {
+  "code": "1496",
+  "name": "Skövde",
+  "website": "https://www.skovde.se",
+  "sitemap": true,
+  "fetched": 12,
+  "errors": 0,
+  "pages": [
+   "https://www.skovde.se/kommun-och-politik/lattlast-information-om-kommunen/kommun-och-politik/kommunfullmaktige-i-skovde"
+  ],
+  "platforms": {
+   "sitevision-video": [
+    "http://play.oppnakanalenskovde.se/Kommunfullm/program.html"
+   ]
+  }
+ },
+ {
+  "code": "1497",
+  "name": "Hjo",
+  "website": "https://www.hjo.se",
+  "sitemap": true,
+  "fetched": 10,
+  "errors": 0,
+  "pages": [
+   "https://www.hjo.se/kommun--politik/om-hjo/filmer-om-hjo/"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://share.mediaflow.com/sv/?UUMEZRI3EB"
+   ]
+  }
+ },
+ {
+  "code": "1498",
+  "name": "Tidaholm",
+  "website": "https://www.tidaholm.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://tidaholm.mediaflowportal.com/play/"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://assets.mediaflowpro.com/a/ad787f91743160acb6ac347e6a4098b8/preview.jpg"
+   ]
+  }
+ },
+ {
+  "code": "1499",
+  "name": "Falköping",
+  "website": "https://www.falkoping.se",
+  "sitemap": false,
+  "fetched": 10,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1715",
+  "name": "Kil",
+  "website": "https://www.kil.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://kil.se/",
+   "https://kil.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/kommunfullmaktige-live"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/Kilskommun"
+   ],
+   "vimeo": [
+    "https://vimeo.com/event/5676641/embed/interaction",
+    "https://vimeo.com/event/5676641"
+   ]
+  }
+ },
+ {
+  "code": "1730",
+  "name": "Eda",
+  "website": "https://www.eda.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.eda.se/h%C3%A5llare-aktuelltkommun/kommunfullm%C3%A4ktige-sammantr%C3%A4der__3389"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/embed/GLC77jmY1oY"
+   ]
+  }
+ },
+ {
+  "code": "1737",
+  "name": "Torsby",
+  "website": "https://www.torsby.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://torsby.se/kommunpolitik.4.542a66a9156aec9c3f26c051.html"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/reader/r32137321#--chn-51473ecee04e89"
+   ]
+  }
+ },
+ {
+  "code": "1760",
+  "name": "Storfors",
+  "website": "https://www.storfors.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.storfors.se/",
+   "https://www.storfors.se/kommunochpolitik/nyhetsarkivkommunochpolitik/nyheterkommunochpolitik/nyhetsfilmnr9medkommunchefen.5.1f01e8441a1c904dda43c380.html",
+   "https://www.storfors.se/kommunochpolitik/nyhetsarkivkommunochpolitik/nyheterkommunochpolitik/kommunfullmaktigetorsdag12november.5.141103c41a1c9135f4c150b.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://youtu.be/Tami4SJF2dw",
+    "https://youtu.be/Y3UNV6q1nHQ",
+    "https://www.youtube.com/user/storforskommun",
+    "https://youtu.be/okHOd657fus",
+    "https://www.youtube.com/watch?v=ulXxDRRijXY"
+   ]
+  }
+ },
+ {
+  "code": "1761",
+  "name": "Hammarö",
+  "website": "https://www.hammaro.se",
+  "sitemap": false,
+  "fetched": 4,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1762",
+  "name": "Munkfors",
+  "website": "https://www.munkfors.se",
+  "sitemap": true,
+  "fetched": 11,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1763",
+  "name": "Forshaga",
+  "website": "https://www.forshaga.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.forshaga.se/",
+   "https://www.forshaga.se/kommunochpolitik/kommunensorganisation/kommunfullmaktige/webbtvkommunfullmaktige.4.3cca7a7219491299f2d23bf0.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCTbclvQ5BDGTfsBvNMZdvCg",
+    "https://www.youtube.com/watch?v=CNSnA0szrMM"
+   ]
+  }
+ },
+ {
+  "code": "1764",
+  "name": "Grums",
+  "website": "https://www.grums.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1765",
+  "name": "Årjäng",
+  "website": "https://www.arjang.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1766",
+  "name": "Sunne",
+  "website": "https://www.sunne.se",
+  "sitemap": true,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.sunne.se/",
+   "https://www.sunne.se/kommun/kommun-och-politik/kommunens-organisation/kommunfullmaktige/kommunfullmaktige-live/"
+  ],
+  "platforms": {
+   "vimeo": [
+    "https://player.vimeo.com/progressive_redirect/playback/799023460/rendition/1080p/file"
+   ],
+   "mediaflow": [
+    "https://share.mediaflow.com/sv/?2SPBD6QE8T",
+    "https://live.mediaflow.com/83QB7TIGB5"
+   ]
+  }
+ },
+ {
+  "code": "1780",
+  "name": "Karlstad",
+  "website": "https://karlstad.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://karlstad.se/",
+   "https://karlstad.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/webbsandningar",
+   "https://karlstad.se/nyheter/kommun-och-politik/beslut-i-korthet/2026-11-30-film-beslut-i-november-fran-stadsbyggnadsnamnden"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/Karlstadskanalen"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/p/lEDtYssG0ShS6yx3-LSoPw",
+    "https://qcnl.tv/p/0JtCUPpU0Ddexe6U-du2rQ",
+    "https://qcnl.tv/p/KXCV7BAZJjgW-kfFr56AZQ",
+    "https://qcnl.tv/p/0yr3OEpKi02bwkikFYxcxQ",
+    "https://qcnl.tv/p/DX9qpuz0DuWBg2znTX6WRQ",
+    "https://qcnl.tv/p/6nxJ4cXFatQmjqWOpgyuoQ",
+    "https://qcnl.tv/p/AezHQTWQPN-5B7OdesU6MQ",
+    "https://qcnl.tv/p/c3dxhHmR6_iEui-Tn4T66Q",
+    "https://qcnl.tv/p/_grmjlYDts72UYxNcFl92Q",
+    "https://qcnl.tv/p/B8x6w1GyJkUSCvhVXENaAA",
+    "https://qcnl.tv/p/mjLuyCDYDn-hSlV6XcAUlw",
+    "https://qcnl.tv/p/3ta6DyhNfF6CVXKZiUs-Qw",
+    "https://play.quickchannel.com/play/56uzyi5",
+    "https://play.quickchannel.com/play/wetgtqf",
+    "https://play.quickchannel.com/play/f0811gv",
+    "https://play.quickchannel.com/play/wetggie",
+    "https://play.quickchannel.com/play/cvkpesf",
+    "https://play.quickchannel.com/play/q127kux",
+    "https://play.quickchannel.com/play/t21kkw4",
+    "https://play.quickchannel.com/play/kjbi1iu",
+    "https://play.quickchannel.com/play/kjbiyjt",
+    "https://qcnl.tv/e/ZSjom1xrSFU_x8ZoXqwYAw"
+   ]
+  }
+ },
+ {
+  "code": "1781",
+  "name": "Kristinehamn",
+  "website": "https://www.kristinehamn.se",
+  "sitemap": true,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.kristinehamn.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/webbsandning-av-kommunfullmaktige/",
+   "https://www.kristinehamn.se/nyheter/kommunfullmaktige-29-januari/",
+   "https://www.kristinehamn.se/nyheter/kommunfullmaktige-19-januari-2026/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/watch?v=fEqPwPwSxOE",
+    "https://www.youtube.com/live/AW2kn-70i78",
+    "https://www.youtube.com/live/U7BbxHePSyU"
+   ],
+   "mediaflow": [
+    "https://share.mediaflow.com/sv/?98IAELF2G7"
+   ]
+  }
+ },
+ {
+  "code": "1782",
+  "name": "Filipstad",
+  "website": "https://www.filipstad.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.filipstad.se/nyheter/nyheterstartsidan/sammantrademedkommunfullmaktige19november2026.12116.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/eyu_ZKbRLIhJpDzhxrKrVg"
+   ]
+  }
+ },
+ {
+  "code": "1783",
+  "name": "Hagfors",
+  "website": "https://www.hagfors.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.hagfors.se/kommun-och-politik/kommunens-organisation-och-kontakt/kommunfullmaktige"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://live.mediaflow.com/49SE7WEHTI"
+   ]
+  }
+ },
+ {
+  "code": "1784",
+  "name": "Arvika",
+  "website": "https://www.arvika.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.arvika.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/arvikakommun"
+   ]
+  }
+ },
+ {
+  "code": "1785",
+  "name": "Säffle",
+  "website": "https://www.saffle.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://saffle.se/",
+   "https://saffle.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/webb-tv.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCzMZ9FGs78Lt3nxZ5jr7ciQ",
+    "https://www.youtube.com/@safflekommun1765"
+   ]
+  }
+ },
+ {
+  "code": "1814",
+  "name": "Lekeberg",
+  "website": "https://www.lekeberg.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://lekeberg.se/kommunochpolitik/webbsandningkommunfullmaktige.4.6c09147e15aa864812ad5758.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/sCTEe4_fSKka9G1G4Ac-0A"
+   ]
+  }
+ },
+ {
+  "code": "1860",
+  "name": "Laxå",
+  "website": "https://www.laxa.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1861",
+  "name": "Hallsberg",
+  "website": "https://www.hallsberg.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.hallsberg.se/organisationochstyrning/nyheterochdriftinformation/nyhetsarkiv/kommunfullmaktigesammantraderden16november.5.2c880b51a1a1b512dcd4b.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/Dfi3htt-UkiHJR05ZbITjw"
+   ]
+  }
+ },
+ {
+  "code": "1862",
+  "name": "Degerfors",
+  "website": "https://www.degerfors.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://degerfors.se/",
+   "https://degerfors.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCVmROZl8mYfhsekyrj2tJiQ",
+    "https://youtube.com/playlist?list=PL-53j1Xs5nzJxsSu7M0IiuLCRnjuazI2O"
+   ]
+  }
+ },
+ {
+  "code": "1863",
+  "name": "Hällefors",
+  "website": "https://www.hellefors.se",
+  "sitemap": false,
+  "fetched": 2,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1864",
+  "name": "Ljusnarsberg",
+  "website": "https://www.ljusnarsberg.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1880",
+  "name": "Örebro",
+  "website": "https://www.orebro.se",
+  "sitemap": false,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [
+   "https://www.orebro.se/kommun--politik/politik--beslut/kommunfullmaktige/webbsandningar-fran-kommunfullmaktiges-sammantraden.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/WjcpzhEM2vvmKf3Z1_Gz-A",
+    "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+    "https://qcnl.tv/p/T3jBKnSpDgLiJ0hQJU6-Fg",
+    "https://qcnl.tv/p/HTj2Zw9obYRffYF9eBvYbg"
+   ]
+  }
+ },
+ {
+  "code": "1881",
+  "name": "Kumla",
+  "website": "https://www.kumla.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1882",
+  "name": "Askersund",
+  "website": "https://www.askersund.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.askersund.se/arkiv/nyheter/nyheter/2026-11-26-kommunfullmaktige-mandag-30-november"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/watch?v=GPDD19uruM8"
+   ]
+  }
+ },
+ {
+  "code": "1883",
+  "name": "Karlskoga",
+  "website": "https://www.karlskoga.se",
+  "sitemap": false,
+  "fetched": 12,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1884",
+  "name": "Nora",
+  "website": "https://www.nora.se",
+  "sitemap": true,
+  "fetched": 8,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1885",
+  "name": "Lindesberg",
+  "website": "https://www.lindesberg.se",
+  "sitemap": false,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [
+   "https://www.lindesberg.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/webbsandning-av-kommunfullmaktige"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://live.mediaflow.com/18IB8LSF8I",
+    "https://live.mediaflow.com/36IBOL5FH9",
+    "https://live.mediaflow.com/01IBKL1FC9",
+    "https://play.mediaflow.com/ovp/11/03IBGLPFE9",
+    "https://play.mediaflow.com/ovp/11/30IBXLUFE9",
+    "https://play.mediaflow.com/ovp/11/89NB00TU0Y",
+    "https://play.mediaflow.com/ovp/11/24IBVLAFM9",
+    "https://play.mediaflow.com/ovp/11/23IBHLCFS9",
+    "https://play.mediaflow.com/ovp/11/03GBBCLBMX",
+    "https://play.mediaflow.com/ovp/11/64GB0CZBW7",
+    "https://live.mediaflow.com/24GB4C4B87",
+    "https://play.mediaflow.com/ovp/11/29GBQCNE0I",
+    "https://play.mediaflow.com/ovp/11/38GBET7O2F",
+    "https://play.mediaflow.com/ovp/11/22GBFLQ6RL"
+   ]
+  }
+ },
+ {
+  "code": "1904",
+  "name": "Skinnskatteberg",
+  "website": "https://www.skinnskatteberg.se",
+  "sitemap": true,
+  "fetched": 12,
+  "errors": 0,
+  "pages": [
+   "https://www.skinnskatteberg.se/nyheter/kommunfullmaktige-sammantrader-23-november-2026/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/@skinnskattebergskommun6144"
+   ]
+  }
+ },
+ {
+  "code": "1907",
+  "name": "Surahammar",
+  "website": "https://www.surahammar.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://surahammar.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCzdwmH5Q9bD3URzJWXDhwfg"
+   ]
+  }
+ },
+ {
+  "code": "1960",
+  "name": "Kungsör",
+  "website": "https://www.kungsor.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://kungsor.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/@kungsorskommun9973"
+   ]
+  }
+ },
+ {
+  "code": "1961",
+  "name": "Hallstahammar",
+  "website": "https://www.hallstahammar.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1962",
+  "name": "Norberg",
+  "website": "https://www.norberg.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://norberg.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCwEcu9vsD9QbDo_fEZJcjlg"
+   ]
+  }
+ },
+ {
+  "code": "1980",
+  "name": "Västerås",
+  "website": "https://www.vasteras.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.vasteras.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/watch?v=_W5-WJYfWZw"
+   ]
+  }
+ },
+ {
+  "code": "1981",
+  "name": "Sala",
+  "website": "https://www.sala.se",
+  "sitemap": true,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "1982",
+  "name": "Fagersta",
+  "website": "https://www.fagersta.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://fagersta.se/forskola-skola--utbildning/forskoleverksamhet/sa-har-fungerar-forskolan-youtube-film",
+   "https://fagersta.se/omsorg--stod/stod-for-unga/film-alex-besoker-socialtjansten"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/watch?v=rIm0SuwxNeI"
+   ],
+   "vimeo": [
+    "https://vimeo.com/160107786",
+    "https://vimeo.com/160107784",
+    "https://vimeo.com/160107782",
+    "https://vimeo.com/160107433",
+    "https://vimeo.com/160106125",
+    "https://vimeo.com/160107791",
+    "https://vimeo.com/160107789",
+    "https://vimeo.com/160107794"
+   ]
+  }
+ },
+ {
+  "code": "1983",
+  "name": "Köping",
+  "website": "https://www.koping.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://koping.se/kommun--politik/demokrati-insyn-och-paverka/webb-tv-kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/IRZ9wuhGCQycVViaEMPw3A",
+    "https://qcnl.tv/p/3qm20tMg4wM7QYghYiDnhA",
+    "https://qcnl.tv/p/57k3Zs6noc2UfbydnVNXDg",
+    "https://qcnl.tv/p/wL2k_4lVnrnlTA63VpsD4A",
+    "https://qcnl.tv/p/shSMY2Sp8TxBMo6wz7aUvA",
+    "https://qcnl.tv/p/99bXaFZOakFy4pm6bpOwYA",
+    "https://qcnl.tv/p/P8Ae7txAWdzP3gyCKfv0ug",
+    "https://qcnl.tv/p/nsttH_TKKkzFe2rQnG5wig",
+    "https://qcnl.tv/p/Ds_-f-xI6G89eKq0U8O6oQ",
+    "https://qcnl.tv/p/2ehx-uyCUgLY7WwCwocmqQ",
+    "https://qcnl.tv/p/ItF-S7gQI08N_3sSc7rXww",
+    "https://qcnl.tv/p/mj3JSf-Ctlqi6ZjjPP1pqw",
+    "https://qcnl.tv/p/R8Frpj3WzJ0QfEs4LCdXRw",
+    "https://qcnl.tv/p/07sSfwOGKqPYCN897ajsPg",
+    "https://qcnl.tv/p/6VZk4XfTIUjdYbKxma6iiw",
+    "https://qcnl.tv/p/8GWwu0i2cH1b4iTaYZe-Kw",
+    "https://play.quickchannel.com/play/f092t8k",
+    "https://play.quickchannel.com/play/0ffijb2",
+    "https://play.quickchannel.com/play/kjbuj7u",
+    "https://play.quickchannel.com/play/xbjcz83",
+    "https://play.quickchannel.com/play/u4a4h5s",
+    "https://play.quickchannel.com/play/q12318x",
+    "https://play.quickchannel.com/play/ia444fg",
+    "https://qcnl.tv/p/DweMoSkAIQnUvN-EgfzBVspkfWJdpvR1M-Xba3B9Sss",
+    "https://qcnl.tv/p/iDVq6QSa2cHsQ229z7mDrdEYWOfS1SjcyYtDlepHRo4",
+    "https://qcnl.tv/p/fqLf8q8ZqHCOLepjPfjXIz1jQw1EAkl-Xg5yLmmQfuo",
+    "https://qcnl.tv/p/LGaOX0v_hh_GGqwayaOlf-Ug8-SL4BnBQJHlomIf-9A",
+    "https://play.quickchannel.com/play/4uuczt6",
+    "https://play.quickchannel.com/play/2ttrb3j",
+    "https://play.quickchannel.com/play/weercgc",
+    "https://play.quickchannel.com/play/ew1aza8",
+    "https://play.quickchannel.com/play/jkk5292",
+    "https://play.quickchannel.com/play/zhvv34q",
+    "https://play.quickchannel.com/play/p6iy308",
+    "https://play.quickchannel.com/play/5y6rub5",
+    "https://play.quickchannel.com/play/2tr4uuu",
+    "https://play.quickchannel.com/play/ew91398",
+    "https://play.quickchannel.com/play/t27t51f",
+    "https://play.quickchannel.com/play/zh5445d",
+    "https://play.quickchannel.com/play/s850932"
+   ],
+   "vimeo": [
+    "https://vimeo.com/1061997512"
+   ]
+  }
+ },
+ {
+  "code": "1984",
+  "name": "Arboga",
+  "website": "https://www.arboga.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://arboga.se/kommun-och-politik/insyn-och-paverkan/webbsandning-av-kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/L0Amp9eek4grufj5McVXhw",
+    "https://qcnl.tv/p/KOiPYEeWYGy8Y2Ftf6kfrQ",
+    "https://play.quickchannel.com/play/8ssttts",
+    "https://play.quickchannel.com/play/s873700",
+    "https://play.quickchannel.com/play/f089v8k",
+    "https://play.quickchannel.com/play/y5pafv5",
+    "https://play.quickchannel.com/play/5yyrcr9",
+    "https://play.quickchannel.com/play/8sgbesf",
+    "https://play.quickchannel.com/play/zhhdh5z",
+    "https://play.quickchannel.com/play/ai61ik1",
+    "https://play.quickchannel.com/play/xbccr9b",
+    "https://play.quickchannel.com/play/y5417ea",
+    "https://play.quickchannel.com/play/6paqgzp",
+    "https://play.quickchannel.com/play/1qrfcgd",
+    "https://play.quickchannel.com/play/r32035g",
+    "https://play.quickchannel.com/play/s879p72",
+    "https://play.quickchannel.com/play/r33p3w5",
+    "https://play.quickchannel.com/play/zh555hr",
+    "https://play.quickchannel.com/play/u4x2p20",
+    "https://play.quickchannel.com/play/y5vvxea",
+    "https://play.quickchannel.com/play/ai4039a",
+    "https://play.quickchannel.com/play/u48vdp4",
+    "https://play.quickchannel.com/play/ia0q0qa",
+    "https://play.quickchannel.com/play/r3zw3xg",
+    "https://play.quickchannel.com/play/g9pvk4x",
+    "https://play.quickchannel.com/play/g95pa53",
+    "https://play.quickchannel.com/play/cvp0vee",
+    "https://secure.quickchannel.com/qc/?id=4uijj6j",
+    "https://secure.quickchannel.com/qc/?id=hzbjjb1",
+    "https://secure.quickchannel.com/qc/?id=9qfs6u",
+    "https://secure.quickchannel.com/qc/?id=7etfdk",
+    "https://secure.quickchannel.com/qc/?id=q719k0",
+    "https://secure.quickchannel.com/qc/?id=v6y8b3",
+    "https://secure.quickchannel.com/qc/?id=9k6dfs",
+    "https://secure.quickchannel.com/qc/?id=6qhvtq",
+    "https://secure.quickchannel.com/qc/?id=sk7132",
+    "https://secure.quickchannel.com/qc/?id=dha2y3",
+    "https://secure.quickchannel.com/qc/?id=ar232h",
+    "http://play.quickchannel.com/qc/?id=kdbycy",
+    "http://play.quickchannel.com/qc/?id=b0qurd"
+   ]
+  }
+ },
+ {
+  "code": "2021",
+  "name": "Vansbro",
+  "website": "https://www.vansbro.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2023",
+  "name": "Malung-Sälen",
+  "website": "https://www.malung-salen.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://malung-salen.se/",
+   "https://malung-salen.se/kommun-och-politik/webb-tv"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/malungsalenkom",
+    "https://youtu.be/Cp8x42PwqtM",
+    "https://youtu.be/Y7TDslb7uTg",
+    "https://youtu.be/U73rqs8rl6s",
+    "https://youtu.be/ReQxxpiBCxI",
+    "https://youtu.be/uSDDkanQDF4",
+    "https://www.youtube.com/@malungsalenkom"
+   ]
+  }
+ },
+ {
+  "code": "2026",
+  "name": "Gagnef",
+  "website": "https://www.gagnef.se",
+  "sitemap": true,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2029",
+  "name": "Leksand",
+  "website": "https://www.leksand.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://leksand.se/kommun-och-politik/politik-och-demokrati/politisk-organisation/kommunfullmaktige-",
+   "https://leksand.mediaflowportal.com/play/"
+  ],
+  "platforms": {
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/1c41ddabcab843dda687fc5f800f6434/board/caadec9c-c046-4fd3-b5aa-4f3006b9408b",
+    "https://www.netpublicator.com/reader/r67748107#--chn-2b5ddd99fd11365-cfb99c4b0fb94928457"
+   ],
+   "mediaflow": [
+    "https://assets.mediaflowpro.com/a/d0aeaac28e5a6c8ca28b448d0a953eb8/preview.jpg"
+   ]
+  }
+ },
+ {
+  "code": "2031",
+  "name": "Rättvik",
+  "website": "https://www.rattvik.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2034",
+  "name": "Orsa",
+  "website": "https://www.orsa.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2039",
+  "name": "Älvdalen",
+  "website": "https://www.alvdalen.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2061",
+  "name": "Smedjebacken",
+  "website": "https://www.smedjebacken.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://smedjebacken.mediaflowportal.com/play/live/10911/"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://assets.mediaflowpro.com/a/c0208cd6f4f4910037f41dbf10a02d78/preview.jpg"
+   ]
+  }
+ },
+ {
+  "code": "2062",
+  "name": "Mora",
+  "website": "https://morakommun.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2080",
+  "name": "Falun",
+  "website": "https://www.falun.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.falun.se/",
+   "https://www.falun.se/kommun--demokrati/politik-och-demokrati/webbsandning-fran-kommunfullmaktige.html",
+   "https://www.falun.se/kommun--demokrati/officiell-anslagstavla.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/FaluKommun2010",
+    "https://www.youtube.com/live/NtGUVuWPNiw",
+    "https://www.youtube.com/@FaluKommun2010"
+   ],
+   "netpublicator": [
+    "https://www.netpublicator.com/elected/registry/30d39c931a4b414b821182eb6e72848c/?origin=24338ba9-69ad-4c72-abc1-33e827f6c2ac&path=1",
+    "https://static.netpublicator.com/css/plugins/chosen/bootstrap-chosen.css",
+    "https://static.netpublicator.com/css/bulletinboard/np-publicbulletinboard-v1.1.7.css"
+   ]
+  }
+ },
+ {
+  "code": "2081",
+  "name": "Borlänge",
+  "website": "https://www.borlange.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.borlange.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCmplIDIi03mdTpwEdSO8Xcw"
+   ]
+  }
+ },
+ {
+  "code": "2082",
+  "name": "Säter",
+  "website": "https://www.sater.se",
+  "sitemap": true,
+  "fetched": 12,
+  "errors": 1,
+  "pages": [
+   "https://sater.se/kommun-demokrati/organisation/politisk-organisation/kommunfullmaktige/webbsandning-fran-kommunfullmaktige/"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://live.mediaflow.com/69PELQNRY1",
+    "https://live.mediaflow.com/45PEIQYRN0",
+    "https://live.mediaflow.com/11PE6QNR90",
+    "https://live.mediaflow.com/80PEXQDRGP",
+    "https://live.mediaflow.com/90PE0QTRIP",
+    "https://live.mediaflow.com/78PEDMGXOD",
+    "https://live.mediaflow.com/66NE62Q0DR",
+    "https://live.mediaflow.com/85NEZ2B0VR",
+    "https://live.mediaflow.com/89NEE2M02R",
+    "https://live.mediaflow.com/71NEM2Y0JR",
+    "https://live.mediaflow.com/88NE12B0EM",
+    "https://live.mediaflow.com/18NEN2C0RY",
+    "https://live.mediaflow.com/64MEVBF6KD",
+    "https://live.mediaflow.com/27MEEB361X",
+    "https://live.mediaflow.com/97METBN6UO",
+    "https://play.mediaflow.com/ovp/16/10LEG63NXK",
+    "https://play.mediaflow.com/ovp/16/50LE6FS28D",
+    "https://live.mediaflow.com/38KEDWCQ1R"
+   ]
+  }
+ },
+ {
+  "code": "2083",
+  "name": "Hedemora",
+  "website": "https://www.hedemora.se",
+  "sitemap": true,
+  "fetched": 10,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2084",
+  "name": "Avesta",
+  "website": "https://www.avesta.se",
+  "sitemap": true,
+  "fetched": 13,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2085",
+  "name": "Ludvika",
+  "website": "https://www.ludvika.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.ludvika.se/",
+   "https://www.ludvika.se/kommun-och-politik/politik-och-demokrati/moten-och-protokoll/kommunfullmaktige/webbsandning-av-kommunfullmaktige-kf"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/Ludvikakommun"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/p/KmmqCclVE57tf1Qy9cvb2g",
+    "https://qcnl.tv/p/orvHIhOLPCbOVjF24kwqwQ",
+    "https://qcnl.tv/p/sDz6Lg8FgEa8Vi8-pWWV9w",
+    "https://qcnl.tv/p/FZpAg2R1ge0KRy_7wAVpDw",
+    "https://qcnl.tv/p/rLIqlBBHrSgyDnD7d5vRgw",
+    "https://qcnl.tv/p/89uSyNQFhF3yxZjc1E3Yuw",
+    "https://qcnl.tv/p/R77HV0K1u-eZ-tzn3i2dZA",
+    "https://qcnl.tv/p/T5Qku-LP2fCNoehD_zkZvQ",
+    "https://qcnl.tv/p/mYzXF9hCIqfr7UhfRyq1fg",
+    "https://qcnl.tv/p/Vv3wT7V13wa1WD1ri_bsTg",
+    "https://qcnl.tv/p/AKhA42crkYPpmH0QJaI8Fg",
+    "https://qcnl.tv/p/dmfQE9OfL9gpuztui3BCAQ",
+    "https://qcnl.tv/p/E7iXk7o2q99nnKprfNIORg",
+    "https://qcnl.tv/p/cFMlgF6VGU8H5-Wni0LEDg"
+   ],
+   "screen9": [
+    "https://api.screen9.com/preview/3GRbPeOVXC4GMQDBPwBRfpsNM3xq72hPVg3huk5c9CdRbd50ccmP1Qf1MOU8WJPg"
+   ]
+  }
+ },
+ {
+  "code": "2101",
+  "name": "Ockelbo",
+  "website": "https://ockelbo.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://ockelbo.se/kommun--politik/kommunens-organisation/kommunfullmaktige",
+   "https://ockelbo.se/nyheter/nyheter/2026-11-20-nytt-kommunfullmaktige-tog-plats-den-23-november"
+  ],
+  "platforms": {
+   "screen9": [
+    "https://ockelbo.screen9.tv/videos/category/i_2xIVkiupJL2KV_5oR9SA"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/p/U8QyJV_JtQnHC0FOo8FFtg"
+   ]
+  }
+ },
+ {
+  "code": "2104",
+  "name": "Hofors",
+  "website": "https://www.hofors.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2121",
+  "name": "Ovanåker",
+  "website": "https://www.ovanaker.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2132",
+  "name": "Nordanstig",
+  "website": "https://www.nordanstig.se",
+  "sitemap": false,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [
+   "https://nordanstig.se/",
+   "https://nordanstig.se/startsida/sidor/kommun-och-politik/organisation/kommunfullmaktige-kf.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/nordanstigskommun",
+    "https://www.youtube.com/watch?v=6vj8EXN1sJY",
+    "https://www.youtube.com/watch?v=ecfzoR7IfK4",
+    "https://www.youtube.com/watch?v=PbTA5DzIh9M",
+    "https://www.youtube.com/watch?v=JggbhXAcxM4",
+    "https://www.youtube.com/live/v6T-nY2SC5U",
+    "https://www.youtube.com/watch?v=KzC0h84MsFQ",
+    "https://www.youtube.com/watch?v=-Hcc1G1HYYo",
+    "https://www.youtube.com/watch?v=RDTU-6aEuys",
+    "https://www.youtube.com/watch?v=2u8HeJLXDfc",
+    "https://www.youtube.com/watch?v=z6S8uHLV7Cs",
+    "https://www.youtube.com/watch?v=eg-Njo43TX4",
+    "https://www.youtube.com/watch?v=KVXm5nzK5Pg",
+    "https://www.youtube.com/watch?v=430W6kOXBn0",
+    "https://www.youtube.com/watch?v=ucZmOmhy48s",
+    "https://m.youtube.com/watch?v=TlWG-83T-g0",
+    "https://m.youtube.com/watch?v=KsiZRok6_Ew",
+    "https://www.youtube.com/watch?v=9oPPTmJs3AA",
+    "https://www.youtube.com/watch?v=e-W9rJ-FXa4",
+    "https://www.youtube.com/watch?v=c9D5q-qT0bU",
+    "https://www.youtube.com/watch?v=7V2L7gsLodY",
+    "https://www.youtube.com/watch?v=K2hVS74L8jc",
+    "https://www.youtube.com/watch?v=CDs2lfwCvdQ",
+    "https://www.youtube.com/watch?v=5KQbsFtmMF8",
+    "https://www.youtube.com/watch?v=zVUVxTJLMPE",
+    "https://www.youtube.com/watch?v=Y1Eo-aD5GVE",
+    "https://www.youtube.com/watch?v=2IDU1khKL8s",
+    "https://www.youtube.com/watch?v=UIbgtnpXw3A",
+    "https://www.youtube.com/watch?v=zlWM3vjebgM",
+    "https://www.youtube.com/watch?v=UhN5mMi36w8",
+    "https://www.youtube.com/watch?v=iYrhP8z0ueg",
+    "https://www.youtube.com/watch?v=GORCPeksQUM",
+    "https://www.youtube.com/watch?v=MV6hJlrao6U",
+    "https://www.youtube.com/watch?v=37KDTXoT5r4",
+    "https://www.youtube.com/watch?v=U_EDLT1fxRM",
+    "https://www.youtube.com/watch?v=DU3xla5qNzY",
+    "https://www.youtube.com/watch?v=3DqvRVS7r9w",
+    "https://www.youtube.com/watch?v=Vhtg2E27ooo",
+    "https://www.youtube.com/watch?v=K-Fxo-c8nEg",
+    "https://www.youtube.com/watch?v=3hYsjVTQE_0"
+   ]
+  }
+ },
+ {
+  "code": "2161",
+  "name": "Ljusdal",
+  "website": "https://www.ljusdal.se",
+  "sitemap": false,
+  "fetched": 12,
+  "errors": 2,
+  "pages": [
+   "https://ljusdal.mediaflowportal.com/play/folder/44699/"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://assets.mediaflowpro.com/a/6d46a3c33fc5f1947e055d320b7386dd/preview.jpg"
+   ]
+  }
+ },
+ {
+  "code": "2180",
+  "name": "Gävle",
+  "website": "https://www.gavle.se",
+  "sitemap": true,
+  "fetched": 11,
+  "errors": 0,
+  "pages": [
+   "https://www.gavle.se/kommun-och-politik/politisk-organisation/kommunfullmaktige/webbsandningar/"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/J6rz5qMDOOxl1K9rWaDNYw",
+    "https://qcnl.tv/p/cLfCa5eFGH_HAtWfkD8UYQ",
+    "https://qcnl.tv/p/jFTcM7rCxM7zfDxkud4Xcg",
+    "https://qcnl.tv/p/qtEitVJMXtV0VO_M-VxGrQ",
+    "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+    "https://qcnl.tv/p/OWj7sYkxjlZD2vuCKwgipA",
+    "https://qcnl.tv/p/gGt870JW8lzJ4f-Q-me2SQ",
+    "https://qcnl.tv/p/jfFW7gfEY3FhPUXsL0_vNA",
+    "https://qcnl.tv/p/BTSVKu00e2mNOCf7fMjo4g",
+    "https://qcnl.tv/p/oUSL43PpS2NkJW41h0UKUQ",
+    "https://qcnl.tv/p/fqBocTDvT7NLJ0YT9_IxAA",
+    "https://qcnl.tv/p/P0J_p5L0h1bG59GjFWupJA",
+    "https://play.quickchannel.com/play/xbjuu19",
+    "https://play.quickchannel.com/play/ia4xaeg",
+    "https://play.quickchannel.com/play/3rizbcz",
+    "https://play.quickchannel.com/play/6p5qutf",
+    "https://play.quickchannel.com/play/7dfxdti",
+    "https://play.quickchannel.com/play/ia4qkzr",
+    "https://play.quickchannel.com/play/kjbg1jt",
+    "https://play.quickchannel.com/play/ew3p32w",
+    "https://play.quickchannel.com/play/q122001",
+    "https://play.quickchannel.com/play/f08857w",
+    "https://play.quickchannel.com/play/g9xarfx",
+    "https://play.quickchannel.com/play/f091axv",
+    "https://play.quickchannel.com/play/hzz92fb",
+    "https://play.quickchannel.com/play/q11430x",
+    "https://play.quickchannel.com/play/s87k98w",
+    "https://play.quickchannel.com/play/1qtqhqz",
+    "https://play.quickchannel.com/play/kjz66jj",
+    "https://secure.quickchannel.com/qc/create/mainshow.asp?id=4uu2yru",
+    "https://play.quickchannel.com/play/u455h24",
+    "https://play.quickchannel.com/play/kjzu1gu",
+    "https://play.quickchannel.com/play/7dajusi",
+    "https://play.quickchannel.com/play/u4f2vqk",
+    "https://play.quickchannel.com/play/f0y9w5v",
+    "https://play.quickchannel.com/play/cv2xfdt",
+    "https://secure.quickchannel.com/qc/?id=ewkpzyj",
+    "https://secure.quickchannel.com/qc/?id=weztdgf",
+    "https://secure.quickchannel.com/qc/?id=xbu7z43",
+    "https://secure.quickchannel.com/qc/?id=g9avxx3"
+   ]
+  }
+ },
+ {
+  "code": "2181",
+  "name": "Sandviken",
+  "website": "https://sandviken.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://sandviken.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/sandvikenskommun"
+   ]
+  }
+ },
+ {
+  "code": "2182",
+  "name": "Söderhamn",
+  "website": "https://www.soderhamn.se",
+  "platforms": {},
+  "pages": [],
+  "fetched": 0,
+  "errors": 1,
+  "sitemap": false
+ },
+ {
+  "code": "2183",
+  "name": "Bollnäs",
+  "website": "https://www.bollnas.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://bollnas.se/kommun-och-politik/politik-och-demokrati/moten-och-protokoll/se-kommunfullmaktiges-webbsandningar-i-efterhand"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/UixDHXvMtq9QjPdpCN8PsQ",
+    "https://qcnl.tv/p/acn28UWNuTwWrs8_FcSpqg",
+    "https://qcnl.tv/p/yFhMcV07UwJwxZTwP5S2WQ",
+    "https://qcnl.tv/p/xZKUNJbOrrm78NW5dELYOg",
+    "https://qcnl.tv/p/qL7HWZSTeKNTAJ7tqCz4uA",
+    "https://qcnl.tv/p/GB1y6o97inrQ4jC3TEE3zQ",
+    "https://qcnl.tv/p/aJrDAEJQ_ETl2rAGp6tRcA",
+    "https://qcnl.tv/p/pLUDFTM9cDG4snFv6WFBlg",
+    "https://qcnl.tv/p/CQ6GZLkpZ-X-u7gimC-AWw",
+    "https://qcnl.tv/p/el4TwQEKfxRZn3VuNYGqsw",
+    "https://qcnl.tv/p/bVXkHX0zz3eYI1txWSSFQQ",
+    "https://qcnl.tv/p/YJtim_mhURsIuhZu5zht6g",
+    "https://qcnl.tv/p/l-t93gKGQQoZD0KkQGdvKQ",
+    "https://qcnl.tv/p/N89WoSSo_HELReAyGPxLlA",
+    "https://qcnl.tv/p/VIlx3kjNC0-Tlg7gTNWghg",
+    "https://qcnl.tv/p/-zDL4vt0Bm9QvV39asLeag",
+    "https://qcnl.tv/p/TWo9YtglKPyRMwtL1VQFSw",
+    "https://qcnl.tv/p/bKQtq0OH2xJ1zlzbRgAo7g"
+   ],
+   "screen9": [
+    "https://api.screen9.com/preview/dlvxczDRbdCZEOUyIIYM6b-f45IUc8vnwusWJAN4uXPZdtEvSBzGuXIZngag82HI",
+    "https://api.screen9.com/preview/smgCxNCVp91a3sHNE6MqdeVj5I_YZ-B4koDuYTJ41u9uSPPtsx-XR_Eg4pKMpa2F"
+   ]
+  }
+ },
+ {
+  "code": "2184",
+  "name": "Hudiksvall",
+  "website": "https://www.hudiksvall.se",
+  "sitemap": false,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [
+   "https://hudiksvall.se/Sidor/Kommun-och-politik/Kommunens-organisation/Kommunfullmaktige/Sandning-fran-kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/vU3rYJBffBQKM3JBGXGe7w",
+    "https://qcnl.tv/p/KrqNhnv80LVVc-4zapzDFg",
+    "https://qcnl.tv/p/xjJibRkXeMWGBfa2OveKZw",
+    "https://qcnl.tv/p/HTYmXGCCsEc9kuHs9PQ03w",
+    "https://qcnl.tv/p/8wgc8xE9X7vyK9_1kR9ACQ",
+    "https://qcnl.tv/p/tUkFCqgWMptdtSktOtANEg",
+    "https://qcnl.tv/p/b4A1mIBTNja09CzlFV59Lg",
+    "https://qcnl.tv/p/qnzZ7QvHgJQ7XifNjuYqOw",
+    "https://qcnl.tv/p/GHXqiWKyef6EI_CoAz0PVQ",
+    "https://qcnl.tv/p/51bGWWtZ_mxDuaI_BbybMw",
+    "https://qcnl.tv/p/Q7KVDge3Rted4WCX2Mfuhw",
+    "https://qcnl.tv/p/PoSRrGJTaNVAxDjIMMod9A",
+    "https://qcnl.tv/p/XrlNe7aK9VoTsTwwFEOllw",
+    "https://qcnl.tv/p/Tr5ZcgBdV04HLLum7pe3jQ",
+    "https://qcnl.tv/p/3ZpLhFbLunea9vRl42DI_M6dHoPAQYgDlrU6CuSGAWg",
+    "https://play.quickchannel.com/play/f09115w",
+    "https://play.quickchannel.com/play/7ddtyti",
+    "https://play.quickchannel.com/play/5y6jfc3",
+    "https://play.quickchannel.com/play/t22x8hv",
+    "https://play.quickchannel.com/play/weqgbgf",
+    "https://play.quickchannel.com/play/xbbur83",
+    "https://play.quickchannel.com/play/kjzz6yw",
+    "https://play.quickchannel.com/play/f0075aw",
+    "https://play.quickchannel.com/play/7dsfqei",
+    "https://play.quickchannel.com/play/5yiucj3",
+    "https://play.quickchannel.com/play/t23akxv",
+    "https://play.quickchannel.com/play/weergdf",
+    "https://play.quickchannel.com/play/xbcji03",
+    "https://play.quickchannel.com/play/hzjbbgy",
+    "https://play.quickchannel.com/play/hzjjyyy",
+    "https://play.quickchannel.com/play/9g5sid3",
+    "https://play.quickchannel.com/play/2thqdec",
+    "https://play.quickchannel.com/play/zh305hd",
+    "https://play.quickchannel.com/play/6p9degp",
+    "https://play.quickchannel.com/play/zh29v5r",
+    "https://play.quickchannel.com/play/8srqsb4",
+    "https://play.quickchannel.com/play/g9apvh3",
+    "https://play.quickchannel.com/play/d7w781x",
+    "https://play.quickchannel.com/play/r38w7xg"
+   ],
+   "screen9": [
+    "https://api.screen9.com/preview/RlOGgtQ2lS21WcLCnUvkafBQ_s8FS57jJPuT3rlk419OQ4h2zXEr4uaFlG7oxykD",
+    "https://api.screen9.com/preview/q_UUqMQeYN_pIPK-hzq1ySQ6I4DOpRmijo1k5reRdn7D2wsaplVXb6Zqkd5OymEF",
+    "https://api.screen9.com/preview/DEfy9iTe82nbwgNlJIXEAQnl69bpRa5iGEtt1r9eZFqAbFf8K5N6rvuQwvuw4QTq",
+    "https://api.screen9.com/preview/XoI-wO9IqjA3ByV4kn6aeuR0kQnwcYuFDyne_PqHct2TvyRCiR3gW3rOCNwi96tR"
+   ],
+   "mediaflow": [
+    "https://play.mediaflowpro.com/m/17/30CFYL09MP/1920/1080",
+    "https://play.mediaflowpro.com/m/17/04CFALFSRO/1920/1080",
+    "https://play.mediaflowpro.com/m/17/52CFNL3S28/1920/1080",
+    "https://play.mediaflowpro.com/m/17/18CFTLYS08/1920/1080"
+   ]
+  }
+ },
+ {
+  "code": "2260",
+  "name": "Ånge",
+  "website": "https://www.ange.se",
+  "sitemap": false,
+  "fetched": 3,
+  "errors": 0,
+  "pages": [
+   "https://invanare.ange.se/kommun-och-politik/politik-och-demokrati/dialog-och-synpunkter/stalla-fragor-lamna-forslag-och-synpunkter.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCn2yk1YKhIGlAS2Gl5bvbdQ"
+   ]
+  }
+ },
+ {
+  "code": "2262",
+  "name": "Timrå",
+  "website": "https://www.timra.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2280",
+  "name": "Härnösand",
+  "website": "https://www.harnosand.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://harnosand.mediaflowportal.com/playportal/"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://assets.mediaflowpro.com/a/5e62991b2449b20125cbc876e10e7f05/preview.jpg"
+   ]
+  }
+ },
+ {
+  "code": "2281",
+  "name": "Sundsvall",
+  "website": "https://www.sundsvall.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://sundsvall.se/kommun/kommun-och-politik/om-webbplatsen/om-kakor-cookies",
+   "https://sundsvall.se/kommun/kommun-och-politik/politik-och-demokrati/dialog-och-synpunkter/webb-tv-fran-kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/sundsvallskommun",
+    "https://youtube.com/live/K9A0Wfji-bg",
+    "https://www.youtube.com/watch?v=90ELGDtcclg"
+   ]
+  }
+ },
+ {
+  "code": "2282",
+  "name": "Kramfors",
+  "website": "https://www.kramfors.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.kramfors.se/",
+   "https://www.kramfors.se/nyheter/nyheter/kommun--demokrati/kommun--demokrati/2026-11-24-kramfors-kommunfullmaktige-sammantrader.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UC-y34d50HUoeGl04Jnwyd9g"
+   ],
+   "mediaflow": [
+    "https://live.mediaflow.com/29DFA1B8JL"
+   ]
+  }
+ },
+ {
+  "code": "2283",
+  "name": "Sollefteå",
+  "website": "https://www.solleftea.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.solleftea.se/Kommun--politik/kommun--politik-nyheter/kommun--politik/2026-11-30-kommunfullmaktige-livesandning"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://live.mediaflow.com/67SEUEF2N0"
+   ]
+  }
+ },
+ {
+  "code": "2284",
+  "name": "Örnsköldsvik",
+  "website": "https://www.ornskoldsvik.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.ornskoldsvik.se/om-kommunen/organisation-och-styrning/kommunfullmaktige/webbsandning-fran-kommunfullmaktige"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/e/yeKms8uRFatR10FasxUEVw"
+   ],
+   "screen9": [
+    "https://qcdn.screen9.com/acc/b/4/b4VBxv6uKOZsNjA6Ubs5nQ_image/144p.jpg?v=0",
+    "https://qcdn.screen9.com/acc/b/4/b4VBxv6uKOZsNjA6Ubs5nQ_image/240p.jpg?v=0",
+    "https://qcdn.screen9.com/acc/b/4/b4VBxv6uKOZsNjA6Ubs5nQ_image/360p.jpg?v=0",
+    "https://qcdn.screen9.com/acc/b/4/b4VBxv6uKOZsNjA6Ubs5nQ_image/480p.jpg?v=0",
+    "https://qcdn.screen9.com/acc/b/4/b4VBxv6uKOZsNjA6Ubs5nQ_image/720p.jpg?v=0",
+    "https://qcdn.screen9.com/acc/b/4/b4VBxv6uKOZsNjA6Ubs5nQ_image/thumb.jpg?v=0",
+    "https://qcdn.screen9.com/acc/b/4/b4VBxv6uKOZsNjA6Ubs5nQ_image/image.jpg?v=0"
+   ]
+  }
+ },
+ {
+  "code": "2303",
+  "name": "Ragunda",
+  "website": "https://www.ragunda.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.ragunda.se/kommunochpolitik/nyheter/nyhetsarkiv/kommunfullmaktigeflyttatnyttdatum3december.6193.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/channel/UCPPIKht7ONvnt6kgejRlD-Q"
+   ]
+  }
+ },
+ {
+  "code": "2305",
+  "name": "Bräcke",
+  "website": "https://www.bracke.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.bracke.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/@brackekommun1001"
+   ]
+  }
+ },
+ {
+  "code": "2309",
+  "name": "Krokom",
+  "website": "https://www.krokom.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [
+   "https://www.krokom.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/krokomskommun"
+   ]
+  }
+ },
+ {
+  "code": "2313",
+  "name": "Strömsund",
+  "website": "https://www.stromsund.se",
+  "sitemap": false,
+  "fetched": 4,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2321",
+  "name": "Åre",
+  "website": "https://www.are.se",
+  "sitemap": false,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2326",
+  "name": "Berg",
+  "website": "https://www.berg.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://berg.se/",
+   "https://berg.se/kommun-och-politik/verksamhet-och-organisation/nyheter/nyheter/2026-11-20-kommunfullmaktige-26-november-2026---sa-kan-du-se-eller-lyssna"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/bergskommunfilmkanal",
+    "https://www.youtube.com/@bergskommunfilmkanal"
+   ]
+  }
+ },
+ {
+  "code": "2361",
+  "name": "Härjedalen",
+  "website": "https://www.herjedalen.se",
+  "sitemap": false,
+  "fetched": 10,
+  "errors": 0,
+  "pages": [
+   "https://harjedalen.mediaflowportal.com/play/"
+  ],
+  "platforms": {
+   "mediaflow": [
+    "https://assets.mediaflowpro.com/a/801dc2deaa2a7501e18e35174b3fca4a/preview.jpg"
+   ]
+  }
+ },
+ {
+  "code": "2380",
+  "name": "Östersund",
+  "website": "https://www.ostersund.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.ostersund.se/",
+   "https://www.ostersund.se/kommun-och-politik/moten-handlingar-och-protokoll/folj-kommunfullmaktiges-sammantraden.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/vinterstadenOSD"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/p/zcV10POFWuyiQWKmJm2_IQ",
+    "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+    "https://qcnl.tv/p/qxvM4MVPVzJrsvtugBGF3Q",
+    "https://qcnl.tv/p/BcJIfuMtxur4E9d6vNwscg",
+    "https://qcnl.tv/p/cHtLv3S6BOkeUmIguTK9Fg",
+    "https://qcnl.tv/p/1Iv_Go7_kzUiVMhC3wP6Zg",
+    "https://qcnl.tv/p/fDoU6mHOU8VPdwkTKUL-jQ",
+    "https://qcnl.tv/p/5J9ojn9Yvr2ci_DwvOkdhQ",
+    "https://qcnl.tv/p/BLnNxoUJdWMm-XNhQ8yfXw",
+    "https://qcnl.tv/p/tjLmJWkmMRaiLOqYFHLNpA",
+    "https://qcnl.tv/p/N20SKrQGhzXvEpqd-wXibg",
+    "https://qcnl.tv/p/uE7DuDI1zAXC7KxiKg42Tg",
+    "https://qcnl.tv/p/E9s4Izhh-Jyz1GXzMrF0xQ",
+    "https://play.quickchannel.com/play/vcz5h22",
+    "https://play.quickchannel.com/play/d77x9wh",
+    "https://play.quickchannel.com/play/q1227w1",
+    "https://play.quickchannel.com/play/f088wvp",
+    "https://play.quickchannel.com/play/hzcjqi1",
+    "https://secure.quickchannel.com/qc/create/mainshow.asp?id=0fd666j"
+   ],
+   "screen9": [
+    "https://api.screen9.com/preview/VPWQ6SOX1fcb_FuIieq_0Df51hpExxddmRCQMiC4hQ7cwMQxyN9OA3n7jJ4TlHYv",
+    "https://api.screen9.com/preview/pjOZMgP3iwQ-COELVNkQJ8qMvgwyVz97s5jNDBZy7_vcWgivTH-84sr_YzzBuEZp",
+    "https://api.screen9.com/preview/HGfJzHmqpFl8kUm2qgMoXxlUdUAlEBi1fV3wIA7iFDv5Ip3NtKT3Ad7wwR6Q81Eh",
+    "https://api.screen9.com/preview/x2EpO8Y5bTwC3Bu7hZFN942K6LSy6ThnoEKiD5fbc2lNdcXQIE-7UqNyDqIautjk"
+   ]
+  }
+ },
+ {
+  "code": "2401",
+  "name": "Nordmaling",
+  "website": "https://www.nordmaling.se",
+  "sitemap": false,
+  "fetched": 4,
+  "errors": 0,
+  "pages": [
+   "https://www.nordmaling.se/kommun/politik/webbsandning-kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://youtube.com/live/Ht89UFVIB-E",
+    "https://www.youtube.com/embed/Ht89UFVIB-E"
+   ]
+  }
+ },
+ {
+  "code": "2403",
+  "name": "Bjurholm",
+  "website": "https://www.bjurholm.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.bjurholm.se/kommun-och-politik/politik/kommunfullmaktige-digitalt"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/live/Lv_YVfmp5kQ",
+    "https://www.youtube.com/live/kzXZoDdiCpw",
+    "https://www.youtube.com/watch?v=aiRaW-DPVEs",
+    "https://www.youtube.com/live/MqSc9tHlixU",
+    "https://www.youtube.com/live/iJGLo8IQp0o",
+    "https://www.youtube.com/watch?v=iFYpT9Puy_w",
+    "https://youtube.com/live/ByLoBIpIb-c",
+    "https://www.youtube.com/live/lD-jCD7P_io",
+    "https://youtube.com/live/1L0rNJok6iE",
+    "https://www.youtube.com/live/BFka1rb5BPk",
+    "https://youtube.com/live/siFiimZoVDw",
+    "https://youtube.com/live/aep0hSONIpc",
+    "https://youtube.com/live/kbA75STf0Yw",
+    "https://www.youtube.com/watch?v=AyvIYSfexCI",
+    "https://youtube.com/live/lD105gaCXtg",
+    "https://youtube.com/live/H6DhWA3YaNs"
+   ]
+  }
+ },
+ {
+  "code": "2404",
+  "name": "Vindeln",
+  "website": "https://www.vindeln.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2409",
+  "name": "Robertsfors",
+  "website": "https://www.robertsfors.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.robertsfors.se/upplevaochgora/evenemang/evenemang/kommunfullmaktigesammantrader.4267.html"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/@robertsforskommun5925"
+   ]
+  }
+ },
+ {
+  "code": "2417",
+  "name": "Norsjö",
+  "website": "https://www.norsjo.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2418",
+  "name": "Malå",
+  "website": "https://www.mala.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.mala.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://youtu.be/vAkQzkwIKI8",
+    "https://www.youtube.com/channel/UCVHMPy0J6ewpT1QakVkhUZg"
+   ]
+  }
+ },
+ {
+  "code": "2421",
+  "name": "Storuman",
+  "website": "https://www.storuman.se",
+  "sitemap": false,
+  "fetched": 2,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2422",
+  "name": "Sorsele",
+  "website": "https://www.sorsele.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [
+   "https://portal.sorsele.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/embed/W2hAUzHfPzs"
+   ]
+  }
+ },
+ {
+  "code": "2425",
+  "name": "Dorotea",
+  "website": "https://www.dorotea.se",
+  "sitemap": true,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.dorotea.se/nyheter/webbsandning-av-kommunfullmaktige/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/embed/wCRxJQfmlIQ",
+    "https://youtube.com/live/wCRxJQfmlIQ"
+   ]
+  }
+ },
+ {
+  "code": "2460",
+  "name": "Vännäs",
+  "website": "https://www.vannas.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://www.vannas.se/kommun-och-politik/politik-och-sammantraden/kommunfullmaktige"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/embed/WfNezX23jVo",
+    "https://www.youtube.com/live/WfNezX23jVo",
+    "https://www.youtube.com/live/wc_2v35TlAM",
+    "https://www.youtube.com/live/FnNDZPUPsNk",
+    "https://www.youtube.com/live/_BCSbSIAyIs",
+    "https://www.youtube.com/live/1akAiXpQalM",
+    "https://www.youtube.com/watch?v=lYX44akrtmA",
+    "https://www.youtube.com/watch?v=AUzjp0B6usQ",
+    "https://www.youtube.com/live/9V5fEJjwdp8"
+   ]
+  }
+ },
+ {
+  "code": "2462",
+  "name": "Vilhelmina",
+  "website": "https://www.vilhelmina.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://vilhelmina.se/nyheter/kommunfullmaktige-sammantrader-den-30-november/",
+   "https://www.vilhelmina.se/kommun-och-politik/e-tjanster/"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/4-Q6WEDR0m7w40Gx0q8DmQ",
+    "https://qcnl.tv/p/4-q6wedr0m7w40gx0q8dmq"
+   ],
+   "youtube": [
+    "https://www.youtube.com/watch?v=zHTYjHL7HfI"
+   ]
+  }
+ },
+ {
+  "code": "2463",
+  "name": "Åsele",
+  "website": "https://www.asele.se",
+  "sitemap": true,
+  "fetched": 11,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2480",
+  "name": "Umeå",
+  "website": "https://www.umea.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2481",
+  "name": "Lycksele",
+  "website": "https://www.lycksele.se",
+  "sitemap": false,
+  "fetched": 2,
+  "errors": 0,
+  "pages": [
+   "https://www.lycksele.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://youtube.com/user/Lyckselekommun"
+   ]
+  }
+ },
+ {
+  "code": "2482",
+  "name": "Skellefteå",
+  "website": "https://www.skelleftea.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [
+   "https://skelleftea.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/Skellefteasweden"
+   ]
+  }
+ },
+ {
+  "code": "2505",
+  "name": "Arvidsjaur",
+  "website": "https://www.arvidsjaur.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://arvidsjaur.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/watch?v=Dnw_l8f9rUc"
+   ],
+   "dreambroker": [
+    "https://dreambroker.com/channel/2znxey1f#/menu"
+   ]
+  }
+ },
+ {
+  "code": "2506",
+  "name": "Arjeplog",
+  "website": "https://www.arjeplog.se",
+  "sitemap": true,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://arjeplog.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/embed/tQB0CO5jvL0"
+   ],
+   "vimeo": [
+    "https://player.vimeo.com/video/tQB0CO5jvL0"
+   ]
+  }
+ },
+ {
+  "code": "2510",
+  "name": "Jokkmokk",
+  "website": "https://www.jokkmokk.se",
+  "sitemap": true,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2513",
+  "name": "Överkalix",
+  "website": "https://www.overkalix.se",
+  "sitemap": true,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2514",
+  "name": "Kalix",
+  "website": "https://www.kalix.se",
+  "sitemap": true,
+  "fetched": 14,
+  "errors": 0,
+  "pages": [
+   "https://www.kalix.se/",
+   "https://www.kalix.se/kommun/filmer/Webbfullmaktige/kf-2026/kf-2026-10-19/",
+   "https://www.kalix.se/kommun/filmer/Webbfullmaktige/kf-2026/kf-2026-06-15/",
+   "https://www.kalix.se/kommun/filmer/Webbfullmaktige/kf-2026/kf-2026-02-09/",
+   "https://www.kalix.se/kommun/filmer/Webbfullmaktige/kf-2026/kf-2026-04-27/",
+   "https://www.kalix.se/kommun/filmer/Webbfullmaktige/kf-2025/kf-2025-11-24/",
+   "https://www.kalix.se/kommun/filmer/Webbfullmaktige/kf-2025/kf-2025-06-16/",
+   "https://www.kalix.se/Aktuellt/politik/se-kommunfullmaktiges-sammantrade-den-30-november/"
+  ],
+  "platforms": {
+   "streamio": [
+    "https://streamio.com/api/v1/players/63206ebc6f8d8d2444000003/public_show"
+   ],
+   "quickchannel": [
+    "https://qcnl.tv/e/owT1SfhbPIlNDZER2kmgAA",
+    "https://qcnl.tv/e/km7nz81GIODNcHqEmvi5sA",
+    "https://qcnl.tv/p/sc5c-qyi2rFhPusQn-igUQ",
+    "https://qcnl.tv/p/Kr4PDR3kPYbmjc-0J2lPjA",
+    "https://qcnl.tv/p/nZ2hTXRzCAt_N5EwlVn1PA",
+    "https://play.quickchannel.com/embed/6p5rrgt",
+    "https://qcnl.tv/e/FFmtevUeocPDyucbrqLMiQ"
+   ],
+   "screen9": [
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/144p.jpg?v=2",
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/240p.jpg?v=2",
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/360p.jpg?v=2",
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/thumb.jpg?v=2",
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/image.jpg?v=2",
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/144p.jpg?v=1",
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/240p.jpg?v=1",
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/360p.jpg?v=1",
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/480p.jpg?v=1",
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/720p.jpg?v=1",
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/thumb.jpg?v=1",
+    "https://qcdn.screen9.com/acc/i/N/iNGQJn2bpKYDvGQLzZvssw_image/image.jpg?v=1",
+    "https://qcdn.screen9.com/img/W/P/WPHnu8wRHJdQ4av6YompyA_image/thumb.jpg?v=0",
+    "https://qcdn.screen9.com/img/W/P/WPHnu8wRHJdQ4av6YompyA_image/144p.jpg?v=0",
+    "https://qcdn.screen9.com/img/W/P/WPHnu8wRHJdQ4av6YompyA_image/240p.jpg?v=0",
+    "https://qcdn.screen9.com/img/W/P/WPHnu8wRHJdQ4av6YompyA_image/360p.jpg?v=0",
+    "https://qcdn.screen9.com/img/W/P/WPHnu8wRHJdQ4av6YompyA_image/image.jpg?v=0"
+   ]
+  }
+ },
+ {
+  "code": "2518",
+  "name": "Övertorneå",
+  "website": "https://www.overtornea.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2521",
+  "name": "Pajala",
+  "website": "https://www.pajala.se",
+  "sitemap": true,
+  "fetched": 5,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2523",
+  "name": "Gällivare",
+  "website": "https://www.gellivare.se",
+  "sitemap": false,
+  "fetched": 1,
+  "errors": 1,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2560",
+  "name": "Älvsbyn",
+  "website": "https://www.alvsbyn.se",
+  "sitemap": true,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.alvsbyn.se/",
+   "https://www.alvsbyn.se/nyheter/film-fran-kommunfullmaktige-den-23-april-2018/",
+   "https://www.alvsbyn.se/nyheter/kommunfullmaktige-den-18-juni-2018-pa-film/",
+   "https://www.alvsbyn.se/kommun-och-demokrati/sa-styrs-kommunen/kommunfullmaktige/",
+   "https://www.alvsbyn.se/bygga-bo-och-miljo/interaktiv-broschyr-och-film/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube-nocookie.com/embed/1148050618",
+    "https://www.youtube-nocookie.com/embed/nW3k3VVEx2Y",
+    "https://www.youtube-nocookie.com/embed/dsmYoOkM8Tk",
+    "https://www.youtube.com/watch?v=dsmYoOkM8Tk",
+    "https://www.youtube.com/@alvsbyn"
+   ],
+   "vimeo": [
+    "https://player.vimeo.com/video/1148050618",
+    "https://vimeo.com/1148050618"
+   ]
+  }
+ },
+ {
+  "code": "2580",
+  "name": "Luleå",
+  "website": "https://www.lulea.se",
+  "sitemap": false,
+  "fetched": 8,
+  "errors": 0,
+  "pages": [
+   "https://www.lulea.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/user/LuleaKommun"
+   ]
+  }
+ },
+ {
+  "code": "2581",
+  "name": "Piteå",
+  "website": "https://www.pitea.se",
+  "sitemap": true,
+  "fetched": 11,
+  "errors": 0,
+  "pages": [],
+  "platforms": {}
+ },
+ {
+  "code": "2582",
+  "name": "Boden",
+  "website": "https://www.boden.se",
+  "sitemap": false,
+  "fetched": 6,
+  "errors": 0,
+  "pages": [
+   "https://boden.se/"
+  ],
+  "platforms": {
+   "youtube": [
+    "https://www.youtube.com/@kommunfullmaktigeBoden"
+   ]
+  }
+ },
+ {
+  "code": "2583",
+  "name": "Haparanda",
+  "website": "https://www.haparanda.se",
+  "sitemap": false,
+  "fetched": 7,
+  "errors": 0,
+  "pages": [
+   "https://www.haparanda.se/kommun-och-politik/kommunens-organisation/kommunfullmaktige/webbsandning-fran-kommunfullmaktige"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+    "https://qcnl.tv/p/XQbal18-yKgrRLIeTv-UQQ",
+    "https://qcnl.tv/p/ZdzAnbn88YIhXIoRJs_kXg",
+    "https://qcnl.tv/p/qhBRYewzcjLdA0QZ8ANomg",
+    "https://qcnl.tv/p/_YdcFlmY68JcIxWGAEZzZw",
+    "https://play.quickchannel.com/play/t21xk44",
+    "https://play.quickchannel.com/play/kjbijyw",
+    "https://play.quickchannel.com/play/8sgkfb4",
+    "https://play.quickchannel.com/play/y5pwxk9",
+    "https://play.quickchannel.com/play/f08vp8k",
+    "https://play.quickchannel.com/play/xbjcr39",
+    "https://play.quickchannel.com/play/5yy6gb1",
+    "https://play.quickchannel.com/play/vcc9h5c",
+    "https://play.quickchannel.com/play/f09jxxv",
+    "https://play.quickchannel.com/play/p6ir002",
+    "https://play.quickchannel.com/embed/2trqsis",
+    "https://play.quickchannel.com/play/4uuzfjj",
+    "https://play.quickchannel.com/play/kjz86gw",
+    "https://play.quickchannel.com/play/kjzfuiw",
+    "https://play.quickchannel.com/play/6pafaxt",
+    "https://play.quickchannel.com/play/s8821zp"
+   ]
+  }
+ },
+ {
+  "code": "2584",
+  "name": "Kiruna",
+  "website": "https://kiruna.se",
+  "sitemap": false,
+  "fetched": 9,
+  "errors": 0,
+  "pages": [
+   "https://kiruna.se/kommun--demokrati/kommunens-organisation/kommunfullmaktige/webbsandning-av-kommunfullmaktige.html"
+  ],
+  "platforms": {
+   "quickchannel": [
+    "https://qcnl.tv/e/xmQUkwJMqbCwtBSKXCRotA",
+    "https://qcnl.tv/e/Z0weMnVBcmzfoSIAwUUvvQ",
+    "https://qcnl.tv/p/Z0weMnVBcmzfoSIAwUUvvQ",
+    "https://qcnl.tv/p/zCLsoTjc4rEKWvJRjSpTIQ",
+    "https://qcnl.tv/p/k7zS_8baLAnqvoyN7E7qnA",
+    "https://qcnl.tv/p/bx9Uf9_cyzT01IUN1WB2IQ"
+   ]
+  }
+ }
+]
