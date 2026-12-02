@@ -137,7 +137,7 @@ ${topicChips(topics, false)}
 // ---------- meeting page ----------
 const NAMES_FROM: Record<Meeting["speakersFrom"], string> = {
   chapters: "Talarnas namn kommer från fullmäktiges talarsystem i sändningen.",
-  inferred: "Sändningen visar inte vem som talar, så namnen kommer från ordförandens ord när ordet lämnas över (”ordet går till …”). Där det inte går att avgöra säkert står inget namn.",
+  inferred: "Namnen kommer från ordförandens ord när ordet lämnas över. Där det är osäkert står inget namn.",
   none: "Sändningen visar inte vem som talar, så inläggen står utan namn.",
 };
 function turnHtml(m: Meeting, t: Turn, idx: number): string {
@@ -198,7 +198,7 @@ ${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dat
 <h1>Kommunfullmäktige i ${esc(kname)}, ${dateSv(m.date)}</h1>
 <ul class="facts"><li><strong>${m.items.length}</strong> punkter</li><li><strong>${debatedItems.length}</strong> med debatt</li><li><strong>${spk.length}</strong> talare</li><li><strong>${minutes(m.durationSec)}</strong> inspelning</li></ul>
 </div>
-<div class="note read" data-pagefind-ignore><p>Texten är maskinellt transkriberad från kommunens inspelning och kan innehålla fel. ${NAMES_FROM[m.speakersFrom ?? "chapters"]} Kontrollera mot <a href="${esc(m.source.page)}" rel="noopener">inspelningen hos kommunen</a> innan du citerar; tiderna visar var i sändningen inlägget börjar.</p></div>
+<div class="note read" data-pagefind-ignore><p>Texten är maskinellt utskriven från kommunens inspelning och kan innehålla fel. ${NAMES_FROM[m.speakersFrom ?? "chapters"]} <a href="${esc(m.source.page)}" rel="noopener">Lyssna på inspelningen</a> innan du citerar. Tiderna visar var i sändningen inlägget börjar.</p></div>
 ${topics.length ? `<div data-pagefind-ignore style="margin-bottom:1.5rem">${topicChips(topics)}</div>` : ""}
 <div class="layout">
 <aside class="toc" data-pagefind-ignore><h2>Dagordning</h2><ol>${toc}</ol></aside>
@@ -298,7 +298,14 @@ function topicPage(slug: string) {
 ${crumbs([["Ämnen", "/amne/"], [label, null]])}
 <div class="head"><h1>${esc(label)}</h1><p class="sub">${plural(hits.length, "debatt", "debatter")} i ${plural(new Set(hits.map(h => h.m.kommun.code)).size, "kommun", "kommuner")}</p></div>
 ${extra}
-${hits.map(({ m, i }) => {
+${hits.map(({ m, i }) => topicQuote(m, i, slug)).join("") || `<p class="empty">Inga debatter i det här ämnet än.</p>`}
+${after}
+</div>`;
+  put(`/amne/${slug}/`, page({ path: `/amne/${slug}/`, title: `${label} i kommunfullmäktige`, description: `Debatter om ${label.toLowerCase()} i Sveriges kommunfullmäktige, med vad politikerna sa.`, body, section: "/amne/" }));
+  return hits.length;
+}
+/** One debate on a topic: where it was, and the named speech where the topic comes up the most. */
+function topicQuote(m: Meeting, i: Item, slug: string): string {
     const ts = speakingTurns(i);
     // The named speech where the topic comes up the most, shown around its first mention; otherwise the
     // first real speech, after its courtesies.
@@ -310,11 +317,11 @@ ${hits.map(({ m, i }) => {
     const sp = pick ? m.speakers[pick.speaker!] : null;
     const quote = pick ? (count(pick) > 0 ? kwic(pick.text, re) : esc(excerpt(skipGreeting(pick.text), 45))) : null;
     return `<div class="quote"><div class="src"><a href="${meetingPath(m)}#p-${i.n ? i.n.replace(/\./g, "-") : m.items.indexOf(i)}">${esc(shortKommun(m.kommun.name))}, ${dateSv(m.date)} · ${esc(itemLabel(i))}</a> · ${plural(ts.length, "inlägg", "inlägg")}</div>${pick && sp && quote ? `<p><a class="who" href="${meetingPath(m)}#t-${Math.round(pick.start)}">${esc(sp.name)}</a> ${party(sp.party, sp.partyName)}: ${quote}</p>` : ""}</div>`;
-  }).join("") || `<p class="empty">Inga debatter i det här ämnet än.</p>`}
-${after}
-</div>`;
-  put(`/amne/${slug}/`, page({ path: `/amne/${slug}/`, title: `${label} i kommunfullmäktige`, description: `Debatter om ${label.toLowerCase()} i Sveriges kommunfullmäktige, med vad politikerna sa.`, body, section: "/amne/" }));
-  return hits.length;
+}
+/** The newest wind debate, as an example of what an alert holds. */
+function windExample(): string {
+  for (const m of meetings) for (const i of m.items) if (i.topics.includes("vindkraft") && debated(i)) return topicQuote(m, i, "vindkraft");
+  return "";
 }
 function windBlock(): string {
   return `<div class="note"><p><strong>Kommunerna avgör.</strong> Ett vindkraftsprojekt får bara tillstånd om kommunen tillstyrker det (miljöbalken 16 kap. 4 §). Under 2025 sa kommunerna nej till 43 av de 46 projekt de tog ställning till, enligt <a href="https://mb.cision.com/Public/155/4317738/84b17ae511624e72.pdf">Westander Klimat och Energis genomgång</a> från februari 2026. Här syns vad som sägs när frågan tas upp i fullmäktige. <a href="/bevakning/">Bevakning för projektörer</a>.</p></div>`;
@@ -352,10 +359,10 @@ function homePage() {
 <p class="more"><a href="/kommuner/">Alla kommuner</a></p></section>
 <section class="section"><h2>Ämnen</h2><ul class="chips big">${[...topicCount].sort((a, b) => b[1] - a[1]).map(([t, n]) => `<li><a class="chip" href="/amne/${t}/">${esc(topicLabel.get(t))} <span class="n">${n}</span></a></li>`).join("")}</ul></section>
 <section class="section read"><h2>Så fungerar det</h2>
-<p>Kommunerna sänder sina fullmäktigemöten på webben. Talarlistan hämtar inspelningarna och låter en svensk taligenkänningsmodell från Kungliga biblioteket skriva ut vad som sägs. Namnen på talarna kommer från fullmäktiges eget talarsystem. Varje inlägg har en tid, så att du kan lyssna på originalet.</p>
+<p>Kommunerna sänder sina fullmäktigemöten på webben. Talarlistan hämtar inspelningarna och låter en svensk taligenkänningsmodell från Kungliga biblioteket skriva ut vad som sägs. Namnen kommer från fullmäktiges talarsystem, eller från ordförandens ord när ordet lämnas över. Varje inlägg har en tid, så att du kan lyssna på originalet.</p>
 <p><a href="/om/">Mer om metoden och vad den inte klarar</a></p></section>
 <section class="section read"><h2>För organisationer</h2>
-<p>Får du veta för sent när din fråga tas upp i en kommun? Vi bevakar debatterna och hör av oss samma vecka som frågan kommer upp. <a href="/bevakning/">Läs om bevakning</a>.</p></section>
+<p>Får du veta för sent när din fråga tas upp i en kommun? Vi bevakar debatterna och mejlar dig när frågan kommer upp. <a href="/bevakning/">Läs om bevakning</a>.</p></section>
 </div>`;
   put("/", page({ path: "/", title: SITE.name, description: "Sök i vad som sägs i Sveriges kommunfullmäktige. Vem sa vad, i vilken fråga, med länk till inspelningen.", body, jsonld: { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, potentialAction: { "@type": "SearchAction", target: `${SITE.url}/sok/?q={q}`, "query-input": "required name=q" } } }));
 }
@@ -416,8 +423,8 @@ homePage();
 kommunerPage();
 searchPage();
 const { aboutHtml, offerHtml, privacyHtml } = await import("./prose");
-prose("/om/", "Om Talarlistan", "Hur Talarlistan fungerar: inspelningar, taligenkänning, talarnamn och vad metoden inte klarar.", aboutHtml(meetings.length, byKommun.size), "/om/");
-prose("/bevakning/", "Bevakning för organisationer", "Få veta när din fråga tas upp i ett kommunfullmäktige, med vad som sades och av vem.", offerHtml(SITE.api));
+prose("/om/", "Om Talarlistan", "Hur Talarlistan fungerar: inspelningar, taligenkänning, talarnamn och vad metoden inte klarar.", aboutHtml(meetings.length, byKommun.size, windMeta?.fetched ?? null), "/om/");
+prose("/bevakning/", "Bevakning för organisationer", "Få veta när din fråga tas upp i ett kommunfullmäktige, med vad som sades och av vem.", offerHtml(SITE.api, windExample()));
 prose("/integritet/", "Integritet och rättelser", "Hur Talarlistan hanterar personuppgifter och hur du begär en rättelse.", privacyHtml());
 put("/404.html", page({ path: "/404.html", title: "Sidan finns inte", description: "Sidan finns inte.", noindex: true, body: `<div class="wrap read"><div class="head" style="margin-top:3rem"><h1>Sidan finns inte</h1><p class="sub">Den kan ha flyttats. <a href="/">Till startsidan</a> eller <a href="/sok/">sök</a>.</p></div></div>` }));
 
