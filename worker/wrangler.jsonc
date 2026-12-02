@@ -5,6 +5,6 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-09-01",
   "workers_dev": true,
-  "d1_databases": [{ "binding": "DB", "database_name": "talarlistan", "database_id": "REPLACE_ME" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "talarlistan", "database_id": "376e661c-ac17-4a8b-a68e-2bf12f4241f9" }],
   "observability": { "enabled": true }
 }

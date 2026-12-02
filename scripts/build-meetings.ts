@@ -47,9 +47,12 @@ function dedupe(segs: Seg[]): Seg[] {
   return out;
 }
 
-function itemNumber(title: string): { n: string | null; title: string } {
-  const m = title.match(/^(\d+(?:\.\d+)*)\.?\s+(.*)$/) ?? title.match(/^§\s*(\d+)\s*(.*)$/);
-  return m ? { n: m[1], title: m[2].trim() } : { n: null, title };
+function itemNumber(raw: string): { n: string | null; title: string } {
+  const m = raw.match(/^(\d+(?:\.\d+)*)\.?\s+(.*)$/) ?? raw.match(/^§\s*(\d+)\s*(.*)$/);
+  if (!m) return { n: null, title: raw };
+  // "3. 1. Upprop": some speaker systems number their chapters, and the agenda number follows. Keep the inner one.
+  const inner = m[2].trim().match(/^(\d{1,2}(?:\.\d+)*)\.\s+(.+)$/) ?? m[2].trim().match(/^§\s*(\d+)\.?\s+(.+)$/);
+  return inner ? { n: inner[1], title: inner[2].trim() } : { n: m[1], title: m[2].trim() };
 }
 
 function build(id: string): Meeting | null {
@@ -81,7 +84,10 @@ function build(id: string): Meeting | null {
   // No agenda chapters: take the items from the chair's "då går vi in på punkt 4, vilket är ...".
   let agendaFrom: Meeting["agendaFrom"] = agenda.length ? "chapters" : "none";
   if (!agenda.length) { agenda.push(...inferAgenda(segs)); if (agenda.length) agendaFrom = "inferred"; }
-  if (!agenda.length || agenda[0].start > 60) agenda.unshift({ start: 0, raw: "Inledning" });
+  // Before the first item ("Inledning") is the sound check and the chair's opening: procedural. With no
+  // agenda at all, the whole meeting is one item.
+  if (!agenda.length) agenda.push({ start: 0, raw: "Hela mötet" });
+  else if (agenda[0].start > 60) agenda.unshift({ start: 0, raw: "Inledning" });
 
   // No speaker system in the video: name speakers from the chair's calls ("ordet går till ...").
   const chairStarts: number[] = [];
@@ -126,7 +132,7 @@ function build(id: string): Meeting | null {
   const items: Item[] = agenda.map((a, i) => {
     const { n, title } = itemNumber(a.raw);
     const end = agenda[i + 1]?.start ?? dur;
-    return { n, title, start: a.start, end, procedural: PROCEDURAL.test(a.raw) && !/interpellation|motion/i.test(a.raw), publicQuestions: PUBLIC_QUESTIONS.test(a.raw), topics: [], turns: [] };
+    return { n, title, start: a.start, end, procedural: (PROCEDURAL.test(title) || PROCEDURAL.test(a.raw)) && !/interpellation|motion/i.test(a.raw), publicQuestions: PUBLIC_QUESTIONS.test(a.raw), topics: [], turns: [] };
   });
 
   // Turn boundaries: every chapter start (speaker or agenda) ends the previous turn.

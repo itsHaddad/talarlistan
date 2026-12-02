@@ -215,3 +215,17 @@ details.more > summary::-webkit-details-marker { display: none; }
 details.more > summary::after { content: "▾"; margin-left: .4rem; font-size: .8em; }
 details.more[open] > summary::after { content: "▴"; }
 details.more[open] > summary { margin-bottom: .5rem; }
+
+/* Touch targets: 44 px for everything a finger needs to hit */
+.quote a.who { font-weight: 700; color: var(--ink); text-decoration: none; }
+.quote a.who:hover { text-decoration: underline; }
+.brand { min-height: 44px; }
+.skip:focus { min-height: 44px; display: inline-flex; align-items: center; }
+.list > li > a, .list > li > span > a { display: inline-block; padding-block: .6rem; margin-block: -.6rem; }
+.crumbs a { display: inline-block; padding-block: .7rem; margin-block: -.7rem; }
+@media (max-width: 640px), (pointer: coarse) {
+  a.chip { min-height: 44px; padding: .45rem .85rem; }
+}
+.pagefind-ui__filter-name { min-height: 44px; display: flex !important; align-items: center; }
+.pagefind-ui__filter-value { min-height: 44px; align-items: center; }
+.pagefind-ui__filter-label { flex: 1; min-height: 44px; display: flex; align-items: center; }

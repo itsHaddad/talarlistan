@@ -5,6 +5,7 @@
   "description": "What is said in Sweden's kommunfullmäktige, searchable by kommun, topic and speaker.",
   "scripts": {
     "discover": "bun scripts/discover.ts",
-    "members": "bun scripts/members.ts"
+    "members": "bun scripts/members.ts",
+    "build": "bun scripts/site/build.ts"
   }
 }

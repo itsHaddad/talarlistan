@@ -32,12 +32,18 @@ for (const scheme of ["light", "dark"]) for (const s of sizes) {
       const sideways = doc.scrollWidth > window.innerWidth + 1;
       const overflow = [];
       for (const el of document.querySelectorAll("h1,h2,h3,p,a,button,li,span")) {
+        if (el.matches(".skip")) continue;
         const r = el.getBoundingClientRect();
         if (r.width && (r.right > window.innerWidth + 1 || r.left < -1)) overflow.push(el.tagName + ": " + (el.textContent || "").trim().slice(0, 40));
       }
       const small = [];
       if (mobile) for (const el of document.querySelectorAll("a,button,input,summary")) {
-        const r = el.getBoundingClientRect(); const st = getComputedStyle(el);
+        if (el.matches(".skip")) continue;
+        let r = el.getBoundingClientRect(); const st = getComputedStyle(el);
+        const after = getComputedStyle(el, "::after");
+        if (after.content !== "none" && after.position === "absolute" && el.offsetParent) r = el.offsetParent.getBoundingClientRect();
+        const label = el.tagName === "INPUT" && (el.closest("label") || (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)));
+        if (label) r = label.getBoundingClientRect();
         if (!r.width || st.visibility === "hidden" || st.display === "none") continue;
         const inline = el.tagName === "A" && st.display === "inline" && el.closest("p,li,.src,.crumbs,.note,.r");
         if (!inline && (r.height < 44 || r.width < 44)) small.push(`${el.tagName} ${Math.round(r.width)}x${Math.round(r.height)} "${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 30)}"`);

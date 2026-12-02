@@ -28,7 +28,7 @@ const speakingTurns = (i: Item) => i.turns.filter(t => t.speaker && !t.hidden);
 // chair's procedure and folds away at the end of the item.
 const UNNAMED_SPEECH = 60;
 const unnamedSpeech = (t: Turn) => !t.speaker && !t.hidden && words(t.text) >= UNNAMED_SPEECH;
-const speechTurns = (i: Item) => i.turns.filter(t => (t.speaker && !t.hidden) || unnamedSpeech(t));
+const speechTurns = (i: Item) => i.turns.filter(t => (t.speaker && !t.hidden) || (!i.procedural && unnamedSpeech(t)));
 const debated = (i: Item) => speechTurns(i).length > 0;
 const nf = new Intl.NumberFormat("sv-SE");
 
@@ -79,6 +79,32 @@ function paragraphs(text: string, per = 4): string[] {
   for (let i = 0; i < sentences.length; i += per) out.push(sentences.slice(i, i + per).join(" "));
   return out;
 }
+// "Tack, herr ordförande, ledamöter, åhörare!" opens most speeches; quotes start after it.
+const GREETING = /\b(ordförande|ordföranden|ledamöter|åhörare|varsågod|tack(?! vare)|tackar|god morgon|god kväll|god eftermiddag|goddag|hej|presidium|presidiet)\b/i;
+function skipGreeting(text: string): string {
+  let rest = text.trim();
+  for (let k = 0; k < 3; k++) {
+    const m = rest.match(/^[^.!?]*[.!?]+\s+/);
+    if (!m || m[0].split(/\s+/).length > 12 || !GREETING.test(m[0])) break;
+    rest = rest.slice(m[0].length);
+  }
+  return rest.length >= 40 ? rest.charAt(0).toUpperCase() + rest.slice(1) : text;
+}
+/** About n words around the first match of re, from the start of its sentence, the match marked. HTML. */
+function kwic(text: string, re: RegExp, n = 45): string | null {
+  const m = new RegExp(re.source, "i").exec(text);
+  if (!m) return null;
+  const toks = [...text.matchAll(/\S+/g)].map(t => ({ s: t.index!, e: t.index! + t[0].length, w: t[0] }));
+  const ti = toks.findIndex(t => t.e > m.index);
+  let a = Math.max(0, ti - 18);
+  for (let k = ti - 1; k >= a; k--) if (/[.?!]$/.test(toks[k].w)) { a = k + 1; break; }
+  const b = Math.min(toks.length, Math.max(a + n, ti + 10));
+  // Mark whole words: \w stops at å, ä and ö ("vindkraftanl|äggningar").
+  const ms = m.index;
+  let me = m.index + m[0].length;
+  while (me < text.length && /\p{L}/u.test(text[me])) me++;
+  return `${a > 0 ? "… " : ""}${esc(text.slice(toks[a].s, ms))}<mark>${esc(text.slice(ms, me))}</mark>${esc(text.slice(me, toks[b - 1].e))}${b < toks.length ? " …" : ""}`;
+}
 function excerpt(text: string, n = 55): string {
   const w = text.split(/\s+/);
   if (w.length <= n) return text;
@@ -96,14 +122,15 @@ const minutes = (sec: number) => sec >= 3600 ? `${Math.floor(sec / 3600)} h ${Ma
 
 function meetingCard(m: Meeting): string {
   const main = m.items.filter(i => !i.procedural && debated(i));
-  const shown = (main.length ? main : m.items.filter(i => !i.procedural)).slice(0, 3);
+  const top = [...main].sort((a, b) => speechTurns(b).length - speechTurns(a).length).slice(0, 3).sort((a, b) => a.start - b.start);
+  const shown = top.length ? top : m.items.filter(i => !i.procedural).slice(0, 3);
   const topics = [...new Set(m.items.flatMap(i => i.topics))].slice(0, 4);
   const nSpk = Object.values(m.speakers).filter(s => s.matched || s.party).length;
   return `<article class="card">
 <h3><a href="${meetingPath(m)}">${esc(shortKommun(m.kommun.name))}</a></h3>
 <div class="meta">Kommunfullmäktige, ${dateSv(m.date)} · ${nSpk} talare · ${minutes(m.durationSec)}</div>
 ${shown.length ? `<ul class="items">${shown.map(i => `<li>${esc(i.title)}</li>`).join("")}</ul>` : ""}
-${topicChips(topics)}
+${topicChips(topics, false)}
 </article>`;
 }
 
@@ -140,8 +167,9 @@ function itemHtml(m: Meeting, i: Item, idx: number): string {
     return `<section class="item procedural" id="${id}"><h2 class="small"><span class="num">${i.n ? "§ " + esc(i.n) : ""}</span> ${esc(i.title)}</h2></section>`;
   }
   const names = [...new Set(spk.map(t => m.speakers[t.speaker!]?.name))].filter(Boolean);
-  const chairOnly = i.turns.filter(t => !t.speaker && !t.hidden && t.text && !unnamedSpeech(t));
-  const turns = i.turns.filter(t => t.speaker || t.hidden || unnamedSpeech(t)).map((t, k) => turnHtml(m, t, k)).join("");
+  const shownUnnamed = (t: Turn) => !i.procedural && unnamedSpeech(t);
+  const chairOnly = i.turns.filter(t => !t.speaker && !t.hidden && t.text && !shownUnnamed(t));
+  const turns = i.turns.filter(t => t.speaker || t.hidden || shownUnnamed(t)).map((t, k) => turnHtml(m, t, k)).join("");
   const chair = chairOnly.length
     ? `<details class="procedural"><summary>Ordförandens ord och korta inpass (${nf.format(chairOnly.reduce((n, t) => n + words(t.text), 0))} ord)</summary>${chairOnly.map((t, k) => turnHtml(m, t, k)).join("")}</details>` : "";
   return `<section class="item" id="${id}">
@@ -253,7 +281,7 @@ ${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${p.kommun.slug}/`], [p.n
 </div>
 ${topicCount.size ? `<div style="margin-bottom:1.5rem">${topicChips([...topicCount].sort((a, b) => b[1] - a[1]).map(([t]) => t))}</div>` : ""}
 <h2>Inlägg</h2>
-${said.map(s => `<div class="quote"><div class="src"><a href="${meetingPath(s.m)}#t-${Math.round(s.turn.start)}">${dateSv(s.m.date)} · ${esc(itemLabel(s.item))}</a></div><p>${esc(excerpt(s.turn.text, 60))}</p></div>`).join("")}
+${said.map(s => `<div class="quote"><div class="src"><a href="${meetingPath(s.m)}#t-${Math.round(s.turn.start)}">${dateSv(s.m.date)} · ${esc(itemLabel(s.item))}</a></div><p>${esc(excerpt(skipGreeting(s.turn.text), 60))}</p></div>`).join("")}
 <p class="small muted">Texten är maskinellt transkriberad. Hela inläggen finns på mötessidorna.</p>
 </div>`;
   put(path, page({ path, title: `${p.name}${p.party ? ` (${p.party})` : ""}, ${kname}`, description: `Vad ${p.name}${p.party ? ` (${p.party})` : ""} har sagt i ${kname}s kommunfullmäktige: ${p.said.length} inlägg.`, body, section: "/kommuner/" }));
@@ -268,13 +296,20 @@ function topicPage(slug: string) {
   const after = slug === "vindkraft" ? windKommuner() : "";
   const body = `<div class="wrap read">
 ${crumbs([["Ämnen", "/amne/"], [label, null]])}
-<div class="head"><h1>${esc(label)}</h1><p class="sub">${hits.length} debatter i ${new Set(hits.map(h => h.m.kommun.code)).size} kommuner</p></div>
+<div class="head"><h1>${esc(label)}</h1><p class="sub">${plural(hits.length, "debatt", "debatter")} i ${plural(new Set(hits.map(h => h.m.kommun.code)).size, "kommun", "kommuner")}</p></div>
 ${extra}
 ${hits.map(({ m, i }) => {
     const ts = speakingTurns(i);
-    const first = ts.find(t => words(t.text) > 25) ?? ts[0];
-    const sp = first ? m.speakers[first.speaker!] : null;
-    return `<div class="quote"><div class="src"><a href="${meetingPath(m)}#p-${i.n ? i.n.replace(/\./g, "-") : m.items.indexOf(i)}">${esc(shortKommun(m.kommun.name))}, ${dateSv(m.date)} · ${esc(itemLabel(i))}</a> · ${ts.length} inlägg</div>${first && sp ? `<p><strong>${esc(sp.name)}</strong> ${party(sp.party, sp.partyName)}: ${esc(excerpt(first.text, 45))}</p>` : ""}</div>`;
+    // The named speech where the topic comes up the most, shown around its first mention; otherwise the
+    // first real speech, after its courtesies.
+    const topic = TOPICS.find(t => t.slug === slug)!;
+    const re = topic.text ?? topic.title;
+    const count = (t: Turn) => t.text.match(new RegExp(re.source, "gi"))?.length ?? 0;
+    const best = [...ts].sort((a, b) => count(b) - count(a))[0];
+    const pick = best && count(best) > 0 ? best : ts.find(t => words(t.text) > 25) ?? ts[0];
+    const sp = pick ? m.speakers[pick.speaker!] : null;
+    const quote = pick ? (count(pick) > 0 ? kwic(pick.text, re) : esc(excerpt(skipGreeting(pick.text), 45))) : null;
+    return `<div class="quote"><div class="src"><a href="${meetingPath(m)}#p-${i.n ? i.n.replace(/\./g, "-") : m.items.indexOf(i)}">${esc(shortKommun(m.kommun.name))}, ${dateSv(m.date)} · ${esc(itemLabel(i))}</a> · ${plural(ts.length, "inlägg", "inlägg")}</div>${pick && sp && quote ? `<p><a class="who" href="${meetingPath(m)}#t-${Math.round(pick.start)}">${esc(sp.name)}</a> ${party(sp.party, sp.partyName)}: ${quote}</p>` : ""}</div>`;
   }).join("") || `<p class="empty">Inga debatter i det här ämnet än.</p>`}
 ${after}
 </div>`;
@@ -397,4 +432,5 @@ console.log(`${files.size} pages: ${meetings.length} meetings, ${byKommun.size} 
 if (!process.argv.includes("--no-search")) {
   const p = Bun.spawnSync(["bunx", "pagefind@1", "--site", OUT, "--force-language", "sv"], { stdout: "pipe", stderr: "pipe" });
   console.log(p.stdout.toString().split("\n").filter(l => /Indexed|Total|pages|Error|error/i.test(l)).slice(-6).join("\n") || p.stderr.toString().slice(-800));
+  if (p.exitCode !== 0) { console.error("pagefind failed: the search would be missing"); process.exit(1); }
 }

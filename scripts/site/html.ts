@@ -4,7 +4,8 @@ export const esc = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replac
 export const SITE = {
   name: "Talarlistan",
   url: process.env.SITE_URL ?? "https://talarlistan.vercel.app",
-  api: process.env.SITE_API ?? "",
+  // Same-origin /api on Vercel (vercel.json rewrites it to the Worker); none in a local build.
+  api: process.env.SITE_API ?? (process.env.VERCEL ? "/api" : ""),
   tagline: "Vad som sägs i Sveriges kommunfullmäktige",
 };
 

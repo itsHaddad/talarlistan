@@ -1,0 +1,10 @@
+# Vercel builds the static site from data/meetings and the reference data; nothing else is needed there.
+data/raw
+data/transcripts
+queue
+worker
+node_modules
+dist
+out
+.github
+*.wav

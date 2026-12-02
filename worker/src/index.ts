@@ -14,7 +14,7 @@ const clip = (v: unknown, n: number) => String(v ?? "").replace(/[\u0000-\u001f]
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    const path = url.pathname.replace(/^\/api/, "");
+    const path = url.pathname.replace(/^\/api/, "").replace(/\/+$/, "");
     if (req.method !== "POST") return json({ ok: false }, 405);
     const country = clip((req as any).cf?.country, 2);
     let body: any = {};
