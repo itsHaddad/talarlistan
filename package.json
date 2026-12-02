@@ -1,0 +1,10 @@
+{
+  "name": "talarlistan",
+  "private": true,
+  "type": "module",
+  "description": "What is said in Sweden's kommunfullmäktige, searchable by kommun, topic and speaker.",
+  "scripts": {
+    "discover": "bun scripts/discover.ts",
+    "members": "bun scripts/members.ts"
+  }
+}

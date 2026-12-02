@@ -1,0 +1,79 @@
+# Transcribes council recordings listed in a batch file (queue/*.json: [{ "id": "...", "page": "https://..." }]).
+# One job per recording, KB-Whisper through whisper.cpp on the runner's CPU, transcripts uploaded as artifacts.
+# Dispatch only. A job that hits its time limit uploads nothing, so the limit sits well above a long meeting.
+name: transcribe
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: 'Batch file under queue/'
+        required: true
+      model:
+        description: 'small | medium | large'
+        default: 'medium'
+      from:
+        description: 'Start at this second (benchmarks)'
+        default: '0'
+      minutes:
+        description: 'Only this many minutes, 0 = all (benchmarks)'
+        default: '0'
+
+permissions:
+  contents: read
+
+env:
+  WHISPER_TAG: v1.9.6
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          BATCH: ${{ inputs.batch }}
+        run: |
+          case "$BATCH" in queue/*.json) ;; *) echo "batch must be queue/*.json"; exit 1;; esac
+          echo "matrix=$(jq -c '{include: .}' "$BATCH")" >> "$GITHUB_OUTPUT"
+
+  transcribe:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/whisper
+          key: whisper-${{ env.WHISPER_TAG }}-${{ runner.os }}-native
+      - uses: actions/cache@v4
+        with:
+          path: ~/models
+          key: models-kb-whisper-${{ inputs.model }}-q5-silero512
+      - name: Setup
+        env:
+          MODEL: ${{ inputs.model }}
+        run: bash scripts/runner/setup.sh "$MODEL"
+      - name: Transcribe
+        env:
+          ID: ${{ matrix.id }}
+          PAGE: ${{ matrix.page }}
+          MODEL: ${{ inputs.model }}
+          FROM: ${{ inputs.from }}
+          MINUTES: ${{ inputs.minutes }}
+        run: bun scripts/runner/transcribe.ts --id "$ID" --page "$PAGE" --model "$MODEL" --from "$FROM" --minutes "$MINUTES" --out out | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t-${{ matrix.id }}
+          path: out/
+          retention-days: 30
+          if-no-files-found: warn

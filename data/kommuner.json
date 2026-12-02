@@ -1,0 +1,2612 @@
+[
+ {
+  "code": "0114",
+  "name": "Upplands Väsby",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 50784,
+  "website": "http://www.upplandsvasby.se",
+  "qid": "Q499425"
+ },
+ {
+  "code": "0115",
+  "name": "Vallentuna",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 35649,
+  "website": "https://www.vallentuna.se",
+  "qid": "Q501526"
+ },
+ {
+  "code": "0117",
+  "name": "Österåker",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 49966,
+  "website": "https://www.osteraker.se",
+  "qid": "Q117728"
+ },
+ {
+  "code": "0120",
+  "name": "Värmdö",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 46484,
+  "website": "https://www.varmdo.se",
+  "qid": "Q493841"
+ },
+ {
+  "code": "0123",
+  "name": "Järfälla",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 90862,
+  "website": "https://www.jarfalla.se",
+  "qid": "Q301259"
+ },
+ {
+  "code": "0125",
+  "name": "Ekerö",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 29145,
+  "website": "https://www.ekero.se",
+  "qid": "Q492614"
+ },
+ {
+  "code": "0126",
+  "name": "Huddinge",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 115777,
+  "website": "https://www.huddinge.se",
+  "qid": "Q492575"
+ },
+ {
+  "code": "0127",
+  "name": "Botkyrka",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 97673,
+  "website": "http://www.botkyrka.se",
+  "qid": "Q113718"
+ },
+ {
+  "code": "0128",
+  "name": "Salem",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 17374,
+  "website": "http://www.salem.se",
+  "qid": "Q516080"
+ },
+ {
+  "code": "0136",
+  "name": "Haninge",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 101889,
+  "website": "http://www.haninge.se",
+  "qid": "Q113692"
+ },
+ {
+  "code": "0138",
+  "name": "Tyresö",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 49940,
+  "website": "https://www.tyreso.se",
+  "qid": "Q113730"
+ },
+ {
+  "code": "0139",
+  "name": "Upplands-Bro",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 33735,
+  "website": "https://www.upplands-bro.se",
+  "qid": "Q113673"
+ },
+ {
+  "code": "0140",
+  "name": "Nykvarn",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 12409,
+  "website": "http://www.nykvarn.se",
+  "qid": "Q499460"
+ },
+ {
+  "code": "0160",
+  "name": "Täby",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 79098,
+  "website": "https://www.taby.se",
+  "qid": "Q493066"
+ },
+ {
+  "code": "0162",
+  "name": "Danderyd",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 32774,
+  "website": "https://www.danderyd.se",
+  "qid": "Q113679"
+ },
+ {
+  "code": "0163",
+  "name": "Sollentuna",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 78722,
+  "website": "https://www.sollentuna.se",
+  "qid": "Q503746"
+ },
+ {
+  "code": "0180",
+  "name": "Stockholm",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 1003052,
+  "website": "https://start.stockholm",
+  "qid": "Q506250"
+ },
+ {
+  "code": "0181",
+  "name": "Södertälje",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 102646,
+  "website": "http://www.sodertalje.se",
+  "qid": "Q516336"
+ },
+ {
+  "code": "0182",
+  "name": "Nacka",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 114700,
+  "website": "https://www.nacka.se",
+  "qid": "Q946647"
+ },
+ {
+  "code": "0183",
+  "name": "Sundbyberg",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 57253,
+  "website": "https://www.sundbyberg.se",
+  "qid": "Q972564"
+ },
+ {
+  "code": "0184",
+  "name": "Solna",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 87057,
+  "website": "https://www.solna.se",
+  "qid": "Q109010"
+ },
+ {
+  "code": "0186",
+  "name": "Lidingö",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 48427,
+  "website": "https://www.lidingo.se",
+  "qid": "Q3120654"
+ },
+ {
+  "code": "0187",
+  "name": "Vaxholm",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 11674,
+  "website": "https://www.vaxholm.se",
+  "qid": "Q500090"
+ },
+ {
+  "code": "0188",
+  "name": "Norrtälje",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 67229,
+  "website": "https://www.norrtalje.se",
+  "qid": "Q214048"
+ },
+ {
+  "code": "0191",
+  "name": "Sigtuna",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 53588,
+  "website": "http://www.sigtuna.se",
+  "qid": "Q216915"
+ },
+ {
+  "code": "0192",
+  "name": "Nynäshamn",
+  "lan": "Stockholms län",
+  "lanCode": "01",
+  "pop": 30406,
+  "website": "http://www.nynashamn.se",
+  "qid": "Q505090"
+ },
+ {
+  "code": "0305",
+  "name": "Håbo",
+  "lan": "Uppsala län",
+  "lanCode": "03",
+  "pop": 23221,
+  "website": "https://www.habo.se",
+  "qid": "Q511253"
+ },
+ {
+  "code": "0319",
+  "name": "Älvkarleby",
+  "lan": "Uppsala län",
+  "lanCode": "03",
+  "pop": 9562,
+  "website": "http://www.alvkarleby.se",
+  "qid": "Q59858"
+ },
+ {
+  "code": "0330",
+  "name": "Knivsta",
+  "lan": "Uppsala län",
+  "lanCode": "03",
+  "pop": 21851,
+  "website": "http://www.knivsta.se",
+  "qid": "Q504465"
+ },
+ {
+  "code": "0331",
+  "name": "Heby",
+  "lan": "Uppsala län",
+  "lanCode": "03",
+  "pop": 14316,
+  "website": "https://www.heby.se",
+  "qid": "Q516308"
+ },
+ {
+  "code": "0360",
+  "name": "Tierp",
+  "lan": "Uppsala län",
+  "lanCode": "03",
+  "pop": 20932,
+  "website": "https://www.tierp.se",
+  "qid": "Q510198"
+ },
+ {
+  "code": "0380",
+  "name": "Uppsala",
+  "lan": "Uppsala län",
+  "lanCode": "03",
+  "pop": 251025,
+  "website": "https://www.uppsala.se",
+  "qid": "Q59091"
+ },
+ {
+  "code": "0381",
+  "name": "Enköping",
+  "lan": "Uppsala län",
+  "lanCode": "03",
+  "pop": 48768,
+  "website": "https://enkoping.se",
+  "qid": "Q509568"
+ },
+ {
+  "code": "0382",
+  "name": "Östhammar",
+  "lan": "Uppsala län",
+  "lanCode": "03",
+  "pop": 22189,
+  "website": "http://www.osthammar.se",
+  "qid": "Q59093"
+ },
+ {
+  "code": "0428",
+  "name": "Vingåker",
+  "lan": "Södermanlands län",
+  "lanCode": "04",
+  "pop": 8611,
+  "website": "http://www.vingaker.se",
+  "qid": "Q249378"
+ },
+ {
+  "code": "0461",
+  "name": "Gnesta",
+  "lan": "Södermanlands län",
+  "lanCode": "04",
+  "pop": 11290,
+  "website": "http://www.gnesta.se",
+  "qid": "Q239332"
+ },
+ {
+  "code": "0480",
+  "name": "Nyköping",
+  "lan": "Södermanlands län",
+  "lanCode": "04",
+  "pop": 58319,
+  "website": "https://nykoping.se",
+  "qid": "Q500267"
+ },
+ {
+  "code": "0481",
+  "name": "Oxelösund",
+  "lan": "Södermanlands län",
+  "lanCode": "04",
+  "pop": 11978,
+  "website": "http://www.oxelosund.se",
+  "qid": "Q505246"
+ },
+ {
+  "code": "0482",
+  "name": "Flen",
+  "lan": "Södermanlands län",
+  "lanCode": "04",
+  "pop": 14904,
+  "website": "https://flen.se",
+  "qid": "Q27982"
+ },
+ {
+  "code": "0483",
+  "name": "Katrineholm",
+  "lan": "Södermanlands län",
+  "lanCode": "04",
+  "pop": 33843,
+  "website": "https://www.katrineholm.se",
+  "qid": "Q508140"
+ },
+ {
+  "code": "0484",
+  "name": "Eskilstuna",
+  "lan": "Södermanlands län",
+  "lanCode": "04",
+  "pop": 106375,
+  "website": "http://www.eskilstuna.se",
+  "qid": "Q503144"
+ },
+ {
+  "code": "0486",
+  "name": "Strängnäs",
+  "lan": "Södermanlands län",
+  "lanCode": "04",
+  "pop": 39355,
+  "website": "https://www.strangnas.se",
+  "qid": "Q501532"
+ },
+ {
+  "code": "0488",
+  "name": "Trosa",
+  "lan": "Södermanlands län",
+  "lanCode": "04",
+  "pop": 14860,
+  "website": "https://www.trosa.se",
+  "qid": "Q505064"
+ },
+ {
+  "code": "0509",
+  "name": "Ödeshög",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 5215,
+  "website": "https://www.odeshog.se",
+  "qid": "Q293970"
+ },
+ {
+  "code": "0512",
+  "name": "Ydre",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 3604,
+  "website": "https://www.ydre.se",
+  "qid": "Q515699"
+ },
+ {
+  "code": "0513",
+  "name": "Kinda",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 9874,
+  "website": "https://www.kinda.se",
+  "qid": "Q515299"
+ },
+ {
+  "code": "0560",
+  "name": "Boxholm",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 5461,
+  "website": "https://www.boxholm.se",
+  "qid": "Q509514"
+ },
+ {
+  "code": "0561",
+  "name": "Åtvidaberg",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 11471,
+  "website": "https://www.atvidaberg.se",
+  "qid": "Q271340"
+ },
+ {
+  "code": "0562",
+  "name": "Finspång",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 21420,
+  "website": "http://www.finspang.se",
+  "qid": "Q503180"
+ },
+ {
+  "code": "0563",
+  "name": "Valdemarsvik",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 7491,
+  "website": "https://www.valdemarsvik.se",
+  "qid": "Q509997"
+ },
+ {
+  "code": "0580",
+  "name": "Linköping",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 169588,
+  "website": "https://www.linkoping.se",
+  "qid": "Q499410"
+ },
+ {
+  "code": "0581",
+  "name": "Norrköping",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 145005,
+  "website": "http://www.norrkoping.se",
+  "qid": "Q504676"
+ },
+ {
+  "code": "0582",
+  "name": "Söderköping",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 14653,
+  "website": "http://www.soderkoping.se",
+  "qid": "Q515680"
+ },
+ {
+  "code": "0583",
+  "name": "Motala",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 42989,
+  "website": "https://www.motala.se",
+  "qid": "Q508108"
+ },
+ {
+  "code": "0584",
+  "name": "Vadstena",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 7519,
+  "website": "https://www.vadstena.se",
+  "qid": "Q515969"
+ },
+ {
+  "code": "0586",
+  "name": "Mjölby",
+  "lan": "Östergötlands län",
+  "lanCode": "05",
+  "pop": 28920,
+  "website": "https://www.mjolby.se",
+  "qid": "Q267030"
+ },
+ {
+  "code": "0604",
+  "name": "Aneby",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 6865,
+  "website": "http://www.aneby.se",
+  "qid": "Q503167"
+ },
+ {
+  "code": "0617",
+  "name": "Gnosjö",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 8966,
+  "website": "http://www.gnosjo.se",
+  "qid": "Q509609"
+ },
+ {
+  "code": "0642",
+  "name": "Mullsjö",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 7556,
+  "website": "https://www.mullsjo.se",
+  "qid": "Q505076"
+ },
+ {
+  "code": "0643",
+  "name": "Habo",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 13519,
+  "website": "http://www.habokommun.se",
+  "qid": "Q503198"
+ },
+ {
+  "code": "0662",
+  "name": "Gislaved",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 28473,
+  "website": "http://www.gislaved.se",
+  "qid": "Q505259"
+ },
+ {
+  "code": "0665",
+  "name": "Vaggeryd",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 14934,
+  "website": "http://www.vaggeryd.se",
+  "qid": "Q605329"
+ },
+ {
+  "code": "0680",
+  "name": "Jönköping",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 148697,
+  "website": "https://www.jonkoping.se",
+  "qid": "Q504689"
+ },
+ {
+  "code": "0682",
+  "name": "Nässjö",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 31436,
+  "website": "http://www.nassjo.se",
+  "qid": "Q505096"
+ },
+ {
+  "code": "0683",
+  "name": "Värnamo",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 34466,
+  "website": "https://kommun.varnamo.se",
+  "qid": "Q280562"
+ },
+ {
+  "code": "0684",
+  "name": "Sävsjö",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 11498,
+  "website": "http://www.savsjo.se",
+  "qid": "Q505239"
+ },
+ {
+  "code": "0685",
+  "name": "Vetlanda",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 27299,
+  "website": "https://kommun.vetlanda.se",
+  "qid": "Q505052"
+ },
+ {
+  "code": "0686",
+  "name": "Eksjö",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 17550,
+  "website": "http://www.eksjo.se",
+  "qid": "Q512035"
+ },
+ {
+  "code": "0687",
+  "name": "Tranås",
+  "lan": "Jönköpings län",
+  "lanCode": "06",
+  "pop": 18344,
+  "website": "http://www.tranas.se",
+  "qid": "Q505071"
+ },
+ {
+  "code": "0760",
+  "name": "Uppvidinge",
+  "lan": "Kronobergs län",
+  "lanCode": "07",
+  "pop": 8770,
+  "website": "https://www.uppvidinge.se",
+  "qid": "Q515505"
+ },
+ {
+  "code": "0761",
+  "name": "Lessebo",
+  "lan": "Kronobergs län",
+  "lanCode": "07",
+  "pop": 8007,
+  "website": "https://www.lessebo.se",
+  "qid": "Q509488"
+ },
+ {
+  "code": "0763",
+  "name": "Tingsryd",
+  "lan": "Kronobergs län",
+  "lanCode": "07",
+  "pop": 11826,
+  "website": "https://tingsryd.se",
+  "qid": "Q515491"
+ },
+ {
+  "code": "0764",
+  "name": "Alvesta",
+  "lan": "Kronobergs län",
+  "lanCode": "07",
+  "pop": 19707,
+  "website": "http://www.alvesta.se",
+  "qid": "Q182007"
+ },
+ {
+  "code": "0765",
+  "name": "Älmhult",
+  "lan": "Kronobergs län",
+  "lanCode": "07",
+  "pop": 17446,
+  "website": "http://www.almhult.se",
+  "qid": "Q254799"
+ },
+ {
+  "code": "0767",
+  "name": "Markaryd",
+  "lan": "Kronobergs län",
+  "lanCode": "07",
+  "pop": 9796,
+  "website": "https://www.markaryd.se",
+  "qid": "Q240574"
+ },
+ {
+  "code": "0780",
+  "name": "Växjö",
+  "lan": "Kronobergs län",
+  "lanCode": "07",
+  "pop": 98922,
+  "website": "https://www.vaxjo.se",
+  "qid": "Q500217"
+ },
+ {
+  "code": "0781",
+  "name": "Ljungby",
+  "lan": "Kronobergs län",
+  "lanCode": "07",
+  "pop": 28107,
+  "website": "http://www.ljungby.se",
+  "qid": "Q504235"
+ },
+ {
+  "code": "0821",
+  "name": "Högsby",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 5097,
+  "website": "http://www.hogsby.se",
+  "qid": "Q510233"
+ },
+ {
+  "code": "0834",
+  "name": "Torsås",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 6877,
+  "website": "https://www.torsas.se",
+  "qid": "Q515551"
+ },
+ {
+  "code": "0840",
+  "name": "Mörbylånga",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 16331,
+  "website": "https://www.morbylanga.se",
+  "qid": "Q514756"
+ },
+ {
+  "code": "0860",
+  "name": "Hultsfred",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 13343,
+  "website": "https://www.hultsfred.se",
+  "qid": "Q512002"
+ },
+ {
+  "code": "0861",
+  "name": "Mönsterås",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 12855,
+  "website": "https://www.monsteras.se",
+  "qid": "Q515250"
+ },
+ {
+  "code": "0862",
+  "name": "Emmaboda",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 8671,
+  "website": "https://www.emmaboda.se",
+  "qid": "Q509452"
+ },
+ {
+  "code": "0880",
+  "name": "Kalmar",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 73156,
+  "website": "https://kalmar.se",
+  "qid": "Q508153"
+ },
+ {
+  "code": "0881",
+  "name": "Nybro",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 19707,
+  "website": "http://www.nybro.se",
+  "qid": "Q515318"
+ },
+ {
+  "code": "0882",
+  "name": "Oskarshamn",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 26528,
+  "website": "https://www.oskarshamn.se",
+  "qid": "Q505006"
+ },
+ {
+  "code": "0883",
+  "name": "Västervik",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 36099,
+  "website": "https://www.vastervik.se",
+  "qid": "Q515477"
+ },
+ {
+  "code": "0884",
+  "name": "Vimmerby",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 15257,
+  "website": "https://www.vimmerby.se",
+  "qid": "Q505057"
+ },
+ {
+  "code": "0885",
+  "name": "Borgholm",
+  "lan": "Kalmar län",
+  "lanCode": "08",
+  "pop": 10672,
+  "website": "https://www.borgholm.se",
+  "qid": "Q509546"
+ },
+ {
+  "code": "0980",
+  "name": "Gotland",
+  "lan": "Gotlands län",
+  "lanCode": "09",
+  "pop": 60867,
+  "website": "http://www.gotland.se",
+  "qid": "Q374794"
+ },
+ {
+  "code": "1060",
+  "name": "Olofström",
+  "lan": "Blekinge län",
+  "lanCode": "10",
+  "pop": 12701,
+  "website": "http://www.olofstrom.se",
+  "qid": "Q504257"
+ },
+ {
+  "code": "1080",
+  "name": "Karlskrona",
+  "lan": "Blekinge län",
+  "lanCode": "10",
+  "pop": 66027,
+  "website": "https://www.karlskrona.se",
+  "qid": "Q1128384"
+ },
+ {
+  "code": "1081",
+  "name": "Ronneby",
+  "lan": "Blekinge län",
+  "lanCode": "10",
+  "pop": 28523,
+  "website": "http://www.ronneby.se",
+  "qid": "Q515373"
+ },
+ {
+  "code": "1082",
+  "name": "Karlshamn",
+  "lan": "Blekinge län",
+  "lanCode": "10",
+  "pop": 31495,
+  "website": "https://www.karlshamn.se",
+  "qid": "Q510223"
+ },
+ {
+  "code": "1083",
+  "name": "Sölvesborg",
+  "lan": "Blekinge län",
+  "lanCode": "10",
+  "pop": 17390,
+  "website": "http://www.solvesborg.se",
+  "qid": "Q515409"
+ },
+ {
+  "code": "1214",
+  "name": "Svalöv",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 14435,
+  "website": "http://www.svalov.se",
+  "qid": "Q504227"
+ },
+ {
+  "code": "1230",
+  "name": "Staffanstorp",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 27694,
+  "website": "http://www.staffanstorp.se",
+  "qid": "Q504609"
+ },
+ {
+  "code": "1231",
+  "name": "Burlöv",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 20397,
+  "website": "https://burlov.se",
+  "qid": "Q186662"
+ },
+ {
+  "code": "1233",
+  "name": "Vellinge",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 38000,
+  "website": "http://www.vellinge.se",
+  "qid": "Q511338"
+ },
+ {
+  "code": "1256",
+  "name": "Östra Göinge",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 13615,
+  "website": "http://www.ostragoinge.se",
+  "qid": "Q307370"
+ },
+ {
+  "code": "1257",
+  "name": "Örkelljunga",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 10242,
+  "website": "https://www.orkelljunga.se",
+  "qid": "Q297936"
+ },
+ {
+  "code": "1260",
+  "name": "Bjuv",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 16064,
+  "website": "https://www.bjuv.se",
+  "qid": "Q511310"
+ },
+ {
+  "code": "1261",
+  "name": "Kävlinge",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 32704,
+  "website": "https://www.kavlinge.se",
+  "qid": "Q513370"
+ },
+ {
+  "code": "1262",
+  "name": "Lomma",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 24807,
+  "website": "https://lomma.se",
+  "qid": "Q427991"
+ },
+ {
+  "code": "1263",
+  "name": "Svedala",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 23768,
+  "website": "http://www.svedala.se",
+  "qid": "Q515706"
+ },
+ {
+  "code": "1264",
+  "name": "Skurup",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 17153,
+  "website": "https://www.skurup.se",
+  "qid": "Q515266"
+ },
+ {
+  "code": "1265",
+  "name": "Sjöbo",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 19369,
+  "website": "https://www.sjobo.se",
+  "qid": "Q504601"
+ },
+ {
+  "code": "1266",
+  "name": "Hörby",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 15536,
+  "website": "https://www.horby.se",
+  "qid": "Q504619"
+ },
+ {
+  "code": "1267",
+  "name": "Höör",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 17726,
+  "website": "http://www.hoor.se",
+  "qid": "Q266401"
+ },
+ {
+  "code": "1270",
+  "name": "Tomelilla",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 13661,
+  "website": "http://www.tomelilla.se",
+  "qid": "Q515519"
+ },
+ {
+  "code": "1272",
+  "name": "Bromölla",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 12483,
+  "website": "https://www.bromolla.se",
+  "qid": "Q514830"
+ },
+ {
+  "code": "1273",
+  "name": "Osby",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 12717,
+  "website": "https://www.osby.se",
+  "qid": "Q504594"
+ },
+ {
+  "code": "1275",
+  "name": "Perstorp",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 7066,
+  "website": "http://www.perstorp.se",
+  "qid": "Q504249"
+ },
+ {
+  "code": "1276",
+  "name": "Klippan",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 17584,
+  "website": "http://www.klippan.se",
+  "qid": "Q504614"
+ },
+ {
+  "code": "1277",
+  "name": "Åstorp",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 16543,
+  "website": "http://www.astorp.se",
+  "qid": "Q201813"
+ },
+ {
+  "code": "1278",
+  "name": "Båstad",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 16099,
+  "website": "https://www.bastad.se",
+  "qid": "Q499464"
+ },
+ {
+  "code": "1280",
+  "name": "Malmö",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 368994,
+  "website": "http://www.malmo.se",
+  "qid": "Q503361"
+ },
+ {
+  "code": "1281",
+  "name": "Lund",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 133575,
+  "website": "http://www.lund.se",
+  "qid": "Q505018"
+ },
+ {
+  "code": "1282",
+  "name": "Landskrona",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 47697,
+  "website": "https://www.landskrona.se",
+  "qid": "Q502298"
+ },
+ {
+  "code": "1283",
+  "name": "Helsingborg",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 153027,
+  "website": "http://www.helsingborg.se",
+  "qid": "Q487648"
+ },
+ {
+  "code": "1284",
+  "name": "Höganäs",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 28398,
+  "website": "https://www.hoganas.se",
+  "qid": "Q505013"
+ },
+ {
+  "code": "1285",
+  "name": "Eslöv",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 35148,
+  "website": "http://www.eslov.se",
+  "qid": "Q1130264"
+ },
+ {
+  "code": "1286",
+  "name": "Ystad",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 32220,
+  "website": "https://www.ystad.se",
+  "qid": "Q505102"
+ },
+ {
+  "code": "1287",
+  "name": "Trelleborg",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 47551,
+  "website": "http://www.trelleborg.se",
+  "qid": "Q504219"
+ },
+ {
+  "code": "1290",
+  "name": "Kristianstad",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 85865,
+  "website": "http://www.kristianstad.se",
+  "qid": "Q498857"
+ },
+ {
+  "code": "1291",
+  "name": "Simrishamn",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 18707,
+  "website": "https://www.simrishamn.se",
+  "qid": "Q504626"
+ },
+ {
+  "code": "1292",
+  "name": "Ängelholm",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 45172,
+  "website": "http://www.angelholm.se",
+  "qid": "Q255206"
+ },
+ {
+  "code": "1293",
+  "name": "Hässleholm",
+  "lan": "Skåne län",
+  "lanCode": "12",
+  "pop": 51897,
+  "website": "https://www.hassleholm.se",
+  "qid": "Q508125"
+ },
+ {
+  "code": "1315",
+  "name": "Hylte",
+  "lan": "Hallands län",
+  "lanCode": "13",
+  "pop": 9968,
+  "website": "https://www.hylte.se",
+  "qid": "Q498477"
+ },
+ {
+  "code": "1380",
+  "name": "Halmstad",
+  "lan": "Hallands län",
+  "lanCode": "13",
+  "pop": 106351,
+  "website": "https://www.halmstad.se",
+  "qid": "Q504692"
+ },
+ {
+  "code": "1381",
+  "name": "Laholm",
+  "lan": "Hallands län",
+  "lanCode": "13",
+  "pop": 26511,
+  "website": "http://www.laholm.se",
+  "qid": "Q487502"
+ },
+ {
+  "code": "1382",
+  "name": "Falkenberg",
+  "lan": "Hallands län",
+  "lanCode": "13",
+  "pop": 47440,
+  "website": "https://kommun.falkenberg.se",
+  "qid": "Q508168"
+ },
+ {
+  "code": "1383",
+  "name": "Varberg",
+  "lan": "Hallands län",
+  "lanCode": "13",
+  "pop": 69847,
+  "website": "https://www.varberg.se",
+  "qid": "Q179180"
+ },
+ {
+  "code": "1384",
+  "name": "Kungsbacka",
+  "lan": "Hallands län",
+  "lanCode": "13",
+  "pop": 86512,
+  "website": "http://www.kungsbacka.se",
+  "qid": "Q499380"
+ },
+ {
+  "code": "1401",
+  "name": "Härryda",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 40014,
+  "website": "https://www.harryda.se",
+  "qid": "Q500125"
+ },
+ {
+  "code": "1402",
+  "name": "Partille",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 41318,
+  "website": "https://www.partille.se",
+  "qid": "Q125222"
+ },
+ {
+  "code": "1407",
+  "name": "Öckerö",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 12850,
+  "website": "http://www.ockero.se",
+  "qid": "Q293928"
+ },
+ {
+  "code": "1415",
+  "name": "Stenungsund",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 27862,
+  "website": "https://www.stenungsund.se",
+  "qid": "Q511438"
+ },
+ {
+  "code": "1419",
+  "name": "Tjörn",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 15934,
+  "website": "https://tjorn.se",
+  "qid": "Q501448"
+ },
+ {
+  "code": "1421",
+  "name": "Orust",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 15357,
+  "website": "https://www.orust.se",
+  "qid": "Q338752"
+ },
+ {
+  "code": "1427",
+  "name": "Sotenäs",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 8972,
+  "website": "http://www.sotenas.se",
+  "qid": "Q501420"
+ },
+ {
+  "code": "1430",
+  "name": "Munkedal",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 10245,
+  "website": "http://www.munkedal.se",
+  "qid": "Q389040"
+ },
+ {
+  "code": "1435",
+  "name": "Tanum",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 12657,
+  "website": "https://www.tanum.se",
+  "qid": "Q511228"
+ },
+ {
+  "code": "1438",
+  "name": "Dals-Ed",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 4591,
+  "website": "http://www.dalsed.se",
+  "qid": "Q503132"
+ },
+ {
+  "code": "1439",
+  "name": "Färgelanda",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 6221,
+  "website": "http://www.fargelanda.se",
+  "qid": "Q499441"
+ },
+ {
+  "code": "1440",
+  "name": "Ale",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 32629,
+  "website": "http://www.ale.se",
+  "qid": "Q498470"
+ },
+ {
+  "code": "1441",
+  "name": "Lerum",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 43840,
+  "website": "http://www.lerum.se",
+  "qid": "Q503188"
+ },
+ {
+  "code": "1442",
+  "name": "Vårgårda",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 12505,
+  "website": "https://www.vargarda.se",
+  "qid": "Q511297"
+ },
+ {
+  "code": "1443",
+  "name": "Bollebygd",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 9772,
+  "website": "https://www.bollebygd.se",
+  "qid": "Q503102"
+ },
+ {
+  "code": "1444",
+  "name": "Grästorp",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 5599,
+  "website": "http://www.grastorp.se",
+  "qid": "Q503148"
+ },
+ {
+  "code": "1445",
+  "name": "Essunga",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 5521,
+  "website": "http://www.essunga.se",
+  "qid": "Q503127"
+ },
+ {
+  "code": "1446",
+  "name": "Karlsborg",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 7026,
+  "website": "https://www.karlsborg.se",
+  "qid": "Q499435"
+ },
+ {
+  "code": "1447",
+  "name": "Gullspång",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 4939,
+  "website": "https://gullspang.se",
+  "qid": "Q503193"
+ },
+ {
+  "code": "1452",
+  "name": "Tranemo",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 11805,
+  "website": "https://www.tranemo.se",
+  "qid": "Q501479"
+ },
+ {
+  "code": "1460",
+  "name": "Bengtsfors",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 8911,
+  "website": "https://www.bengtsfors.se",
+  "qid": "Q267462"
+ },
+ {
+  "code": "1461",
+  "name": "Mellerud",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 9031,
+  "website": "https://www.mellerud.se",
+  "qid": "Q501438"
+ },
+ {
+  "code": "1462",
+  "name": "Lilla Edet",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 14325,
+  "website": "http://www.lillaedet.se",
+  "qid": "Q511241"
+ },
+ {
+  "code": "1463",
+  "name": "Mark",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 34986,
+  "website": "https://www.mark.se",
+  "qid": "Q500153"
+ },
+ {
+  "code": "1465",
+  "name": "Svenljunga",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 10527,
+  "website": "https://www.svenljunga.se",
+  "qid": "Q501487"
+ },
+ {
+  "code": "1466",
+  "name": "Herrljunga",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 9482,
+  "website": "http://www.herrljunga.se",
+  "qid": "Q503111"
+ },
+ {
+  "code": "1470",
+  "name": "Vara",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 16043,
+  "website": "https://www.vara.se",
+  "qid": "Q501428"
+ },
+ {
+  "code": "1471",
+  "name": "Götene",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 13212,
+  "website": "http://www.gotene.se",
+  "qid": "Q511281"
+ },
+ {
+  "code": "1472",
+  "name": "Tibro",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 11287,
+  "website": "http://www.tibro.se",
+  "qid": "Q501432"
+ },
+ {
+  "code": "1473",
+  "name": "Töreboda",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 9062,
+  "website": "https://toreboda.se",
+  "qid": "Q501470"
+ },
+ {
+  "code": "1480",
+  "name": "Göteborg",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 616446,
+  "website": "http://www.goteborg.se",
+  "qid": "Q52502"
+ },
+ {
+  "code": "1481",
+  "name": "Mölndal",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 72866,
+  "website": "https://www.molndal.se",
+  "qid": "Q511270"
+ },
+ {
+  "code": "1482",
+  "name": "Kungälv",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 50666,
+  "website": "https://www.kungalv.se",
+  "qid": "Q511394"
+ },
+ {
+  "code": "1484",
+  "name": "Lysekil",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 13682,
+  "website": "http://www.lysekil.se",
+  "qid": "Q503173"
+ },
+ {
+  "code": "1485",
+  "name": "Uddevalla",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 56569,
+  "website": "https://www.uddevalla.se",
+  "qid": "Q501442"
+ },
+ {
+  "code": "1486",
+  "name": "Strömstad",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 13593,
+  "website": "http://www.stromstad.se",
+  "qid": "Q501424"
+ },
+ {
+  "code": "1487",
+  "name": "Vänersborg",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 40142,
+  "website": "http://www.vanersborg.se",
+  "qid": "Q511426"
+ },
+ {
+  "code": "1488",
+  "name": "Trollhättan",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 59272,
+  "website": "https://www.trollhattan.se",
+  "qid": "Q28532"
+ },
+ {
+  "code": "1489",
+  "name": "Alingsås",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 42992,
+  "website": "https://www.alingsas.se",
+  "qid": "Q503162"
+ },
+ {
+  "code": "1490",
+  "name": "Borås",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 115499,
+  "website": "https://www.boras.se",
+  "qid": "Q894327"
+ },
+ {
+  "code": "1491",
+  "name": "Ulricehamn",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 24887,
+  "website": "https://www.ulricehamn.se",
+  "qid": "Q382808"
+ },
+ {
+  "code": "1492",
+  "name": "Åmål",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 11522,
+  "website": "http://www.amal.se",
+  "qid": "Q271079"
+ },
+ {
+  "code": "1493",
+  "name": "Mariestad",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 24346,
+  "website": "https://mariestad.se/Mariestads-kommun.html",
+  "qid": "Q427422"
+ },
+ {
+  "code": "1494",
+  "name": "Lidköping",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 40408,
+  "website": "https://lidkoping.se",
+  "qid": "Q515358"
+ },
+ {
+  "code": "1495",
+  "name": "Skara",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 18783,
+  "website": "http://www.skara.se",
+  "qid": "Q499421"
+ },
+ {
+  "code": "1496",
+  "name": "Skövde",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 58359,
+  "website": "https://www.skovde.se",
+  "qid": "Q501452"
+ },
+ {
+  "code": "1497",
+  "name": "Hjo",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 9285,
+  "website": "http://www.hjo.se",
+  "qid": "Q428749"
+ },
+ {
+  "code": "1498",
+  "name": "Tidaholm",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 12712,
+  "website": "https://www.tidaholm.se",
+  "qid": "Q501459"
+ },
+ {
+  "code": "1499",
+  "name": "Falköping",
+  "lan": "Västra Götalands län",
+  "lanCode": "14",
+  "pop": 32908,
+  "website": "https://www.falkoping.se",
+  "qid": "Q503214"
+ },
+ {
+  "code": "1715",
+  "name": "Kil",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 12045,
+  "website": "http://www.kil.se",
+  "qid": "Q499393"
+ },
+ {
+  "code": "1730",
+  "name": "Eda",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 8230,
+  "website": "http://www.eda.se",
+  "qid": "Q498447"
+ },
+ {
+  "code": "1737",
+  "name": "Torsby",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 11280,
+  "website": "http://www.torsby.se",
+  "qid": "Q510135"
+ },
+ {
+  "code": "1760",
+  "name": "Storfors",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 3739,
+  "website": "https://www.storfors.se",
+  "qid": "Q505936"
+ },
+ {
+  "code": "1761",
+  "name": "Hammarö",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 16931,
+  "website": "https://www.hammaro.se",
+  "qid": "Q499359"
+ },
+ {
+  "code": "1762",
+  "name": "Munkfors",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 3640,
+  "website": "http://www.munkfors.se",
+  "qid": "Q501494"
+ },
+ {
+  "code": "1763",
+  "name": "Forshaga",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 11402,
+  "website": "http://www.forshaga.se",
+  "qid": "Q499385"
+ },
+ {
+  "code": "1764",
+  "name": "Grums",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 8846,
+  "website": "https://www.grums.se",
+  "qid": "Q503122"
+ },
+ {
+  "code": "1765",
+  "name": "Årjäng",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 9723,
+  "website": "https://www.arjang.se",
+  "qid": "Q2777887"
+ },
+ {
+  "code": "1766",
+  "name": "Sunne",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 13295,
+  "website": "https://www.sunne.se",
+  "qid": "Q501205"
+ },
+ {
+  "code": "1780",
+  "name": "Karlstad",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 99552,
+  "website": "https://karlstad.se",
+  "qid": "Q498453"
+ },
+ {
+  "code": "1781",
+  "name": "Kristinehamn",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 23490,
+  "website": "http://www.kristinehamn.se",
+  "qid": "Q510364"
+ },
+ {
+  "code": "1782",
+  "name": "Filipstad",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 9565,
+  "website": "http://www.filipstad.se",
+  "qid": "Q503204"
+ },
+ {
+  "code": "1783",
+  "name": "Hagfors",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 11355,
+  "website": "http://www.hagfors.se",
+  "qid": "Q511407"
+ },
+ {
+  "code": "1784",
+  "name": "Arvika",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 25318,
+  "website": "http://www.arvika.se",
+  "qid": "Q511365"
+ },
+ {
+  "code": "1785",
+  "name": "Säffle",
+  "lan": "Värmlands län",
+  "lanCode": "17",
+  "pop": 14639,
+  "website": "https://www.saffle.se",
+  "qid": "Q511326"
+ },
+ {
+  "code": "1814",
+  "name": "Lekeberg",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 8623,
+  "website": "http://www.lekeberg.se",
+  "qid": "Q515282"
+ },
+ {
+  "code": "1860",
+  "name": "Laxå",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 5380,
+  "website": "http://www.laxa.se",
+  "qid": "Q515326"
+ },
+ {
+  "code": "1861",
+  "name": "Hallsberg",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 16016,
+  "website": "http://www.hallsberg.se",
+  "qid": "Q508180"
+ },
+ {
+  "code": "1862",
+  "name": "Degerfors",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 9160,
+  "website": "http://www.degerfors.se",
+  "qid": "Q509469"
+ },
+ {
+  "code": "1863",
+  "name": "Hällefors",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 6234,
+  "website": "https://www.hellefors.se",
+  "qid": "Q220881"
+ },
+ {
+  "code": "1864",
+  "name": "Ljusnarsberg",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 4284,
+  "website": "https://www.ljusnarsberg.se",
+  "qid": "Q514739"
+ },
+ {
+  "code": "1880",
+  "name": "Örebro",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 160872,
+  "website": "http://www.orebro.se",
+  "qid": "Q297718"
+ },
+ {
+  "code": "1881",
+  "name": "Kumla",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 22780,
+  "website": "http://www.kumla.se",
+  "qid": "Q504988"
+ },
+ {
+  "code": "1882",
+  "name": "Askersund",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 11382,
+  "website": "https://www.askersund.se",
+  "qid": "Q509501"
+ },
+ {
+  "code": "1883",
+  "name": "Karlskoga",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 30082,
+  "website": "http://www.karlskoga.se",
+  "qid": "Q509634"
+ },
+ {
+  "code": "1884",
+  "name": "Nora",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 10537,
+  "website": "http://www.nora.se",
+  "qid": "Q285894"
+ },
+ {
+  "code": "1885",
+  "name": "Lindesberg",
+  "lan": "Örebro län",
+  "lanCode": "18",
+  "pop": 22975,
+  "website": "https://www.lindesberg.se",
+  "qid": "Q514858"
+ },
+ {
+  "code": "1904",
+  "name": "Skinnskatteberg",
+  "lan": "Västmanlands län",
+  "lanCode": "19",
+  "pop": 4182,
+  "website": "http://www.skinnskatteberg.se",
+  "qid": "Q37462"
+ },
+ {
+  "code": "1907",
+  "name": "Surahammar",
+  "lan": "Västmanlands län",
+  "lanCode": "19",
+  "pop": 9714,
+  "website": "http://www.surahammar.se",
+  "qid": "Q34078"
+ },
+ {
+  "code": "1960",
+  "name": "Kungsör",
+  "lan": "Västmanlands län",
+  "lanCode": "19",
+  "pop": 8533,
+  "website": "http://www.kungsor.se",
+  "qid": "Q47169"
+ },
+ {
+  "code": "1961",
+  "name": "Hallstahammar",
+  "lan": "Västmanlands län",
+  "lanCode": "19",
+  "pop": 16620,
+  "website": "http://www.hallstahammar.se",
+  "qid": "Q47019"
+ },
+ {
+  "code": "1962",
+  "name": "Norberg",
+  "lan": "Västmanlands län",
+  "lanCode": "19",
+  "pop": 5275,
+  "website": "http://www.norberg.se",
+  "qid": "Q37404"
+ },
+ {
+  "code": "1980",
+  "name": "Västerås",
+  "lan": "Västmanlands län",
+  "lanCode": "19",
+  "pop": 161967,
+  "website": "http://www.vasteras.se",
+  "qid": "Q34550"
+ },
+ {
+  "code": "1981",
+  "name": "Sala",
+  "lan": "Västmanlands län",
+  "lanCode": "19",
+  "pop": 22580,
+  "website": "https://www.sala.se",
+  "qid": "Q37399"
+ },
+ {
+  "code": "1982",
+  "name": "Fagersta",
+  "lan": "Västmanlands län",
+  "lanCode": "19",
+  "pop": 12850,
+  "website": "http://www.fagersta.se",
+  "qid": "Q47018"
+ },
+ {
+  "code": "1983",
+  "name": "Köping",
+  "lan": "Västmanlands län",
+  "lanCode": "19",
+  "pop": 25477,
+  "website": "http://www.koping.se",
+  "qid": "Q42009"
+ },
+ {
+  "code": "1984",
+  "name": "Arboga",
+  "lan": "Västmanlands län",
+  "lanCode": "19",
+  "pop": 13858,
+  "website": "https://www.arboga.se",
+  "qid": "Q431271"
+ },
+ {
+  "code": "2021",
+  "name": "Vansbro",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 6718,
+  "website": "https://www.vansbro.se",
+  "qid": "Q501551"
+ },
+ {
+  "code": "2023",
+  "name": "Malung-Sälen",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 10149,
+  "website": "https://www.malung-salen.se",
+  "qid": "Q504266"
+ },
+ {
+  "code": "2026",
+  "name": "Gagnef",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 10303,
+  "website": "https://www.gagnef.se",
+  "qid": "Q2642771"
+ },
+ {
+  "code": "2029",
+  "name": "Leksand",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 16199,
+  "website": "http://www.leksand.se",
+  "qid": "Q509651"
+ },
+ {
+  "code": "2031",
+  "name": "Rättvik",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 10956,
+  "website": "https://www.rattvik.se",
+  "qid": "Q504244"
+ },
+ {
+  "code": "2034",
+  "name": "Orsa",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 6900,
+  "website": "http://www.orsa.se",
+  "qid": "Q504630"
+ },
+ {
+  "code": "2039",
+  "name": "Älvdalen",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 6731,
+  "website": "http://www.alvdalen.se",
+  "qid": "Q123855"
+ },
+ {
+  "code": "2061",
+  "name": "Smedjebacken",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 10787,
+  "website": "http://www.smedjebacken.se",
+  "qid": "Q505046"
+ },
+ {
+  "code": "2062",
+  "name": "Mora",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 20371,
+  "website": "https://morakommun.se",
+  "qid": "Q504239"
+ },
+ {
+  "code": "2080",
+  "name": "Falun",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 59935,
+  "website": "https://www.falun.se",
+  "qid": "Q501545"
+ },
+ {
+  "code": "2081",
+  "name": "Borlänge",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 51298,
+  "website": "https://www.borlange.se",
+  "qid": "Q503209"
+ },
+ {
+  "code": "2082",
+  "name": "Säter",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 11245,
+  "website": "http://www.sater.se",
+  "qid": "Q1345439"
+ },
+ {
+  "code": "2083",
+  "name": "Hedemora",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 14940,
+  "website": "http://www.hedemora.se",
+  "qid": "Q507684"
+ },
+ {
+  "code": "2084",
+  "name": "Avesta",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 22242,
+  "website": "https://www.avesta.se",
+  "qid": "Q500071"
+ },
+ {
+  "code": "2085",
+  "name": "Ludvika",
+  "lan": "Dalarnas län",
+  "lanCode": "20",
+  "pop": 26903,
+  "website": "https://www.ludvika.se",
+  "qid": "Q503184"
+ },
+ {
+  "code": "2101",
+  "name": "Ockelbo",
+  "lan": "Gävleborgs län",
+  "lanCode": "21",
+  "pop": 5691,
+  "website": "https://ockelbo.se",
+  "qid": "Q505109"
+ },
+ {
+  "code": "2104",
+  "name": "Hofors",
+  "lan": "Gävleborgs län",
+  "lanCode": "21",
+  "pop": 9034,
+  "website": "http://www.hofors.se",
+  "qid": "Q62464"
+ },
+ {
+  "code": "2121",
+  "name": "Ovanåker",
+  "lan": "Gävleborgs län",
+  "lanCode": "21",
+  "pop": 11184,
+  "website": "https://www.ovanaker.se",
+  "qid": "Q505085"
+ },
+ {
+  "code": "2132",
+  "name": "Nordanstig",
+  "lan": "Gävleborgs län",
+  "lanCode": "21",
+  "pop": 9239,
+  "website": "http://www.nordanstig.se",
+  "qid": "Q514805"
+ },
+ {
+  "code": "2161",
+  "name": "Ljusdal",
+  "lan": "Gävleborgs län",
+  "lanCode": "21",
+  "pop": 18263,
+  "website": "https://www.ljusdal.se",
+  "qid": "Q515235"
+ },
+ {
+  "code": "2180",
+  "name": "Gävle",
+  "lan": "Gävleborgs län",
+  "lanCode": "21",
+  "pop": 104030,
+  "website": "http://www.gavle.se",
+  "qid": "Q510010"
+ },
+ {
+  "code": "2181",
+  "name": "Sandviken",
+  "lan": "Gävleborgs län",
+  "lanCode": "21",
+  "pop": 37847,
+  "website": "https://sandviken.se",
+  "qid": "Q149539"
+ },
+ {
+  "code": "2182",
+  "name": "Söderhamn",
+  "lan": "Gävleborgs län",
+  "lanCode": "21",
+  "pop": 23916,
+  "website": "https://www.soderhamn.se",
+  "qid": "Q145835"
+ },
+ {
+  "code": "2183",
+  "name": "Bollnäs",
+  "lan": "Gävleborgs län",
+  "lanCode": "21",
+  "pop": 25947,
+  "website": "http://www.bollnas.se",
+  "qid": "Q62469"
+ },
+ {
+  "code": "2184",
+  "name": "Hudiksvall",
+  "lan": "Gävleborgs län",
+  "lanCode": "21",
+  "pop": 37246,
+  "website": "http://www.hudiksvall.se",
+  "qid": "Q29963"
+ },
+ {
+  "code": "2260",
+  "name": "Ånge",
+  "lan": "Västernorrlands län",
+  "lanCode": "22",
+  "pop": 8938,
+  "website": "http://www.ange.se",
+  "qid": "Q271107"
+ },
+ {
+  "code": "2262",
+  "name": "Timrå",
+  "lan": "Västernorrlands län",
+  "lanCode": "22",
+  "pop": 17387,
+  "website": "http://www.timra.se",
+  "qid": "Q504983"
+ },
+ {
+  "code": "2280",
+  "name": "Härnösand",
+  "lan": "Västernorrlands län",
+  "lanCode": "22",
+  "pop": 24154,
+  "website": "http://www.harnosand.se",
+  "qid": "Q209634"
+ },
+ {
+  "code": "2281",
+  "name": "Sundsvall",
+  "lan": "Västernorrlands län",
+  "lanCode": "22",
+  "pop": 98906,
+  "website": "http://www.sundsvall.se",
+  "qid": "Q504994"
+ },
+ {
+  "code": "2282",
+  "name": "Kramfors",
+  "lan": "Västernorrlands län",
+  "lanCode": "22",
+  "pop": 17226,
+  "website": "http://www.kramfors.se",
+  "qid": "Q514815"
+ },
+ {
+  "code": "2283",
+  "name": "Sollefteå",
+  "lan": "Västernorrlands län",
+  "lanCode": "22",
+  "pop": 17957,
+  "website": "https://www.solleftea.se",
+  "qid": "Q221990"
+ },
+ {
+  "code": "2284",
+  "name": "Örnsköldsvik",
+  "lan": "Västernorrlands län",
+  "lanCode": "22",
+  "pop": 55297,
+  "website": "https://www.ornskoldsvik.se",
+  "qid": "Q298003"
+ },
+ {
+  "code": "2303",
+  "name": "Ragunda",
+  "lan": "Jämtlands län",
+  "lanCode": "23",
+  "pop": 5121,
+  "website": "https://www.ragunda.se",
+  "qid": "Q515342"
+ },
+ {
+  "code": "2305",
+  "name": "Bräcke",
+  "lan": "Jämtlands län",
+  "lanCode": "23",
+  "pop": 5975,
+  "website": "https://www.bracke.se",
+  "qid": "Q504261"
+ },
+ {
+  "code": "2309",
+  "name": "Krokom",
+  "lan": "Jämtlands län",
+  "lanCode": "23",
+  "pop": 15824,
+  "website": "http://www.krokom.se",
+  "qid": "Q514707"
+ },
+ {
+  "code": "2313",
+  "name": "Strömsund",
+  "lan": "Jämtlands län",
+  "lanCode": "23",
+  "pop": 10860,
+  "website": "http://www.stromsund.se",
+  "qid": "Q514770"
+ },
+ {
+  "code": "2321",
+  "name": "Åre",
+  "lan": "Jämtlands län",
+  "lanCode": "23",
+  "pop": 12686,
+  "website": "http://www.are.se",
+  "qid": "Q271153"
+ },
+ {
+  "code": "2326",
+  "name": "Berg",
+  "lan": "Jämtlands län",
+  "lanCode": "23",
+  "pop": 7046,
+  "website": "https://www.berg.se",
+  "qid": "Q845930"
+ },
+ {
+  "code": "2361",
+  "name": "Härjedalen",
+  "lan": "Jämtlands län",
+  "lanCode": "23",
+  "pop": 10013,
+  "website": "https://www.herjedalen.se",
+  "qid": "Q513421"
+ },
+ {
+  "code": "2380",
+  "name": "Östersund",
+  "lan": "Jämtlands län",
+  "lanCode": "23",
+  "pop": 65065,
+  "website": "http://www.ostersund.se",
+  "qid": "Q306789"
+ },
+ {
+  "code": "2401",
+  "name": "Nordmaling",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 6923,
+  "website": "http://www.nordmaling.se",
+  "qid": "Q514722"
+ },
+ {
+  "code": "2403",
+  "name": "Bjurholm",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 2331,
+  "website": "https://www.bjurholm.se",
+  "qid": "Q376003"
+ },
+ {
+  "code": "2404",
+  "name": "Vindeln",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 5428,
+  "website": "http://www.vindeln.se",
+  "qid": "Q504505"
+ },
+ {
+  "code": "2409",
+  "name": "Robertsfors",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 6633,
+  "website": "http://www.robertsfors.se",
+  "qid": "Q507670"
+ },
+ {
+  "code": "2417",
+  "name": "Norsjö",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 3769,
+  "website": "https://www.norsjo.se",
+  "qid": "Q507644"
+ },
+ {
+  "code": "2418",
+  "name": "Malå",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 2847,
+  "website": "https://www.mala.se",
+  "qid": "Q501540"
+ },
+ {
+  "code": "2421",
+  "name": "Storuman",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 5544,
+  "website": "http://www.storuman.se",
+  "qid": "Q499415"
+ },
+ {
+  "code": "2422",
+  "name": "Sorsele",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 2350,
+  "website": "http://www.sorsele.se",
+  "qid": "Q501463"
+ },
+ {
+  "code": "2425",
+  "name": "Dorotea",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 2180,
+  "website": "https://www.dorotea.se",
+  "qid": "Q132334"
+ },
+ {
+  "code": "2460",
+  "name": "Vännäs",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 9162,
+  "website": "https://www.vannas.se",
+  "qid": "Q500210"
+ },
+ {
+  "code": "2462",
+  "name": "Vilhelmina",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 6142,
+  "website": "http://www.vilhelmina.se",
+  "qid": "Q515861"
+ },
+ {
+  "code": "2463",
+  "name": "Åsele",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 2655,
+  "website": "https://www.asele.se",
+  "qid": "Q271274"
+ },
+ {
+  "code": "2480",
+  "name": "Umeå",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 135770,
+  "website": "http://www.umea.se",
+  "qid": "Q507709"
+ },
+ {
+  "code": "2481",
+  "name": "Lycksele",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 12117,
+  "website": "http://www.lycksele.se",
+  "qid": "Q948462"
+ },
+ {
+  "code": "2482",
+  "name": "Skellefteå",
+  "lan": "Västerbottens län",
+  "lanCode": "24",
+  "pop": 74697,
+  "website": "http://www.skelleftea.se",
+  "qid": "Q430780"
+ },
+ {
+  "code": "2505",
+  "name": "Arvidsjaur",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 6021,
+  "website": "https://www.arvidsjaur.se",
+  "qid": "Q499404"
+ },
+ {
+  "code": "2506",
+  "name": "Arjeplog",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 2556,
+  "website": "http://www.arjeplog.se",
+  "qid": "Q493855"
+ },
+ {
+  "code": "2510",
+  "name": "Jokkmokk",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 4662,
+  "website": "https://www.jokkmokk.se",
+  "qid": "Q512048"
+ },
+ {
+  "code": "2513",
+  "name": "Överkalix",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 3196,
+  "website": "http://www.overkalix.se",
+  "qid": "Q307569"
+ },
+ {
+  "code": "2514",
+  "name": "Kalix",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 15266,
+  "website": "http://www.kalix.se",
+  "qid": "Q117091"
+ },
+ {
+  "code": "2518",
+  "name": "Övertorneå",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 3968,
+  "website": "http://www.overtornea.se",
+  "qid": "Q307603"
+ },
+ {
+  "code": "2521",
+  "name": "Pajala",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 5650,
+  "website": "https://www.pajala.se",
+  "qid": "Q186230"
+ },
+ {
+  "code": "2523",
+  "name": "Gällivare",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 17069,
+  "website": "http://www.gellivare.se",
+  "qid": "Q493815"
+ },
+ {
+  "code": "2560",
+  "name": "Älvsbyn",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 7744,
+  "website": "https://www.alvsbyn.se",
+  "qid": "Q255025"
+ },
+ {
+  "code": "2580",
+  "name": "Luleå",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 80783,
+  "website": "http://www.lulea.se",
+  "qid": "Q177019"
+ },
+ {
+  "code": "2581",
+  "name": "Piteå",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 42256,
+  "website": "http://www.pitea.se",
+  "qid": "Q507656"
+ },
+ {
+  "code": "2582",
+  "name": "Boden",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 29018,
+  "website": "http://www.boden.se",
+  "qid": "Q509476"
+ },
+ {
+  "code": "2583",
+  "name": "Haparanda",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 8951,
+  "website": "http://www.haparanda.se",
+  "qid": "Q510310"
+ },
+ {
+  "code": "2584",
+  "name": "Kiruna",
+  "lan": "Norrbottens län",
+  "lanCode": "25",
+  "pop": 22393,
+  "website": "https://kiruna.se",
+  "qid": "Q499474"
+ }
+]
