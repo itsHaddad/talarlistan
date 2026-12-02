@@ -32,6 +32,32 @@ const speechTurns = (i: Item) => i.turns.filter(t => (t.speaker && !t.hidden) ||
 const debated = (i: Item) => speechTurns(i).length > 0;
 const nf = new Intl.NumberFormat("sv-SE");
 
+// Wind power per kommun from Vindbrukskollen (Länsstyrelserna, open data): scripts/wind.ts.
+type WindProject = { id: string; name: string; status: string; developer: string | null; turbines: number | null; applied: string | null; decided: string | null; outcome: string | null };
+const wind: Record<string, { projects: WindProject[]; turbines: Record<string, number> }> = existsSync("data/wind.json") ? JSON.parse(await Bun.file("data/wind.json").text()) : {};
+const windMeta: { fetched: string } | null = existsSync("data/wind.meta.json") ? JSON.parse(await Bun.file("data/wind.meta.json").text()) : null;
+const WIND_ORDER = ["Överklagad", "Tillståndsansökan inlämnad", "Samråd inför tillståndsansökan", "Tillståndsansökan beviljad", "Tillståndsansökan avslagen"];
+const WIND_LABEL: Record<string, string> = { "Överklagad": "Överklagad", "Tillståndsansökan inlämnad": "Ansökan inne", "Samråd inför tillståndsansökan": "Samråd", "Tillståndsansökan beviljad": "Tillstånd beviljat", "Tillståndsansökan avslagen": "Avslag" };
+const REFUSED_SINCE = "2021";
+function windCounts(code: string) {
+  const w = wind[code];
+  if (!w) return null;
+  const c = { samrad: 0, inne: 0, overklagad: 0, beviljad: 0, avslag: 0, verk: w.turbines["Uppförd"] ?? 0 };
+  for (const p of w.projects) {
+    if (p.status === "Samråd inför tillståndsansökan") c.samrad++;
+    else if (p.status === "Tillståndsansökan inlämnad") c.inne++;
+    else if (p.status === "Överklagad") c.overklagad++;
+    else if (p.status === "Tillståndsansökan beviljad") c.beviljad++;
+    else if (p.status === "Tillståndsansökan avslagen" && (p.decided ?? "") >= REFUSED_SINCE) c.avslag++;
+  }
+  return c;
+}
+const windSource = () => `Källa: <a href="https://vbk.lansstyrelsen.se/">Vindbrukskollen</a>, Länsstyrelserna${windMeta ? `, hämtad ${dateSv(windMeta.fetched)}` : ""}.`;
+const plural = (n: number, one: string, many: string) => `${nf.format(n)} ${n === 1 ? one : many}`;
+function windSummary(c: NonNullable<ReturnType<typeof windCounts>>): string {
+  return [c.samrad && `${c.samrad} i samråd`, c.inne && `${c.inne} med ansökan inne`, c.overklagad && `${c.overklagad} överklagade`, c.beviljad && `${c.beviljad} beviljade, inte byggda`, c.avslag && `${plural(c.avslag, "avslag", "avslag")} sedan ${REFUSED_SINCE}`, c.verk && plural(c.verk, "verk i drift", "verk i drift")].filter(Boolean).join(" · ");
+}
+
 // People per kommun: who spoke, with their turns.
 type Said = { m: Meeting; item: Item; turn: Turn };
 const people = new Map<string, { key: string; name: string; party: string | null; partyName: string | null; role: string | null; matched: boolean; kommun: Meeting["kommun"]; said: Said[]; seconds: number }>();
@@ -164,6 +190,21 @@ ${m.items.map((i, idx) => itemHtml(m, i, idx)).join("\n")}
 }
 
 // ---------- kommun page ----------
+function windSection(code: string, ms: Meeting[]): string {
+  const c = windCounts(code);
+  if (!c) return "";
+  const list = wind[code].projects.filter(p => WIND_ORDER.includes(p.status) && (p.status !== "Tillståndsansökan avslagen" || (p.decided ?? "") >= REFUSED_SINCE))
+    .sort((a, b) => WIND_ORDER.indexOf(a.status) - WIND_ORDER.indexOf(b.status) || (b.decided ?? b.applied ?? "").localeCompare(a.decided ?? a.applied ?? ""));
+  if (!list.length && !c.verk) return "";
+  const debates = ms.flatMap(m => m.items.filter(i => i.topics.includes("vindkraft") && debated(i)).map(i => ({ m, i })));
+  const SHOW = 12;
+  return `<section class="section" id="vindkraft"><h2>Vindkraft</h2>
+<p class="sub">${windSummary(c)}</p>
+${list.length ? `<ul class="list">${list.slice(0, SHOW).map(p => `<li><span>${esc(p.name)}${p.developer && !/ej registrerad|saknas/i.test(p.developer) ? ` <span class="muted">· ${esc(p.developer.trim())}</span>` : ""}</span><span class="r">${WIND_LABEL[p.status]}${p.status === "Tillståndsansökan avslagen" && p.decided ? ` ${p.decided.slice(0, 4)}` : ""}${p.turbines ? ` · ${plural(p.turbines, "verk", "verk")}` : ""}</span></li>`).join("")}</ul>${list.length > SHOW ? `<p class="small muted">Och ${list.length - SHOW} till.</p>` : ""}` : ""}
+${debates.length ? `<p>Vindkraft i fullmäktige: ${debates.map(({ m, i }) => `<a href="${meetingPath(m)}#p-${i.n ? i.n.replace(/\./g, "-") : m.items.indexOf(i)}">${esc(itemLabel(i))}</a> (${dateSv(m.date)})`).join(", ")}.</p>` : ""}
+<p class="small muted">${windSource()} <a href="/amne/vindkraft/">Vindkraft i alla kommuner</a>.</p>
+</section>`;
+}
 function seatsHtml(code: string): string {
   const list = members[code]?.people.filter(p => p.role === "ledamot") ?? [];
   if (!list.length) return "";
@@ -188,6 +229,7 @@ ${crumbs([["Kommuner", "/kommuner/"], [kname, null]])}
 <section class="section"><h2>Möten</h2><div class="grid">${ms.map(meetingCard).join("")}</div></section>
 ${ppl.length ? `<section class="section"><h2>Talare</h2><ul class="list">${ppl.slice(0, 40).map(p => `<li><span><a href="${personPath(k.slug, p.name)}">${esc(p.name)}</a> ${party(p.party, p.partyName)}</span><span class="r">${p.said.length} inlägg · ${minutes(p.seconds)}</span></li>`).join("")}</ul>${ppl.length > 40 ? `<p class="small muted">Och ${ppl.length - 40} till.</p>` : ""}</section>` : ""}
 ${topicCount.size ? `<section class="section"><h2>Ämnen</h2><ul class="chips big">${[...topicCount].sort((a, b) => b[1] - a[1]).map(([t, n]) => `<li><a class="chip" href="/amne/${t}/">${esc(topicLabel.get(t))} <span class="n">${n}</span></a></li>`).join("")}</ul></section>` : ""}
+${windSection(code, ms)}
 ${seatsHtml(code)}
 </div>`;
   put(`/kommun/${k.slug}/`, page({ path: `/kommun/${k.slug}/`, title: `${kname}s kommunfullmäktige`, description: `Vad som sägs i ${kname}s kommunfullmäktige: möten, talare och ämnen, med text från inspelningarna.`, body, section: "/kommuner/" }));
@@ -223,6 +265,7 @@ function topicPage(slug: string) {
   const hits: { m: Meeting; i: Item }[] = [];
   for (const m of meetings) for (const i of m.items) if (i.topics.includes(slug) && debated(i)) hits.push({ m, i });
   const extra = slug === "vindkraft" ? windBlock() : "";
+  const after = slug === "vindkraft" ? windKommuner() : "";
   const body = `<div class="wrap read">
 ${crumbs([["Ämnen", "/amne/"], [label, null]])}
 <div class="head"><h1>${esc(label)}</h1><p class="sub">${hits.length} debatter i ${new Set(hits.map(h => h.m.kommun.code)).size} kommuner</p></div>
@@ -233,12 +276,27 @@ ${hits.map(({ m, i }) => {
     const sp = first ? m.speakers[first.speaker!] : null;
     return `<div class="quote"><div class="src"><a href="${meetingPath(m)}#p-${i.n ? i.n.replace(/\./g, "-") : m.items.indexOf(i)}">${esc(shortKommun(m.kommun.name))}, ${dateSv(m.date)} · ${esc(itemLabel(i))}</a> · ${ts.length} inlägg</div>${first && sp ? `<p><strong>${esc(sp.name)}</strong> ${party(sp.party, sp.partyName)}: ${esc(excerpt(first.text, 45))}</p>` : ""}</div>`;
   }).join("") || `<p class="empty">Inga debatter i det här ämnet än.</p>`}
+${after}
 </div>`;
   put(`/amne/${slug}/`, page({ path: `/amne/${slug}/`, title: `${label} i kommunfullmäktige`, description: `Debatter om ${label.toLowerCase()} i Sveriges kommunfullmäktige, med vad politikerna sa.`, body, section: "/amne/" }));
   return hits.length;
 }
 function windBlock(): string {
-  return `<div class="note"><p><strong>Kommunerna avgör.</strong> Kommunen kan stoppa en vindkraftsetablering genom att inte tillstyrka den. Enligt Green Power Swedens genomgångar stoppade kommunerna 43 av 46 prövade projekt under 2025. Talarlistan visar vad som sägs när frågan tas upp i fullmäktige. <a href="/bevakning/">Bevakning för projektörer</a>.</p></div>`;
+  return `<div class="note"><p><strong>Kommunerna avgör.</strong> Ett vindkraftsprojekt får bara tillstånd om kommunen tillstyrker det (miljöbalken 16 kap. 4 §). Under 2025 sa kommunerna nej till 43 av de 46 projekt de tog ställning till, enligt <a href="https://mb.cision.com/Public/155/4317738/84b17ae511624e72.pdf">Westander Klimat och Energis genomgång</a> från februari 2026. Här syns vad som sägs när frågan tas upp i fullmäktige. <a href="/bevakning/">Bevakning för projektörer</a>.</p></div>`;
+}
+function windKommuner(): string {
+  const rows = Object.keys(wind).map(code => ({ code, k: kommuner.find(k => k.code === code), c: windCounts(code)! }))
+    .filter(r => r.k && r.c.samrad + r.c.inne + r.c.overklagad > 0)
+    .sort((a, b) => (b.c.samrad + b.c.inne + b.c.overklagad) - (a.c.samrad + a.c.inne + a.c.overklagad) || a.k!.name.localeCompare(b.k!.name, "sv"));
+  if (!rows.length) return "";
+  const covered = new Set(meetings.map(m => m.kommun.code));
+  const li = (r: (typeof rows)[number]) => `<li><span>${covered.has(r.code) ? `<a href="/kommun/${kSlug(r.code)}/#vindkraft">${esc(r.k!.name)}</a>` : esc(r.k!.name)}</span><span class="r">${windSummary(r.c)}</span></li>`;
+  const TOP = 25;
+  return `<section class="section"><h2>Var projekten finns</h2>
+<p class="small muted">${rows.length} kommuner har vindkraftsprojekt i samråd, med ansökan inne eller överklagade. Länkade kommuner har fullmäktige på Talarlistan. ${windSource()}</p>
+<ul class="list">${rows.slice(0, TOP).map(li).join("")}</ul>
+${rows.length > TOP ? `<details class="more"><summary>Visa alla ${rows.length} kommuner</summary><ul class="list">${rows.slice(TOP).map(li).join("")}</ul></details>` : ""}
+</section>`;
 }
 
 // ---------- index pages ----------

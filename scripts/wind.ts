@@ -24,7 +24,19 @@ const turb = await q(0, {
   outStatistics: JSON.stringify([{ statisticType: "count", onStatisticField: "OBJECTID", outStatisticFieldName: "n" }]),
 });
 
-const kom = (k: any) => String(k ?? "").padStart(4, "0");
+// KOMKOD holds the kommun's name in this service ("Ragunda"), not its code; map it to the SCB code.
+const kommuner = JSON.parse(await Bun.file("data/kommuner.json").text()) as { code: string; name: string }[];
+const key = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+const byName = new Map(kommuner.map(k => [key(k.name), k.code]));
+const unknown = new Set<string>();
+const kom = (k: any) => {
+  const v = String(k ?? "").trim();
+  if (!v) return "utanfor"; // turbines at sea, outside every kommun
+  if (/^\d+$/.test(v)) return v.padStart(4, "0");
+  const code = byName.get(key(v));
+  if (!code) unknown.add(v);
+  return code ?? "okand";
+};
 const out: Record<string, { projects: any[]; turbines: Record<string, number> }> = {};
 for (const p of projects) {
   const code = kom(p.KOMKOD);
@@ -38,6 +50,8 @@ for (const f of turb.features) {
   (out[code] ??= { projects: [], turbines: {} }).turbines[a.STATUS ?? "okänd"] = a.n;
 }
 await Bun.write("data/wind.json", JSON.stringify(out));
+await Bun.write("data/wind.meta.json", JSON.stringify({ fetched: new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" }), source: B }, null, 1) + "\n");
+if (unknown.size) console.log("kommun names not matched:", [...unknown].join(", "));
 const statuses: Record<string, number> = {}, outcomes: Record<string, number> = {};
 for (const p of projects) { statuses[p.Status] = (statuses[p.Status] ?? 0) + 1; outcomes[p.ANS_UTFALL] = (outcomes[p.ANS_UTFALL] ?? 0) + 1; }
 console.log(`${projects.length} projects in ${Object.keys(out).length} kommuner`, statuses, outcomes);

@@ -208,3 +208,10 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 .
   .search .btn { width: 100%; }
 }
 @media print { .top, .foot, .toc, .theme { display: none !important; } }
+
+/* "Show all" folds under a list */
+details.more > summary { cursor: pointer; color: var(--accent); min-height: 44px; display: inline-flex; align-items: center; list-style: none; font-weight: 600; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after { content: "▾"; margin-left: .4rem; font-size: .8em; }
+details.more[open] > summary::after { content: "▴"; }
+details.more[open] > summary { margin-bottom: .5rem; }

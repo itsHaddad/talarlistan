@@ -44,7 +44,7 @@ for (const scheme of ["light", "dark"]) for (const s of sizes) {
       }
       return { sideways, scrollWidth: doc.scrollWidth, overflow: overflow.slice(0, 8), small: small.slice(0, 12), height: doc.scrollHeight };
     }, s.mobile);
-    const file = `${out}/${p.replace(/^\/|\/$/g, "").replace(/\//g, "_") || "home"}-${s.name}-${scheme}.png`;
+    const file = `${out}/${p.replace(/^\/|\/$/g, "").replace(/[^A-Za-z0-9._-]+/g, "_") || "home"}-${s.name}-${scheme}.png`;
     await page.screenshot({ path: file, fullPage: false });
     if (s.name !== "1920") await page.screenshot({ path: file.replace(".png", "-full.png"), fullPage: true });
     report.push({ path: p, size: s.name, scheme, ms: Date.now() - t0, errors, ...checks });
