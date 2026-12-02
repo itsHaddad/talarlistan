@@ -53,10 +53,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
+      # whisper.cpp is built for the runner's own CPU, and runners differ, so the CPU is part of the key.
+      - id: cpu
+        run: echo "id=$(grep -m1 'model name' /proc/cpuinfo | md5sum | cut -c1-10)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         with:
           path: ~/whisper
-          key: whisper-${{ env.WHISPER_TAG }}-${{ runner.os }}-native-static
+          key: whisper-${{ env.WHISPER_TAG }}-${{ runner.os }}-static-${{ steps.cpu.outputs.id }}
       - uses: actions/cache@v4
         with:
           path: ~/models
