@@ -1,0 +1,159 @@
+{
+ "id": "hudiksvall-2026-10-19",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/KrqNhnv80LVVc-4zapzDFg",
+ "mediaid": "NS1OU0rxB4_r5wPqba39iw",
+ "title": "Kommunfullmäktige  2026-10-19",
+ "description": "",
+ "chapters": [
+  {
+   "title": "1. Nyvalda fullmäktiges öppnande",
+   "start": 333,
+   "level": 0
+  },
+  {
+   "title": "2. Upprop och val av justeringsförrättare",
+   "start": 495,
+   "level": 0
+  },
+  {
+   "title": "3. Val kommunfullmäktiges presidium (ordförande, 1:e vica ordförande och 2:e vice ordförande)",
+   "start": 549,
+   "level": 0
+  },
+  {
+   "title": "Jim Svensk Larm (S)",
+   "start": 577,
+   "level": 1
+  },
+  {
+   "title": "4. Val av valberedning för mandatpersioden 2026–2030",
+   "start": 608,
+   "level": 0
+  },
+  {
+   "title": "Jim Svensk Larm (S)",
+   "start": 722,
+   "level": 1
+  },
+  {
+   "title": "5. Val av ledamöter och ersättare i gruppledarberedningen för åren 2026–2030",
+   "start": 1119,
+   "level": 0
+  },
+  {
+   "title": "Jim Svensk Larm (S)",
+   "start": 1158,
+   "level": 1
+  },
+  {
+   "title": "6. Val av ledamöter och ersättare till kommunfullmäktiges demokrati- och kvalitetsberedning för åren 2026–2030",
+   "start": 1218,
+   "level": 0
+  },
+  {
+   "title": "Jim Svensk Larm (S)",
+   "start": 1231,
+   "level": 1
+  },
+  {
+   "title": "7. Val av ersättare i lärandenämnden efter Johanna Löf (S) som entledigats.",
+   "start": 1295,
+   "level": 0
+  },
+  {
+   "title": "8. Begäran om entledigande från uppdrag som ersättare i kommunfullmäktige, David Eriksson (M)",
+   "start": 1315,
+   "level": 0
+  },
+  {
+   "title": "9. Förtroendevaldas pensioner, omställningsstöd och familjeskydd (OPF-KR 26)",
+   "start": 1337,
+   "level": 0
+  },
+  {
+   "title": "Gunnar Canslätt (KD)",
+   "start": 1410,
+   "level": 1
+  },
+  {
+   "title": "Henrik Berglund Persson (S)",
+   "start": 1451,
+   "level": 1
+  },
+  {
+   "title": "10. Hudiksvalls kommuns delårsrapport 2026",
+   "start": 1492,
+   "level": 0
+  },
+  {
+   "title": "Gunnar Canslätt (KD)",
+   "start": 2430,
+   "level": 1
+  },
+  {
+   "title": "Henrik Berglund Persson (S)",
+   "start": 2632,
+   "level": 1
+  },
+  {
+   "title": "Erika Söderström (C)",
+   "start": 2665,
+   "level": 1
+  },
+  {
+   "title": "Ulrica Högbergh (V)",
+   "start": 2713,
+   "level": 1
+  },
+  {
+   "title": "11. Redovisning av obesvarade motioner",
+   "start": 2787,
+   "level": 0
+  },
+  {
+   "title": "12. Redovisning av besvarade och obesvarade medborgarförslag",
+   "start": 2827,
+   "level": 0
+  },
+  {
+   "title": "13. Meddelande om väckta motioner",
+   "start": 2853,
+   "level": 0
+  },
+  {
+   "title": "14. Medborgarförslag som fått tillräckligt många röster",
+   "start": 2866,
+   "level": 0
+  },
+  {
+   "title": "15. Meddelanden till kommunfullmäktige",
+   "start": 2879,
+   "level": 0
+  },
+  {
+   "title": "16. Delegationsbeslut kommunfullmäktige",
+   "start": 2891,
+   "level": 0
+  }
+ ],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/acc/Z/N/ZN202_3VmzSNG5bgig3--A_image/image.jpg?v=0",
+ "from": 0,
+ "audioSec": 3055.003,
+ "audio": {
+  "pick": "mix",
+  "gain": 3.37,
+  "rms": {
+   "left": 900,
+   "right": 900,
+   "mix": 899
+  }
+ },
+ "model": "small",
+ "whisperSec": 372,
+ "fetchSec": 202,
+ "transcribedAt": "2026-12-02T21:32:02.153Z",
+ "shards": 1
+}

@@ -1,0 +1,324 @@
+{
+ "id": "sigtuna-2026-06-16",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/KSad2eF-jB-SxPhPxyyxgw",
+ "mediaid": "EXjP_fs0LPuXmkulSkP0mA",
+ "title": "Kommunfullmäktige 16 juni",
+ "description": "Kommunfullmäktige 16 juni 2026",
+ "chapters": [
+  {
+   "title": "1 Upprop",
+   "start": 231,
+   "level": 0
+  },
+  {
+   "title": "2 Justering av protokoll",
+   "start": 234,
+   "level": 0
+  },
+  {
+   "title": "3 Genomgång av föredragningslista",
+   "start": 243,
+   "level": 0
+  },
+  {
+   "title": "4 Meddelanden",
+   "start": 253,
+   "level": 0
+  },
+  {
+   "title": "5 Frågor",
+   "start": 266,
+   "level": 0
+  },
+  {
+   "title": "6 Svar på interpellation från Lars Naur (L) om en etablering av en transportteknisk ”Science Park” inom Sigtuna kommun",
+   "start": 271,
+   "level": 0
+  },
+  {
+   "title": "7 Delårsrapport för Sigtuna kommun per april 2026",
+   "start": 287,
+   "level": 0
+  },
+  {
+   "title": "Mattias Askerson (M)",
+   "start": 303,
+   "level": 1
+  },
+  {
+   "title": "8 Etableringsstrategi för Sigtuna kommun",
+   "start": 493,
+   "level": 0
+  },
+  {
+   "title": "Anders Eriksson (L)",
+   "start": 526,
+   "level": 1
+  },
+  {
+   "title": "Marie Axelsson (S)",
+   "start": 728,
+   "level": 1
+  },
+  {
+   "title": "Lowe Börjeson (MP)",
+   "start": 792,
+   "level": 1
+  },
+  {
+   "title": "Marta Aguirre (V)",
+   "start": 988,
+   "level": 1
+  },
+  {
+   "title": "Mattias Askerson (M)",
+   "start": 1015,
+   "level": 1
+  },
+  {
+   "title": "9 Delrapportering av uppdrag i Mål och budget 2026-2028 att ta fram en utvecklad styrmodell",
+   "start": 1332,
+   "level": 0
+  },
+  {
+   "title": "Mattias Askerson (M)",
+   "start": 1355,
+   "level": 1
+  },
+  {
+   "title": "10 Samlingsärende för upphävande av inaktuella styrdokument",
+   "start": 1463,
+   "level": 0
+  },
+  {
+   "title": "11 Riktlinje för styrdokument",
+   "start": 1482,
+   "level": 0
+  },
+  {
+   "title": "12 Ansökan om medlemskap i inköpscentral",
+   "start": 1493,
+   "level": 0
+  },
+  {
+   "title": "Mattias Askerson (M)",
+   "start": 1523,
+   "level": 1
+  },
+  {
+   "title": "13 Revidering av reglemente för ersättning till förtroendevalda i Sigtuna kommun mandatperioden 2027-2030",
+   "start": 1571,
+   "level": 0
+  },
+  {
+   "title": "Mattias Askerson (M)",
+   "start": 1585,
+   "level": 1
+  },
+  {
+   "title": "Marie Axelsson (S)",
+   "start": 1640,
+   "level": 1
+  },
+  {
+   "title": "14 Revidering av reglemente för ersättning till vigselförrättare i Sigtuna kommun mandatperioden 2027-2030",
+   "start": 1657,
+   "level": 0
+  },
+  {
+   "title": "Mattias Askerson (M)",
+   "start": 1673,
+   "level": 1
+  },
+  {
+   "title": "15 Svar på motion från Pernilla Bergqvist (L), Anders Eriksson (L) och Lars Naur (L) om införande av äldre- och funktionshindersombudsman i Sigtuna kommun",
+   "start": 1715,
+   "level": 0
+  },
+  {
+   "title": "Pernilla Bergqvist (L)",
+   "start": 1737,
+   "level": 1
+  },
+  {
+   "title": "Mattias Askerson (M)",
+   "start": 1927,
+   "level": 1
+  },
+  {
+   "title": "Pernilla Bergqvist (L) - Replik",
+   "start": 2003,
+   "level": 1
+  },
+  {
+   "title": "Bengt Hellström (KD)",
+   "start": 2072,
+   "level": 1
+  },
+  {
+   "title": "Marie Axelsson (S)",
+   "start": 2205,
+   "level": 1
+  },
+  {
+   "title": "Mattias Askerson (M)",
+   "start": 2403,
+   "level": 1
+  },
+  {
+   "title": "16 Svar på motion från Marie Axelsson (S) om att verka för att Sigtuna kommun ska bli ett eget lokalpolisområde",
+   "start": 2570,
+   "level": 0
+  },
+  {
+   "title": "Lowe Börjeson (MP)",
+   "start": 2586,
+   "level": 1
+  },
+  {
+   "title": "Pernilla Bergqvist (L)",
+   "start": 2620,
+   "level": 1
+  },
+  {
+   "title": "Bengt Hellström (KD)",
+   "start": 2696,
+   "level": 1
+  },
+  {
+   "title": "Lars Björling (SfS)",
+   "start": 2777,
+   "level": 1
+  },
+  {
+   "title": "Rune Öhlund (SD)",
+   "start": 2813,
+   "level": 1
+  },
+  {
+   "title": "Johan Stomberg (C)",
+   "start": 2843,
+   "level": 1
+  },
+  {
+   "title": "Marta Aguirre (V)",
+   "start": 2868,
+   "level": 1
+  },
+  {
+   "title": "Emel Karakaya (S)",
+   "start": 2906,
+   "level": 1
+  },
+  {
+   "title": "17 Svar på motion från Lowe Börjeson (MP) och Tove Björlin (MP) om att skydda natur norr om Aspvägen",
+   "start": 2948,
+   "level": 0
+  },
+  {
+   "title": "Lowe Börjeson (MP)",
+   "start": 2970,
+   "level": 1
+  },
+  {
+   "title": "Mats Weibull (M)",
+   "start": 3150,
+   "level": 1
+  },
+  {
+   "title": "Carina Henriksson Pearce (S)",
+   "start": 3195,
+   "level": 1
+  },
+  {
+   "title": "Hendrik Nyman (L)",
+   "start": 3339,
+   "level": 1
+  },
+  {
+   "title": "Marta Aguirre (V)",
+   "start": 3441,
+   "level": 1
+  },
+  {
+   "title": "Marie Axelsson (S)",
+   "start": 3497,
+   "level": 1
+  },
+  {
+   "title": "18 Reviderad bygglovstaxa 2026",
+   "start": 3768,
+   "level": 0
+  },
+  {
+   "title": "Mats Weibull (M)",
+   "start": 3783,
+   "level": 1
+  },
+  {
+   "title": "19 Hemställan förvärv av bostadsrätter genom AB SigtunaHem",
+   "start": 3818,
+   "level": 0
+  },
+  {
+   "title": "Mattias Askerson (M)",
+   "start": 3828,
+   "level": 1
+  },
+  {
+   "title": "Marie Axelsson (S)",
+   "start": 3857,
+   "level": 1
+  },
+  {
+   "title": "20 Hemställan från SIVAB angående förvärv",
+   "start": 3914,
+   "level": 0
+  },
+  {
+   "title": "Mattias Askerson (M)",
+   "start": 3925,
+   "level": 1
+  },
+  {
+   "title": "21 Anmälan av inkomna medborgarförslag",
+   "start": 4006,
+   "level": 0
+  },
+  {
+   "title": "22 Anmälan av interpellationer 2026",
+   "start": 4014,
+   "level": 0
+  },
+  {
+   "title": "23 Anmälan av motioner 2026",
+   "start": 4017,
+   "level": 0
+  },
+  {
+   "title": "24 Valärenden",
+   "start": 4021,
+   "level": 0
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/X/y/Xygk5pI2mtmUw64HGuW-5A_webvtt.vtt?auth=0qd3w1FJpSzUBnZ4zzLfGgFGRUHQvRmDq9QkGxRNzQeagUGVYy4U_RoHCU05dsIk3ahlPaJZHC70QRvb632Brij2NfoScRN-vV5lsHOSX9w",
+ "poster": "https://qcdn.screen9.com/img/E/X/EXjP_fs0LPuXmkulSkP0mA_image/image.jpg?v=5",
+ "from": 0,
+ "audioSec": 4110.0026875,
+ "audio": {
+  "pick": "mix",
+  "gain": 1.44,
+  "rms": {
+   "left": 3384,
+   "right": 3377,
+   "mix": 3376
+  }
+ },
+ "model": "small",
+ "whisperSec": 1177,
+ "fetchSec": 157,
+ "transcribedAt": "2026-12-02T22:56:24.056Z",
+ "shards": 2
+}

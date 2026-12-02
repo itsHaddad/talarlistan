@@ -1,0 +1,879 @@
+{
+ "id": "vastervik-2026-11-02",
+ "beam": 1,
+ "page": "https://qcnl.tv/p/7TEGgDfcmKO64M3W3NOMMA",
+ "mediaid": "HfPKheKZt_12ksYu2GqqMQ",
+ "title": "Kommunfullmäktige 2 november 2026",
+ "description": "",
+ "chapters": [
+  {
+   "title": "Start",
+   "start": 920,
+   "level": 0
+  },
+  {
+   "title": "1. Mötets öppnande, upprop och val av justerare",
+   "start": 1097,
+   "level": 0
+  },
+  {
+   "title": "Krister Örnfjäder (S), ålderspresident",
+   "start": 1101.593461,
+   "level": 1
+  },
+  {
+   "title": "Sofie Westerlund, sekreterare",
+   "start": 1270.773611,
+   "level": 1
+  },
+  {
+   "title": "2. Allmänhetens frågestund",
+   "start": 1525,
+   "level": 0
+  },
+  {
+   "title": "3. Valärenden",
+   "start": 1542,
+   "level": 0
+  },
+  {
+   "title": "4. Val av kommunfullmäktiges presidium",
+   "start": 1577,
+   "level": 0
+  },
+  {
+   "title": "Reem Alhaddad (S)",
+   "start": 1644,
+   "level": 1
+  },
+  {
+   "title": "Reem Alhaddad (S)",
+   "start": 1677,
+   "level": 1
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 1700,
+   "level": 1
+  },
+  {
+   "title": "Gunnar Jansson (S)",
+   "start": 1747,
+   "level": 1
+  },
+  {
+   "title": "5. Val av kommunfullmäktiges valberedning",
+   "start": 1801,
+   "level": 0
+  },
+  {
+   "title": "Klara Björkum (S)",
+   "start": 1877,
+   "level": 1
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 1908,
+   "level": 1
+  },
+  {
+   "title": "Dan Larsen (SD)",
+   "start": 1936,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Lindwall (C)",
+   "start": 1949,
+   "level": 1
+  },
+  {
+   "title": "Jorge Chavez (KD)",
+   "start": 1974,
+   "level": 1
+  },
+  {
+   "title": "Daniel Gynnerfelt (V)",
+   "start": 1997,
+   "level": 1
+  },
+  {
+   "title": "William Malmsten (L)",
+   "start": 2025,
+   "level": 1
+  },
+  {
+   "title": "6. Information om valda gruppledare i kommunfullmäktige och val av demokratiberedning",
+   "start": 2117,
+   "level": 0
+  },
+  {
+   "title": "Klara Björkum (S)",
+   "start": 2151,
+   "level": 1
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 2161,
+   "level": 1
+  },
+  {
+   "title": "Maud Ärlebrant (KD) - Ordningsfråga",
+   "start": 2241,
+   "level": 1
+  },
+  {
+   "title": "Dan Larsen (SD)",
+   "start": 2336,
+   "level": 1
+  },
+  {
+   "title": "Jorge Chavez (KD)",
+   "start": 2360,
+   "level": 1
+  },
+  {
+   "title": "Daniel Gynnerfelt (V)",
+   "start": 2376,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Lindwall (C)",
+   "start": 2394,
+   "level": 1
+  },
+  {
+   "title": "Kjell Torstensson (MP)",
+   "start": 2420,
+   "level": 1
+  },
+  {
+   "title": "William Malmsten (L)",
+   "start": 2440,
+   "level": 1
+  },
+  {
+   "title": "7. Anmälningar",
+   "start": 2495,
+   "level": 0
+  },
+  {
+   "title": "8. Revisorerna har ordet",
+   "start": 2592,
+   "level": 0
+  },
+  {
+   "title": "Bo Jonsson",
+   "start": 2610,
+   "level": 1
+  },
+  {
+   "title": "9. Information om IT-granskning - återrapportering",
+   "start": 2917,
+   "level": 0
+  },
+  {
+   "title": "Jon Sjölander (M)",
+   "start": 3894,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Lindwall (C)",
+   "start": 3999,
+   "level": 1
+  },
+  {
+   "title": "Johan Samuelsson",
+   "start": 4052,
+   "level": 1
+  },
+  {
+   "title": "10. Delårsrapport för Västerviks kommun januari – augusti 2026 - godkännande",
+   "start": 4470,
+   "level": 0
+  },
+  {
+   "title": "Christina Bäckström",
+   "start": 4492,
+   "level": 1
+  },
+  {
+   "title": "Martin Joelsson (C)",
+   "start": 5554,
+   "level": 1
+  },
+  {
+   "title": "Christina Bäckström",
+   "start": 5598,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 5660,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Lindwall (C)",
+   "start": 5787,
+   "level": 1
+  },
+  {
+   "title": "Christina Bäckström",
+   "start": 5831,
+   "level": 1
+  },
+  {
+   "title": "11. Kommunalt partistöd 2025 i Västerviks kommun – utbetalning 2027",
+   "start": 7099.5,
+   "level": 0
+  },
+  {
+   "title": "12. Kommunal skattesats 2027 - fastställande",
+   "start": 7134,
+   "level": 0
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 7156,
+   "level": 1
+  },
+  {
+   "title": "13. Redovisning av obesvarade motioner hösten 2026",
+   "start": 7190,
+   "level": 0
+  },
+  {
+   "title": "14. Riktlinjer för e-förslag i Västerviks kommun - revidering",
+   "start": 7222,
+   "level": 0
+  },
+  {
+   "title": "15. Begäran om uttag ur resultatutjämningsfonden för kommunstyrelsen och miljö- och byggnadsnämnden",
+   "start": 7260,
+   "level": 0
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 7305,
+   "level": 1
+  },
+  {
+   "title": "16. Utökning av investeringsram för 2026",
+   "start": 7369,
+   "level": 0
+  },
+  {
+   "title": "17. Hyresavtal med TjustFastigheter AB - delegation",
+   "start": 7400,
+   "level": 0
+  },
+  {
+   "title": "Daniel Gynnerfelt (V)",
+   "start": 7448,
+   "level": 1
+  },
+  {
+   "title": "Anders Axklo (C)",
+   "start": 7499,
+   "level": 1
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 7609,
+   "level": 1
+  },
+  {
+   "title": "Daniel Gynnerfelt (V)",
+   "start": 7796,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Lindwall (C)",
+   "start": 7918,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 8041,
+   "level": 1
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 8200,
+   "level": 1
+  },
+  {
+   "title": "Anders Axklo (C)",
+   "start": 8325,
+   "level": 1
+  },
+  {
+   "title": "18. Återrapportering efter genomlysning av skolors inventarier",
+   "start": 8637,
+   "level": 0
+  },
+  {
+   "title": "Martin Joelsson (C)",
+   "start": 8683,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 8776,
+   "level": 1
+  },
+  {
+   "title": "19. Verkställighet av motion om minnesgåva inom daglig verksamhet",
+   "start": 8896,
+   "level": 0
+  },
+  {
+   "title": "Daniel Gynnerfelt (V)",
+   "start": 8938,
+   "level": 1
+  },
+  {
+   "title": "Maud Ärlebrant (KD)",
+   "start": 9211,
+   "level": 1
+  },
+  {
+   "title": "Klara Björkum (S)",
+   "start": 9371,
+   "level": 1
+  },
+  {
+   "title": "Daniel Gynnerfelt (V)",
+   "start": 9469,
+   "level": 1
+  },
+  {
+   "title": "Maud Ärlebrant (KD) - Replik",
+   "start": 9594,
+   "level": 1
+  },
+  {
+   "title": "Daniel Gynnerfelt (V) - Replik",
+   "start": 9688,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 9733,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Lindwall (C)",
+   "start": 9790,
+   "level": 1
+  },
+  {
+   "title": "20. Förslag till nya kommunala föreskrifter om användningen av den allmänna VA-anläggningen i Västerviks kommun - godkännande",
+   "start": 9917,
+   "level": 0
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 10016,
+   "level": 1
+  },
+  {
+   "title": "21. Bildande av Lögarebergens naturreservat",
+   "start": 10101,
+   "level": 0
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 10137,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 10240,
+   "level": 1
+  },
+  {
+   "title": "22. Inlämnade frågor och interpellationer",
+   "start": 10378,
+   "level": 0
+  },
+  {
+   "title": "23.a Budget 2027 och ekonomisk planering 2028-2029 för Västerviks kommun - fastställande - inledningsanföranden",
+   "start": 17570,
+   "level": 0
+  },
+  {
+   "title": "Klara Björkum (S)",
+   "start": 17899,
+   "level": 1
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 18181,
+   "level": 1
+  },
+  {
+   "title": "Dan Larsen (SD)",
+   "start": 18476,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Lindwall (C)",
+   "start": 18725,
+   "level": 1
+  },
+  {
+   "title": "Maud Ärlebrant (KD)",
+   "start": 19041,
+   "level": 1
+  },
+  {
+   "title": "Daniel Gynnerfelt (V)",
+   "start": 19174,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 19415,
+   "level": 1
+  },
+  {
+   "title": "William Malmsten (L)",
+   "start": 19648,
+   "level": 1
+  },
+  {
+   "title": "23.b Budget 2027 och ekonomisk planering 2028-2029 för Västerviks kommun - fastställande - debatt om kommunstyrelsen",
+   "start": 19824.83685,
+   "level": 0
+  },
+  {
+   "title": "Klara Björkum (S)",
+   "start": 19876,
+   "level": 1
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 20007,
+   "level": 1
+  },
+  {
+   "title": "Dan Larsen (SD)",
+   "start": 20140,
+   "level": 1
+  },
+  {
+   "title": "Martin Joelsson (C)",
+   "start": 20269,
+   "level": 1
+  },
+  {
+   "title": "Maud Ärlebrant (KD)",
+   "start": 20415,
+   "level": 1
+  },
+  {
+   "title": "Daniel Gynnerfelt (V)",
+   "start": 20477,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 20590,
+   "level": 1
+  },
+  {
+   "title": "Martin Joelsson (C)",
+   "start": 20733,
+   "level": 1
+  },
+  {
+   "title": "Jon Sjölander (M)",
+   "start": 20763,
+   "level": 1
+  },
+  {
+   "title": "Marcus Fridlund (S)",
+   "start": 20896,
+   "level": 1
+  },
+  {
+   "title": "Andreas Billtorp (M)",
+   "start": 21004,
+   "level": 1
+  },
+  {
+   "title": "Jon Sjölander (M)",
+   "start": 21116,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Lindwall (C) - Replik",
+   "start": 21251,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 21306,
+   "level": 1
+  },
+  {
+   "title": "Klara Björkum (S)",
+   "start": 21445,
+   "level": 1
+  },
+  {
+   "title": "Mousa Basrawi (S)",
+   "start": 21508,
+   "level": 1
+  },
+  {
+   "title": "Börje Nordström (SD)",
+   "start": 21613,
+   "level": 1
+  },
+  {
+   "title": "Malin Sjölander (M)",
+   "start": 21814,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP) - Replik",
+   "start": 21912,
+   "level": 1
+  },
+  {
+   "title": "Malin Sjölander (M) - Replik",
+   "start": 22024,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP) - Replik",
+   "start": 22104,
+   "level": 1
+  },
+  {
+   "title": "Malin Sjölander (M) - Replik",
+   "start": 22187,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP) - Replik",
+   "start": 22251,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Lindwall (C)",
+   "start": 22283,
+   "level": 1
+  },
+  {
+   "title": "Jon Sjölander (M)",
+   "start": 22346,
+   "level": 1
+  },
+  {
+   "title": "Klara Björkum (S)",
+   "start": 22458,
+   "level": 1
+  },
+  {
+   "title": "Malin Sjölander (M) - Replik",
+   "start": 22560,
+   "level": 1
+  },
+  {
+   "title": "Klara Björkum (S) - Replik",
+   "start": 22625,
+   "level": 1
+  },
+  {
+   "title": "Malin Sjölander (M) - Replik",
+   "start": 22691,
+   "level": 1
+  },
+  {
+   "title": "Klara Björkum (S) - Replik",
+   "start": 22729,
+   "level": 1
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 22767,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP) - Replik",
+   "start": 22903,
+   "level": 1
+  },
+  {
+   "title": "Andreas Billtorp (M)",
+   "start": 22987,
+   "level": 1
+  },
+  {
+   "title": "23.c Budget 2027 och ekonomisk planering 2028-2029 för Västerviks kommun - fastställande - debatt om barn- och utbildningsnämnden",
+   "start": 23034.130586,
+   "level": 0
+  },
+  {
+   "title": "Cecilia Kåremyr (S)",
+   "start": 23071,
+   "level": 1
+  },
+  {
+   "title": "Andreas Billtorp (M)",
+   "start": 23254,
+   "level": 1
+  },
+  {
+   "title": "Maj Brodin (SD)",
+   "start": 23398,
+   "level": 1
+  },
+  {
+   "title": "Maud Ärlebrant (KD)",
+   "start": 23500,
+   "level": 1
+  },
+  {
+   "title": "Pelle Söderström (V)",
+   "start": 23644,
+   "level": 1
+  },
+  {
+   "title": "William Malmsten (L)",
+   "start": 23784,
+   "level": 1
+  },
+  {
+   "title": "Reem Alhaddad (S) - Ordningsfråga",
+   "start": 23907,
+   "level": 1
+  },
+  {
+   "title": "Andreas Billtorp (M)",
+   "start": 23946,
+   "level": 1
+  },
+  {
+   "title": "Anders Axklo (C)",
+   "start": 24049,
+   "level": 1
+  },
+  {
+   "title": "William Malmsten (L)",
+   "start": 24084,
+   "level": 1
+  },
+  {
+   "title": "Andreas Billtorp (M)",
+   "start": 24176,
+   "level": 1
+  },
+  {
+   "title": "William Malmsten (L)",
+   "start": 24246,
+   "level": 1
+  },
+  {
+   "title": "Martin Joelsson (C)",
+   "start": 24328,
+   "level": 1
+  },
+  {
+   "title": "Marcus Fridlund (S)",
+   "start": 24419,
+   "level": 1
+  },
+  {
+   "title": "Andreas Billtorp (M)",
+   "start": 24509,
+   "level": 1
+  },
+  {
+   "title": "Marcus Fridlund (S) - Replik",
+   "start": 24567,
+   "level": 1
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 24618,
+   "level": 1
+  },
+  {
+   "title": "23.d Budget 2027 och ekonomisk planering 2028-2029 för Västerviks kommun - fastställande - debatt om socialnämnden",
+   "start": 26135.519,
+   "level": 0
+  },
+  {
+   "title": "Malin Wimmerström (S)",
+   "start": 26143,
+   "level": 1
+  },
+  {
+   "title": "Maj Brodin (SD)",
+   "start": 26303,
+   "level": 1
+  },
+  {
+   "title": "Maud Ärlebrant (KD)",
+   "start": 26391,
+   "level": 1
+  },
+  {
+   "title": "Maria Andersson (V)",
+   "start": 26615,
+   "level": 1
+  },
+  {
+   "title": "Malin Wimmerström (S)",
+   "start": 26686,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 26757,
+   "level": 1
+  },
+  {
+   "title": "Dan Larsen (SD)",
+   "start": 26874,
+   "level": 1
+  },
+  {
+   "title": "Maj Brodin (SD)",
+   "start": 26945,
+   "level": 1
+  },
+  {
+   "title": "Malin Wimmerström (S) - Replik",
+   "start": 27005,
+   "level": 1
+  },
+  {
+   "title": "Maj Brodin (SD) - Replik",
+   "start": 27053,
+   "level": 1
+  },
+  {
+   "title": "Marianne Hennel (M)",
+   "start": 27098,
+   "level": 1
+  },
+  {
+   "title": "Daniel Gynnerfelt (V)",
+   "start": 27187,
+   "level": 1
+  },
+  {
+   "title": "Reem Alhaddad (S)",
+   "start": 27293,
+   "level": 1
+  },
+  {
+   "title": "Klara Björkum (S)",
+   "start": 27519,
+   "level": 1
+  },
+  {
+   "title": "Jon Sjölander (M)",
+   "start": 27668,
+   "level": 1
+  },
+  {
+   "title": "Klara Björkum (S)",
+   "start": 27779,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 27862,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Lindwall (C)",
+   "start": 27932,
+   "level": 1
+  },
+  {
+   "title": "Jon Sjölander (M) - Replik",
+   "start": 27996,
+   "level": 1
+  },
+  {
+   "title": "Daniel Gynnerfelt (V)",
+   "start": 28047,
+   "level": 1
+  },
+  {
+   "title": "Harald Hjalmarsson (M)",
+   "start": 28139,
+   "level": 1
+  },
+  {
+   "title": "Akko Karlsson (MP)",
+   "start": 28215,
+   "level": 1
+  },
+  {
+   "title": "23.e Budget 2027 och ekonomisk planering 2028-29 - fastställande - upprop inför beslutsomgång",
+   "start": 28958,
+   "level": 0
+  },
+  {
+   "title": "23.f Budget 2027 och ekonomisk planering 2028-2029 för Västerviks kommun - fastställande - beslutsomgång koncernövergripande",
+   "start": 29106,
+   "level": 0
+  },
+  {
+   "title": "23.g Budget 2027 och ekonomisk planering 2028-2029 för Västerviks kommun - fastställande - beslutsomgång kommunstyrelsen",
+   "start": 29129.048,
+   "level": 0
+  },
+  {
+   "title": "Daniel Gynnerfelt (V) - Ordningsfråga",
+   "start": 30160,
+   "level": 1
+  },
+  {
+   "title": "23.h Budget 2027 och ekonomisk planering 2028-2029 för Västerviks kommun - fastställande - beslutsomgång barn- och utbildningsnämnden",
+   "start": 31229.226377,
+   "level": 0
+  },
+  {
+   "title": "23.i Budget 2027 och ekonomisk planering 2028-2029 för Västerviks kommun - fastställande - beslutsomgång socialnämnden",
+   "start": 32138.950093,
+   "level": 0
+  },
+  {
+   "title": "23.j Budget 2027 och ekonomisk planering 2028-2029 för Västerviks kommun - fastställande - beslutsomgång sent inlämnade säryrkanden",
+   "start": 32918.173625,
+   "level": 0
+  },
+  {
+   "title": "23.k Budget 2027 och ekonomisk planering 2028-2029 för Västerviks kommun - fastställande - beslutsomgång beslut utan säryrkanden",
+   "start": 33080.123,
+   "level": 0
+  },
+  {
+   "title": "23.l Budget 2027 och ekonomisk planering 2028-2029 för Västerviks kommun - fastställande - avslutning av beslutsomgång",
+   "start": 33190.312,
+   "level": 0
+  },
+  {
+   "title": "Avslutning",
+   "start": 33391,
+   "level": 0
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/O/n/OnIZXeGdJzoH9zZRNYsU5A_webvtt.vtt?auth=g9-fwpvRhQ3WV9TEK8Ro6XHRwtv_5QhFVJWcDxjhICIgdj85eUUyCce3TgALYoV26Wqm6j1RZbK4JIy1wQV3rMQYXYi3EfjwY7U8VYkb4gE",
+ "poster": "https://qcdn.screen9.com/acc/U/X/UX91W46tVaYVdRCvK2Vsxg_image/image.jpg?v=0",
+ "from": 0,
+ "audioSec": 33455.056312500004,
+ "model": "small",
+ "whisperSec": 5051,
+ "fetchSec": 148,
+ "transcribedAt": "2026-12-02T21:55:45.380Z",
+ "shards": 14
+}

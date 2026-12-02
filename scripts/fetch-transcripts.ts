@@ -2,17 +2,37 @@
 // Usage: bun scripts/fetch-transcripts.ts <run-id> [<run-id> ...]
 // Writes data/transcripts/<id>.json (whisper-style { transcription: [...] } on the full timeline)
 // and data/transcripts/<id>.meta.json. A recording is merged only when every shard is present.
-import { mkdirSync, readdirSync, readFileSync, existsSync, mkdtempSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, existsSync, mkdtempSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
 const REPO = "itsHaddad/talarlistan";
 const runs = process.argv.slice(2);
 if (!runs.length) throw new Error("usage: fetch-transcripts.ts <run-id> ...");
-const dir = mkdtempSync(join(process.env.TALARLISTAN_TMP ?? tmpdir(), "tl-run-"));
+// Artifacts are cached in data/raw/artifacts/<run>/<name>/ (gitignored). The list is paged through the API
+// because the installed gh (2.4) stops `gh run download` after the first 100 artifacts.
+const dir = "data/raw/artifacts";
+const tmp = mkdtempSync(join(process.env.TALARLISTAN_TMP ?? tmpdir(), "tl-zip-"));
+const sh = (cmd: string[]) => { const p = Bun.spawnSync(cmd, { stdout: "pipe", stderr: "pipe" }); return { ok: p.exitCode === 0, out: p.stdout.toString(), err: p.stderr.toString().trim() }; };
 for (const run of runs) {
-  const p = Bun.spawnSync(["gh", "run", "download", run, "-R", REPO, "-D", join(dir, run)], { stderr: "pipe" });
-  if (p.exitCode !== 0) console.error(`run ${run}: ${p.stderr.toString().trim()}`);
+  const list = sh(["gh", "api", "--paginate", `repos/${REPO}/actions/runs/${run}/artifacts?per_page=100`, "--jq", ".artifacts[] | select(.expired | not) | \"\\(.id) \\(.name)\""]);
+  if (!list.ok) { console.error(`run ${run}: ${list.err}`); continue; }
+  const arts = list.out.trim().split("\n").filter(Boolean).map(l => { const [id, name] = l.split(" "); return { id, name }; });
+  mkdirSync(join(dir, run), { recursive: true });
+  const todo = arts.filter(a => !existsSync(join(dir, run, a.name)));
+  let failed = 0;
+  for (let i = 0; i < todo.length; i += 6) {
+    await Promise.all(todo.slice(i, i + 6).map(async a => {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const zip = join(tmp, `${a.id}.zip`);
+        const p = Bun.spawn(["gh", "api", `repos/${REPO}/actions/artifacts/${a.id}/zip`], { stdout: Bun.file(zip), stderr: "pipe" });
+        const part = join(dir, run, a.name + ".part");
+        if ((await p.exited) === 0 && sh(["unzip", "-q", "-o", zip, "-d", part]).ok) { renameSync(part, join(dir, run, a.name)); return; }
+      }
+      failed++;
+    }));
+  }
+  console.log(`run ${run}: ${arts.length} artifacts, ${todo.length - failed} downloaded now, ${failed} failed`);
 }
 
 type Shard = { meta: any; segs: any[] };
@@ -22,7 +42,7 @@ const byKey = new Map<string, Shard>();
 const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
 for (const run of runs) {
   if (!existsSync(join(dir, run))) continue;
-  for (const f of walk(join(dir, run)).filter(f => f.endsWith(".meta.json"))) {
+  for (const f of walk(join(dir, run)).filter(f => f.endsWith(".meta.json") && !f.includes(".part/"))) {
     const meta = JSON.parse(readFileSync(f, "utf8"));
     const wf = f.replace(/\.meta\.json$/, ".json");
     if (!existsSync(wf)) continue;

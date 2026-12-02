@@ -1,0 +1,144 @@
+{
+ "id": "vadstena-2026-11-24",
+ "beam": 1,
+ "page": "https://qcnl.tv/p/0fuen_GGL-1RqxChEGe-7g",
+ "mediaid": "xt4LG2btXB08RZb8RRSxOg",
+ "title": "Kommunfullmäktige 2026-11-24",
+ "description": "",
+ "chapters": [
+  {
+   "title": "1. 1 Val av justerare och fastställande av föredragningslista",
+   "start": 128,
+   "level": 0
+  },
+  {
+   "title": "2. 2 Allmänhetens frågestund",
+   "start": 173,
+   "level": 0
+  },
+  {
+   "title": "3. 3 Information från revisorerna",
+   "start": 180,
+   "level": 0
+  },
+  {
+   "title": "Bo Johansson (C)",
+   "start": 209,
+   "level": 1
+  },
+  {
+   "title": "4. 4 Delårsbokslut för Vadstena kommun per 31 augusti",
+   "start": 538,
+   "level": 0
+  },
+  {
+   "title": "Bengt Petersson (K)",
+   "start": 579,
+   "level": 1
+  },
+  {
+   "title": "Jenny Bytander (M)",
+   "start": 949,
+   "level": 1
+  },
+  {
+   "title": "Roland Sjödahl (C)",
+   "start": 1165,
+   "level": 1
+  },
+  {
+   "title": "Björn Sandberg (SD)",
+   "start": 1295,
+   "level": 1
+  },
+  {
+   "title": "5. 5 Finansrapport per 31 augusti",
+   "start": 1408,
+   "level": 0
+  },
+  {
+   "title": "6. 6 Skattesats",
+   "start": 1469,
+   "level": 0
+  },
+  {
+   "title": "7. 7 Revidering av budgetprinciper",
+   "start": 1567,
+   "level": 0
+  },
+  {
+   "title": "Roland Sjödahl (C)",
+   "start": 1599,
+   "level": 1
+  },
+  {
+   "title": "8. 8 Byte till Prisindex Kommunal Verksamhet (PKV) för rengöring (sotning) och brandskyddskontroll",
+   "start": 1687,
+   "level": 0
+  },
+  {
+   "title": "9. 9 Val av ersättare till samhällsbyggnadsnämnden (K)",
+   "start": 1779,
+   "level": 0
+  },
+  {
+   "title": "Maria Jönsson (K)",
+   "start": 1818,
+   "level": 1
+  },
+  {
+   "title": "10. 10 Val av suppleant till Vadstena Fastighets AB (K)",
+   "start": 1838,
+   "level": 0
+  },
+  {
+   "title": "Maria Jönsson (K)",
+   "start": 1849,
+   "level": 1
+  },
+  {
+   "title": "11. 11 Avsägelse (K) - andra vice ordförande i kommunstyrelsen, kommunstyrelsens arbetsutskott, jävsnämnden och krisledningsnämnden",
+   "start": 1865,
+   "level": 0
+  },
+  {
+   "title": "12. 12 Avsägelse (S) - första vice ordförande i kommunstyrelsen, kommunstyrelsens arbetsutskott, jävsnämnden och krisledningsnämnden",
+   "start": 1910,
+   "level": 0
+  },
+  {
+   "title": "13. 13 Fyllnadsval - andra vice ordförande i kommunstyrelsen, kommunstyrelsens arbetsutskott, jävsnämnden och krisledningsnämnden",
+   "start": 1915,
+   "level": 0
+  },
+  {
+   "title": "Maria Jönsson (K)",
+   "start": 1932,
+   "level": 1
+  },
+  {
+   "title": "14. 14 Fyllnadsval - första vice ordförande i kommunstyrelsen, kommunstyrelsens arbetsutskott, jävsnämnden och krisledningsnämnden",
+   "start": 1947,
+   "level": 0
+  },
+  {
+   "title": "Karolina Hoff (S)",
+   "start": 1980,
+   "level": 1
+  },
+  {
+   "title": "15. 15 Meddelanden och handlingar för kännedom",
+   "start": 2043,
+   "level": 0
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/I/6/I6K1oaYCqWAej1ObKNmOfw_webvtt.vtt?auth=qMQZwVU3xVyjURfoePbDJy9ur1zue6jRzZJUCOYukM8k7XIobb7DYQ2Ruc48kfPALWqXm15JWqKGUostZJZJ4REgpp2EevD0E87xIZRLlLQ",
+ "poster": "https://qcdn.screen9.com/acc/G/H/GH_q1dWhvvgQvY6fb3GhTg_image/image.jpg?v=2",
+ "from": 0,
+ "audioSec": 2105.0060625,
+ "model": "small",
+ "whisperSec": 271,
+ "fetchSec": 123,
+ "transcribedAt": "2026-12-02T21:48:45.928Z",
+ "shards": 1
+}

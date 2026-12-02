@@ -6,6 +6,7 @@ import { readdirSync, mkdirSync, existsSync } from "node:fs";
 import { matchSpeaker, norm, type Member, type Speaker } from "./lib/people";
 import { findCalls } from "./lib/infer-speakers";
 import { inferAgenda } from "./lib/infer-agenda";
+import { calibrate, type ClockInfo } from "./lib/calibrate";
 import { topicsFor, PROCEDURAL, PUBLIC_QUESTIONS } from "./lib/topics";
 import { slugify } from "./lib/text";
 
@@ -17,6 +18,7 @@ export type Meeting = {
   id: string; kommun: { code: string; name: string; slug: string }; date: string; title: string;
   source: { platform: string; page: string; mediaid: string; poster: string | null };
   durationSec: number; model: string; transcribedAt: string; speakersFrom: "chapters" | "inferred" | "none"; agendaFrom: "chapters" | "inferred" | "none";
+  chapterClock?: ClockInfo; spokenCorrections?: number;
   items: Item[]; speakers: Record<string, Speaker & { seconds: number; turns: number }>;
 };
 
@@ -64,12 +66,15 @@ function build(id: string): Meeting | null {
   const dur = Math.max(meta.audioSec + offset, segs.at(-1)?.e ?? 0);
   const people = members[code]?.people ?? [];
 
-  // Split chapters into agenda items and speakers.
-  const chapters: Chapter[] = [...(meta.chapters ?? [])].sort((a, b) => a.start - b.start);
+  // Split chapters into agenda items and speakers. Chapters can run on another clock than the audio, so
+  // they are first calibrated against the chair's spoken hand-overs (see lib/calibrate.ts).
+  const cal = calibrate([...(meta.chapters ?? [])].sort((a, b) => a.start - b.start), segs, people);
+  const chapters: Chapter[] = cal.chapters;
+  const memberSpeaker = (m: Member): Speaker => ({ key: norm(m.name).replace(/ /g, "-") + "-" + m.party.toLowerCase(), name: m.name, party: m.party, partyName: m.partyName, role: m.role, matched: true, label: m.name });
   const spk: { start: number; sp: Speaker }[] = [];
   const agenda: { start: number; raw: string }[] = [];
   for (const c of chapters) {
-    const sp = c.level > 0 || /\([A-ZÅÄÖa-zåäö]{1,6}\)\s*$/.test(c.title) ? matchSpeaker(c.title, people) : null;
+    const sp = c.level > 0 || /\([A-ZÅÄÖa-zåäö0-9:+/]{1,8}\)\s*$/.test(c.title) ? matchSpeaker(c.title, people) : null;
     if (sp && !/^\d/.test(c.title)) spk.push({ start: c.start, sp });
     else if (c.level === 0) agenda.push({ start: c.start, raw: c.title });
   }
@@ -89,9 +94,33 @@ function build(id: string): Meeting | null {
       const m = c.member;
       // A hand-over without a sure name, or a long pause after it, still starts a new (unnamed) turn.
       if (!m || next.s - segs[c.at].e > 45) { chairStarts.push(next.s); continue; }
-      spk.push({ start: next.s, sp: { key: norm(m.name).replace(/ /g, "-") + "-" + m.party.toLowerCase(), name: m.name, party: m.party, partyName: m.partyName, role: m.role, matched: true, label: m.name } });
+      spk.push({ start: next.s, sp: memberSpeaker(m) });
     }
     if (spk.length) speakersFrom = "inferred";
+  }
+
+  // Chapters and the chair disagree: "ordet går till X" is what happened in the room (operators click late
+  // or miss a replik). A chapter for the same person within 30 s moves to the spoken moment; a named
+  // hand-over with no chapter for that person nearby starts a turn of its own.
+  let spokenCorrections = 0;
+  if (speakersFrom === "chapters" && process.env.NO_OVERRIDE !== "1") {
+    const same = (sp: Speaker, m: Member) => norm(sp.name) === norm(m.name);
+    for (const c of findCalls(segs, people)) {
+      const m = c.member, t = segs[c.at + 1]?.s;
+      if (!m || t === undefined) continue;
+      const agree = spk.filter(x => same(x.sp, m) && Math.abs(x.start - t) <= 30).sort((a, b) => Math.abs(a.start - t) - Math.abs(b.start - t))[0];
+      if (agree) {
+        const lo = Math.min(agree.start, t), hi = Math.max(agree.start, t);
+        if (Math.abs(agree.start - t) > 2 && !spk.some(x => x !== agree && x.start > lo && x.start < hi) && !agenda.some(a => a.start > lo && a.start < hi)) { agree.start = t; chairStarts.push(segs[c.chairFrom].s); }
+        continue;
+      }
+      const active = spk.filter(x => x.start <= t + 10).at(-1);
+      if (active && same(active.sp, m)) continue;
+      spk.push({ start: t, sp: memberSpeaker(m) });
+      chairStarts.push(segs[c.chairFrom].s);
+      spokenCorrections++;
+    }
+    spk.sort((a, b) => a.start - b.start);
   }
 
   const items: Item[] = agenda.map((a, i) => {
@@ -127,7 +156,7 @@ function build(id: string): Meeting | null {
   return {
     id, kommun: { code, name: kName, slug: slugify(kName) }, date: rec.date ?? meta.title.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "",
     title: meta.title, source: { platform: meta.platform ?? rec.platform ?? "quickchannel", page: rec.page ?? meta.page, mediaid: meta.mediaid, poster: meta.poster ?? null },
-    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, agendaFrom, items, speakers,
+    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, agendaFrom, chapterClock: cal.info, spokenCorrections, items, speakers,
   };
 }
 

@@ -9,6 +9,7 @@ const members = JSON.parse(await Bun.file("data/ledamoter.json").text());
 let ids = process.argv.slice(2);
 if (!ids.length) ids = readdirSync("data/meetings").filter(f => f.endsWith(".json")).map(f => f.slice(0, -5));
 let right = 0, wrong = 0, unknown = 0, chapterTurns = 0, found = 0;
+const byCue: Record<string, [number, number]> = {};
 const verbose = process.env.V === "1";
 for (const id of ids) {
   const m = JSON.parse(await Bun.file(`data/meetings/${id}.json`).text());
@@ -30,7 +31,9 @@ for (const id of ids) {
     const start = segs[c.at + 1]?.s; if (start === undefined) continue;
     const truth = who(start);
     if (!truth) { u++; if (verbose) console.log(`  ?  ${Math.round(start)}s ${c.member.name} [${c.cue}] | ${segs[c.at].t.slice(0, 90)}`); continue; }
-    if (norm(truth) === norm(c.member.name)) r++;
+    const bc = (byCue[c.cue] ??= [0, 0]);
+    if (norm(truth) === norm(c.member.name)) { r++; bc[0]++; } else bc[1]++;
+    if (norm(truth) === norm(c.member.name)) {}
     else { wr++; console.log(`  WRONG ${id} ${Math.round(start)}s inferred ${c.member.name}, chapters say ${truth} [${c.cue}] | ${segs[c.at].t.slice(0, 100)}`); }
   }
   // Recall: named chapter turns that an inferred named call starts within 30 s of.
@@ -39,4 +42,5 @@ for (const id of ids) {
   console.log(`${id}: ${r} right, ${wr} wrong, ${u} in unnamed time | found ${hit}/${named.length} named chapter turns`);
   right += r; wrong += wr; unknown += u; chapterTurns += named.length; found += hit;
 }
+console.log("by cue (right, wrong):", JSON.stringify(byCue));
 console.log(`TOTAL precision ${(100 * right / Math.max(1, right + wrong)).toFixed(1)}% (${right}/${right + wrong}), recall ${(100 * found / Math.max(1, chapterTurns)).toFixed(1)}% (${found}/${chapterTurns}), ${unknown} in unnamed time`);

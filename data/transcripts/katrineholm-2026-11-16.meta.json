@@ -1,0 +1,599 @@
+{
+ "id": "katrineholm-2026-11-16",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/hNHuc2d_dQSez6nSAsNW2w",
+ "mediaid": "Ip0vaWHwciNC9cBoAG1qbg",
+ "title": "Kommunfullmäktige Katrineholm 2026-11-16",
+ "description": "",
+ "chapters": [
+  {
+   "title": "5. Övergripande plan med budget 2027-2029",
+   "start": 0,
+   "level": 0
+  },
+  {
+   "title": "Johan Söderberg (S)",
+   "start": 280,
+   "level": 1
+  },
+  {
+   "title": "Christer Sundqvist (M)",
+   "start": 1038,
+   "level": 1
+  },
+  {
+   "title": "Mica Vemic (SD)",
+   "start": 1339,
+   "level": 1
+  },
+  {
+   "title": "Tony Rosendahl (V)",
+   "start": 1563,
+   "level": 1
+  },
+  {
+   "title": "Victoria Barrsäter (C)",
+   "start": 1992,
+   "level": 1
+  },
+  {
+   "title": "Alexander Forss (KD)",
+   "start": 2613,
+   "level": 1
+  },
+  {
+   "title": "Ewa Callhammar (L)",
+   "start": 3201,
+   "level": 1
+  },
+  {
+   "title": "Nicklas Adamsson (MP)",
+   "start": 3541,
+   "level": 1
+  },
+  {
+   "title": "Jesper Ek (KF)",
+   "start": 4024,
+   "level": 1
+  },
+  {
+   "title": "Ewa Callhammar (L)",
+   "start": 6029,
+   "level": 1
+  },
+  {
+   "title": "Tony Rosendahl (V)",
+   "start": 6279,
+   "level": 1
+  },
+  {
+   "title": "Alexander Forss (KD)",
+   "start": 6686,
+   "level": 1
+  },
+  {
+   "title": "Victoria Barrsäter (C)",
+   "start": 7000,
+   "level": 1
+  },
+  {
+   "title": "Ulf Rosén (KD)",
+   "start": 7378,
+   "level": 1
+  },
+  {
+   "title": "Nicklas Adamsson (MP)",
+   "start": 7709,
+   "level": 1
+  },
+  {
+   "title": "Poyan Sandnell (KF)",
+   "start": 8078,
+   "level": 1
+  },
+  {
+   "title": "Ismail Abukar (MP)",
+   "start": 8113,
+   "level": 1
+  },
+  {
+   "title": "Ewa Callhammar (L)",
+   "start": 8352,
+   "level": 1
+  },
+  {
+   "title": "Björn Wahlund (KD)",
+   "start": 8557,
+   "level": 1
+  },
+  {
+   "title": "Tony Rosendahl (V)",
+   "start": 8813,
+   "level": 1
+  },
+  {
+   "title": "Ylva Gillander (MP)",
+   "start": 8990,
+   "level": 1
+  },
+  {
+   "title": "Martin Edgélius (M)",
+   "start": 9198,
+   "level": 1
+  },
+  {
+   "title": "Anne Hofstedt (M)",
+   "start": 9459,
+   "level": 1
+  },
+  {
+   "title": "Wahid Moosawi (M)",
+   "start": 9615,
+   "level": 1
+  },
+  {
+   "title": "Johan Söderberg (S)",
+   "start": 9921,
+   "level": 1
+  },
+  {
+   "title": "Alexander Forss (KD) - Replik",
+   "start": 10357,
+   "level": 1
+  },
+  {
+   "title": "Johan Söderberg (S) - Replik",
+   "start": 10468,
+   "level": 1
+  },
+  {
+   "title": "Victoria Barrsäter (C) - Replik",
+   "start": 10645,
+   "level": 1
+  },
+  {
+   "title": "Johan Söderberg (S) - Replik",
+   "start": 10744,
+   "level": 1
+  },
+  {
+   "title": "Tony Rosendahl (V) - Replik",
+   "start": 10763,
+   "level": 1
+  },
+  {
+   "title": "Ewa Callhammar (L) - Replik",
+   "start": 10899,
+   "level": 1
+  },
+  {
+   "title": "Johan Söderberg (S) - Replik",
+   "start": 11067,
+   "level": 1
+  },
+  {
+   "title": "Christer Sundqvist (M)",
+   "start": 11189,
+   "level": 1
+  },
+  {
+   "title": "Victoria Barrsäter (C) - Replik",
+   "start": 11498,
+   "level": 1
+  },
+  {
+   "title": "Ewa Callhammar (L) - Replik",
+   "start": 11668,
+   "level": 1
+  },
+  {
+   "title": "Christer Sundqvist (M) - Replik",
+   "start": 11710,
+   "level": 1
+  },
+  {
+   "title": "Nicklas Adamsson (MP) - Replik",
+   "start": 11726,
+   "level": 1
+  },
+  {
+   "title": "Alexander Forss (KD) - Replik",
+   "start": 11810,
+   "level": 1
+  },
+  {
+   "title": "Christer Sundqvist (M) - Replik",
+   "start": 11910,
+   "level": 1
+  },
+  {
+   "title": "Ulf Rosén (KD) - Replik",
+   "start": 11937,
+   "level": 1
+  },
+  {
+   "title": "Christer Sundqvist (M) - Replik",
+   "start": 11973,
+   "level": 1
+  },
+  {
+   "title": "Simon Wall (C)",
+   "start": 11991,
+   "level": 1
+  },
+  {
+   "title": "Inger Hult (L)",
+   "start": 12296,
+   "level": 1
+  },
+  {
+   "title": "Ismail Abukar (MP)",
+   "start": 12415,
+   "level": 1
+  },
+  {
+   "title": "Anne Hofstedt (M) - Replik",
+   "start": 12572,
+   "level": 1
+  },
+  {
+   "title": "Ismail Abukar (MP) - Replik",
+   "start": 12612,
+   "level": 1
+  },
+  {
+   "title": "Ewa Callhammar (L)",
+   "start": 12666,
+   "level": 1
+  },
+  {
+   "title": "Ulrica Truedsson (S)",
+   "start": 12912,
+   "level": 1
+  },
+  {
+   "title": "Björn Wahlund (KD)",
+   "start": 13319,
+   "level": 1
+  },
+  {
+   "title": "Cecilia Björk (S)",
+   "start": 17821,
+   "level": 1
+  },
+  {
+   "title": "Carl-Magnus Fransson (M)",
+   "start": 18276,
+   "level": 1
+  },
+  {
+   "title": "Mattias Claesson (C)",
+   "start": 18573,
+   "level": 1
+  },
+  {
+   "title": "Johanna Karlsson (S)",
+   "start": 18928,
+   "level": 1
+  },
+  {
+   "title": "Ahmed Musse (S)",
+   "start": 19285,
+   "level": 1
+  },
+  {
+   "title": "Roger Ljunggren (S)",
+   "start": 19428,
+   "level": 1
+  },
+  {
+   "title": "Johan Söderberg (S)",
+   "start": 19839,
+   "level": 1
+  },
+  {
+   "title": "Victoria Barrsäter (C)",
+   "start": 19983,
+   "level": 1
+  },
+  {
+   "title": "Ewa Callhammar (L)",
+   "start": 20167,
+   "level": 1
+  },
+  {
+   "title": "Banu Arslan (KF)",
+   "start": 20301,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Ahlman (M)",
+   "start": 20383,
+   "level": 1
+  },
+  {
+   "title": "Victoria Barrsäter (C) - Replik",
+   "start": 20820,
+   "level": 1
+  },
+  {
+   "title": "Ulrica Truedsson (S)",
+   "start": 20904,
+   "level": 1
+  },
+  {
+   "title": "Cecilia Björk (S)",
+   "start": 21059,
+   "level": 1
+  },
+  {
+   "title": "Sanna Öhlin (C)",
+   "start": 21141,
+   "level": 1
+  },
+  {
+   "title": "Björn Wahlund (KD)",
+   "start": 21345,
+   "level": 1
+  },
+  {
+   "title": "Johanna Karlsson (S)",
+   "start": 21524,
+   "level": 1
+  },
+  {
+   "title": "Victoria Barrsäter (C)",
+   "start": 21655,
+   "level": 1
+  },
+  {
+   "title": "Jesper Ek (KF)",
+   "start": 21850,
+   "level": 1
+  },
+  {
+   "title": "6. Revidering - VA-taxa för Katrineholms kommun",
+   "start": 22020,
+   "level": 0
+  },
+  {
+   "title": "Carl-Magnus Fransson (M)",
+   "start": 22052,
+   "level": 1
+  },
+  {
+   "title": "Ewa Callhammar (L)",
+   "start": 22257,
+   "level": 1
+  },
+  {
+   "title": "7. Revidering - Hyror och avgifter i kommunens lokaler och fritidsanläggningar",
+   "start": 22345,
+   "level": 0
+  },
+  {
+   "title": "Fredrik Ahlman (M)",
+   "start": 22384,
+   "level": 1
+  },
+  {
+   "title": "Cecilia Björk (S)",
+   "start": 22445,
+   "level": 1
+  },
+  {
+   "title": "Victoria Barrsäter (C)",
+   "start": 22468,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Ahlman (M) - Replik",
+   "start": 22524,
+   "level": 1
+  },
+  {
+   "title": "Thomas Selig (V)",
+   "start": 22548,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Ahlman (M)",
+   "start": 22609,
+   "level": 1
+  },
+  {
+   "title": "8. Revidering - Avgifter inom vård- och omsorgsnämndens verksamhet",
+   "start": 22673,
+   "level": 0
+  },
+  {
+   "title": "9. Revidering - Avgifter för externa måltider",
+   "start": 22713,
+   "level": 0
+  },
+  {
+   "title": "10. Revidering - Taxor och avgifter för grävning och återställning",
+   "start": 22754,
+   "level": 0
+  },
+  {
+   "title": "11. Revidering - Avgifter inom socialnämndens verksamhetsområde",
+   "start": 22791,
+   "level": 0
+  },
+  {
+   "title": "12. Revidering - Ansöknings- och tillsynsavgifter för serveringstillstånd och gårdsförsäljning 2027",
+   "start": 22813,
+   "level": 0
+  },
+  {
+   "title": "13. Avgifter för utskrifter och kopiering i Katrineholms kommun",
+   "start": 22855,
+   "level": 0
+  },
+  {
+   "title": "5. Övergripande plan med budget 2027-2029",
+   "start": 22907,
+   "level": 0
+  },
+  {
+   "title": "14. Lägesbild brott och otrygghet, Katrineholms kommun 2026",
+   "start": 23599,
+   "level": 0
+  },
+  {
+   "title": "15. Revidering av överenskommelse om gemensam patientnämnd i Sörmland",
+   "start": 23640,
+   "level": 0
+  },
+  {
+   "title": "16. Revidering av reglemente för gemensamma patientnämnden",
+   "start": 23675,
+   "level": 0
+  },
+  {
+   "title": "17. Delårsrapport per den 31 augusti 2026 för Västra Sörmlands Räddningstjänst (VSR)",
+   "start": 23710,
+   "level": 0
+  },
+  {
+   "title": "18. Utbetalning av partistöd 2027",
+   "start": 23740,
+   "level": 0
+  },
+  {
+   "title": "19. Redovisning av obesvarade motioner - oktober 2026",
+   "start": 23833,
+   "level": 0
+  },
+  {
+   "title": "20. Svar på motion om förbättrade stödinsatser för gymnasieelever inom NPF-spektrat",
+   "start": 23858,
+   "level": 0
+  },
+  {
+   "title": "Ingela Wallace (C)",
+   "start": 23885,
+   "level": 1
+  },
+  {
+   "title": "Anne Hofstedt (M)",
+   "start": 24037,
+   "level": 1
+  },
+  {
+   "title": "Tony Rosendahl (V)",
+   "start": 24096,
+   "level": 1
+  },
+  {
+   "title": "Victoria Barrsäter (C)",
+   "start": 24123,
+   "level": 1
+  },
+  {
+   "title": "Ulrica Truedsson (S)",
+   "start": 24187,
+   "level": 1
+  },
+  {
+   "title": "Ismail Abukar (MP)",
+   "start": 24535,
+   "level": 1
+  },
+  {
+   "title": "Ewa Callhammar (L)",
+   "start": 24582,
+   "level": 1
+  },
+  {
+   "title": "Jesper Ek (KF)",
+   "start": 24628,
+   "level": 1
+  },
+  {
+   "title": "21. Motion om införande av webbsända nämndsammanträden för ökad insyn och möjlighet till demokratisk delaktighet",
+   "start": 24805,
+   "level": 0
+  },
+  {
+   "title": "Jesper Ek (KF)",
+   "start": 24828,
+   "level": 1
+  },
+  {
+   "title": "22. Motion om en praktikdag i hemtjänsten för hela kommunfullmäktige",
+   "start": 24904,
+   "level": 0
+  },
+  {
+   "title": "Poyan Sandnell (KF)",
+   "start": 24918,
+   "level": 1
+  },
+  {
+   "title": "23. Motion tydligare uppföljning och öppen redovisning av kommunala föreningsbidrag",
+   "start": 25069,
+   "level": 0
+  },
+  {
+   "title": "Banu Arslan (KF)",
+   "start": 25102,
+   "level": 1
+  },
+  {
+   "title": "24. Motion om att ta vara på erfaren personal och stärk kontinuiteten i äldreomsorgen",
+   "start": 25267,
+   "level": 0
+  },
+  {
+   "title": "Banu Arslan (KF)",
+   "start": 25288,
+   "level": 1
+  },
+  {
+   "title": "25. Motion om att höja friskvårdsbidraget till 4 000 kr - investera i kommunens medarbetare",
+   "start": 25500,
+   "level": 0
+  },
+  {
+   "title": "Jesper Ek (KF)",
+   "start": 25516,
+   "level": 1
+  },
+  {
+   "title": "26. Motion - Framtidens äldreomsorg börjar i skolan - utveckla vård- och omsorgscollege",
+   "start": 25586,
+   "level": 0
+  },
+  {
+   "title": "27. Motion om att Avskaffa bemanningshandboken",
+   "start": 25605,
+   "level": 0
+  },
+  {
+   "title": "28. Motion om Krafttag för Trygghet",
+   "start": 25624,
+   "level": 0
+  }
+ ],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/acc/o/v/ov5po38QbxcAMD3foJw8-A_image/image.jpg?v=0",
+ "from": 0,
+ "audioSec": 25669.986,
+ "audio": {
+  "pick": "mix",
+  "gain": 1.42,
+  "rms": {
+   "left": 2710,
+   "right": 2858,
+   "mix": 2782
+  }
+ },
+ "model": "small",
+ "whisperSec": 5660,
+ "fetchSec": 167,
+ "transcribedAt": "2026-12-02T21:40:23.412Z",
+ "shards": 11
+}

@@ -1,6 +1,5 @@
 {
  "id": "uppsala-2026-11-09",
- "shard": "",
  "beam": 1,
  "page": "https://qcnl.tv/p/tRbS_OJpXoIrrVzxBByyZg",
  "mediaid": "ahyn4b9torLSMVU4w0indA",
@@ -440,10 +439,11 @@
  ],
  "captions": null,
  "poster": "https://qcdn.screen9.com/acc/5/v/5v192tevb77OB7VRQRlH7w_image/image.jpg?v=0",
- "from": 1800,
- "audioSec": 900.0010625,
+ "from": 0,
+ "audioSec": 15144.9843125,
  "model": "small",
- "whisperSec": 218,
- "fetchSec": 32,
- "transcribedAt": "2026-12-02T20:16:45.749Z"
+ "whisperSec": 3191,
+ "fetchSec": 165,
+ "transcribedAt": "2026-12-02T21:43:56.286Z",
+ "shards": 6
 }

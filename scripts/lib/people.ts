@@ -26,14 +26,15 @@ export function parseLabel(label: string): { name: string; party: string | null 
   let s = label.replace(/\s+/g, " ").trim();
   if (/^(\d+(\.\d+)*\.?|§\s*\d+)\s/.test(s)) return null; // an agenda item
   // "Christer Lidgard (C) - Replik", "Filip Karkiainen (S) - Ordningsfråga": the suffix says what kind of turn.
-  s = s.replace(/^(.*\([A-ZÅÄÖa-zåäö]{1,6}\))\s*[-–:,]\s*[\p{L}][\p{L} ]{1,30}$/u, "$1");
+  s = s.replace(/^(.*\([A-ZÅÄÖa-zåäö0-9:+/]{1,8}\))\s*[-–:,]\s*[\p{L}][\p{L} ]{1,30}$/u, "$1");
   let party: string | null = null;
-  const pm = s.match(/\(([A-ZÅÄÖa-zåäö]{1,6})\)\s*$/) ?? s.match(/,\s*([A-ZÅÄÖ]{1,4})\s*$/);
+  const pm = s.match(/\(([A-ZÅÄÖa-zåäö0-9:+/]{1,8})\)\s*$/) ?? s.match(/,\s*([A-ZÅÄÖ]{1,4})\s*$/);
   if (pm) { party = pm[1].toUpperCase(); s = s.slice(0, pm.index).trim(); }
   s = s.replace(ROLE_WORDS, " ").replace(/[:,–-]+/g, " ").replace(/\s+/g, " ").trim();
   const words = s.split(" ").filter(Boolean);
   if (words.length < 2 || words.length > 5) return null;
-  if (!words.every(w => /^[A-ZÅÄÖÉÜ][\p{L}'-]+$/u.test(w) || /^(af|von|de|van|al|el|bin)$/i.test(w))) return null;
+  if (!words.every(w => /^[A-ZÅÄÖÉÜ][\p{L}'-]+$/u.test(w) || /^[A-ZÅÄÖ]\.?$/.test(w) || /^(af|von|de|van|al|el|bin)$/i.test(w))) return null;
+  if (words.filter(w => w.replace(".", "").length > 1).length < 2) return null;
   return { name: words.join(" "), party };
 }
 

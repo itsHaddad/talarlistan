@@ -1,0 +1,99 @@
+{
+ "id": "koping-2026-11-09",
+ "beam": 1,
+ "page": "https://qcnl.tv/p/IRZ9wuhGCQycVViaEMPw3A",
+ "mediaid": "RaZUf39oDPOpewV9gwoFmA",
+ "title": "Kommunfullmäktiges sammanträde 2026-11-09",
+ "description": "Kommunfullmäktiges sammanträde 2026-11-09",
+ "chapters": [
+  {
+   "title": "1. 1. Val av protokolljusterare",
+   "start": 324,
+   "level": 0
+  },
+  {
+   "title": "2. 2. Allmänhetens frågestund",
+   "start": 676,
+   "level": 0
+  },
+  {
+   "title": "3. 3. Meddelanden",
+   "start": 1123,
+   "level": 0
+  },
+  {
+   "title": "4. 4. Beslut - Delårsrapport 2026 Köpings kommunkoncern",
+   "start": 1180,
+   "level": 0
+  },
+  {
+   "title": "5. 5. Beslut - Avfallstaxa 2027 för VafabMiljö",
+   "start": 2948,
+   "level": 0
+  },
+  {
+   "title": "6. 6. Beslut - Antagande av reglemente för Västra Mälardalens överförmyndarnämnd",
+   "start": 3105,
+   "level": 0
+  },
+  {
+   "title": "7.Beslut - Antagande av reglemente för Västra Mälardalens överförmyndarnämnd",
+   "start": 3144,
+   "level": 0
+  },
+  {
+   "title": "8. 7. Svar på revisionsrapport - Långsiktig finansiell planering",
+   "start": 3189,
+   "level": 0
+  },
+  {
+   "title": "9. 8. Val av gode män till lantmäteriförrättningar",
+   "start": 3348,
+   "level": 0
+  },
+  {
+   "title": "10. 9. Beslut - Rapportering ej verkställda beslut SoL för Social- och arbetsmarknadsnämnden juli-augusti 2026",
+   "start": 3469,
+   "level": 0
+  },
+  {
+   "title": "11. Beslut - Rapportering ej verkställda beslut SoL för Social- och arbetsmarknadsnämnden juli-augusti 2026",
+   "start": 3496,
+   "level": 0
+  },
+  {
+   "title": "12. 10. Anmälan av frågor och interpellationer till kommande",
+   "start": 3504,
+   "level": 0
+  },
+  {
+   "title": "13. sammanträde",
+   "start": 3523,
+   "level": 0
+  },
+  {
+   "title": "14. 11. Anmälan av motioner",
+   "start": 3534,
+   "level": 0
+  },
+  {
+   "title": "15. 12. Anmälan av handlingar",
+   "start": 3558,
+   "level": 0
+  },
+  {
+   "title": "16. 13. Vissa val m.m.",
+   "start": 3572,
+   "level": 0
+  }
+ ],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/img/R/a/RaZUf39oDPOpewV9gwoFmA_image/image.jpg?v=2",
+ "from": 0,
+ "audioSec": 3694.9924375,
+ "model": "small",
+ "whisperSec": 698,
+ "fetchSec": 204,
+ "transcribedAt": "2026-12-02T21:06:00.823Z",
+ "shards": 2
+}

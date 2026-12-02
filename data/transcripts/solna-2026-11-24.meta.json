@@ -1,0 +1,18 @@
+{
+ "id": "solna-2026-11-24",
+ "beam": 1,
+ "page": "https://qcnl.tv/p/6k3rtC5dXwakJPu8c0uMMA",
+ "mediaid": "v8bCFDzTkJXwMpXxO1GIlQ",
+ "title": "Solna kommunfullmäktige 2026-11-24",
+ "description": "",
+ "chapters": [],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/acc/h/y/hydm8cyvGt09A0r8RWHmqw_image/image.jpg?v=1",
+ "from": 0,
+ "audioSec": 11264.997125,
+ "model": "small",
+ "whisperSec": 2394,
+ "fetchSec": 139,
+ "transcribedAt": "2026-12-02T21:36:19.232Z",
+ "shards": 5
+}
