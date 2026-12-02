@@ -24,7 +24,12 @@ const meetingPath = (m: Meeting) => `/kommun/${m.kommun.slug}/${m.date}/`;
 const personPath = (kslug: string, name: string) => `/kommun/${kslug}/politiker/${slugify(name)}/`;
 const words = (s: string) => (s ? s.split(/\s+/).length : 0);
 const speakingTurns = (i: Item) => i.turns.filter(t => t.speaker && !t.hidden);
-const debated = (i: Item) => speakingTurns(i).length > 0;
+// Text without a sure name: 60 words or more is a speech and stays in the running order; shorter is the
+// chair's procedure and folds away at the end of the item.
+const UNNAMED_SPEECH = 60;
+const unnamedSpeech = (t: Turn) => !t.speaker && !t.hidden && words(t.text) >= UNNAMED_SPEECH;
+const speechTurns = (i: Item) => i.turns.filter(t => (t.speaker && !t.hidden) || unnamedSpeech(t));
+const debated = (i: Item) => speechTurns(i).length > 0;
 const nf = new Intl.NumberFormat("sv-SE");
 
 // People per kommun: who spoke, with their turns.
@@ -77,6 +82,11 @@ ${topicChips(topics)}
 }
 
 // ---------- meeting page ----------
+const NAMES_FROM: Record<Meeting["speakersFrom"], string> = {
+  chapters: "Talarnas namn kommer från fullmäktiges talarsystem i sändningen.",
+  inferred: "Sändningen visar inte vem som talar, så namnen kommer från ordförandens ord när ordet lämnas över (”ordet går till …”). Där det inte går att avgöra säkert står inget namn.",
+  none: "Sändningen visar inte vem som talar, så inläggen står utan namn.",
+};
 function turnHtml(m: Meeting, t: Turn, idx: number): string {
   const sp = t.speaker ? m.speakers[t.speaker] : null;
   const id = `t-${Math.round(t.start)}`;
@@ -87,13 +97,14 @@ function turnHtml(m: Meeting, t: Turn, idx: number): string {
   const url = sp ? personUrl(m.kommun.code, sp.key) : null;
   const who = sp
     ? `${url ? `<a class="who" href="${url}">${esc(sp.name)}</a>` : esc(sp.name)} ${party(sp.party, sp.partyName)}`
-    : "Ordföranden och övrigt";
+    : `<span class="who unnamed">Talare utan namn</span>`;
   const paras = paragraphs(t.text);
   const n = words(t.text);
   const body = n <= 90
     ? paras.map(p => `<p>${esc(p)}</p>`).join("")
     : `<p>${esc(excerpt(t.text))}</p><details><summary><span class="open">Läs hela inlägget (${nf.format(n)} ord)</span><span class="close">Visa mindre</span></summary>${paras.map(p => `<p>${esc(p)}</p>`).join("")}</details>`;
-  return `<div class="turn${sp ? "" : " chair"}" id="${id}"><h3>${who} ${time}</h3><div class="say">${body}</div></div>`;
+  const chairBit = !sp && words(t.text) < UNNAMED_SPEECH;
+  return `<div class="turn${sp ? "" : chairBit ? " chair" : " unnamed"}" id="${id}"><h3>${chairBit ? "Ordföranden och övrigt" : who} ${time}</h3><div class="say">${body}</div></div>`;
 }
 
 function itemHtml(m: Meeting, i: Item, idx: number): string {
@@ -103,10 +114,10 @@ function itemHtml(m: Meeting, i: Item, idx: number): string {
     return `<section class="item procedural" id="${id}"><h2 class="small"><span class="num">${i.n ? "§ " + esc(i.n) : ""}</span> ${esc(i.title)}</h2></section>`;
   }
   const names = [...new Set(spk.map(t => m.speakers[t.speaker!]?.name))].filter(Boolean);
-  const chairOnly = i.turns.filter(t => !t.speaker && t.text);
-  const turns = i.turns.filter(t => t.speaker || t.hidden).map((t, k) => turnHtml(m, t, k)).join("");
+  const chairOnly = i.turns.filter(t => !t.speaker && !t.hidden && t.text && !unnamedSpeech(t));
+  const turns = i.turns.filter(t => t.speaker || t.hidden || unnamedSpeech(t)).map((t, k) => turnHtml(m, t, k)).join("");
   const chair = chairOnly.length
-    ? `<details class="procedural"><summary>Ordförandens ord och annat utan talare (${nf.format(chairOnly.reduce((n, t) => n + words(t.text), 0))} ord)</summary>${chairOnly.map((t, k) => turnHtml(m, t, k)).join("")}</details>` : "";
+    ? `<details class="procedural"><summary>Ordförandens ord och korta inpass (${nf.format(chairOnly.reduce((n, t) => n + words(t.text), 0))} ord)</summary>${chairOnly.map((t, k) => turnHtml(m, t, k)).join("")}</details>` : "";
   return `<section class="item" id="${id}">
 <header><h2>${i.n ? `<span class="num">§ ${esc(i.n)}</span>` : ""}<span>${esc(i.title)}</span></h2>
 <div class="when">${clock(i.start)} in i sändningen${names.length ? ` · ${names.length} talare` : ""}</div>
@@ -122,7 +133,7 @@ function meetingPage(m: Meeting) {
   const debatedItems = m.items.filter(debated);
   const toc = m.items.map((i, idx) => {
     const id = `p-${i.n ? i.n.replace(/\./g, "-") : idx}`;
-    const n = speakingTurns(i).length;
+    const n = speechTurns(i).length;
     return `<li><a href="#${id}"><span class="num">${i.n ? esc(i.n) : ""}</span><span>${esc(i.title)}</span>${n ? `<span class="cnt">${n} inlägg</span>` : ""}</a></li>`;
   }).join("");
   const topics = [...new Set(m.items.flatMap(i => i.topics))];
@@ -133,7 +144,7 @@ ${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dat
 <h1>Kommunfullmäktige i ${esc(kname)}, ${dateSv(m.date)}</h1>
 <ul class="facts"><li><strong>${m.items.length}</strong> punkter</li><li><strong>${debatedItems.length}</strong> med debatt</li><li><strong>${spk.length}</strong> talare</li><li><strong>${minutes(m.durationSec)}</strong> inspelning</li></ul>
 </div>
-<div class="note read" data-pagefind-ignore><p>Texten är maskinellt transkriberad från kommunens inspelning och kan innehålla fel. Talarnas namn kommer från fullmäktiges talarsystem. Kontrollera mot <a href="${esc(m.source.page)}" rel="noopener">inspelningen hos kommunen</a> innan du citerar; tiderna visar var i sändningen inlägget börjar.</p></div>
+<div class="note read" data-pagefind-ignore><p>Texten är maskinellt transkriberad från kommunens inspelning och kan innehålla fel. ${NAMES_FROM[m.speakersFrom ?? "chapters"]} Kontrollera mot <a href="${esc(m.source.page)}" rel="noopener">inspelningen hos kommunen</a> innan du citerar; tiderna visar var i sändningen inlägget börjar.</p></div>
 ${topics.length ? `<div data-pagefind-ignore style="margin-bottom:1.5rem">${topicChips(topics)}</div>` : ""}
 <div class="layout">
 <aside class="toc" data-pagefind-ignore><h2>Dagordning</h2><ol>${toc}</ol></aside>

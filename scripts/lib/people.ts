@@ -25,6 +25,8 @@ function lev(a: string, b: string): number {
 export function parseLabel(label: string): { name: string; party: string | null } | null {
   let s = label.replace(/\s+/g, " ").trim();
   if (/^(\d+(\.\d+)*\.?|§\s*\d+)\s/.test(s)) return null; // an agenda item
+  // "Christer Lidgard (C) - Replik", "Filip Karkiainen (S) - Ordningsfråga": the suffix says what kind of turn.
+  s = s.replace(/^(.*\([A-ZÅÄÖa-zåäö]{1,6}\))\s*[-–:,]\s*[\p{L}][\p{L} ]{1,30}$/u, "$1");
   let party: string | null = null;
   const pm = s.match(/\(([A-ZÅÄÖa-zåäö]{1,6})\)\s*$/) ?? s.match(/,\s*([A-ZÅÄÖ]{1,4})\s*$/);
   if (pm) { party = pm[1].toUpperCase(); s = s.slice(0, pm.index).trim(); }

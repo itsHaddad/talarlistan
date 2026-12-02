@@ -19,7 +19,7 @@ export const TOPICS: Topic[] = [
   { slug: "demokrati", label: "Demokrati och styrning", title: /arbetsordning|reglemente|partistöd|arvode|ansvarsfrihet|revision|valnämnd|demokrati|medborgardialog|förtroendevald|organisation|bolagsordning|ägardirektiv/i },
 ];
 
-export const PROCEDURAL = /^(\d+(\.\d+)*\.?\s*)?(upprop|närvaro|val av justerare|val av protokolljusterare|justering|fastställande av föredragningslista|godkännande av dagordning|anmälan av|meddelanden|avsägelse|fyllnadsval|val av|vissa val|delgivning|inlämnade frågor|kungörelse|information om|tal till|sammanträdet|mötet|ajournering|paus)/i;
+export const PROCEDURAL = /^(\d+(\.\d+)*\.?\s*)?(upprop|anmälningar|nya motioner|inkomna motioner|inkomna medborgarförslag|delgivningar|närvaro|val av justerare|val av protokolljusterare|justering|fastställande av föredragningslista|godkännande av dagordning|anmälan av|meddelanden|avsägelse|fyllnadsval|val av|vissa val|delgivning|inlämnade frågor|kungörelse|information om|tal till|sammanträdet|mötet|ajournering|paus)/i;
 export const PUBLIC_QUESTIONS = /allmänhetens frågestund|medborgarförslag.*(presentation|föredragning)|frågor från allmänheten/i;
 
 export function topicsFor(title: string, text: string): string[] {

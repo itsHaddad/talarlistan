@@ -5,6 +5,7 @@
 import { readdirSync, mkdirSync, existsSync } from "node:fs";
 import { matchSpeaker, norm, type Member, type Speaker } from "./lib/people";
 import { findCalls } from "./lib/infer-speakers";
+import { inferAgenda } from "./lib/infer-agenda";
 import { topicsFor, PROCEDURAL, PUBLIC_QUESTIONS } from "./lib/topics";
 import { slugify } from "./lib/text";
 
@@ -15,7 +16,7 @@ export type Item = { n: string | null; title: string; start: number; end: number
 export type Meeting = {
   id: string; kommun: { code: string; name: string; slug: string }; date: string; title: string;
   source: { platform: string; page: string; mediaid: string; poster: string | null };
-  durationSec: number; model: string; transcribedAt: string; speakersFrom: "chapters" | "inferred" | "none";
+  durationSec: number; model: string; transcribedAt: string; speakersFrom: "chapters" | "inferred" | "none"; agendaFrom: "chapters" | "inferred" | "none";
   items: Item[]; speakers: Record<string, Speaker & { seconds: number; turns: number }>;
 };
 
@@ -72,6 +73,9 @@ function build(id: string): Meeting | null {
     if (sp && !/^\d/.test(c.title)) spk.push({ start: c.start, sp });
     else if (c.level === 0) agenda.push({ start: c.start, raw: c.title });
   }
+  // No agenda chapters: take the items from the chair's "då går vi in på punkt 4, vilket är ...".
+  let agendaFrom: Meeting["agendaFrom"] = agenda.length ? "chapters" : "none";
+  if (!agenda.length) { agenda.push(...inferAgenda(segs)); if (agenda.length) agendaFrom = "inferred"; }
   if (!agenda.length || agenda[0].start > 60) agenda.unshift({ start: 0, raw: "Inledning" });
 
   // No speaker system in the video: name speakers from the chair's calls ("ordet går till ...").
@@ -79,10 +83,12 @@ function build(id: string): Meeting | null {
   let speakersFrom: Meeting["speakersFrom"] = spk.length ? "chapters" : "none";
   if (!spk.length && process.env.NO_INFER !== "1") {
     for (const c of findCalls(segs, people)) {
-      const next = segs[c.segIndex + 1];
-      if (!next || next.s - segs[c.segIndex].e > 45) continue;
-      chairStarts.push(segs[c.segIndex].s);
+      const next = segs[c.at + 1];
+      if (!next) continue;
+      chairStarts.push(segs[c.chairFrom].s);
       const m = c.member;
+      // A hand-over without a sure name, or a long pause after it, still starts a new (unnamed) turn.
+      if (!m || next.s - segs[c.at].e > 45) { chairStarts.push(next.s); continue; }
       spk.push({ start: next.s, sp: { key: norm(m.name).replace(/ /g, "-") + "-" + m.party.toLowerCase(), name: m.name, party: m.party, partyName: m.partyName, role: m.role, matched: true, label: m.name } });
     }
     if (spk.length) speakersFrom = "inferred";
@@ -115,13 +121,13 @@ function build(id: string): Meeting | null {
       }
       item.turns.push(turn);
     }
-    item.topics = topicsFor(item.title, item.turns.map(t => t.text).join(" "));
+    item.topics = topicsFor(item.title, item.procedural ? "" : item.turns.map(t => t.text).join(" "));
   }
   // Text before the first chapter or between chapters with no speaker: keep it as the chair's/procedure turn (speaker null).
   return {
     id, kommun: { code, name: kName, slug: slugify(kName) }, date: rec.date ?? meta.title.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "",
     title: meta.title, source: { platform: meta.platform ?? rec.platform ?? "quickchannel", page: rec.page ?? meta.page, mediaid: meta.mediaid, poster: meta.poster ?? null },
-    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, items, speakers,
+    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, agendaFrom, items, speakers,
   };
 }
 
