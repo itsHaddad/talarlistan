@@ -1,0 +1,10 @@
+{
+  // talarlistan-api: anonymous page counts and pilot sign-ups for talarlistan.vercel.app (see src/index.ts).
+  // Deploy: bunx wrangler deploy   (from talarlistan/worker/). The site reaches it same-origin as /api/* (vercel.json).
+  "name": "talarlistan-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "d1_databases": [{ "binding": "DB", "database_name": "talarlistan", "database_id": "REPLACE_ME" }],
+  "observability": { "enabled": true }
+}

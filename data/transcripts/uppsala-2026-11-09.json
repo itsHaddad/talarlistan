@@ -1,0 +1,2045 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/home/runner/models/kb-whisper-small-q5_0.bin",
+		"language": "sv",
+		"translate": false
+	},
+	"result": {
+		"language": "sv"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,070",
+				"to": "00:00:06,630"
+			},
+			"offsets": {
+				"from": 70,
+				"to": 6630
+			},
+			"text": " ja men våra förtroendevalda då, vi har ju betydligt fler än de som sitter i kyrkorådet och det är helt sant."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,870",
+				"to": "00:00:12,650"
+			},
+			"offsets": {
+				"from": 7870,
+				"to": 12650
+			},
+			"text": " Imorgon så sammanträder kyrkofullmäktige som utser kyrkoråd."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,240",
+				"to": "00:00:19,100"
+			},
+			"offsets": {
+				"from": 13240,
+				"to": 19100
+			},
+			"text": " Och utöver kyrkorådet så har vi också församlingsråd i var och en av de församlingar som ingår i pastoratet."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,920",
+				"to": "00:00:31,640"
+			},
+			"offsets": {
+				"from": 20920,
+				"to": 31640
+			},
+			"text": " Vi har också valt att färgkoda lite olika här. Det som är lite mörkare rött i församlingarna här, det är den grundläggande kyrkliga uppgiften som utförs per år."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,780",
+				"to": "00:00:38,960"
+			},
+			"offsets": {
+				"from": 31780,
+				"to": 38960
+			},
+			"text": " Per församling. Men vi har också en hel del verksamhet som spänner över hela Uppsala stad, där vi samverkar."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:39,640",
+				"to": "00:00:43,260"
+			},
+			"offsets": {
+				"from": 39640,
+				"to": 43260
+			},
+			"text": " Vi kan ta sjukhuskyrkan på Akademiska sjukhuset till exempel."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:43,640",
+				"to": "00:00:48,360"
+			},
+			"offsets": {
+				"from": 43640,
+				"to": 48360
+			},
+			"text": " Vi har organiserat den under domkyrkoförsamlingen, men den är till för hela Uppsala."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,360",
+				"to": "00:00:51,800"
+			},
+			"offsets": {
+				"from": 49360,
+				"to": 51800
+			},
+			"text": " Vår finskspråkiga verksamhet är också en sån."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,790",
+				"to": "00:01:00,290"
+			},
+			"offsets": {
+				"from": 53790,
+				"to": 60290
+			},
+			"text": " Universitetskyrkan för alla våra studenter i Uppsala, den är organiserad under Helga trefaldighets församling."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:00,630",
+				"to": "00:01:03,650"
+			},
+			"offsets": {
+				"from": 60630,
+				"to": 63650
+			},
+			"text": " I Vaksala församling har vi en familjerådgivning."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:03,690",
+				"to": "00:01:10,650"
+			},
+			"offsets": {
+				"from": 63690,
+				"to": 70650
+			},
+			"text": " Vi bedriver också fem stycken heltidsförskolor på olika platser i staden."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:10,650",
+				"to": "00:01:16,710"
+			},
+			"offsets": {
+				"from": 70650,
+				"to": 76710
+			},
+			"text": " Och begravningsverksamheten med tillhörande markskötsel är också över hela staden."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:16,710",
+				"to": "00:01:23,040"
+			},
+			"offsets": {
+				"from": 76710,
+				"to": 83040
+			},
+			"text": " Och där skulle jag kanske också vilja nämna att vi också samarbetar med kommunen kring projekt Krontäckning,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:23,040",
+				"to": "00:01:32,000"
+			},
+			"offsets": {
+				"from": 83040,
+				"to": 92000
+			},
+			"text": " där vi har ett nära samarbete för att se om vi kan öka vår trädplantering för att hjälpa Uppsala stad med att få 30 procent i krontäckning."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:32,000",
+				"to": "00:01:36,560"
+			},
+			"offsets": {
+				"from": 92000,
+				"to": 96560
+			},
+			"text": " Vi kan ta nästa bild."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:36,560",
+				"to": "00:01:39,420"
+			},
+			"offsets": {
+				"from": 96560,
+				"to": 99420
+			},
+			"text": " Lite statistik över vad vi gör."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:39,420",
+				"to": "00:02:07,730"
+			},
+			"offsets": {
+				"from": 99420,
+				"to": 127730
+			},
+			"text": " Vi har ett ökat antal dop, och det är också en ökad andel som döps."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:08,120",
+				"to": "00:02:12,800"
+			},
+			"offsets": {
+				"from": 128120,
+				"to": 132800
+			},
+			"text": " Och samma sak gäller konfirmerade. Vigslar ser vi en liten nedgång av."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:12,840",
+				"to": "00:02:18,980"
+			},
+			"offsets": {
+				"from": 132840,
+				"to": 138980
+			},
+			"text": " Det är ingenting konstigt i det egentligen, därför att under pandemin var det många som sköt upp sina vigslar."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:19,240",
+				"to": "00:02:26,140"
+			},
+			"offsets": {
+				"from": 139240,
+				"to": 146140
+			},
+			"text": " De uppskjutna vigslarna har liksom kommit i fas nu så vi är tillbaka på en ganska normal nivå av vigslar."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:26,300",
+				"to": "00:02:30,870"
+			},
+			"offsets": {
+				"from": 146300,
+				"to": 150870
+			},
+			"text": " Begravningar i Svenska kyrkans ordning minskar något."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:33,020",
+				"to": "00:02:37,620"
+			},
+			"offsets": {
+				"from": 153020,
+				"to": 157620
+			},
+			"text": " Vi är 2025 närmare 82 000 medlemmar."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:37,880",
+				"to": "00:02:44,540"
+			},
+			"offsets": {
+				"from": 157880,
+				"to": 164540
+			},
+			"text": " Och det innebär att vi är 43,8 procent av Uppsalas befolkning som är tillhöriga Svenska kyrkan."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:49,000",
+				"to": "00:02:51,200"
+			},
+			"offsets": {
+				"from": 169000,
+				"to": 171200
+			},
+			"text": " Det tycker jag är lite intressant."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:51,200",
+				"to": "00:02:55,580"
+			},
+			"offsets": {
+				"from": 171200,
+				"to": 175580
+			},
+			"text": " År 2000 skildes kyrka och stat åt."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:55,580",
+				"to": "00:03:00,180"
+			},
+			"offsets": {
+				"from": 175580,
+				"to": 180180
+			},
+			"text": " Men det finns fortfarande en lag som reglerar vad Svenska kyrkan ska göra."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:01,050",
+				"to": "00:03:05,150"
+			},
+			"offsets": {
+				"from": 181050,
+				"to": 185150
+			},
+			"text": " 1998 var man inför relationsändringen."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:05,410",
+				"to": "00:03:10,530"
+			},
+			"offsets": {
+				"from": 185410,
+				"to": 190530
+			},
+			"text": " Och då valde man att inför att den här relationsändringen skulle träda i kraft"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:10,770",
+				"to": "00:03:16,150"
+			},
+			"offsets": {
+				"from": 190770,
+				"to": 196150
+			},
+			"text": " så fattade Sveriges riksdag beslut om att Svenska kyrkan är en öppen folkkyrka"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:16,410",
+				"to": "00:03:19,990"
+			},
+			"offsets": {
+				"from": 196410,
+				"to": 199990
+			},
+			"text": " som i samverkan mellan en demokratisk organisation"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:20,050",
+				"to": "00:03:24,130"
+			},
+			"offsets": {
+				"from": 200050,
+				"to": 204130
+			},
+			"text": " och Kyrkans ämbete bedriver en rikstäckande verksamhet."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:24,320",
+				"to": "00:03:29,220"
+			},
+			"offsets": {
+				"from": 204320,
+				"to": 209220
+			},
+			"text": " Och det gör att även om vi inte är en statlig del längre"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:29,480",
+				"to": "00:03:31,260"
+			},
+			"offsets": {
+				"from": 209480,
+				"to": 211260
+			},
+			"text": " så har vi ett viktigt uppdrag."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:32,800",
+				"to": "00:03:34,800"
+			},
+			"offsets": {
+				"from": 212800,
+				"to": 214800
+			},
+			"text": " Och om vi tar nästa bild så"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:35,060",
+				"to": "00:03:39,560"
+			},
+			"offsets": {
+				"from": 215060,
+				"to": 219560
+			},
+			"text": " vår inomkyrkliga regelbok som heter Kyrkoordningen."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:39,560",
+				"to": "00:03:44,160"
+			},
+			"offsets": {
+				"from": 219560,
+				"to": 224160
+			},
+			"text": " Den här bilden är från 2024 men den har kommit i uppdaterad version."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:44,420",
+				"to": "00:03:45,700"
+			},
+			"offsets": {
+				"from": 224420,
+				"to": 225700
+			},
+			"text": " Samma sak står dock kvar."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:46,090",
+				"to": "00:03:49,760"
+			},
+			"offsets": {
+				"from": 226090,
+				"to": 229760
+			},
+			"text": " I inledningsordet till sjätte kapitlet i Kyrkoordningen"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:50,020",
+				"to": "00:03:52,320"
+			},
+			"offsets": {
+				"from": 230020,
+				"to": 232320
+			},
+			"text": " så tänker jag att Svenska kyrkan själva får"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:52,380",
+				"to": "00:03:55,440"
+			},
+			"offsets": {
+				"from": 232380,
+				"to": 235440
+			},
+			"text": " formulera samma uppdrag, fast lite mer poetiskt."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:56,680",
+				"to": "00:04:03,080"
+			},
+			"offsets": {
+				"from": 236680,
+				"to": 243080
+			},
+			"text": " Svenska kyrkan är en öppen folkkyrka med uppdrag att förmedla evangelium i ord och handling."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:03,290",
+				"to": "00:04:05,380"
+			},
+			"offsets": {
+				"from": 243290,
+				"to": 245380
+			},
+			"text": " Kyrkan har rum för alla,"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:05,680",
+				"to": "00:04:07,950"
+			},
+			"offsets": {
+				"from": 245680,
+				"to": 247950
+			},
+			"text": " för den sökande och tvivlande,"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:08,190",
+				"to": "00:04:10,510"
+			},
+			"offsets": {
+				"from": 248190,
+				"to": 250510
+			},
+			"text": " lika väl som för den trosvisse."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:11,190",
+				"to": "00:04:16,570"
+			},
+			"offsets": {
+				"from": 251190,
+				"to": 256570
+			},
+			"text": " För den som har hunnit kortare lika väl som den som hunnit längre på trons väg."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:17,000",
+				"to": "00:04:22,020"
+			},
+			"offsets": {
+				"from": 257000,
+				"to": 262020
+			},
+			"text": " Det innebär att vi ser att vi har ett uppdrag till hela befolkningen."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:23,530",
+				"to": "00:04:27,730"
+			},
+			"offsets": {
+				"from": 263530,
+				"to": 267730
+			},
+			"text": " Jag tänkte gå in lite på samarbetet som vi har med"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:27,790",
+				"to": "00:04:28,810"
+			},
+			"offsets": {
+				"from": 267790,
+				"to": 268810
+			},
+			"text": " med Uppsala kommun."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:29,050",
+				"to": "00:04:31,810"
+			},
+			"offsets": {
+				"from": 269050,
+				"to": 271810
+			},
+			"text": " Och vi kan ta fram den första punkten där,"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:32,060",
+				"to": "00:04:35,940"
+			},
+			"offsets": {
+				"from": 272060,
+				"to": 275940
+			},
+			"text": " som rör Café Genomfarten, som kanske några av er känner till."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:36,450",
+				"to": "00:04:39,250"
+			},
+			"offsets": {
+				"from": 276450,
+				"to": 279250
+			},
+			"text": " Den ligger på Drottninggatan 13 i en lokal där."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:39,940",
+				"to": "00:04:45,460"
+			},
+			"offsets": {
+				"from": 279940,
+				"to": 285460
+			},
+			"text": " Det är en drogfri öppen mötesplats för ungdomar mellan 13 och 19 år i Uppsala."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:45,850",
+				"to": "00:04:49,170"
+			},
+			"offsets": {
+				"from": 285850,
+				"to": 289170
+			},
+			"text": " Den drivs av oss, Svenska kyrkan, diakonin,"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:49,660",
+				"to": "00:04:54,840"
+			},
+			"offsets": {
+				"from": 289660,
+				"to": 294840
+			},
+			"text": " men den bedrivs också i samarbete med flera andra lokala församlingar, ekumeniskt."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:55,070",
+				"to": "00:05:00,750"
+			},
+			"offsets": {
+				"from": 295070,
+				"to": 300750
+			},
+			"text": " Verksamhetens ledord är generösa öppettider, billigt fika och"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:00,810",
+				"to": "00:05:01,830"
+			},
+			"offsets": {
+				"from": 300810,
+				"to": 301830
+			},
+			"text": " trysta vuxna."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:02,810",
+				"to": "00:05:07,170"
+			},
+			"offsets": {
+				"from": 302810,
+				"to": 307170
+			},
+			"text": " Det här tänker vi är en verksamhet som ligger väldigt nära kommunens uppdrag,"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:07,610",
+				"to": "00:05:11,760"
+			},
+			"offsets": {
+				"from": 307610,
+				"to": 311760
+			},
+			"text": " men som vi bedriver i egen regi och där vi behöver ha ett gott samarbete med er."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:13,780",
+				"to": "00:05:16,320"
+			},
+			"offsets": {
+				"from": 313780,
+				"to": 316320
+			},
+			"text": " Nästa punkt gäller våra heltidsförskolor."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:16,730",
+				"to": "00:05:19,810"
+			},
+			"offsets": {
+				"from": 316730,
+				"to": 319810
+			},
+			"text": " De bedriver vi med bidrag från er."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:19,970",
+				"to": "00:05:24,610"
+			},
+			"offsets": {
+				"from": 319970,
+				"to": 324610
+			},
+			"text": " Och som sagt, vi har fem stycken över staden och"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:24,850",
+				"to": "00:05:27,410"
+			},
+			"offsets": {
+				"from": 324850,
+				"to": 327410
+			},
+			"text": " vi är väldigt måna om att de ska vara små,"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:28,280",
+				"to": "00:05:30,580"
+			},
+			"offsets": {
+				"from": 328280,
+				"to": 330580
+			},
+			"text": " att det ska vara hög lärartäthet,"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:33,580",
+				"to": "00:05:38,720"
+			},
+			"offsets": {
+				"from": 333580,
+				"to": 338720
+			},
+			"text": " de ska vara familjära enheter och de finns på lite olika ställen i stan."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:41,250",
+				"to": "00:05:45,420"
+			},
+			"offsets": {
+				"from": 341250,
+				"to": 345420
+			},
+			"text": " Nästa punkt där vi samarbetar, det är ungdomsarenan i Gottsunda,"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:45,420",
+				"to": "00:05:49,520"
+			},
+			"offsets": {
+				"from": 345420,
+				"to": 349520
+			},
+			"text": " där kommunen gör en stor insats och är huvudarrangör för verksamheten,"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:49,520",
+				"to": "00:05:52,340"
+			},
+			"offsets": {
+				"from": 349520,
+				"to": 352340
+			},
+			"text": " men där vi biträder med personal."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:53,140",
+				"to": "00:05:57,480"
+			},
+			"offsets": {
+				"from": 353140,
+				"to": 357480
+			},
+			"text": " Och det har ju fått väldigt gott resultat, det samarbetet, kring Gottsunda."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:59,590",
+				"to": "00:06:03,170"
+			},
+			"offsets": {
+				"from": 359590,
+				"to": 363170
+			},
+			"text": " Och sen gör vi många lokala initiativ."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:03,770",
+				"to": "00:06:08,650"
+			},
+			"offsets": {
+				"from": 363770,
+				"to": 368650
+			},
+			"text": " Vi är på andakter på äldreboenden, vi har samverkansgrupper på olika sätt och det sker ett test,"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:08,690",
+				"to": "00:06:15,480"
+			},
+			"offsets": {
+				"from": 368690,
+				"to": 375480
+			},
+			"text": " utbyte mellan medarbetare i kommunen och mina medarbetare i Svenska kyrkan."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:15,480",
+				"to": "00:06:19,590"
+			},
+			"offsets": {
+				"from": 375480,
+				"to": 379590
+			},
+			"text": " Jag tänkte också kosta på mig att göra en liten framtidsspaning."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:19,850",
+				"to": "00:06:21,890"
+			},
+			"offsets": {
+				"from": 379850,
+				"to": 381890
+			},
+			"text": " Så om vi tar första punkten där."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:22,050",
+				"to": "00:06:26,750"
+			},
+			"offsets": {
+				"from": 382050,
+				"to": 386750
+			},
+			"text": " Så händer ju någonting väldigt spännande i Uppsala just nu, att Uppsala växer,"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:27,010",
+				"to": "00:06:29,310"
+			},
+			"offsets": {
+				"from": 387010,
+				"to": 389310
+			},
+			"text": " det kommer nya stadsdelar."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:30,300",
+				"to": "00:06:38,700"
+			},
+			"offsets": {
+				"from": 390300,
+				"to": 398700
+			},
+			"text": " De stadsdelar som växer fram följer inte jättelogiskt det som är våra församlingsindelningar."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:38,960",
+				"to": "00:06:42,540"
+			},
+			"offsets": {
+				"from": 398960,
+				"to": 402540
+			},
+			"text": " Om vi tar Rosendal till exempel, så ligger det lite i den därivningen"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:42,600",
+				"to": "00:06:46,180"
+			},
+			"offsets": {
+				"from": 402600,
+				"to": 406180
+			},
+			"text": " lite mittemellan Helga Trefaldighets och Gottsunda församling."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:46,680",
+				"to": "00:06:48,480"
+			},
+			"offsets": {
+				"from": 406680,
+				"to": 408480
+			},
+			"text": " Men vi försöker hitta nya sätt"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:48,800",
+				"to": "00:06:52,900"
+			},
+			"offsets": {
+				"from": 408800,
+				"to": 412900
+			},
+			"text": " att samverka och vara kyrkligt närvarande i de områdena."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:53,650",
+				"to": "00:06:55,870"
+			},
+			"offsets": {
+				"from": 413650,
+				"to": 415870
+			},
+			"text": " Förr var det ju ofta så att kommunen kunde"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:56,370",
+				"to": "00:07:03,550"
+			},
+			"offsets": {
+				"from": 416370,
+				"to": 423550
+			},
+			"text": " anvisa mark för kyrkan att bygga en kyrka, och så gjorde vi det, och så blev liksom kyrkan en del av den nya stadsdelen."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:03,810",
+				"to": "00:07:09,170"
+			},
+			"offsets": {
+				"from": 423810,
+				"to": 429170
+			},
+			"text": " Nu behöver vi tänka på andra sätt och de samtalen vill jag väldigt gärna ha med Uppsala kommun."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:11,000",
+				"to": "00:07:14,580"
+			},
+			"offsets": {
+				"from": 431000,
+				"to": 434580
+			},
+			"text": " Nästa punkt är samverkan kring trygghetspunkten."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:14,640",
+				"to": "00:07:22,440"
+			},
+			"offsets": {
+				"from": 434640,
+				"to": 442440
+			},
+			"text": " Det är någonting som jag tänker på från mitt håll, att vi behöver alla beredskapsplanera på olika sätt."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:22,930",
+				"to": "00:07:30,350"
+			},
+			"offsets": {
+				"from": 442930,
+				"to": 450350
+			},
+			"text": " Inom kyrkan gör vi det, dels utifrån att vi har en begravningsverksamhet som vi behöver upprätthålla oavsett vad som händer."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:30,870",
+				"to": "00:07:35,730"
+			},
+			"offsets": {
+				"from": 450870,
+				"to": 455730
+			},
+			"text": " Vi har också ett kyrkligt kulturarv som vi ska ta ansvar för oavsett vad som händer."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:35,990",
+				"to": "00:07:41,630"
+			},
+			"offsets": {
+				"from": 455990,
+				"to": 461630
+			},
+			"text": " Men vi ser oss också som en viktig civilsamhällesaktör och vi ser också att vi har en"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:41,870",
+				"to": "00:07:44,690"
+			},
+			"offsets": {
+				"from": 461870,
+				"to": 464690
+			},
+			"text": " slags andlig infrastruktur för medier."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:44,750",
+				"to": "00:07:50,110"
+			},
+			"offsets": {
+				"from": 464750,
+				"to": 470110
+			},
+			"text": " meningsbärande och livstolkande gemenskap i utsatta situationer."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:50,370",
+				"to": "00:07:55,490"
+			},
+			"offsets": {
+				"from": 470370,
+				"to": 475490
+			},
+			"text": " Och här skulle jag väldigt gärna vilja prata närmare med kommunen kring trygghetspunkterna."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:55,750",
+				"to": "00:07:57,550"
+			},
+			"offsets": {
+				"from": 475750,
+				"to": 477550
+			},
+			"text": " Finns det någonting vi kan göra där?"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:59,080",
+				"to": "00:08:03,420"
+			},
+			"offsets": {
+				"from": 479080,
+				"to": 483420
+			},
+			"text": " Och hur bidrar vi till ett omhändertagande tillsammans?"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:05,340",
+				"to": "00:08:12,760"
+			},
+			"offsets": {
+				"from": 485340,
+				"to": 492760
+			},
+			"text": " En annan lite mer inomkyrklig, men som förhoppningsvis ska bli en stor händelse för hela Uppsala."
+		},
+		{
+			"timestamps": {
+				"from": "00:08:13,020",
+				"to": "00:08:16,620"
+			},
+			"offsets": {
+				"from": 493020,
+				"to": 496620
+			},
+			"text": " Det är att år 2035 så fyller"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:16,660",
+				"to": "00:08:19,460"
+			},
+			"offsets": {
+				"from": 496660,
+				"to": 499460
+			},
+			"text": " Uppsala domkyrka 600 år."
+		},
+		{
+			"timestamps": {
+				"from": "00:08:20,720",
+				"to": "00:08:24,120"
+			},
+			"offsets": {
+				"from": 500720,
+				"to": 504120
+			},
+			"text": " Som jag ser det är det ett lysande tillfälle att uppmärksamma"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:24,120",
+				"to": "00:08:26,850"
+			},
+			"offsets": {
+				"from": 504120,
+				"to": 506850
+			},
+			"text": " naturligtvis Uppsala domkyrka,"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:27,340",
+				"to": "00:08:29,500"
+			},
+			"offsets": {
+				"from": 507340,
+				"to": 509500
+			},
+			"text": " men också det kulturarv det bär."
+		},
+		{
+			"timestamps": {
+				"from": "00:08:29,760",
+				"to": "00:08:32,060"
+			},
+			"offsets": {
+				"from": 509760,
+				"to": 512060
+			},
+			"text": " Och min förhoppning är ju att det här kan bli"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:32,320",
+				"to": "00:08:35,640"
+			},
+			"offsets": {
+				"from": 512320,
+				"to": 515640
+			},
+			"text": " ett firande för hela Uppsala stad."
+		},
+		{
+			"timestamps": {
+				"from": "00:08:37,220",
+				"to": "00:08:39,520"
+			},
+			"offsets": {
+				"from": 517220,
+				"to": 519520
+			},
+			"text": " Man kan tycka att det ligger långt fram i tid,"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:39,780",
+				"to": "00:08:42,860"
+			},
+			"offsets": {
+				"from": 519780,
+				"to": 522860
+			},
+			"text": " men jag tror att vill man göra ett ordentligt firande,"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:42,860",
+				"to": "00:08:45,920"
+			},
+			"offsets": {
+				"from": 522860,
+				"to": 525920
+			},
+			"text": " så behöver man börja fundera och planera i god tid."
+		},
+		{
+			"timestamps": {
+				"from": "00:08:46,440",
+				"to": "00:08:48,480"
+			},
+			"offsets": {
+				"from": 526440,
+				"to": 528480
+			},
+			"text": " Så en arbetsgrupp finns utsedd,"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:48,540",
+				"to": "00:08:56,970"
+			},
+			"offsets": {
+				"from": 528540,
+				"to": 536970
+			},
+			"text": " En styrgrupp finns utsedd, så vi står redo att börja fundera över hur vi ska uppmärksamma Uppsala domkyrka 600 år."
+		},
+		{
+			"timestamps": {
+				"from": "00:08:57,180",
+				"to": "00:09:02,640"
+			},
+			"offsets": {
+				"from": 537180,
+				"to": 542640
+			},
+			"text": " Jag tänkte stanna där och tacka för mig."
+		},
+		{
+			"timestamps": {
+				"from": "00:09:02,810",
+				"to": "00:09:09,730"
+			},
+			"offsets": {
+				"from": 542810,
+				"to": 549730
+			},
+			"text": " Lycka till med ert viktiga arbete och jag hoppas att vi ses i gott samarbete för Uppsala stad framöver."
+		},
+		{
+			"timestamps": {
+				"from": "00:09:09,890",
+				"to": "00:09:48,320"
+			},
+			"offsets": {
+				"from": 549890,
+				"to": 588320
+			},
+			"text": " Tack så mycket. Jag tror det är bra för oss i kommunfullmäktige att få lite insikter från andra"
+		},
+		{
+			"timestamps": {
+				"from": "00:09:49,080",
+				"to": "00:09:52,400"
+			},
+			"offsets": {
+				"from": 589080,
+				"to": 592400
+			},
+			"text": " delar av Uppsala och världen, ibland från fullmäktige."
+		},
+		{
+			"timestamps": {
+				"from": "00:09:52,720",
+				"to": "00:09:55,280"
+			},
+			"offsets": {
+				"from": 592720,
+				"to": 595280
+			},
+			"text": " Så vi får tacka domprosten för detta,"
+		},
+		{
+			"timestamps": {
+				"from": "00:09:55,520",
+				"to": "00:09:59,120"
+			},
+			"offsets": {
+				"from": 595520,
+				"to": 599120
+			},
+			"text": " precis som vi tidigare år haft till exempel universiteten här som talare."
+		},
+		{
+			"timestamps": {
+				"from": "00:10:00,350",
+				"to": "00:10:05,730"
+			},
+			"offsets": {
+				"from": 600350,
+				"to": 605730
+			},
+			"text": " Och så får vi se vem som blir talare under de kommande tillfällena denna mandatperiod."
+		},
+		{
+			"timestamps": {
+				"from": "00:10:05,980",
+				"to": "00:10:09,860"
+			},
+			"offsets": {
+				"from": 605980,
+				"to": 609860
+			},
+			"text": " Men med detta så fortsatte vi med det ordinarie sammanträdet."
+		},
+		{
+			"timestamps": {
+				"from": "00:10:38,110",
+				"to": "00:10:43,490"
+			},
+			"offsets": {
+				"from": 638110,
+				"to": 643490
+			},
+			"text": " Då tror vi här framme att vi har koll på läget för att kunna fortsätta på sammanträdet."
+		},
+		{
+			"timestamps": {
+				"from": "00:10:44,500",
+				"to": "00:10:49,360"
+			},
+			"offsets": {
+				"from": 644500,
+				"to": 649360
+			},
+			"text": " Vi ska ta lite mer praktisk info kring fullmäktige har vi sagt,"
+		},
+		{
+			"timestamps": {
+				"from": "00:10:49,620",
+				"to": "00:10:50,900"
+			},
+			"offsets": {
+				"from": 649620,
+				"to": 650900
+			},
+			"text": " men eftersom vi är lite sena i starten"
+		},
+		{
+			"timestamps": {
+				"from": "00:10:50,960",
+				"to": "00:10:52,740"
+			},
+			"offsets": {
+				"from": 650960,
+				"to": 652740
+			},
+			"text": " på det här mötet på grund av tekniken"
+		},
+		{
+			"timestamps": {
+				"from": "00:10:52,740",
+				"to": "00:10:54,020"
+			},
+			"offsets": {
+				"from": 652740,
+				"to": 654020
+			},
+			"text": " så tar vi den praktiska infon"
+		},
+		{
+			"timestamps": {
+				"from": "00:10:54,020",
+				"to": "00:10:55,560"
+			},
+			"offsets": {
+				"from": 654020,
+				"to": 655560
+			},
+			"text": " på kommande möten istället"
+		},
+		{
+			"timestamps": {
+				"from": "00:10:55,560",
+				"to": "00:10:57,350"
+			},
+			"offsets": {
+				"from": 655560,
+				"to": 657350
+			},
+			"text": " så att vi tar oss vidare"
+		},
+		{
+			"timestamps": {
+				"from": "00:10:57,350",
+				"to": "00:10:59,670"
+			},
+			"offsets": {
+				"from": 657350,
+				"to": 659670
+			},
+			"text": " på föredragningslistan."
+		},
+		{
+			"timestamps": {
+				"from": "00:10:59,900",
+				"to": "00:11:01,370"
+			},
+			"offsets": {
+				"from": 659900,
+				"to": 661370
+			},
+			"text": " Nu har vi passerat"
+		},
+		{
+			"timestamps": {
+				"from": "00:11:01,570",
+				"to": "00:11:04,210"
+			},
+			"offsets": {
+				"from": 661570,
+				"to": 664210
+			},
+			"text": " punkten Tal till kommunfullmäktige"
+		},
+		{
+			"timestamps": {
+				"from": "00:11:04,380",
+				"to": "00:11:09,000"
+			},
+			"offsets": {
+				"from": 664380,
+				"to": 669000
+			},
+			"text": " och då ska vi ta oss in på"
+		},
+		{
+			"timestamps": {
+				"from": "00:11:09,000",
+				"to": "00:11:11,820"
+			},
+			"offsets": {
+				"from": 669000,
+				"to": 671820
+			},
+			"text": " de ordinarie ärendena på föredragningslistan."
+		},
+		{
+			"timestamps": {
+				"from": "00:11:18,640",
+				"to": "00:11:21,460"
+			},
+			"offsets": {
+				"from": 678640,
+				"to": 681460
+			},
+			"text": " Först ut är inlämnade frågor"
+		},
+		{
+			"timestamps": {
+				"from": "00:11:21,460",
+				"to": "00:11:22,740"
+			},
+			"offsets": {
+				"from": 681460,
+				"to": 682740
+			},
+			"text": " till kommunfullmäktige"
+		},
+		{
+			"timestamps": {
+				"from": "00:11:22,980",
+				"to": "00:11:24,780"
+			},
+			"offsets": {
+				"from": 682980,
+				"to": 684780
+			},
+			"text": " den 9 november 2026."
+		},
+		{
+			"timestamps": {
+				"from": "00:11:25,710",
+				"to": "00:11:30,090"
+			},
+			"offsets": {
+				"from": 685710,
+				"to": 690090
+			},
+			"text": " Och där har det inkommit en del frågor."
+		},
+		{
+			"timestamps": {
+				"from": "00:11:30,630",
+				"to": "00:11:34,440"
+			},
+			"offsets": {
+				"from": 690630,
+				"to": 694440
+			},
+			"text": " Och som ni som är nya kanske även"
+		},
+		{
+			"timestamps": {
+				"from": "00:11:34,480",
+				"to": "00:11:36,260"
+			},
+			"offsets": {
+				"from": 694480,
+				"to": 696260
+			},
+			"text": " har suttit tidigare."
+		},
+		{
+			"timestamps": {
+				"from": "00:11:36,480",
+				"to": "00:11:42,840"
+			},
+			"offsets": {
+				"from": 696480,
+				"to": 702840
+			},
+			"text": " Om man ska påminna om vad frågor är så är det en enkel fråga för att kunna få en enkel"
+		},
+		{
+			"timestamps": {
+				"from": "00:11:42,840",
+				"to": "00:11:49,840"
+			},
+			"offsets": {
+				"from": 702840,
+				"to": 709840
+			},
+			"text": " sakupplysning som i teorin och i sak ska kunna besvaras med ett enkelt ja eller nej"
+		},
+		{
+			"timestamps": {
+				"from": "00:11:49,840",
+				"to": "00:11:50,880"
+			},
+			"offsets": {
+				"from": 709840,
+				"to": 710880
+			},
+			"text": " på den nivån."
+		},
+		{
+			"timestamps": {
+				"from": "00:11:51,250",
+				"to": "00:11:55,930"
+			},
+			"offsets": {
+				"from": 711250,
+				"to": 715930
+			},
+			"text": " Och sen har vi interpellationer som kommande ärende och där är det mer saker som rör politisk"
+		},
+		{
+			"timestamps": {
+				"from": "00:11:55,930",
+				"to": "00:11:56,690"
+			},
+			"offsets": {
+				"from": 715930,
+				"to": 716690
+			},
+			"text": " debatt."
+		},
+		{
+			"timestamps": {
+				"from": "00:11:56,690",
+				"to": "00:11:58,500"
+			},
+			"offsets": {
+				"from": 716690,
+				"to": 718500
+			},
+			"text": " Men vi tar då frågorna först."
+		},
+		{
+			"timestamps": {
+				"from": "00:11:58,500",
+				"to": "00:12:02,540"
+			},
+			"offsets": {
+				"from": 718500,
+				"to": 722540
+			},
+			"text": " Och en skillnad då med frågorna är ju också att man inte ska behöva göra någon tydlig utredning"
+		},
+		{
+			"timestamps": {
+				"from": "00:12:02,800",
+				"to": "00:12:06,120"
+			},
+			"offsets": {
+				"from": 722800,
+				"to": 726120
+			},
+			"text": " eller ta fram mycket fakta inför, utan den som får frågan ska kunna besvara den"
+		},
+		{
+			"timestamps": {
+				"from": "00:12:06,180",
+				"to": "00:12:10,660"
+			},
+			"offsets": {
+				"from": 726180,
+				"to": 730660
+			},
+			"text": " enkelt. Därför tar man också och besvarar frågor på sittande sammanträden."
+		},
+		{
+			"timestamps": {
+				"from": "00:12:10,660",
+				"to": "00:12:15,600"
+			},
+			"offsets": {
+				"from": 730660,
+				"to": 735600
+			},
+			"text": " Så de går mycket snabbare till skillnad mot interpellationer som bereds till kommande"
+		},
+		{
+			"timestamps": {
+				"from": "00:12:15,600",
+				"to": "00:12:16,540"
+			},
+			"offsets": {
+				"from": 735600,
+				"to": 736540
+			},
+			"text": " sammanträde."
+		},
+		{
+			"timestamps": {
+				"from": "00:12:16,540",
+				"to": "00:12:19,550"
+			},
+			"offsets": {
+				"from": 736540,
+				"to": 739550
+			},
+			"text": " Och när det gäller frågor så har det inkommit en fråga om"
+		},
+		{
+			"timestamps": {
+				"from": "00:12:19,550",
+				"to": "00:12:23,110"
+			},
+			"offsets": {
+				"from": 739550,
+				"to": 743110
+			},
+			"text": " IK Sirius hemvist och utvecklingen av kvarteret Löten från"
+		},
+		{
+			"timestamps": {
+				"from": "00:12:23,110",
+				"to": "00:12:24,790"
+			},
+			"offsets": {
+				"from": 743110,
+				"to": 744790
+			},
+			"text": " Magdalena Andersson, Moderaterna."
+		},
+		{
+			"timestamps": {
+				"from": "00:12:25,170",
+				"to": "00:12:28,810"
+			},
+			"offsets": {
+				"from": 745170,
+				"to": 748810
+			},
+			"text": " En fråga om beställd opinionsundersökning om Spårvägen från Tresa"
+		},
+		{
+			"timestamps": {
+				"from": "00:12:28,810",
+				"to": "00:12:30,310"
+			},
+			"offsets": {
+				"from": 748810,
+				"to": 750310
+			},
+			"text": " Almefors, Moderaterna."
+		},
+		{
+			"timestamps": {
+				"from": "00:12:30,690",
+				"to": "00:12:34,030"
+			},
+			"offsets": {
+				"from": 750690,
+				"to": 754030
+			},
+			"text": " En fråga om barns trygghet i Uppsala kommuns verksamheter"
+		},
+		{
+			"timestamps": {
+				"from": "00:12:34,030",
+				"to": "00:12:36,210"
+			},
+			"offsets": {
+				"from": 754030,
+				"to": 756210
+			},
+			"text": " från Maria Rosander, Sverigedemokraterna."
+		},
+		{
+			"timestamps": {
+				"from": "00:12:37,130",
+				"to": "00:12:40,510"
+			},
+			"offsets": {
+				"from": 757130,
+				"to": 760510
+			},
+			"text": " fråga om personalärendet inom Kulturlyftet och"
+		},
+		{
+			"timestamps": {
+				"from": "00:12:40,510",
+				"to": "00:12:42,750"
+			},
+			"offsets": {
+				"from": 760510,
+				"to": 762750
+			},
+			"text": " rekryteringen till Uppsala konsert och kongress"
+		},
+		{
+			"timestamps": {
+				"from": "00:12:42,750",
+				"to": "00:12:47,770"
+			},
+			"offsets": {
+				"from": 762750,
+				"to": 767770
+			},
+			"text": " UKK, inom parentes, från Maria Rosander, Sverigedemokraterna."
+		},
+		{
+			"timestamps": {
+				"from": "00:12:48,300",
+				"to": "00:12:52,860"
+			},
+			"offsets": {
+				"from": 768300,
+				"to": 772860
+			},
+			"text": " Och en fråga om att skolsköterskor har slutat ta blodtryck på barn"
+		},
+		{
+			"timestamps": {
+				"from": "00:12:52,860",
+				"to": "00:12:57,210"
+			},
+			"offsets": {
+				"from": 772860,
+				"to": 777210
+			},
+			"text": " med adhd från Edvin Hovemyr, Centerpartiet."
+		},
+		{
+			"timestamps": {
+				"from": "00:12:57,210",
+				"to": "00:13:01,130"
+			},
+			"offsets": {
+				"from": 777210,
+				"to": 781130
+			},
+			"text": " Det är de frågor som har inkommit till det här sammanträdet"
+		},
+		{
+			"timestamps": {
+				"from": "00:13:01,130",
+				"to": "00:13:09,080"
+			},
+			"offsets": {
+				"from": 781130,
+				"to": 789080
+			},
+			"text": " och de har vi då berett och gått igenom. Jag lämnar då en bedömning till"
+		},
+		{
+			"timestamps": {
+				"from": "00:13:09,160",
+				"to": "00:13:11,460"
+			},
+			"offsets": {
+				"from": 789160,
+				"to": 791460
+			},
+			"text": " fullmäktige om beslut i ärendet."
+		},
+		{
+			"timestamps": {
+				"from": "00:13:11,960",
+				"to": "00:13:16,800"
+			},
+			"offsets": {
+				"from": 791960,
+				"to": 796800
+			},
+			"text": " Förslaget till bedömning är att den första delfrågan i Maria Ros-Anders, Sverigedemokraternas"
+		},
+		{
+			"timestamps": {
+				"from": "00:13:16,840",
+				"to": "00:13:19,900"
+			},
+			"offsets": {
+				"from": 796840,
+				"to": 799900
+			},
+			"text": " fråga om personalärendet inom Kulturlyftet och rekryteringen"
+		},
+		{
+			"timestamps": {
+				"from": "00:13:20,380",
+				"to": "00:13:25,120"
+			},
+			"offsets": {
+				"from": 800380,
+				"to": 805120
+			},
+			"text": " till Uppsala konsert och kongress, UKK, inte får ställas samt att övriga inlämnade frågor"
+		},
+		{
+			"timestamps": {
+				"from": "00:13:25,240",
+				"to": "00:13:28,560"
+			},
+			"offsets": {
+				"from": 805240,
+				"to": 808560
+			},
+			"text": " får ställas och besvaras på kommunfullmäktiges sammanträde den 9"
+		},
+		{
+			"timestamps": {
+				"from": "00:13:29,080",
+				"to": "00:13:33,080"
+			},
+			"offsets": {
+				"from": 809080,
+				"to": 813080
+			},
+			"text": " november 2026, vilket det vill säga är idag."
+		},
+		{
+			"timestamps": {
+				"from": "00:13:33,950",
+				"to": "00:13:39,310"
+			},
+			"offsets": {
+				"from": 813950,
+				"to": 819310
+			},
+			"text": " Och det är ju det. Och då när det gäller den första delen av frågan är samråd med våra jurister och"
+		},
+		{
+			"timestamps": {
+				"from": "00:13:39,630",
+				"to": "00:13:43,490"
+			},
+			"offsets": {
+				"from": 819630,
+				"to": 823490
+			},
+			"text": " kommunjuristen, att den rör ett enskilt personalärende."
+		},
+		{
+			"timestamps": {
+				"from": "00:13:43,490",
+				"to": "00:13:46,530"
+			},
+			"offsets": {
+				"from": 823490,
+				"to": 826530
+			},
+			"text": " Och det diskuterar vi ju inte i regel i fullmäktige"
+		},
+		{
+			"timestamps": {
+				"from": "00:13:46,530",
+				"to": "00:13:48,590"
+			},
+			"offsets": {
+				"from": 826530,
+				"to": 828590
+			},
+			"text": " utifrån kommunallagen."
+		},
+		{
+			"timestamps": {
+				"from": "00:13:48,830",
+				"to": "00:13:54,730"
+			},
+			"offsets": {
+				"from": 828830,
+				"to": 834730
+			},
+			"text": " Men del två av den frågan som rör den bredare aspekten går bra att diskutera."
+		},
+		{
+			"timestamps": {
+				"from": "00:13:54,730",
+				"to": "00:13:56,510"
+			},
+			"offsets": {
+				"from": 834730,
+				"to": 836510
+			},
+			"text": " Därav den bedömningen kring det."
+		},
+		{
+			"timestamps": {
+				"from": "00:13:57,690",
+				"to": "00:14:01,490"
+			},
+			"offsets": {
+				"from": 837690,
+				"to": 841490
+			},
+			"text": " Halva den frågan samt de övriga frågorna är bedömningen att de får ställas."
+		},
+		{
+			"timestamps": {
+				"from": "00:14:01,490",
+				"to": "00:14:05,570"
+			},
+			"offsets": {
+				"from": 841490,
+				"to": 845570
+			},
+			"text": " Med detta lämnar jag ordet fritt i frågan med påminnelse om att vi inte har debatt i frågeärenden,"
+		},
+		{
+			"timestamps": {
+				"from": "00:14:06,090",
+				"to": "00:14:08,390"
+			},
+			"offsets": {
+				"from": 846090,
+				"to": 848390
+			},
+			"text": " men om någon vill framföra något yrkande."
+		},
+		{
+			"timestamps": {
+				"from": "00:14:08,390",
+				"to": "00:14:09,670"
+			},
+			"offsets": {
+				"from": 848390,
+				"to": 849670
+			},
+			"text": " Och där har vi Artemisumismen."
+		},
+		{
+			"timestamps": {
+				"from": "00:14:09,730",
+				"to": "00:14:11,770"
+			},
+			"offsets": {
+				"from": 849730,
+				"to": 851770
+			},
+			"text": " Vänsterpartiet som har begärt ordningsfråga."
+		},
+		{
+			"timestamps": {
+				"from": "00:14:12,590",
+				"to": "00:14:14,900"
+			},
+			"offsets": {
+				"from": 852590,
+				"to": 854900
+			},
+			"text": " Tack ordförande!"
+		},
+		{
+			"timestamps": {
+				"from": "00:14:15,160",
+				"to": "00:14:19,760"
+			},
+			"offsets": {
+				"from": 855160,
+				"to": 859760
+			},
+			"text": " Och jag tänkte med tanke på det du redogjorde för, med att frågor ska vara"
+		},
+		{
+			"timestamps": {
+				"from": "00:14:20,020",
+				"to": "00:14:23,360"
+			},
+			"offsets": {
+				"from": 860020,
+				"to": 863360
+			},
+			"text": " enklare sakupplysningar där man kan svara ja eller nej med"
+		},
+		{
+			"timestamps": {
+				"from": "00:14:23,800",
+				"to": "00:14:26,640"
+			},
+			"offsets": {
+				"from": 863800,
+				"to": 866640
+			},
+			"text": " ett lite kortare resonemang och inte någon utförlig förklaring,"
+		},
+		{
+			"timestamps": {
+				"from": "00:14:27,160",
+				"to": "00:14:32,780"
+			},
+			"offsets": {
+				"from": 867160,
+				"to": 872780
+			},
+			"text": " så tycker jag att det kan vara lite märkligt att det ställs frågor där"
+		},
+		{
+			"timestamps": {
+				"from": "00:14:33,040",
+				"to": "00:14:36,360"
+			},
+			"offsets": {
+				"from": 873040,
+				"to": 876360
+			},
+			"text": " som snarare kräver ett mycket längre resonemang. Jag tycker att vi kan väl påminna"
+		},
+		{
+			"timestamps": {
+				"from": "00:14:36,620",
+				"to": "00:14:41,480"
+			},
+			"offsets": {
+				"from": 876620,
+				"to": 881480
+			},
+			"text": " oss nu när vi är i en ny mandatperiod där man inte ställer frågor utan faktiskt omvandlar till interpellation."
+		},
+		{
+			"timestamps": {
+				"from": "00:14:41,800",
+				"to": "00:14:51,880"
+			},
+			"offsets": {
+				"from": 881800,
+				"to": 891880
+			},
+			"text": " Jag tänker exempelvis på den första frågan, den tredje punkten där det handlar om hur kommunen ska säkerställa planering i kvarteret, hur det utvecklas med ny bebyggelse."
+		},
+		{
+			"timestamps": {
+				"from": "00:14:51,880",
+				"to": "00:14:59,990"
+			},
+			"offsets": {
+				"from": 891880,
+				"to": 899990
+			},
+			"text": " Det är inte en lättare, kortare sakupplysning med ja och nej där. Den andra frågan, den sista punkten, samma sak där med att"
+		}
+	]
+}

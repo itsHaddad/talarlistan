@@ -1,0 +1,44 @@
+# Builds the site and photographs the given pages at 390, 1366 and 1920 px, light and dark,
+# with console, network and layout checks. Dispatch only; the laptop never runs a browser for this.
+name: shots
+
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: 'Comma-separated paths'
+        default: '/'
+      url:
+        description: 'Live base URL instead of a fresh build (optional)'
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Build
+        if: inputs.url == ''
+        run: bun scripts/site/build.ts
+      - name: Browser
+        run: |
+          bun add playwright@1.57.0 >/dev/null
+          bunx playwright install --with-deps chromium >/dev/null
+      - name: Shots
+        env:
+          PATHS: ${{ inputs.paths }}
+          URL: ${{ inputs.url }}
+        run: |
+          if [ -z "$URL" ]; then (bun scripts/serve.ts 4410 &) ; sleep 2; URL=http://localhost:4410; fi
+          node scripts/shots.mjs "$URL" shots "$PATHS" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots/
+          retention-days: 14
