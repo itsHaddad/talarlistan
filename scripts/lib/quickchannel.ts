@@ -44,3 +44,19 @@ export async function qcMedia(url: string): Promise<QcMedia | null> {
     live: !!c.plugins?.liveux,
   };
 }
+
+/** Total length of an HLS stream in seconds: the lowest-bandwidth variant's segment durations summed. */
+export async function hlsDuration(master: string): Promise<number> {
+  const t = await (await fetch(master)).text();
+  let variant = master;
+  if (/#EXT-X-STREAM-INF/.test(t)) {
+    const lines = t.split("\n");
+    let best = Infinity;
+    for (let i = 0; i < lines.length; i++) {
+      const m = lines[i].match(/#EXT-X-STREAM-INF:.*BANDWIDTH=(\d+)/);
+      if (m && Number(m[1]) < best && lines[i + 1] && !lines[i + 1].startsWith("#")) { best = Number(m[1]); variant = new URL(lines[i + 1].trim(), master).href; }
+    }
+  }
+  const v = variant === master ? t : await (await fetch(variant)).text();
+  return [...v.matchAll(/#EXTINF:([\d.]+)/g)].reduce((s, m) => s + Number(m[1]), 0);
+}

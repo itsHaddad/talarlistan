@@ -11,7 +11,7 @@ fi
 
 if [ ! -x "$HOME/whisper/bin/whisper-cli" ]; then
   git clone -q --depth 1 --branch "$TAG" https://github.com/ggml-org/whisper.cpp "$RUNNER_TEMP/whisper.cpp"
-  cmake -S "$RUNNER_TEMP/whisper.cpp" -B "$RUNNER_TEMP/wbuild" -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON >/dev/null
+  cmake -S "$RUNNER_TEMP/whisper.cpp" -B "$RUNNER_TEMP/wbuild" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=ON -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON >/dev/null
   cmake --build "$RUNNER_TEMP/wbuild" -j "$(nproc)" --target whisper-cli >/dev/null
   mkdir -p "$HOME/whisper/bin"
   cp "$RUNNER_TEMP/wbuild/bin/whisper-cli" "$HOME/whisper/bin/"

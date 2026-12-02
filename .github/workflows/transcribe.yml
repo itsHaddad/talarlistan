@@ -56,7 +56,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/whisper
-          key: whisper-${{ env.WHISPER_TAG }}-${{ runner.os }}-native
+          key: whisper-${{ env.WHISPER_TAG }}-${{ runner.os }}-native-static
       - uses: actions/cache@v4
         with:
           path: ~/models
@@ -64,8 +64,9 @@ jobs:
       - name: Setup
         env:
           MODEL: ${{ inputs.model }}
-        run: bash scripts/runner/setup.sh "$MODEL"
+        run: bash scripts/runner/setup.sh "$MODEL" && ~/whisper/bin/whisper-cli --help >/dev/null 2>&1 && echo whisper ok
       - name: Transcribe
+        shell: bash
         env:
           ID: ${{ matrix.id }}
           SHARD: ${{ matrix.shard }}
