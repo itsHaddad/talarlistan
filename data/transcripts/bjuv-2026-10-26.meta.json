@@ -1,0 +1,69 @@
+{
+ "id": "bjuv-2026-10-26",
+ "beam": 1,
+ "page": "https://qcnl.tv/p/Qw2_vdwrN2kCxetVJGVJNw",
+ "mediaid": "4Kl5qhDwghPQFoD0O3GaiA",
+ "title": "Kommunfullmäktige den 26 oktober 2026",
+ "description": "",
+ "chapters": [
+  {
+   "title": "Upprop",
+   "start": 225,
+   "level": 0
+  },
+  {
+   "title": "Val av justerare",
+   "start": 228,
+   "level": 0
+  },
+  {
+   "title": "Godkännande av dagordning",
+   "start": 253,
+   "level": 0
+  },
+  {
+   "title": "Biblioteksplan för Bjuvs kommun 2026-2027",
+   "start": 276,
+   "level": 0
+  },
+  {
+   "title": "Tidplan för sammanträden i kommunfullmäktige 2027",
+   "start": 977,
+   "level": 0
+  },
+  {
+   "title": "Redovisning av motioner som ännu ej avslutats",
+   "start": 1053,
+   "level": 0
+  },
+  {
+   "title": "Redovisning av medborgarförslag som ännu ej avslutats",
+   "start": 1134,
+   "level": 0
+  },
+  {
+   "title": "Avsägelse från Arild Johansen (KD) gällande uppdraget som ersättare i valnämnden samt nytt val",
+   "start": 1179,
+   "level": 0
+  },
+  {
+   "title": "Information från revisionen",
+   "start": 1262,
+   "level": 0
+  },
+  {
+   "title": "Anmälningar",
+   "start": 1474,
+   "level": 0
+  }
+ ],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/acc/E/_/E_fw5uRSgqUWYx0HYuW_kg_image/image.jpg?v=0",
+ "from": 0,
+ "audioSec": 1569.971875,
+ "model": "small",
+ "whisperSec": 314,
+ "fetchSec": 90,
+ "transcribedAt": "2026-12-02T20:26:16.433Z",
+ "shards": 1
+}

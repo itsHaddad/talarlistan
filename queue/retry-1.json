@@ -1,0 +1,72 @@
+[
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 2400,
+  "minutes": 40.1
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 4800,
+  "minutes": 40.1
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 7204,
+  "minutes": 40
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 9600,
+  "minutes": 40.1
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 12000,
+  "minutes": 40.6
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "06",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 14433,
+  "minutes": 25
+ },
+ {
+  "id": "hudiksvall-2026-10-19",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/KrqNhnv80LVVc-4zapzDFg",
+  "from": 0,
+  "minutes": 51
+ },
+ {
+  "id": "katrineholm-2026-11-16",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/hNHuc2d_dQSez6nSAsNW2w",
+  "from": 0,
+  "minutes": 43.6
+ },
+ {
+  "id": "katrineholm-2026-11-16",
+  "shard": "08",
+  "page": "https://qcnl.tv/p/hNHuc2d_dQSez6nSAsNW2w",
+  "from": 19285,
+  "minutes": 39.5
+ }
+]

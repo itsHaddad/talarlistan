@@ -2,7 +2,7 @@
 // Reads each play page's player config: title, date, agenda chapters, speaker chapters, captions.
 // Output: data/recordings.json. Usage: bun scripts/recordings.ts [--only 0380,1983]
 import { pool } from "./lib/http";
-import { qcMedia } from "./lib/quickchannel";
+import { getMedia, platformOf } from "./lib/media";
 
 const MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
 export function dateFrom(s: string): string | null {
@@ -20,19 +20,19 @@ const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf
 const jobs: { code: string; name: string; url: string }[] = [];
 for (const d of disc) {
   if (only && !only.includes(d.code)) continue;
-  for (const u of new Set(d.platforms.quickchannel ?? [])) if (/play\.quickchannel\.com\/play\/|qcnl\.tv\/p\//.test(u)) jobs.push({ code: d.code, name: d.name, url: u });
+  for (const u of new Set([...(d.platforms.quickchannel ?? []), ...(d.platforms.mediaflow ?? [])])) if (platformOf(u)) jobs.push({ code: d.code, name: d.name, url: u });
 }
 console.error(`${jobs.length} play links from ${new Set(jobs.map(j => j.code)).size} kommuner`);
 
 let n = 0;
 const rows = (await pool(jobs, 8, async j => {
-  const m = await qcMedia(j.url).catch(() => null);
+  const m = await getMedia(j.url).catch(() => null);
   if (++n % 50 === 0) console.error(`${n}/${jobs.length}`);
   if (!m) return null;
   const text = `${m.title} ${m.description}`;
   const speakers = m.chapters.filter(c => c.level > 0 || /\([A-ZÅÄÖ]{1,4}\)\s*$/.test(c.title));
   return {
-    kommun: j.code, kommunName: j.name, page: j.url, mediaid: m.mediaid, title: m.title, description: m.description,
+    kommun: j.code, kommunName: j.name, platform: m.platform, page: j.url, mediaid: m.mediaid, duration: m.duration, title: m.title, description: m.description,
     date: dateFrom(text), council: COUNCIL.test(text), live: m.live,
     chapters: m.chapters.length, speakerChapters: speakers.length, captions: !!m.captions, hls: !!m.hls,
   };

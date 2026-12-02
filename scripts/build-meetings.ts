@@ -3,7 +3,8 @@
 // whisper segments assigned by time, speakers matched to Valmyndigheten's members.
 // Output: data/meetings/<id>.json. Usage: bun scripts/build-meetings.ts [id ...]
 import { readdirSync, mkdirSync, existsSync } from "node:fs";
-import { matchSpeaker, type Member, type Speaker } from "./lib/people";
+import { matchSpeaker, norm, type Member, type Speaker } from "./lib/people";
+import { findCalls } from "./lib/infer-speakers";
 import { topicsFor, PROCEDURAL, PUBLIC_QUESTIONS } from "./lib/topics";
 import { slugify } from "./lib/text";
 
@@ -13,8 +14,8 @@ export type Turn = { start: number; end: number; speaker: string | null; label: 
 export type Item = { n: string | null; title: string; start: number; end: number; procedural: boolean; publicQuestions: boolean; topics: string[]; turns: Turn[] };
 export type Meeting = {
   id: string; kommun: { code: string; name: string; slug: string }; date: string; title: string;
-  source: { platform: "quickchannel"; page: string; mediaid: string; poster: string | null };
-  durationSec: number; model: string; transcribedAt: string;
+  source: { platform: string; page: string; mediaid: string; poster: string | null };
+  durationSec: number; model: string; transcribedAt: string; speakersFrom: "chapters" | "inferred" | "none";
   items: Item[]; speakers: Record<string, Speaker & { seconds: number; turns: number }>;
 };
 
@@ -73,6 +74,20 @@ function build(id: string): Meeting | null {
   }
   if (!agenda.length || agenda[0].start > 60) agenda.unshift({ start: 0, raw: "Inledning" });
 
+  // No speaker system in the video: name speakers from the chair's calls ("ordet går till ...").
+  const chairStarts: number[] = [];
+  let speakersFrom: Meeting["speakersFrom"] = spk.length ? "chapters" : "none";
+  if (!spk.length && process.env.NO_INFER !== "1") {
+    for (const c of findCalls(segs, people)) {
+      const next = segs[c.segIndex + 1];
+      if (!next || next.s - segs[c.segIndex].e > 45) continue;
+      chairStarts.push(segs[c.segIndex].s);
+      const m = c.member;
+      spk.push({ start: next.s, sp: { key: norm(m.name).replace(/ /g, "-") + "-" + m.party.toLowerCase(), name: m.name, party: m.party, partyName: m.partyName, role: m.role, matched: true, label: m.name } });
+    }
+    if (spk.length) speakersFrom = "inferred";
+  }
+
   const items: Item[] = agenda.map((a, i) => {
     const { n, title } = itemNumber(a.raw);
     const end = agenda[i + 1]?.start ?? dur;
@@ -80,11 +95,11 @@ function build(id: string): Meeting | null {
   });
 
   // Turn boundaries: every chapter start (speaker or agenda) ends the previous turn.
-  const bounds = [...new Set([...spk.map(x => x.start), ...agenda.map(x => x.start), dur])].sort((a, b) => a - b);
+  const bounds = [...new Set([...spk.map(x => x.start), ...chairStarts, ...agenda.map(x => x.start), dur])].sort((a, b) => a - b);
   const speakers: Meeting["speakers"] = {};
   for (const item of items) {
     const inItem = (t: number) => t >= item.start && t < item.end;
-    const starts = [item.start, ...spk.filter(x => inItem(x.start) && x.start > item.start).map(x => x.start)];
+    const starts = [...new Set([item.start, ...spk.filter(x => inItem(x.start) && x.start > item.start).map(x => x.start), ...chairStarts.filter(t => inItem(t) && t > item.start)])].sort((a, b) => a - b);
     for (let i = 0; i < starts.length; i++) {
       const st = starts[i];
       const en = Math.min(item.end, bounds.find(b => b > st) ?? item.end);
@@ -105,8 +120,8 @@ function build(id: string): Meeting | null {
   // Text before the first chapter or between chapters with no speaker: keep it as the chair's/procedure turn (speaker null).
   return {
     id, kommun: { code, name: kName, slug: slugify(kName) }, date: rec.date ?? meta.title.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "",
-    title: meta.title, source: { platform: "quickchannel", page: rec.page ?? meta.page, mediaid: meta.mediaid, poster: meta.poster ?? null },
-    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, items, speakers,
+    title: meta.title, source: { platform: meta.platform ?? rec.platform ?? "quickchannel", page: rec.page ?? meta.page, mediaid: meta.mediaid, poster: meta.poster ?? null },
+    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, items, speakers,
   };
 }
 

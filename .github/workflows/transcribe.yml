@@ -54,8 +54,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       # whisper.cpp is built for the runner's own CPU, and runners differ, so the CPU is part of the key.
+      # The model name alone is not enough: hosts with the same EPYC model hide AVX-512 on some VMs
+      # (a binary cached from one crashed with SIGILL, exit 132, on another), so the flags go in too.
       - id: cpu
-        run: echo "id=$(grep -m1 'model name' /proc/cpuinfo | md5sum | cut -c1-10)" >> "$GITHUB_OUTPUT"
+        run: echo "id=$( (grep -m1 'model name' /proc/cpuinfo; grep -m1 '^flags' /proc/cpuinfo) | md5sum | cut -c1-10)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         with:
           path: ~/whisper

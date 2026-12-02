@@ -3,7 +3,8 @@
 // Usage: bun scripts/queue.ts <name> [--per 1] [--before 2026-12-03] [--only 0380,1983] [--max 40]
 import { existsSync } from "node:fs";
 import { slugify } from "./lib/text";
-import { qcMedia, hlsDuration } from "./lib/quickchannel";
+import { hlsDuration } from "./lib/quickchannel";
+import { getMedia } from "./lib/media";
 import { pool } from "./lib/http";
 
 const a = process.argv.slice(2);
@@ -42,9 +43,9 @@ const SHARD = Number(opt("shard", "2400"));
 const out: { id: string; shard: string; page: string; from: number; minutes: number }[] = [];
 let totalSec = 0;
 await pool(picked, 6, async p => {
-  const m = await qcMedia(p.page);
+  const m = await getMedia(p.page);
   if (!m?.hls) return;
-  const dur = await hlsDuration(m.hls).catch(() => 0);
+  const dur = m.duration ?? await hlsDuration(m.hls).catch(() => 0);
   if (!dur) return;
   totalSec += dur;
   const starts = m.chapters.map(c => c.start).filter(s => s > 0 && s < dur);

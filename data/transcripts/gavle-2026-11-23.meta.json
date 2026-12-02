@@ -1,0 +1,18 @@
+{
+ "id": "gavle-2026-11-23",
+ "beam": 1,
+ "page": "https://qcnl.tv/p/J6rz5qMDOOxl1K9rWaDNYw",
+ "mediaid": "A8sZ1Nk2S-wFUox3ks4iJQ",
+ "title": "Gävle kommunfullmäktige 23 november 2026",
+ "description": "",
+ "chapters": [],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/acc/5/h/5hcxHeoH7lDzUCk8ZzXx3g_image/image.jpg?v=1",
+ "from": 0,
+ "audioSec": 28152.0010625,
+ "model": "small",
+ "whisperSec": 3764,
+ "fetchSec": 157,
+ "transcribedAt": "2026-12-02T20:24:43.065Z",
+ "shards": 12
+}

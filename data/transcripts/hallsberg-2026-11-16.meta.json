@@ -1,0 +1,169 @@
+{
+ "id": "hallsberg-2026-11-16",
+ "beam": 1,
+ "page": "https://qcnl.tv/p/Dfi3htt-UkiHJR05ZbITjw",
+ "mediaid": "EvqgZ4e3P93dZj03mD3bBQ",
+ "title": "Kommunfullmäktige 2026-11-16",
+ "description": "Kommunfullmäktige 16 november",
+ "chapters": [
+  {
+   "title": "1. Ombudsval till SKR",
+   "start": 2042,
+   "level": 0
+  },
+  {
+   "title": "2. Sammanträdets inledning",
+   "start": 2046,
+   "level": 0
+  },
+  {
+   "title": "2. Sammanträdets inledning",
+   "start": 2051,
+   "level": 0
+  },
+  {
+   "title": "3. Allmänhetens frågestund",
+   "start": 2237,
+   "level": 0
+  },
+  {
+   "title": "4. Aktuell information",
+   "start": 2238,
+   "level": 0
+  },
+  {
+   "title": "5. Avsägelser och fyllnadsval",
+   "start": 2239,
+   "level": 0
+  },
+  {
+   "title": "4. Aktuell information",
+   "start": 2244,
+   "level": 0
+  },
+  {
+   "title": "5. Avsägelser och fyllnadsval",
+   "start": 4034,
+   "level": 0
+  },
+  {
+   "title": "6. Kulturmilöprogram för Hallsbergs kommun",
+   "start": 4089,
+   "level": 0
+  },
+  {
+   "title": "7. VA-taxa 2027",
+   "start": 4091,
+   "level": 0
+  },
+  {
+   "title": "8. Skattesats 2027 för Hallsbergs kommun",
+   "start": 5833,
+   "level": 0
+  },
+  {
+   "title": "9. Kommunalt partistöd 2027",
+   "start": 5904,
+   "level": 0
+  },
+  {
+   "title": "10. Reglemente för kommunstyrelsen",
+   "start": 5988,
+   "level": 0
+  },
+  {
+   "title": "11. Reglemente för bildningsnämnden",
+   "start": 6496,
+   "level": 0
+  },
+  {
+   "title": "12. Reglemente för drift- och servicenämnden",
+   "start": 6520,
+   "level": 0
+  },
+  {
+   "title": "13. Reglemente för social- och arbetsmarknadsnämnden",
+   "start": 6537,
+   "level": 0
+  },
+  {
+   "title": "14. Reglemente för valnämnden",
+   "start": 6558,
+   "level": 0
+  },
+  {
+   "title": "15. Reglemente för myndighetsnämnden",
+   "start": 6583,
+   "level": 0
+  },
+  {
+   "title": "16. Reglemente för krisledningsnämnden",
+   "start": 6595,
+   "level": 0
+  },
+  {
+   "title": "17. Reglemente för revisorerna",
+   "start": 6612,
+   "level": 0
+  },
+  {
+   "title": "18. Svar på motion – Informera om återvandringsbidraget",
+   "start": 6630,
+   "level": 0
+  },
+  {
+   "title": "19. Svar på motion – Folkomrösta om att återbygga Folkets hus",
+   "start": 7840,
+   "level": 0
+  },
+  {
+   "title": "20. Svar på motion – Folkomrösta om Vätternvatten AB",
+   "start": 9296,
+   "level": 0
+  },
+  {
+   "title": "20. Anmälan av motion – Inrätta ungdomsfullmäktige i vår kommun",
+   "start": 11726,
+   "level": 0
+  },
+  {
+   "title": "21. Anmälan av motion – Låt Pålsboda blomstra",
+   "start": 11740,
+   "level": 0
+  },
+  {
+   "title": "22. Anmälan av interpellationer och enkla frågor",
+   "start": 11752,
+   "level": 0
+  },
+  {
+   "title": "23. Obesvarade motioner",
+   "start": 11793,
+   "level": 0
+  },
+  {
+   "title": "24. Förslag från kommuninvånare",
+   "start": 11810,
+   "level": 0
+  },
+  {
+   "title": "25. Meddelanden",
+   "start": 11821,
+   "level": 0
+  },
+  {
+   "title": "26. Sammanträdets avslutning",
+   "start": 11832,
+   "level": 0
+  }
+ ],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/acc/2/3/238RowlQkcAR9RKIqQqd4g_image/image.jpg?v=7",
+ "from": 0,
+ "audioSec": 11850.0030625,
+ "model": "small",
+ "whisperSec": 2260,
+ "fetchSec": 136,
+ "transcribedAt": "2026-12-02T20:34:22.806Z",
+ "shards": 5
+}

@@ -1,9 +1,9 @@
 // Runs on a GitHub runner: one recording in, one transcript out.
 // Fresh stream URL from the play page (its auth token expires), lowest-bandwidth HLS variant, 16 kHz
-// mono WAV through ffmpeg, then whisper.cpp with KB-Whisper and Silero VAD.
+// stereo through ffmpeg, the channel that carries speech as mono WAV, then whisper.cpp with KB-Whisper and Silero VAD.
 // Usage: bun scripts/runner/transcribe.ts --id <id> --page <url> [--model small] [--from 0] [--minutes 0] [--out out]
-import { qcMedia } from "../lib/quickchannel";
-import { mkdirSync, statSync } from "node:fs";
+import { getMedia } from "../lib/media";
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
 
@@ -44,19 +44,48 @@ async function lowestVariant(master: string): Promise<string> {
   return best?.uri ?? master;
 }
 
-const media = await qcMedia(page);
+const media = await getMedia(page);
 if (!media) throw new Error("no player config at " + page);
 const source = media.hls ? await lowestVariant(media.hls) : media.mp4;
 if (!source) throw new Error("no stream");
+// Stereo first, mono chosen here. Some kommuner send one channel phase-inverted, so the plain mono mix
+// cancels to near silence (Haparanda 2026-11-23: 4.4 h, zero words), and some put the microphones on one
+// channel only. Measure left, right and their mix, keep the one that carries the signal, and lift quiet
+// recordings so the 99.9th percentile peak sits near full scale (gain at most 20x).
+const raw = join(tmp, `${name}.s16`);
 const wav = join(tmp, `${name}.wav`);
 const ff = ["ffmpeg", "-nostdin", "-loglevel", "error", "-y"];
 if (from) ff.push("-ss", String(from));
 ff.push("-i", source);
 if (minutes) ff.push("-t", String(minutes * 60));
-ff.push("-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", wav);
+ff.push("-vn", "-ac", "2", "-ar", "16000", "-f", "s16le", "-c:a", "pcm_s16le", raw);
 const dl = await run(ff, "ffmpeg");
-const audioSec = (statSync(wav).size - 44) / 32000;
-console.log(`audio ${(audioSec / 60).toFixed(1)} min fetched in ${dl.sec.toFixed(0)} s`);
+
+const pcm = new Int16Array(await Bun.file(raw).arrayBuffer());
+const frames = pcm.length >> 1;
+let sl = 0, sr = 0, sm = 0;
+for (let i = 0; i < frames; i += 4) { const l = pcm[2 * i], r = pcm[2 * i + 1], m = (l + r) / 2; sl += l * l; sr += r * r; sm += m * m; }
+const k = Math.max(1, Math.ceil(frames / 4));
+const rms = { left: Math.sqrt(sl / k), right: Math.sqrt(sr / k), mix: Math.sqrt(sm / k) };
+const loud = Math.max(rms.left, rms.right), quiet = Math.min(rms.left, rms.right);
+const pick: "mix" | "left" | "right" = quiet < 0.1 * loud || rms.mix < 0.5 * loud ? (rms.left >= rms.right ? "left" : "right") : "mix";
+const mono = new Int16Array(frames);
+for (let i = 0; i < frames; i++) { const l = pcm[2 * i], r = pcm[2 * i + 1]; mono[i] = pick === "mix" ? (l + r) >> 1 : pick === "left" ? l : r; }
+const hist = new Uint32Array(32769);
+for (let i = 0; i < frames; i++) hist[Math.abs(mono[i])]++;
+let acc = 0, p999 = 32768;
+for (let v = 0; v <= 32768; v++) { acc += hist[v]; if (acc >= frames * 0.999) { p999 = Math.max(1, v); break; } }
+const gain = Math.min(20, Math.max(1, (0.9 * 32767) / p999));
+if (gain > 1.05) for (let i = 0; i < frames; i++) mono[i] = Math.max(-32768, Math.min(32767, Math.round(mono[i] * gain)));
+const header = new DataView(new ArrayBuffer(44));
+const tag = (o: number, s: string) => { for (let j = 0; j < 4; j++) header.setUint8(o + j, s.charCodeAt(j)); };
+tag(0, "RIFF"); header.setUint32(4, 36 + frames * 2, true); tag(8, "WAVE"); tag(12, "fmt ");
+header.setUint32(16, 16, true); header.setUint16(20, 1, true); header.setUint16(22, 1, true); header.setUint32(24, 16000, true);
+header.setUint32(28, 32000, true); header.setUint16(32, 2, true); header.setUint16(34, 16, true); tag(36, "data"); header.setUint32(40, frames * 2, true);
+await Bun.write(wav, new Blob([header.buffer, mono.buffer]));
+const audioSec = frames / 16000;
+const audio = { pick, gain: Number(gain.toFixed(2)), rms: { left: Math.round(rms.left), right: Math.round(rms.right), mix: Math.round(rms.mix) } };
+console.log(`audio ${(audioSec / 60).toFixed(1)} min fetched in ${dl.sec.toFixed(0)} s; channels ${JSON.stringify(audio.rms)} -> ${pick}, gain ${audio.gain}`);
 
 const bin = join(homedir(), "whisper/bin/whisper-cli");
 const w = await run([
@@ -67,7 +96,7 @@ const rtf = w.sec / audioSec;
 console.log(`whisper ${model} beam ${beam}: ${w.sec.toFixed(0)} s for ${(audioSec / 60).toFixed(1)} min, ${(1 / rtf).toFixed(1)}x real time`);
 
 await Bun.write(join(out, `${name}.meta.json`), JSON.stringify({
-  id, shard, beam: Number(beam), page: media.page, mediaid: media.mediaid, title: media.title, description: media.description,
-  chapters: media.chapters, captions: media.captions, poster: media.poster, from, audioSec, model,
+  id, shard, beam: Number(beam), platform: media.platform, page: media.page, mediaid: media.mediaid, title: media.title, description: media.description,
+  chapters: media.chapters, captions: media.captions, poster: media.poster, from, audioSec, audio, model,
   whisperSec: Math.round(w.sec), fetchSec: Math.round(dl.sec), transcribedAt: new Date().toISOString(),
 }, null, 1));
