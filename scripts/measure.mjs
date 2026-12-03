@@ -52,8 +52,9 @@ const MIME = {
 const COMPRESSIBLE = /^(text\/|application\/(json|xml|javascript)|image\/svg)/;
 /** Serves root like Vercel serves dist/: /x/ is /x/index.html, an unknown path is 404.html with status 404, and
  * text is brotli at quality 3 when the browser accepts it (Vercel's live Ystad page is 127 052 bytes, local q3
- * gives 127 052), else gzip 6. Pagefind's own chunks are already gzipped and go out as they are. */
-export function serveDist(root) {
+ * gives 127 052), else gzip 6. Pagefind's own chunks are already gzipped and go out as they are. Each [pattern,
+ * headers] rule adds its headers to the paths it matches, so the local run meets vercel.json's CSP. */
+export function serveDist(root, rules = []) {
   const cache = new Map();
   const isFile = p => { try { return statSync(p).isFile() ? p : null; } catch { return null; } };
   const server = createServer((req, res) => {
@@ -75,10 +76,21 @@ export function serveDist(root) {
     }
     const headers = { "content-type": type, "content-length": body.length, vary: "accept-encoding" };
     if (enc) headers["content-encoding"] = enc;
+    for (const [re, hs] of rules) if (re.test(path)) Object.assign(headers, hs);
     res.writeHead(status, headers);
     res.end(req.method === "HEAD" ? undefined : body);
   });
   return new Promise(ok => server.listen(0, "127.0.0.1", () => ok(server)));
+}
+
+/** vercel.json's response headers as serveDist rules: "/(.*)" and "/assets/(.*)" become patterns over the path. */
+export function vercelHeaders(file = "vercel.json") {
+  if (!existsSync(file)) return [];
+  const v = JSON.parse(readFileSync(file, "utf8"));
+  return (v.headers ?? []).map(h => [
+    new RegExp("^" + h.source.split("(.*)").map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$"),
+    Object.fromEntries(h.headers.map(x => [x.key.toLowerCase(), x.value])),
+  ]);
 }
 
 // ---------- 1. build stamp ----------
@@ -1056,6 +1068,7 @@ const SELFTEST_EXPECT = [
   ["text", "/selftest/fraga/", /name\? Gunnel,/, "a resident's name in the reply after a withheld turn"],
   ["text", "/selftest/fraga/", /#t-30 /, "a link to a speech that is not on its page"],
   ["text", "/assets/style.css", /margin: 1\.25rem 0/, "a margin of 1.25rem outside the spacing tokens"],
+  ["console and requests", "/csp/", /Content Security Policy/, "an inline script against the CSP the page is served with", /^1366 light$/],
 ];
 const SELFTEST_MUST_NOT = [
   ["tap targets", "/bad/", /villkoren/, "a link inside running text"],
@@ -1112,8 +1125,9 @@ async function selfTest(browser, out) {
   const dir = join(out, "selftest"); // screenshots of the planted faults
   const site = mkdtempSync(join(tmpdir(), "measure-selftest-"));
   mkdirSync(dir, { recursive: true });
-  for (const d of ["bad", "heavy", "worker", "fonts", ...Object.keys(FORM_PAGES), ...Object.keys(EMPTY_PAGES)]) mkdirSync(join(site, d));
-  for (const [d, html] of Object.entries({ ...FORM_PAGES, ...EMPTY_PAGES })) writeFileSync(join(site, d, "index.html"), html);
+  const CSP_PAGE = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CSP</title></head><body><h1>CSP</h1><script>document.title = "körd";</script></body></html>`;
+  for (const d of ["bad", "heavy", "worker", "fonts", "csp", ...Object.keys(FORM_PAGES), ...Object.keys(EMPTY_PAGES)]) mkdirSync(join(site, d));
+  for (const [d, html] of Object.entries({ ...FORM_PAGES, ...EMPTY_PAGES, csp: CSP_PAGE })) writeFileSync(join(site, d, "index.html"), html);
   writeFileSync(join(site, "bad", "index.html"), BAD_PAGE);
   writeFileSync(join(site, "heavy", "index.html"), heavyPage(randomBytes(675 * 1024).toString("base64")));
   writeFileSync(join(site, "worker", "index.html"), WORKER_PAGE);
@@ -1122,7 +1136,7 @@ async function selfTest(browser, out) {
   writeFileSync(join(site, "fonts", "index.html"), FONTS_PAGE);
   for (const n of ["a", "b", "c"]) writeFileSync(join(site, n + ".woff2"), randomBytes(25 * 1024));
   writeFileSync(join(site, "404.html"), "<!doctype html><title>404</title>");
-  const server = await serveDist(site);
+  const server = await serveDist(site, [[/^\/csp\//, { "content-security-policy": "script-src 'self'" }]]);
   const base = `http://127.0.0.1:${server.address().port}`;
   const pages = [{ type: "self-test", path: "/bad/" }, { type: "self-test heavy", path: "/heavy/" }, { type: "self-test worker", path: "/worker/" }, { type: "self-test fonts", path: "/fonts/" }];
   const start = failures.length;
@@ -1137,7 +1151,7 @@ async function selfTest(browser, out) {
     }
     judge(pages, matrix, phone, await inpRun(browser, base, "/heavy/"));
     for (const d of Object.keys(FORM_PAGES)) await formRun(browser, base, `/${d}/`);
-    for (const d of Object.keys(EMPTY_PAGES)) {
+    for (const d of [...Object.keys(EMPTY_PAGES), "csp"]) {
       const pg = { type: "self-test", path: `/${d}/` };
       judgeView(pg, await runView(browser, base, pg, { ...SIZES[1], scheme: "light", label: "1366 light", empty: true }, dir));
     }
@@ -1167,7 +1181,7 @@ async function main() {
   console.log(`text asserts: ${text.files} HTML files, ${Object.values(text.hits).reduce((n, l) => n + l.length, 0)} hits`);
 
   let server = null, base = base0;
-  if (!base0) { server = await serveDist(DIST); base = `http://127.0.0.1:${server.address().port}`; }
+  if (!base0) { server = await serveDist(DIST, vercelHeaders()); base = `http://127.0.0.1:${server.address().port}`; }
   report.served = base0 || "the local build (dist/), served with brotli quality 3 like Vercel";
   const { chromium } = await import("playwright");
   const browser = await chromium.launch();
