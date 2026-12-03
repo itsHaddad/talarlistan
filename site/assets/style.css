@@ -17,6 +17,8 @@
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --dur-press: 150ms; --ease-out: cubic-bezier(.22, 1, .36, 1);
+  /* The load moment: the hero draws in 900 ms after a short wait; rows and hits follow one step apart. */
+  --dur-hero: 900ms; --dur-arrive: 600ms; --dur-item: 450ms; --delay-load: 150ms; --step: 40ms; --step-slow: 120ms;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -48,6 +50,9 @@ h1 { font-family: var(--display); font-weight: 650; font-synthesis: none; letter
 h2 { font-size: clamp(1.25rem, 1.05rem + .8vw, 1.55rem); }
 .section > h2, .prose h2 { font-family: var(--display); font-weight: 650; font-synthesis: none; letter-spacing: -0.01em; }
 h3 { font-size: 1.05rem; }
+/* Long Swedish compounds ("Kommunfullmäktige") break, hyphenated where the browser can, instead of pushing a 320 px page sideways. */
+h1, h2, h3 { overflow-wrap: break-word; }
+@media (max-width: 360px) { h1, .hero h1, .pitch h1 { font-size: 2rem; hyphens: auto; } }
 p { margin: 0 0 1rem; }
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
 .read { max-width: var(--read); }
@@ -101,7 +106,8 @@ p { margin: 0 0 1rem; }
 .head.top-gap { margin-top: 2.5rem; }
 .head .sub { color: var(--muted); font-size: 1.05rem; margin-top: .25rem; }
 .kicker { color: var(--muted); font-size: .95rem; font-weight: 600; margin: 0 0 .4rem; }
-.kicker a { color: var(--ink-2); }
+/* Padding on an inline link widens what a finger hits (to 44 px) without moving the line. */
+.kicker a { color: var(--ink-2); padding-block: .75rem; }
 .facts { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; color: var(--muted); font-size: .95rem; margin: .75rem 0 0; padding: 0; list-style: none; }
 .facts strong { color: var(--ink); font-weight: 650; }
 
@@ -116,8 +122,14 @@ p { margin: 0 0 1rem; }
 .btn.ghost:hover { background: var(--accent-bg); color: var(--accent-2); }
 
 /* Home */
+/* Phone: title, search, the newest debate, then the figures. Desktop: title, search and figures beside the debate. */
 .hero { padding: 3rem 0 1rem; display: grid; gap: 2.25rem; }
-@media (min-width: 1024px) { .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 3.5rem; padding-top: 3.5rem; } }
+.hero > .stats { margin-top: -1rem; }
+@media (min-width: 1024px) {
+  .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; align-items: start; gap: 0 3.5rem; padding-top: 3.5rem; }
+  .hero > .strip { grid-column: 2; grid-row: 1 / span 2; }
+  .hero > .stats { grid-column: 1; grid-row: 2; margin-top: 1.25rem; }
+}
 .hero h1 { font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem); max-width: 11ch; }
 .hero p.lead { font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); color: var(--ink-2); max-width: 34rem; margin: .75rem 0 1.5rem; }
 .search { display: flex; gap: .5rem; max-width: 40rem; }
@@ -150,28 +162,54 @@ p { margin: 0 0 1rem; }
 .strip .who .p { flex: none; }
 .bar { display: block; height: 10px; border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
 .bar > span { display: block; height: 100%; width: calc(var(--w, 1) * 100%); min-width: 4px; background: var(--pc, var(--accent)); border-radius: inherit; transform-origin: left center; }
-.strip .t { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; text-align: right; }
-.strip .rest { margin: .5rem 0 0; color: var(--muted); font-size: .9rem; }
-.strip blockquote { margin: .9rem 0 0; padding: .8rem 0 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+.strip .t { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; text-align: right; }
+.strip .rest { margin: .35rem 0 0; }
+.strip .rest a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.strip blockquote { margin: .5rem 0 0; padding: .8rem 0 0; border-top: 1px solid var(--line); color: var(--ink-2); }
 .strip blockquote p { margin: 0 0 .35rem; }
 .strip blockquote footer { font-size: .92rem; color: var(--muted); }
-@media (max-width: 640px) { .strip li > a, .strip li > .row { grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 3.6rem; gap: .5rem; } }
+.strip blockquote footer a { padding-block: .8rem; }
+/* Phone: the name and the time on one line, the bar under them, so no name is cut. */
+@media (max-width: 640px) {
+  .strip li > a, .strip li > .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who t" "bar bar"; gap: .25rem .75rem; padding-block: .45rem; }
+  .strip li > a > :first-child { grid-area: who; }
+  .strip .bar { grid-area: bar; height: 8px; }
+  .strip .t { grid-area: t; }
+  /* The newest debate on the home page shows its first four speakers; the link under it opens all of them. */
+  .strip.latest li:nth-child(n+5) { display: none; }
+}
 /* The page's one load moment: bars grow left to right. Final widths are in the HTML; without motion they are simply there. */
 @media (prefers-reduced-motion: no-preference) {
-  .grow .bar > span { animation: grow 900ms var(--ease-out) both; animation-delay: calc(150ms + var(--i, 0) * 40ms); }
-  .grow .timeline { animation: reveal 900ms var(--ease-out) 150ms both; }
+  .grow .bar > span { animation: grow var(--dur-hero) var(--ease-out) both; animation-delay: calc(var(--delay-load) + var(--i, 0) * var(--step)); }
+  .grow .lanes .track, .grow .share { animation: reveal var(--dur-hero) var(--ease-out) var(--delay-load) both; }
 }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-/* A whole meeting as a timeline: who had the floor when. */
-.timeline { position: relative; height: 26px; border-radius: var(--r-sm); background: var(--line); overflow: hidden; }
-.timeline > span { position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 100%); width: max(2px, calc(var(--w) * 100%)); background: var(--pc); }
+/* A whole meeting as lanes, one per party: who had the floor when. The lane, not only the colour, names the party. */
 .timeline-wrap { margin: 0 0 1.75rem; }
-.timeline-wrap .axis { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; margin-top: .3rem; }
+/* A chart's own small heading. */
+.timeline-wrap > h2, .h-label { font-size: 1rem; font-family: var(--font); color: var(--muted); font-weight: 650; letter-spacing: 0; margin: 0 0 .6rem; }
+.lanes { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: .4rem .75rem; align-items: center; }
+.lanes > .p { justify-self: start; }
+.lanes .track { position: relative; height: 14px; border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
+.lanes .track > span { position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 100%); width: max(2px, calc(var(--w) * 100%)); background: var(--pc); }
+/* A darker (light theme) or lighter (dark theme) edge in the same hue keeps pale and deep party colours visible on the track (3:1). */
+.lanes .track > span { outline: 1px solid color-mix(in srgb, var(--pc) 50%, var(--ink)); outline-offset: -1px; }
+.lanes .lt { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; text-align: right; }
+.lanes .axis { display: flex; justify-content: space-between; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+/* On a phone the widest label ("utan namn") left the tracks under 100 px at 320 px: put label and minutes on one
+   line and give the track the full width under them. Dense flow lets the minutes fill the hole beside the label. */
+@media (max-width: 640px) {
+  .lanes { grid-template-columns: minmax(0, 1fr) max-content; grid-auto-flow: row dense; gap: .25rem .75rem; }
+  .lanes .track, .lanes .axis { grid-column: 1 / -1; }
+  .lanes .track { margin-bottom: .45rem; }
+}
 /* Speaking time per party, as one stacked bar. */
 .share { display: flex; height: 8px; border-radius: var(--r-pill); overflow: hidden; background: var(--line); }
 .share > span { flex: 0 0 calc(var(--w) * 100%); background: var(--pc); }
+/* A 2 px gap between parties, so neighbours of near-equal colour (V and S, KD and M) read as two parts. */
+.share > span + span { border-left: 2px solid transparent; background-clip: padding-box; }
 .legend { display: flex; flex-wrap: wrap; gap: .35rem .9rem; padding: 0; margin: .6rem 0 0; list-style: none; font-size: .92rem; color: var(--ink-2); }
 .legend .muted { font-variant-numeric: tabular-nums; }
 
@@ -198,6 +236,7 @@ a.chip:hover .n { color: inherit; }
 .list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
 .list > li { border-bottom: 1px solid var(--line); padding: .85rem 0; display: flex; gap: 1rem; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
 .list .r { color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.list > li > .share { flex-basis: 100%; }
 .list > li > a, .list > li > span > a { display: inline-block; padding-block: .6rem; margin-block: -.6rem; min-width: 44px; }
 
 /* Ranked bars: debates per kommun, speaking time per meeting. */
@@ -205,11 +244,19 @@ a.chip:hover .n { color: inherit; }
 .rank li > a, .rank li > .row { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 4.5rem; gap: .75rem; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; border-radius: var(--r-sm); padding: 0 .35rem; margin: 0 -.35rem; font-size: .95rem; }
 .rank li > a:hover { background: var(--accent-bg); }
 .rank .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank .who { display: flex; gap: .4rem; align-items: center; min-width: 0; }
+.rank .who .p { flex: none; }
 .rank .v { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; text-align: right; }
+@media (max-width: 640px) {
+  .rank li > a, .rank li > .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who v" "bar bar"; gap: .25rem .75rem; padding-block: .45rem; }
+  .rank li > a > :first-child, .rank li > .row > :first-child { grid-area: who; }
+  .rank .bar { grid-area: bar; height: 8px; }
+  .rank .v { grid-area: v; }
+}
 
 /* Party badge: a dot and the letters, never colour alone. */
-.p { display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; font-weight: 700; letter-spacing: .02em; padding: .08rem .45rem .08rem .4rem; border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--line-2); color: var(--ink-2); vertical-align: .08em; white-space: nowrap; }
-.p::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--pc); }
+.p { display: inline-flex; align-items: center; gap: .3rem; font-size: .875rem; font-weight: 700; line-height: 1.35; letter-spacing: .02em; padding: .08rem .45rem .08rem .4rem; border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--line-2); color: var(--ink-2); vertical-align: .08em; white-space: nowrap; }
+.p::before { content: ""; width: .55rem; height: .55rem; border-radius: var(--r-pill); background: var(--pc); }
 
 /* Seats bar */
 .seats { display: flex; height: 14px; border-radius: var(--r-pill); overflow: hidden; background: var(--line); margin: .5rem 0 .75rem; }
@@ -257,7 +304,7 @@ mark { background: var(--mark); color: inherit; border-radius: 0; padding: 0 .1e
 @media (min-width: 640px) { .pager { grid-template-columns: 1fr 1fr; } }
 .pager a { display: grid; gap: .1rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); text-decoration: none; min-height: 44px; }
 .pager a:hover { border-color: var(--field-line); }
-.pager .dir { color: var(--muted); font-size: .85rem; }
+.pager .dir { color: var(--muted); font-size: .875rem; }
 .pager .next { text-align: right; }
 .pager .next:only-child { grid-column: 2; }
 
@@ -269,9 +316,9 @@ mark { background: var(--mark); color: inherit; border-radius: 0; padding: 0 .1e
 .quotes > details { border-top: 1px solid var(--line); }
 .quotes > details > summary { padding: 0 1.15rem; }
 .quote .src { font-size: .9rem; color: var(--muted); margin-bottom: .4rem; }
-.quote .src a { color: var(--ink-2); }
+.quote .src a { color: var(--ink-2); padding-block: .8rem; }
 .quote p { margin: 0; color: var(--ink-2); }
-.quote a.who { font-weight: 700; color: var(--ink); text-decoration: none; }
+.quote a.who { font-weight: 700; color: var(--ink); text-decoration: none; padding-block: .7rem; }
 .quote a.who:hover { text-decoration: underline; }
 .quote a.who.unnamed { color: var(--muted); font-weight: 600; }
 .quote .t { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
@@ -305,9 +352,10 @@ mark { background: var(--mark); color: inherit; border-radius: 0; padding: 0 .1e
 .pitch h1 { font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem); max-width: 14ch; }
 .pitch .lead { font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); color: var(--ink-2); max-width: 32rem; margin: .75rem 0 1.25rem; }
 .pitch .fine { color: var(--muted); font-size: .95rem; margin: .75rem 0 0; }
+@media (max-width: 640px) { .pitch { padding-top: 1.5rem; gap: 1.5rem; } .pitch .fine { margin-top: .5rem; } }
 .steps { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .55rem; counter-reset: step; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); gap: .6rem; align-items: start; font-size: .97rem; color: var(--ink-2); }
-.steps li::before { content: counter(step); width: 1.9rem; height: 1.9rem; border-radius: var(--r-pill); background: var(--accent-bg); color: var(--accent-2); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+.steps li::before { content: counter(step); width: 1.9rem; height: 1.9rem; border-radius: var(--r-pill); background: var(--accent-bg); color: var(--accent-2); display: grid; place-items: center; font-weight: 700; font-size: .875rem; }
 .mail { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .mail > header { padding: .85rem 1.15rem; border-bottom: 1px solid var(--line); display: grid; gap: .1rem; font-size: .92rem; color: var(--muted); }
 .mail > header b { color: var(--ink); font-weight: 650; }
@@ -317,11 +365,21 @@ mark { background: var(--mark); color: inherit; border-radius: 0; padding: 0 .1e
 .mail .hit:first-of-type { border-top: 0; padding-top: 0; }
 .mail .hit .src { display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; font-size: .92rem; color: var(--muted); margin-bottom: .25rem; }
 .mail .hit .src b { color: var(--ink); }
+.mail .hit .src a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; margin-block: -10px; font-variant-numeric: tabular-nums; }
 .mail .hit p { margin: 0; color: var(--ink-2); }
 .mail .body > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.mail mark { padding: 0 .05em; }
+/* The load moment here: the example alert arrives, then each hit, then the words it matched are marked. */
+@media (prefers-reduced-motion: no-preference) {
+  .mail { animation: arrive var(--dur-arrive) var(--ease-out) var(--delay-load) both; }
+  .mail .hit { animation: arrive var(--dur-item) var(--ease-out) both; animation-delay: calc(var(--delay-load) + var(--dur-item) * .55 + var(--i, 0) * var(--step-slow)); }
+  .mail mark { position: relative; z-index: 0; background: transparent; }
+  .mail mark::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--mark); transform-origin: left center; animation: grow var(--dur-item) var(--ease-out) both; animation-delay: calc(var(--delay-load) + var(--dur-hero) * .78 + var(--i, 0) * var(--step-slow)); }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 /* Search page (Pagefind UI) */
-.pagefind-ui { --pagefind-ui-scale: .95; --pagefind-ui-primary: var(--accent); --pagefind-ui-text: var(--ink); --pagefind-ui-background: var(--surface); --pagefind-ui-border: var(--field-line); --pagefind-ui-tag: var(--accent-bg); --pagefind-ui-border-width: 1px; --pagefind-ui-border-radius: 8px; --pagefind-ui-font: var(--font); }
+.pagefind-ui { --pagefind-ui-scale: 1; --pagefind-ui-primary: var(--accent); --pagefind-ui-text: var(--ink); --pagefind-ui-background: var(--surface); --pagefind-ui-border: var(--field-line); --pagefind-ui-tag: var(--accent-bg); --pagefind-ui-border-width: 1px; --pagefind-ui-border-radius: var(--r-sm); --pagefind-ui-font: var(--font); }
 .pagefind-ui__result-link { color: var(--accent) !important; }
 /* resetStyles is off, so the browser's own fieldset frame and grey button showed through. */
 .pagefind-ui fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -332,8 +390,34 @@ mark { background: var(--mark); color: inherit; border-radius: 0; padding: 0 .1e
 .pagefind-ui__filter-value { min-height: 44px; align-items: center; }
 .pagefind-ui__filter-label { flex: 1; min-height: 44px; display: flex; align-items: center; }
 .pagefind-ui__filter-value:hover { background: var(--accent-bg); border-radius: var(--r-sm); }
-/* On a phone the results come first and the filters after them. */
-@media (max-width: 640px) { .pagefind-ui__drawer { display: flex; flex-direction: column-reverse; } }
+/* Pagefind's own rules carry a scoped class: the #search prefix lets ours win. */
+/* The results fill a reserved first screen, so the footer never moves inside the view while they arrive. */
+#search { min-height: 100svh; }
+/* Pagefind draws each hit as a placeholder and fills it in when its text arrives, which pushed the hits below it
+   down (CLS 0.12-0.16). Show a hit only once it and every hit above it are filled in, and keep "Visa fler träffar"
+   out of the way meanwhile (unless it has focus), so hits are only ever added below what is on screen. */
+#search .pagefind-ui__result:has(.pagefind-ui__loading),
+#search .pagefind-ui__result:has(.pagefind-ui__loading) ~ .pagefind-ui__result,
+#search .pagefind-ui__results:has(.pagefind-ui__loading) ~ .pagefind-ui__button:not(:focus) { display: none; }
+#search .pagefind-ui__search-clear { font-size: .95rem; }
+/* Sub-results are indented under a hairline instead of an arrow glyph. */
+#search .pagefind-ui__result-nested { padding-left: .9rem; margin-left: .1rem; border-left: 2px solid var(--line); }
+#search .pagefind-ui__result-nested .pagefind-ui__result-link::before { content: none; }
+/* Result titles are the main targets here: 44 px tall without moving the text. */
+#search .pagefind-ui__result-link { display: inline-block; padding-block: .6rem; margin-block: -.6rem; }
+/* A short party name ("24:7 (2)") left its label, and so the checkbox's hit area, under 44 px wide. */
+#search .pagefind-ui__filter-label { min-width: 2.75rem; }
+#search .pagefind-ui__filter-name:hover { color: var(--accent-2); }
+/* Phone: the filters are one row of pills above the results, each opening in place, so the first result shows in the first screen. */
+@media (max-width: 640px) {
+  #search .pagefind-ui__drawer { gap: 0; }
+  #search .pagefind-ui__filter-panel { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: .5rem; margin-top: 1rem; }
+  #search .pagefind-ui__filter-block { padding: 0 .9rem; border: 1px solid var(--field-line); border-radius: var(--r-pill); }
+  #search .pagefind-ui__filter-block[open] { flex-basis: 100%; border-radius: var(--r); padding-bottom: .5rem; }
+  #search .pagefind-ui__filter-block:not([open]):hover { background: var(--accent-bg); }
+  #search .pagefind-ui__filter-name { padding-right: 1.5rem; }
+  #search .pagefind-ui__results-area { margin-top: 1.25rem; }
+}
 
 /* Prose pages */
 .prose h2 { margin-top: 2rem; }

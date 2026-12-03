@@ -33,6 +33,11 @@ for (const m of meetings) {
   }
   m.items = out;
 }
+// The speech recogniser sometimes writes HTML entities into the text ("50&nbsp;miljoner", "Ernest &amp; Young").
+// The text is plain: decode them once here, before anything escapes it (twice, for "&amp;nbsp;").
+const ENTITY: Record<string, string> = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+const decode = (s: string) => s.replace(/&(nbsp|amp|lt|gt|quot|apos);/g, (_, e: string) => ENTITY[e]);
+for (const m of meetings) for (const i of m.items) for (const t of i.turns) if (t.text) t.text = decode(decode(t.text));
 // An item taken up again later in the meeting (often for the decision) is its continuation.
 const again = new Set<Item>();
 for (const m of meetings) { const seen = new Set<string>(); for (const i of m.items) { const key = `${i.n}|${i.title}`; if (i.n && seen.has(key)) again.add(i); seen.add(key); } }
@@ -203,29 +208,28 @@ function shareBar(m: Meeting, turns: Turn[], label: string | null): string {
   const aria = label ? `role="img" aria-label="${esc(`${label}: ${parts.map(([p, s]) => `${partyName(p) || "utan parti"} ${minutes(s)}`).join(", ")}`)}"` : `aria-hidden="true"`;
   return `<div class="share" ${aria}>${parts.map(([p, s]) => `<span data-party="${partyKey(p)}" style="--w:${(s / total).toFixed(4)}"></span>`).join("")}</div>`;
 }
-/** Speaking time per party, as a legend under a timeline. */
-function partyLegend(m: Meeting, turns: Turn[]): string {
-  const by = new Map<string, { s: number; name: string | null }>();
-  let unnamed = 0;
-  for (const t of turns) {
-    if (t.hidden) continue;
-    const sp = t.speaker ? m.speakers[t.speaker] : null;
-    if (!sp?.party) { if (!t.speaker) unnamed += dur(t); continue; }
-    const v = by.get(sp.party) ?? { s: 0, name: sp.partyName }; v.s += dur(t); by.set(sp.party, v);
-  }
-  const parts = [...by].sort((a, b) => order(a[0]) - order(b[0]) || b[1].s - a[1].s);
-  return `<ul class="legend">${parts.map(([p, v]) => `<li>${party(p, v.name)} <span class="muted">${nb(minutes(v.s))}</span></li>`).join("")}${unnamed > 60 ? `<li><span class="p" data-party="u">?</span> <span class="muted">utan namn ${nb(minutes(unnamed))}</span></li>` : ""}</ul>`;
-}
-/** The whole meeting as a timeline: every speech where it happened, in its party's colour. */
+/** The whole meeting as lanes, one per party in the order the parties sit: every speech where it happened.
+ *  The lane, not the colour, tells the parties apart (V and S, KD and M are nearly the same colour). */
 function timeline(m: Meeting): string {
   const D = m.durationSec || Math.max(1, ...m.items.flatMap(i => i.turns.map(t => t.end)));
   const turns = m.items.flatMap(speechTurns);
   if (!turns.length) return "";
-  const segs = turns.map(t => `<span data-party="${pk(m, t)}" style="--x:${(t.start / D).toFixed(4)};--w:${(dur(t) / D).toFixed(4)}"></span>`).join("");
-  return `<section class="timeline-wrap grow" aria-labelledby="tl-h"><h2 id="tl-h" class="sr">Vem som hade ordet</h2>
-<div class="timeline" role="img" aria-label="${esc(`Inläggen under mötets ${minutes(D)}, i partiernas färger`)}">${segs}</div>
-<div class="axis" aria-hidden="true"><span>0:00</span><span>${clock(D / 2)}</span><span>${clock(D)}</span></div>
-${partyLegend(m, turns)}</section>`;
+  const lanes = new Map<string, { label: string; title: string; key: string; s: number; ts: Turn[] }>();
+  for (const t of turns) {
+    const sp = t.speaker ? m.speakers[t.speaker] : null;
+    const id = sp?.party ?? (sp ? "–" : "?");
+    const lane = lanes.get(id) ?? (sp?.party
+      ? { label: sp.party, title: partyName(sp.party, sp.partyName), key: partyKey(sp.party), s: 0, ts: [] }
+      : sp ? { label: "utan parti", title: "Talare utan parti", key: "x", s: 0, ts: [] } : { label: "utan namn", title: "Talare utan namn", key: "u", s: 0, ts: [] });
+    lane.s += dur(t); lane.ts.push(t); lanes.set(id, lane);
+  }
+  const rank = (id: string) => (id === "?" ? 1000 : id === "–" ? 999 : order(id));
+  const list = [...lanes].sort((a, b) => rank(a[0]) - rank(b[0]) || b[1].s - a[1].s).map(([, v]) => v);
+  const rows = list.map(v => `<span class="p" data-party="${v.key}" title="${esc(v.title)}">${esc(v.label)}</span><span class="track">${v.ts.map(t => `<span data-party="${v.key}" style="--x:${(t.start / D).toFixed(4)};--w:${(dur(t) / D).toFixed(4)}"></span>`).join("")}</span><span class="lt">${nb(minutes(v.s))}</span>`).join("");
+  const aria = `Vem som hade ordet under mötets ${minutes(D)}. Talartid: ${list.map(v => `${v.title} ${minutes(v.s)}`).join(", ")}.`;
+  return `<section class="timeline-wrap grow" aria-labelledby="tl-h"><h2 id="tl-h">Vem som hade ordet</h2>
+<div class="lanes" role="img" aria-label="${esc(aria)}">${rows}<span></span><span class="axis" aria-hidden="true"><span>0:00</span><span>${clock(D / 2)}</span><span>${clock(D)}</span></span><span></span></div>
+</section>`;
 }
 /** The talarlista of one debate: one row per speech, a bar sized by speaking time. HTML list items. */
 function stripRows(m: Meeting, ts: Turn[], link: (t: Turn) => string, max = ts.length, skip = 0): string {
@@ -294,7 +298,7 @@ function itemPage(m: Meeting, i: Item, prev: Item | undefined, next: Item | unde
   const parties = [...new Set(speakingTurns(i).map(t => m.speakers[t.speaker!]?.party).filter(Boolean) as string[])];
   const pager = prev || next ? `<nav class="pager" aria-label="Andra punkter på mötet">${prev ? `<a class="prev" href="${itemPath(m, prev)}"><span class="dir">Föregående punkt</span><span>${esc(itemLabel(prev))}</span></a>` : ""}${next ? `<a class="next" href="${itemPath(m, next)}"><span class="dir">Nästa punkt</span><span>${esc(itemLabel(next))}</span></a>` : ""}</nav>` : "";
   const body = `<div class="wrap read">
-${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dateSv(m.date), meetingPath(m)], [i.n ? `§\u00a0${i.n}` : "Punkt", null]])}
+${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dateSv(m.date), meetingPath(m)], ...(i.n ? [[`§\u00a0${i.n}`, null] as [string, string | null]] : [])])}
 <div class="head" data-pagefind-ignore>
 <p class="kicker"><a href="${meetingPath(m)}">Kommunfullmäktige i ${esc(kname)}, ${nb(dateSv(m.date))}</a>${i.n ? ` · §\u00a0${esc(i.n)}` : ""}</p>
 <h1>${esc(itemTitle(i))}</h1>
@@ -399,7 +403,7 @@ ${crumbs([["Kommuner", "/kommuner/"], [kname, null]])}
 <div class="head"><h1>${esc(kname)}s kommunfullmäktige</h1>
 <p class="sub">${ms.length === 1 ? "1 möte utskrivet" : `${ms.length} möten utskrivna`} · ${nb(`${ppl.length} talare`)}</p></div>
 <section class="section"><h2>Möten</h2><div class="grid">${ms.map(m => meetingCard(m, true)).join("")}</div></section>
-${ppl.length ? `<section class="section grow"><h2>Talare</h2><p class="small muted">Talartid på mötena här, längst först.</p><ol class="rank">${ppl.slice(0, 25).map((p, k) => `<li><a href="${personPath(k.slug, p.name)}"><span class="nm">${esc(p.name)} ${party(p.party, p.partyName)}</span><span class="bar"><span data-party="${partyKey(p.party)}" style="--w:${(p.seconds / longest).toFixed(3)};--i:${k}"></span></span><span class="v">${nb(span(p.seconds))}</span></a></li>`).join("")}</ol>${ppl.length > 25 ? `<details class="more"><summary><span class="open">Visa alla ${ppl.length} talare</span><span class="close">Visa färre</span></summary><ul class="list">${ppl.slice(25).map(p => `<li><span><a href="${personPath(k.slug, p.name)}">${esc(p.name)}</a> ${party(p.party, p.partyName)}</span><span class="r">${nb(plural(p.said.length, "inlägg", "inlägg"))} · ${nb(minutes(p.seconds))}</span></li>`).join("")}</ul></details>` : ""}</section>` : ""}
+${ppl.length ? `<section class="section grow"><h2>Talare</h2><p class="small muted">Talartid på mötena här, längst först.</p><ol class="rank">${ppl.slice(0, 25).map((p, k) => `<li><a href="${personPath(k.slug, p.name)}"><span class="who"><span class="nm">${esc(p.name)}</span>${party(p.party, p.partyName)}</span><span class="bar"><span data-party="${partyKey(p.party)}" style="--w:${(p.seconds / longest).toFixed(3)};--i:${k}"></span></span><span class="v">${nb(span(p.seconds))}</span></a></li>`).join("")}</ol>${ppl.length > 25 ? `<details class="more"><summary><span class="open">Visa alla ${ppl.length} talare</span><span class="close">Visa färre</span></summary><ul class="list">${ppl.slice(25).map(p => `<li><span><a href="${personPath(k.slug, p.name)}">${esc(p.name)}</a> ${party(p.party, p.partyName)}</span><span class="r">${nb(plural(p.said.length, "inlägg", "inlägg"))} · ${nb(minutes(p.seconds))}</span></li>`).join("")}</ul></details>` : ""}</section>` : ""}
 ${topicCount.size ? `<section class="section"><h2>Ämnen</h2><ul class="chips big">${[...topicCount].sort((a, b) => b[1] - a[1]).map(([t, n]) => `<li><a class="chip" href="/amne/${t}/">${esc(topicLabel.get(t))} <span class="n">${n}</span></a></li>`).join("")}</ul></section>` : ""}
 ${windSection(code, ms)}
 ${seatsHtml(code)}
@@ -433,7 +437,10 @@ ${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${p.kommun.slug}/`], [p.n
 <p class="sub">${p.party ? esc(partyName(p.party, p.partyName)) + ", " : ""}${esc(kname)}${role ? `. ${role}.` : ""}</p>
 <ul class="facts"><li><strong>${p.said.length}</strong> inlägg</li><li><strong>${nb(minutes(p.seconds))}</strong> talartid</li><li><strong>${pm.length}</strong> ${pm.length === 1 ? "möte" : "möten"}</li></ul>
 </div>
-<section class="grow gap"><h2 class="sr">Talartid per möte</h2><ol class="rank">${pm.map((v, k) => `<li><a href="${meetingPath(v.m)}"><span class="nm">${nb(dateSv(v.m.date))}</span><span class="bar"><span data-party="${partyKey(p.party)}" style="--w:${(v.s / longest).toFixed(3)};--i:${k}"></span></span><span class="v">${nb(span(v.s))}</span></a></li>`).join("")}</ol></section>
+${pm.length > 1
+  ? `<section class="grow gap"><h2 class="sr">Talartid per möte</h2><ol class="rank">${pm.map((v, k) => `<li><a href="${meetingPath(v.m)}"><span class="nm">${nb(dateSv(v.m.date))}</span><span class="bar"><span data-party="${partyKey(p.party)}" style="--w:${(v.s / longest).toFixed(3)};--i:${k}"></span></span><span class="v">${nb(span(v.s))}</span></a></li>`).join("")}</ol></section>`
+  // One meeting so far: a chart of one bar says nothing, so show that meeting's speeches in order, each sized by its length.
+  : `<section class="grow gap" aria-labelledby="ps"><h2 id="ps" class="h-label">Inläggen ${nb(dateSv(pm[0].m.date))}</h2><ol class="rank">${said.map((s, k) => `<li><a href="${turnUrl(s.m, s.item, s.turn)}"><span class="nm">${s.item.n ? `§ ${esc(s.item.n)} · ` : ""}${clock(s.turn.start)}</span><span class="bar"><span data-party="${partyKey(p.party)}" style="--w:${(dur(s.turn) / Math.max(1, ...said.map(x => dur(x.turn)))).toFixed(3)};--i:${k}"></span></span><span class="v">${nb(span(dur(s.turn)))}</span></a></li>`).join("")}</ol></section>`}
 ${topicCount.size ? `<div class="gap">${topicChips([...topicCount].sort((a, b) => b[1] - a[1]).map(([t]) => t))}</div>` : ""}
 <h2>Inlägg</h2>
 ${quoteList(said.map(s => `<div class="quote"><div class="src"><a href="${turnUrl(s.m, s.item, s.turn)}">${nb(dateSv(s.m.date))} · ${esc(itemLabel(s.item))}</a> <span class="t">${clock(s.turn.start)}</span></div><p>${esc(excerpt(skipGreeting(s.turn.text), 60))}</p></div>`), "Visa fler inlägg")}
@@ -443,7 +450,7 @@ ${quoteList(said.map(s => `<div class="quote"><div class="src"><a href="${turnUr
 }
 
 // ---------- topic pages ----------
-function topicPage(slug: string) {
+function topicPage(slug: string, counts?: Map<string, number>) {
   const label = topicLabel.get(slug)!;
   const hits: { m: Meeting; i: Item }[] = [];
   for (const m of meetings) for (const i of m.items) if (i.topics.includes(slug) && debated(i)) hits.push({ m, i });
@@ -460,6 +467,7 @@ ${crumbs([["Ämnen", "/amne/"], [label, null]])}
 ${extra}
 ${rank}
 ${hits.length ? `<h2>Vad som sades</h2>${quoteList(hits.map(({ m, i }) => topicQuote(m, i, slug)), "Visa fler debatter")}` : `<p class="empty">Inga debatter om ${esc(label.toLowerCase())} än. Talarlistan lägger till nya möten varje vecka. Vill du få veta när ämnet tas upp, <a href="/bevakning/">läs om bevakning</a>.</p>`}
+${!hits.length && counts ? otherTopics(counts) : ""}
 ${after}
 </div>`;
   const path = `/amne/${slug}/`;
@@ -511,20 +519,22 @@ function windMail(): string {
   const re = new RegExp((topic.text ?? topic.title).source, "iu");
   const mentions = speechTurns(i).filter(t => re.test(t.text));
   const parties = [...new Set(mentions.map(t => m.speakers[t.speaker ?? ""]?.party).filter(Boolean) as string[])].sort((a, b) => order(a) - order(b));
+  // The words the alert matched are marked, as they would be in the real mail; the hits run in the meeting's order.
+  const word = new RegExp((topic.text ?? topic.title).source, "giu");
   const hits = MAIL_PIN.quotes.map(q => {
     const t = speakingTurns(i).find(t => m.speakers[t.speaker!]?.name === q.who && t.text.includes(q.text));
-    if (!t) { console.warn(`bevakning: pinned quote not found for ${q.who}`); return ""; }
+    if (!t) { console.warn(`bevakning: pinned quote not found for ${q.who}`); return null; }
     const sp = m.speakers[t.speaker!];
     const end = /[.!?]$/.test(q.text) ? "" : " …";
-    return `<div class="hit"><div class="src"><b>${esc(sp.name)}</b> ${party(sp.party, sp.partyName)} <a href="${turnUrl(m, i, t)}">${clock(t.start)}</a></div><p>”${esc(q.text)}${end}”</p></div>`;
-  }).filter(Boolean);
+    return { t, html: `<div class="src"><b>${esc(sp.name)}</b> ${party(sp.party, sp.partyName)} <a href="${turnUrl(m, i, t)}" aria-label="${esc(`Inlägget vid ${clock(t.start)} i inspelningen`)}">${clock(t.start)}</a></div><p>”${esc(q.text).replace(word, w => `<mark>${w}</mark>`)}${end}”</p>` };
+  }).filter(h => h !== null).sort((a, b) => a.t.start - b.t.start).map((h, k) => `<div class="hit" style="--i:${k}">${h.html}</div>`);
   if (!hits.length) return "";
   const kname = shortKommun(m.kommun.name);
   const day = dateSv(m.date).replace(/ \d{4}$/, "");
   return `<article class="mail" aria-label="Exempel på ett larm">
 <header><span>Från: <b>Talarlistan</b></span><span>Ämne: <b>Vindkraft i ${esc(kname)}: ${plural(mentions.length, "inlägg", "inlägg")} i fullmäktige ${esc(day)}</b></span></header>
 <div class="body">
-<p>Vindkraft togs upp i ${esc(kname)}s kommunfullmäktige ${dateSv(m.date)}, under ${esc(itemLabel(i))}.${parties.length ? ` Partier som tog upp det: ${parties.map(p => esc(p)).join(", ")}.` : ""}</p>
+<p>Vindkraft nämndes under ${esc(itemLabel(i))}.${parties.length ? ` Partier som tog upp det: ${parties.map(p => esc(p)).join(", ")}.` : ""}</p>
 ${hits.join("\n")}
 <a href="${itemPath(m, i)}">Läs hela debatten</a>
 </div>
@@ -556,16 +566,19 @@ function latestStrip(): string {
     const i = [...m.items].filter(x => slugOf.has(x) && !x.procedural).sort((a, b) => speechTurns(b).length - speechTurns(a).length)[0];
     if (!i || speechTurns(i).filter(t => t.speaker).length < 4) continue;
     const ts = speechTurns(i);
+    // The picture shows who had the floor: named speeches of 15 seconds or more, in order (the chair's
+    // reading and split-off seconds stay on the debate's own page). A phone shows the first four.
+    const rows = ts.filter(t => t.speaker && dur(t) >= 15);
     const MAX = 8;
     const named = ts.filter(t => t.speaker && words(t.text) > 40);
     const q = named.find(t => /[.!?]/.test(skipGreeting(t.text))) ?? named[0];
     const qsp = q?.speaker ? m.speakers[q.speaker] : null;
-    return `<section class="strip grow" aria-labelledby="latest-h">
+    return `<section class="strip latest grow" aria-labelledby="latest-h">
 <h2 id="latest-h">Senast i fullmäktige</h2>
 <p class="ctx"><a href="${itemPath(m, i)}">${esc(itemTitle(i))}</a><span class="when">${esc(shortKommun(m.kommun.name))}, ${nb(dateSv(m.date))} · ${nb(plural(ts.length, "inlägg", "inlägg"))}</span></p>
-<ol>${stripRows(m, ts, t => turnUrl(m, i, t), MAX)}</ol>
-${ts.length > MAX ? `<p class="rest">Och ${plural(ts.length - MAX, "inlägg", "inlägg")} till.</p>` : ""}
-${q && qsp ? `<blockquote><p>”${esc(excerpt(skipGreeting(q.text), 32))}”</p><footer>${esc(qsp.name)} ${party(qsp.party, qsp.partyName)} · <a href="${turnUrl(m, i, q)}">Läs hela debatten</a></footer></blockquote>` : ""}
+<ol>${stripRows(m, rows, t => turnUrl(m, i, t), MAX)}</ol>
+<p class="rest"><a href="${itemPath(m, i)}">Alla ${nb(plural(ts.length, "inlägg", "inlägg"))} i debatten</a></p>
+${q && qsp ? `<blockquote><p>”${esc(excerpt(skipGreeting(q.text), 32))}”</p><footer>${esc(qsp.name)} ${party(qsp.party, qsp.partyName)} · <a href="${turnUrl(m, i, q)}">Läs inlägget</a></footer></blockquote>` : ""}
 </section>`;
   }
   return "";
@@ -575,13 +588,13 @@ function homePage(nTurns: number, nKommuner: number) {
   for (const m of meetings) for (const i of m.items) if (debated(i)) for (const t of i.topics) topicCount.set(t, (topicCount.get(t) ?? 0) + 1);
   const body = `<div class="wrap">
 <section class="hero">
-<div>
+<div class="intro">
 <h1>Vad sades i fullmäktige?</h1>
 <p class="lead">Debatterna i Sveriges kommunfullmäktige, sökbara: vem som sa vad, i vilken fråga, med tid i kommunens inspelning.</p>
 <form class="search" action="/sok/" method="get" role="search"><label class="sr" for="q">Sök i debatterna</label><input id="q" name="q" type="search" placeholder="Sök på ord, frågor eller namn" autocomplete="off"><button class="btn" type="submit">Sök</button></form>
-<ul class="stats"><li>${count(meetings.length)} möten</li><li>${count(nKommuner)} kommuner</li><li>${count(nTurns)} inlägg</li></ul>
 </div>
 ${latestStrip()}
+<ul class="stats"><li>${count(meetings.length)} möten</li><li>${count(nKommuner)} kommuner</li><li>${count(nTurns)} inlägg</li></ul>
 </section>
 <section class="section"><h2>Senaste mötena</h2><div class="grid latest">${meetings.slice(0, 6).map(m => meetingCard(m)).join("")}</div>
 <p class="more"><a href="/moten/">Alla möten</a></p></section>
@@ -599,9 +612,10 @@ ${latestStrip()}
 function meetingsPage() {
   const body = `<div class="wrap read">
 <div class="head top-gap"><h1>Alla möten</h1><p class="sub">${plural(meetings.length, "möte", "möten")}, det senaste först.</p></div>
-<ul class="list">${meetings.map(m => {
+<ul class="list grow">${meetings.map(m => {
     const n = m.items.filter(debated).length;
-    return `<li><span><a href="${meetingPath(m)}">${esc(shortKommun(m.kommun.name))}</a></span><span class="r">${nb(dateSv(m.date))} · ${nb(plural(n, "debatterad punkt", "debatterade punkter"))}</span></li>`;
+    // Each meeting carries its speaking time per party, as the cards do: the list shows who talked, not only when.
+    return `<li><span><a href="${meetingPath(m)}">${esc(shortKommun(m.kommun.name))}</a></span><span class="r">${nb(dateSv(m.date))} · ${nb(plural(n, "debatterad punkt", "debatterade punkter"))}</span>${shareBar(m, m.items.flatMap(i => i.turns), "Talartid per parti")}</li>`;
   }).join("")}</ul>
 </div>`;
   put("/moten/", page({ path: "/moten/", title: "Alla möten", description: "Alla kommunfullmäktigemöten på Talarlistan, det senaste först.", body }));
@@ -614,6 +628,7 @@ function kommunerPage(byCode: Map<string, Meeting[]>) {
 <div class="head top-gap"><h1>Kommuner</h1><p class="sub">${byCode.size} av 290 kommuner är med. Fler läggs till varje vecka.</p></div>
 <section class="section"><h2>Med på Talarlistan</h2><ul class="chips big">${covered.map(k => { const ms = byCode.get(k.code)!; return `<li><a class="chip" href="/kommun/${kSlug(k.code)}/">${esc(k.name)} <span class="n">${ms.length}</span></a></li>`; }).join("")}</ul>
 <p class="small muted more">Saknas din kommun? <a href="mailto:${CONTACT}?subject=${encodeURIComponent("Lägg till en kommun")}">Skriv till oss</a>, så lägger vi till den om inspelningarna går att hämta.</p></section>
+<section class="section grow" aria-labelledby="lan-h"><h2 id="lan-h">Täckning per län</h2><ol class="rank">${lans.map((lan, k) => { const all = kommuner.filter(x => x.lan === lan); const cov = all.filter(x => byCode.has(x.code)).length; return `<li><span class="row"><span class="nm">${esc(lan)}</span><span class="bar">${cov ? `<span style="--w:${(cov / Math.max(1, all.length)).toFixed(3)};--i:${k}"></span>` : ""}</span><span class="v">${cov} av ${all.length}</span></span></li>`; }).join("")}</ol></section>
 <section class="section"><h2>Alla kommuner efter län</h2>
 ${lans.map(lan => `<details class="more"><summary><span class="open">${esc(lan)} (${kommuner.filter(k => k.lan === lan).filter(k => byCode.has(k.code)).length} av ${kommuner.filter(k => k.lan === lan).length})</span><span class="close">${esc(lan)}</span></summary><ul class="list">${kommuner.filter(k => k.lan === lan).sort((a, b) => a.name.localeCompare(b.name, "sv")).map(k => {
     const ms = byCode.get(k.code);
@@ -624,10 +639,23 @@ ${lans.map(lan => `<details class="more"><summary><span class="open">${esc(lan)}
   put("/kommuner/", page({ path: "/kommuner/", title: "Kommuner", description: "Alla Sveriges 290 kommuner och vilka fullmäktigemöten som finns på Talarlistan.", body, section: "/kommuner/" }));
 }
 
+/** The most debated topics as ranked bars, for a topic page that has no debate yet. */
+function otherTopics(counts: Map<string, number>): string {
+  const has = TOPICS.map(t => ({ t, n: counts.get(t.slug) ?? 0 })).filter(v => v.n > 0).sort((a, b) => b.n - a.n).slice(0, 6);
+  const top = Math.max(1, ...has.map(v => v.n));
+  return has.length ? `<section class="grow gap" aria-labelledby="else-h"><h2 id="else-h" class="h-label">Debatterade punkter i andra ämnen</h2><ol class="rank">${has.map((v, k) => `<li><a href="/amne/${v.t.slug}/"><span class="nm">${esc(v.t.label)}</span><span class="bar"><span style="--w:${(v.n / top).toFixed(3)};--i:${k}"></span></span><span class="v">${nf.format(v.n)}</span></a></li>`).join("")}</ol></section>` : "";
+}
+
 function topicsIndex(counts: Map<string, number>) {
   const body = `<div class="wrap read">
-<div class="head top-gap"><h1>Ämnen</h1><p class="sub">Punkterna på dagordningen sorterade efter ämne.</p></div>
-<ul class="list">${TOPICS.map(t => { const n = counts.get(t.slug) ?? 0; return `<li>${n ? `<a href="/amne/${t.slug}/">${esc(t.label)}</a>` : `<span class="muted">${esc(t.label)}</span>`}<span class="r">${n ? plural(n, "debatt", "debatter") : "inga debatter än"}</span></li>`; }).join("")}</ul>
+<div class="head top-gap"><h1>Ämnen</h1><p class="sub">Debatterade punkter per ämne, flest först.</p></div>
+${(() => {
+  // The topics as ranked bars: what the fullmäktige spend their debates on. Topics without a debate yet are named under them.
+  const has = TOPICS.map(t => ({ t, n: counts.get(t.slug) ?? 0 })).filter(v => v.n > 0).sort((a, b) => b.n - a.n);
+  const none = TOPICS.filter(t => !(counts.get(t.slug) ?? 0));
+  const top = Math.max(1, ...has.map(v => v.n));
+  return `<section class="grow gap"><h2 class="sr">Debatter per ämne</h2><ol class="rank">${has.map((v, k) => `<li><a href="/amne/${v.t.slug}/"><span class="nm">${esc(v.t.label)}</span><span class="bar"><span style="--w:${(v.n / top).toFixed(3)};--i:${k}"></span></span><span class="v">${nf.format(v.n)}</span></a></li>`).join("")}</ol>${none.length ? `<p class="small muted">Inga debatter än: ${none.map(t => esc(t.label)).join(", ")}.</p>` : ""}</section>`;
+})()}
 </div>`;
   put("/amne/", page({ path: "/amne/", title: "Ämnen", description: "Debatter i kommunfullmäktige sorterade efter ämne: budget, skola, bostäder, vindkraft och mer.", body, section: "/amne/" }));
 }
@@ -654,12 +682,13 @@ const byKommun = new Map<string, Meeting[]>();
 for (const m of meetings) byKommun.set(m.kommun.code, [...(byKommun.get(m.kommun.code) ?? []), m]);
 const nTurns = meetings.reduce((n, m) => n + m.items.reduce((k, i) => k + speakingTurns(i).length, 0), 0);
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-setStatus(`Uppdaterad ${nb(dateSv(today))} · ${nb(plural(byKommun.size, "kommun", "kommuner"))} · ${nb(plural(meetings.length, "möte", "möten"))} · ${nb(plural(nTurns, "inlägg", "inlägg"))}`);
+setStatus(`Uppdaterad ${nb(dateSv(today))} · ${nb(plural(meetings.length, "möte", "möten"))} · ${nb(plural(byKommun.size, "kommun", "kommuner"))} · ${nb(plural(nTurns, "inlägg", "inlägg"))}`);
 for (const m of meetings) meetingPage(m);
 for (const [code, ms] of byKommun) kommunPage(code, ms);
 for (const p of people.values()) if (listed(p)) personPage(p);
 const tcounts = new Map<string, number>();
 for (const t of TOPICS) tcounts.set(t.slug, topicPage(t.slug));
+for (const t of TOPICS) if (!tcounts.get(t.slug)) topicPage(t.slug, tcounts);
 topicsIndex(tcounts);
 homePage(nTurns, byKommun.size);
 meetingsPage();

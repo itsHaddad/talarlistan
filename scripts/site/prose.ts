@@ -57,16 +57,16 @@ ${mail}
 <h2>Så fungerar det</h2>
 <ol class="steps">
 <li>Vi skriver ut varje fullmäktigemöte i de kommuner du följer.</li>
-<li>När ditt ämne, ditt projekt eller din organisation nämns hittar vi inläggen.</li>
+<li>Vi hittar inläggen där din fråga nämns.</li>
 <li>Du får ett mejl med vem som sa vad, partiet och tiden i kommunens inspelning.</li>
 </ol>
-<p>Kommunerna avgör mycket som organisationer behöver veta i tid: om vindkraftsparken får kommunens tillstyrkan, om skolan läggs ner, om upphandlingen blir av. I fullmäktige hörs hur partierna resonerar, ofta innan frågan avgörs.</p>
+<p>I fullmäktige hörs hur partierna resonerar, ofta innan frågan avgörs: om vindkraftsparken får kommunens tillstyrkan, om skolan läggs ner, om upphandlingen blir av.</p>
 </section>
 
 <section class="section">
 <h2>Vad du kan få</h2>
 <ul class="offer">
-<li><h3>Larm</h3><p>Ett mejl när ditt ämne, ditt projekt eller din organisation nämns, med citat, talare och tid i inspelningen.</p></li>
+<li><h3>Larm</h3><p>Ett mejl som exemplet ovan när din fråga nämns.</p></li>
 <li><h3>Kommunrapport</h3><p>Hur politikerna i en kommun har talat om ditt ämne, parti för parti, med citat.</p></li>
 <li><h3>Veckobrev</h3><p>Det viktigaste från veckans möten i de kommuner du väljer.</p></li>
 </ul>
@@ -76,7 +76,7 @@ ${mail}
 <h2>Piloten i vinter</h2>
 <ul>
 <li><strong>Pris:</strong> gratis i december och januari, utan bindning. Priset därefter sätter vi tillsammans med dem som är med.</li>
-<li><strong>Kommuner:</strong> alla som sänder sina fullmäktigemöten på webben. Saknas en kommun ni vill följa lägger vi till den om inspelningarna går att hämta.</li>
+<li><strong>Kommuner:</strong> alla som sänder fullmäktige på webben. Saknas er kommun lägger vi till den om inspelningarna går att hämta.</li>
 <li><strong>Hur snabbt:</strong> inom en vecka efter mötet.</li>
 <li><strong>Vilka det är för:</strong> projektörer inom vindkraft, sol och energilager, företag som säljer till kommuner, intresseorganisationer och redaktioner som inte hinner följa varje möte.</li>
 </ul>

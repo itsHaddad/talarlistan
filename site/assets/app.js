@@ -68,7 +68,7 @@
 
   // ---- pilot form: Swedish errors under each field, a status line instead of an alert ----
   var form = document.getElementById("pilot");
-  if (form && form.dataset.api) {
+  if (form) {
     var MSG = {
       name: "Skriv ditt namn.",
       org: "Skriv vilken organisation du kommer från.",
@@ -89,6 +89,7 @@
       var first = null;
       fields.forEach(function (f) { if (!check(f) && !first) first = f; });
       if (first) { first.focus(); return; }
+      if (!form.dataset.api) { form.submit(); return; } // no endpoint configured: the mailto: action, after the same checks
       var b = form.querySelector("button[type=submit]"), st = document.getElementById("pilot-status");
       b.disabled = true; b.textContent = "Skickar …"; if (st) st.textContent = "";
       var data = {}; fields.forEach(function (f) { data[f.name] = f.value.trim(); });
