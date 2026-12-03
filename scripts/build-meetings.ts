@@ -826,6 +826,18 @@ function build(id: string): Meeting | null {
   // 2026, 14 minutes shown as one "Talare utan namn").
   for (const item of kept) if (/^upprop\b/iu.test(item.title)) for (const t of item.turns) if (!t.speaker && !t.hidden && t.chair !== false) t.chair = true;
   applyCuts(id, kept);
+  // The speaker system can name the chair's microphone ("Elin Sjölander Landerdahl, ordförande (M)", Västervik 16 June
+  // 2026): what is said into it is the chair's procedure, not the member's speech (cold user's should 20, 3 Dec). Only a
+  // label naming the meeting's chair counts, not "kommunstyrelsens ordförande", held by a speaker whose turns are mostly short.
+  for (const [key, sp] of Object.entries(speakers)) {
+    if (!/,\s*(?:[123]:e\s+|förste\s+|andre\s+)?(?:vice\s+)?ordförande\s*(?:\(|$)/iu.test(sp.label ?? "")) continue;
+    const mine = kept.flatMap(i => i.turns).filter(t => t.speaker === key);
+    if (mine.length < 10 || mine.filter(t => t.end - t.start < 30).length < mine.length / 2) continue;
+    for (const item of kept) item.turns = item.turns.map(t => (t.speaker === key ? { ...t, speaker: null, label: null, chair: true } : t));
+  }
+  // A speaker whose every turn went to the chair or to no name is not one of the meeting's speakers ("N talare").
+  const used = new Set(kept.flatMap(i => i.turns.map(t => t.speaker)));
+  for (const key of Object.keys(speakers)) if (!used.has(key)) delete speakers[key];
   // Speaking time is the speech in a turn, not its span: a break inside one (Ystad 2026-11-19, a fika break of 13 minutes
   // under one speaker's name) or a long silence counts only its words. A segment counts at most one second a word, plus 3.
   for (const item of kept) for (const t of item.turns) {
