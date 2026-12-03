@@ -1,0 +1,40 @@
+name: Pilot alert
+# Hourly: when someone signs up for the pilot on /bevakning/, open an issue assigned to the repo owner, so the reply the
+# form promises ("inom två arbetsdagar") happens. One issue per sign-up, counted against issues labelled "pilot".
+# The repo is public, so the issue holds no personal data; names and addresses come from `bun scripts/pilots.ts`.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: pilot-alert
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Open an issue per new sign-up
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATS_KEY: ${{ secrets.STATS_KEY }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          [ -n "$STATS_KEY" ] || { echo "STATS_KEY secret is missing"; exit 1; }
+          n=$(curl -fsS --max-time 20 "https://talarlistan-api.itshaddad.workers.dev/stats/$STATS_KEY" | jq -r '.pilot_signups')
+          gh label create pilot -R "$GITHUB_REPOSITORY" --color 0E8A16 --description "Pilot sign-up to answer" 2>/dev/null || true
+          have=$(gh issue list -R "$GITHUB_REPOSITORY" --label pilot --state all --limit 500 --json number --jq length)
+          echo "sign-ups $n, alert issues $have"
+          for i in $(seq $((have + 1)) "$n"); do
+            gh issue create -R "$GITHUB_REPOSITORY" --label pilot --assignee "$OWNER" \
+              --title "New pilot sign-up (number $i)" \
+              --body "Someone signed up for the pilot on https://talarlistan.vercel.app/bevakning/. The form promises a reply within two working days.
+
+          Names and addresses stay out of this public repo: run \`bun scripts/pilots.ts\` (or ask Kai). Close this issue once they have an answer."
+          done

@@ -13,8 +13,10 @@
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
-  var api = document.body.dataset.api;
-  if (api && navigator.sendBeacon && !/^(localhost|127\.|192\.168\.)/.test(location.hostname)) {
+  // Page counts skip automated browsers and browsers marked with localStorage "smaverk:nocount" (our own).
+  var api = document.body.dataset.api, own = false;
+  try { own = !!localStorage.getItem("smaverk:nocount"); } catch (e) {}
+  if (api && navigator.sendBeacon && !navigator.webdriver && !own && !/^(localhost|127\.|192\.168\.)/.test(location.hostname)) {
     try {
       var ref = document.referrer && new URL(document.referrer).hostname !== location.hostname ? new URL(document.referrer).hostname : "";
       var src = new URLSearchParams(location.search).get("ref") || "";
