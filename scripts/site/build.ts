@@ -879,7 +879,7 @@ prose("/om/", "Om Talarlistan", "Hur Talarlistan fungerar: inspelningar, taligen
 put("/bevakning/", page({ path: "/bevakning/", title: "Bevakning för organisationer", description: "Få veta när din fråga tas upp i ett kommunfullmäktige, med vad som sades och av vem.", body: offerBody(SITE.api, windMail()) }));
 prose("/integritet/", "Integritet och rättelser", "Hur Talarlistan hanterar personuppgifter och hur du begär en rättelse.", privacyHtml());
 put("/404.html", page({ path: "/404.html", title: "Sidan finns inte", description: "Sidan finns inte.", noindex: true, body: `<div class="wrap read"><div class="head top-gap"><h1>Sidan finns inte</h1><p class="sub">Den kan ha flyttats eller fått ett nytt namn.</p></div><p class="go"><a class="btn" href="/sok/">Sök i debatterna</a><a class="btn ghost" href="/">Till startsidan</a></p>
-<section class="way-on" aria-label="Vägar vidare"><div><h2>Senast debatterat</h2><ul class="list">${meetings.slice(0, 3).map(meetingRow).join("")}</ul></div>
+<section class="way-on" aria-label="Vägar vidare"><div><h2>Senast debatterat</h2><ul class="list">${meetings.slice(0, 5).map(meetingRow).join("")}</ul></div>
 <div><h2>Ämnen</h2>${topicCountChips()}</div></section></div>` }));
 
 // The Content-Security-Policy in vercel.json allows the one inline script by its hash; a changed script must change both.
