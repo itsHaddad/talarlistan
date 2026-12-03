@@ -34,6 +34,25 @@
   {"meeting":"hudiksvall-2026-02-23","at":8369,"speaker":"Gunnar Canslätt","first":"chair","split":[["Tack ordförande! Det jag tänkte nämna","speaker"]],"why":"\"Senast.\" ends the chair's \"Sist på talarlistan.\" (cold-user check)."},
   {"meeting":"hudiksvall-2026-03-30","at":2736,"speaker":"Peter Lagerqvist","split":[["Ja, fortsätt fortfarande fritt.","chair"]],"why":"The chair: \"ordet är fortfarande fritt\" (cold-user check)."},
   {"meeting":"hudiksvall-2026-10-19","at":2421,"speaker":"Gunnar Canslätt","first":"drop","split":[["Jag gjorde en liten notering här","speaker"],["Har du något yrkande?","chair"]],"why":"The opening is the recogniser's junk (\"ordförand\" \"ordförand\" …); the chair asks for his motion at the end (cold-user check)."},
-  {"meeting":"hudiksvall-2026-02-23","at":7826,"speaker":"Peter Asp-Vilén","split":[["Vi har inte heller. Det har vi inte. Det har vi inte heller. Det har vi inte.","drop"]],"why":"The recogniser looping on his last sentence (cold-user check)."}
+  {"meeting":"hudiksvall-2026-02-23","at":7826,"speaker":"Peter Asp-Vilén","split":[["Vi har inte heller. Det har vi inte. Det har vi inte heller. Det har vi inte.","drop"]],"why":"The recogniser looping on his last sentence (cold-user check)."},
+  {"meeting":"gavle-2026-11-23","at":7111,"speaker":"Peter Johansson","split":[["Tackar, Peter.","chair"]],"why":"The chair thanks him by name. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"koping-2026-11-09","at":2132,"speaker":"Fredrik Andersson","split":[["Då är replik begärd på Fredrik Anderssons inlägg","chair"]],"why":"The chair announces the replik on his speech. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"ulricehamn-2026-10-29","at":7527,"speaker":"Mikael Dahl","split":[["Då har vi Mikael Levander","chair"]],"why":"The chair calls the next speaker. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"ostersund-2026-11-16","at":5254,"speaker":"Anna Hildebrand","split":[["Tack så mycket Anna, då ska vi ha upp","chair"]],"why":"The chair thanks her and calls the answer. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"kiruna-2026-11-09","at":8662,"speaker":"Christer Vinsa","split":[["Tack för den lilla informationen, Christer.","chair"]],"why":"The chair thanks him by name. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"ystad-2026-11-19","at":3555,"speaker":"Jan-Åke Isaksson","split":[["Tack så mycket Jan-Åke Isaksson, Sverigedemokraterna.","chair"]],"why":"The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"ystad-2026-11-19","at":6497,"speaker":"Anne Olofsdotter","split":[["Tack så mycket Ann-Ingolfsdotter, Moderaterna.","chair"]],"why":"The chair thanks her by name and party. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"ystad-2026-11-19","at":9565,"speaker":"Anders Malmquist","split":[["Tack för det Anders Malmquist, Socialdemokraterna.","chair"]],"why":"The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"ystad-2026-11-19","at":12450,"speaker":"Kevin Rasmussen","split":[["För det, Kevin Rasmusson, Socialdemokraterna.","chair"]],"why":"The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"ystad-2026-11-19","at":26144,"speaker":"Kim Grahn","split":[["Det är Kim Grahn, Socialdemokraterna.","chair"]],"why":"The chair thanks her by name and party (misheard). (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"ystad-2026-11-19","at":29175,"speaker":"Sverker Meyer","split":[["Vad det är Sverker och Meijer?","chair"]],"why":"The chair thanks him by name (misheard). (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"ystad-2026-11-19","at":30317,"speaker":"Magnus Arling","split":[["Tack för det Magnus Arling, Socialdemokraterna!","chair"]],"why":"The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"lerum-2026-11-19","at":15290,"speaker":"Glenn Sjögren","split":[["Tack, Glenn Sjögren, Sverigedemokraterna.","chair"]],"why":"The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"vastervik-2026-06-16","at":4890,"speaker":"Leif Svensson","split":[["Tack Leif Harald Hjal Mårt Nilsson","chair"]],"why":"The chair thanks him and calls Harald Hjalmarsson. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"vastervik-2026-06-16","at":14820,"speaker":"Gunnar Jansson","split":[["Tack så mycket Gunnar!","chair"]],"why":"The chair thanks him by name. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"halmstad-2026-10-22","at":9917,"speaker":"Morgan Gripson","split":[["Christoffer Lundholm och replik på dig Morgan.","chair"]],"why":"The chair gives Christoffer Lundholm a replik. (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"kalix-2026-04-27","at":10008,"speaker":"Inga-Lis Samuelsson","split":[["Tack för det Inga-Lis!","chair"]],"why":"The chair thanks her by name (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"kalix-2026-04-27","at":17309,"speaker":"Inga-Lis Samuelsson","split":[["Tack för det Inga-Lis! Föredömligt inom tiden.","chair"]],"why":"The chair thanks her by name and notes the time (thanks-by-name sweep, 3 Dec)"},
+  {"meeting":"vastervik-2026-11-02","at":8200,"speaker":"Harald Hjalmarsson","split":[["Tack och nu har Anders sagt vi behöver få det.","chair"]],"why":"The chair thanks him and gives the floor to Anders Axklo (thanks-by-name sweep, 3 Dec)"}
  ]
 }
