@@ -195,6 +195,9 @@ export const TEXT_ASSERTS = [
   { name: "repeated item number", on: "html", re: /(?:§[\s\u00a0]*|class="num">)(\d+[\w.]*)<\/span>\s*(?:<span[^>]*>)?\1(?!\d)/u },
   // An item the chair did not number ended its breadcrumb in a bare "Punkt" (design review 2026-12-03, pass 2).
   { name: "bare Punkt crumb", on: "html", re: /aria-current="page">Punkt</ },
+  // An item published as "Punkt 8": the chair named it only by number (cold user's blocker 16, 3 Dec). Its title comes
+  // from the chair's words, or from data/agenda-fixes.json.
+  { name: "untitled item", on: "html", re: /<title>Punkt\s+\d+\s|class="title">Punkt\s+\d+</u },
   // Whisper's own tokens printed in a speech ("<|nospeech|> Varsågod Christofer Lundholm."; design review pass 4, B4).
   { name: "speech-recogniser token", on: "text", re: /<\|/u },
 ];
@@ -1289,6 +1292,7 @@ const SELFTEST_EXPECT = [
   ["text", "/selftest/ordf/", /Replik begärd av Anna Berg/, "the chair's replik call at the end of a member's turn, in the wider grammar"],
   ["text", "/selftest/ordf/", /member's words in the chair's turn.*Jag yrkar bifall/, "a member's speech after the chair's call, in the chair's turn"],
   ["text", "/kommun/selftest/2026-01-01/3-budget/", /meeting's opening inside a debate/, "the welcome and the roll call opening a debate"],
+  ["text", "/kommun/selftest/2026-01-01/8-punkt-8/", /untitled item/, "an agenda item published as \"Punkt 8\""],
   ["text", "/selftest/fraga/", /\/kommun\/undefined\/politiker\/x\/: no such page/, "a link to a page that does not exist"],
   ["text", "/assets/style.css", /margin: 1\.25rem 0/, "a margin of 1.25rem outside the spacing tokens"],
   ["console and requests", "/csp/", /Content Security Policy/, "an inline script against the CSP the page is served with", /^1366 light$/],
@@ -1339,6 +1343,7 @@ const BLANK_PAGE = wrapPage("Sök", `<h1>Sök i debatterna</h1><input aria-label
 // A raw margin among token spacing, an em nudge, the token block, and a selector that happens to be called gap.
 const PLANT_CSS = `:root { --s-2: .5rem; --s-4: 1rem; } .a { margin: 1.25rem 0; padding: var(--s-2) calc(var(--s-4) * -1); gap: .1em; } .gap:hover { color: teal; }`;
 export const TEXT_PLANTS = [
+  { url: "/kommun/selftest/2026-01-01/8-punkt-8/", html: `<title>Punkt 8 – Självtests kommunfullmäktige 1 januari 2026</title><main><h1>Punkt 8</h1><ol class="agenda"><li><a class="row" href="#"><span class="num">§ 8</span><span class="title">Punkt 8</span></a></li></ol></main>` },
   { url: "/selftest/fraga/", html: `<main><div class="turn hidden" id="t-10"><h3>Allmänheten</h3><div class="say"><p>Inlägg från allmänheten publiceras inte.</p></div></div><div class="turn" data-party="S" id="t-20" data-pagefind-title="Susanne Andersson (S), 0:20"><h3><a class="who" href="/selftest/lang/">Susanne Andersson</a></h3><div class="say"><p>Tack för frågan. Om det var svar på din fråga, Gunnel? Det sa också Susanne Andersson, och Kalix växer.</p></div></div><a href="/selftest/fraga/#t-20">finns</a> <a href="/selftest/fraga/#t-30">saknas</a> <a href="/selftest/lang/#t-45">vidare</a> <a href="/kommun/undefined/politiker/x/">trasig</a> <a href="/selftest/lang/?bevaka=x#pilot">fråga</a></main>` },
   { url: "/selftest/lang/", html: `<main><script type="application/json" id="items">[[40,90,"/selftest/lang/del-2/"]]</script></main>` },
   { url: "/selftest/lang/del-2/", html: `<main><div class="turn" id="t-45"></div></main>` },

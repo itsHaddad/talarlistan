@@ -518,6 +518,141 @@
         ]
       ],
       "why": "His motion is followed by the chair's call to Malin Östh and her thanks (runner's wider grammar, 3 Dec)."
+    },
+    {
+      "meeting": "habo-2026-11-23",
+      "at": 6634,
+      "speaker": "Johan Karim Dahmane",
+      "first": "chair",
+      "why": "The whole turn is the chair after his nomination is read out: \"Kan kommunfullmäktige fatta beslut i enlighet med valberedningen? Nej förlåt, jag lämnar ordet fritt.\" (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "varberg-2026-10-20",
+      "at": 1076,
+      "speaker": "David Sandrén",
+      "split": [
+        [
+          "Tack så mycket. Och då undrar jag",
+          "chair"
+        ]
+      ],
+      "why": "His answer to the public's question ends \"Tack.\"; the chair then asks whether the asker has a follow-up and closes the question (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "hudiksvall-2026-02-23",
+      "at": 8985,
+      "speaker": "Jim Svensk Larm",
+      "first": "chair",
+      "why": "The chair runs the elections: \"Förslaget är då att vi ska välja … Kan det bli ett kommunfullmäktiges beslut?\" (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "katrineholm-2026-10-19",
+      "at": 9396,
+      "speaker": "Nicklas Adamsson",
+      "split": [
+        [
+          "Tack så mycket. Lite som att kasta",
+          "chair"
+        ]
+      ],
+      "why": "His replik ends \"Så kan jag säga. Tack.\"; the chair then closes the debate and moves to item 14 (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "vastervik-2026-11-02",
+      "at": 2440,
+      "speaker": "William Malmsten",
+      "split": [
+        [
+          "Då har vi noterat vilka som är valda",
+          "chair"
+        ]
+      ],
+      "why": "After he names the Liberals' group leader, the chair puts the group leaders and the presidium to the meeting (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "vastervik-2026-11-02",
+      "at": 7305,
+      "speaker": "Harald Hjalmarsson",
+      "split": [
+        [
+          "Ordet är fortfarande fritt",
+          "chair"
+        ]
+      ],
+      "why": "His speech ends \"Så bifall till kommunstyrelsens förslag till beslut. Tack!\"; the chair follows (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "hudiksvall-2026-10-19",
+      "at": 723,
+      "speaker": "Jim Svensk Larm",
+      "split": [
+        [
+          "Ni har hört förslaget att ajournera",
+          "chair"
+        ],
+        [
+          "Ja, och då tänker jag att jag läser upp förslaget",
+          "speaker"
+        ]
+      ],
+      "why": "As the valberedning's chair he asks for an adjournment; the meeting's chair puts it and resumes; then he reads the valberedning's proposal (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "ludvika-2026-09-07",
+      "at": 4631,
+      "speaker": "Håkan Frank",
+      "split": [
+        [
+          "Då har ni hört förslag på att Sture Lindberg",
+          "chair"
+        ]
+      ],
+      "why": "He reads the valberedning's proposal; the chair puts it and closes the meeting (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "heby-2026-11-24",
+      "at": 3296,
+      "speaker": "Bo Andersson",
+      "split": [
+        [
+          "Och då bifall i dess helhet gissar jag",
+          "chair"
+        ]
+      ],
+      "why": "His speech ends \"Med det yrkar jag bifall till Moderaternas motion om välfärdsbrottslighet. Tack.\"; the chair's decision follows (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "vilhelmina-2026-11-30",
+      "at": 17225,
+      "speaker": "Andreas Eliasson",
+      "split": [
+        [
+          "Vill du anmäla jäv?",
+          "chair"
+        ]
+      ],
+      "why": "His amendment ends \"Är det klart? Tack!\"; then a question on jäv, its answer, and the chair putting the proposals (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "oxelosund-2025-12-10",
+      "at": 7103,
+      "speaker": "Håkan Carlsson",
+      "first": "chair",
+      "why": "The chair names the replacements for the members with jäv: \"Och för Bengt Björkhage, det var en till nämligen.\" (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "oxelosund-2025-12-10",
+      "at": 7117,
+      "speaker": "Linus Fogel",
+      "first": "chair",
+      "why": "\"Linus Fogel, Socialdemokraterna\" names a replacement, not a call; the chair goes on to the justerare and the item (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "solna-2026-11-24",
+      "at": 5818,
+      "speaker": "Martin Eliasson",
+      "first": "chair",
+      "why": "\"… går till Martin Eliasson\" is the chair's election result, not a call: \"Socialdemokrat från Solna och ersätta platsen vakanser så länge från Moderaterna. Finner frågan, men jag besvarar.\" (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
     }
   ]
 }

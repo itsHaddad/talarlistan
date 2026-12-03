@@ -25,6 +25,12 @@ export type Meeting = {
 const members = JSON.parse(await Bun.file("data/ledamoter.json").text()) as Record<string, { kommun: string; people: Member[] }>;
 const recordings = JSON.parse(await Bun.file("data/recordings.json").text()) as any[];
 const kommuner = JSON.parse(await Bun.file("data/kommuner.json").text()) as { code: string; name: string }[];
+// Reviewed agenda fixes (data/agenda-fixes.json) for recordings without agenda chapters: the title of an item the chair
+// named only by number ("Punkt 8" is never published), or an item the chair announced in words the reader does not
+// take ("Då har vi nästa punkt som vi har bordlagt. Det är …"). Each was read in the transcript; one that no longer
+// matches stops the build.
+type AgendaFix = { meeting: string; n?: number; at?: number; title: string; why: string };
+const AGENDA_FIXES = (JSON.parse(await Bun.file("data/agenda-fixes.json").text()) as { fixes: AgendaFix[] }).fixes;
 
 function segments(w: any): Seg[] {
   const list = w.transcription ?? w.segments ?? [];
@@ -576,6 +582,18 @@ function build(id: string): Meeting | null {
       const lo = Math.max(agenda[i - 1].start + 30, a.start - 1200), re = new RegExp(ANNOUNCE + "(?:" + k.said + ")\\b", "iu");
       const said = segs.find(x => x.s >= lo && x.s < a.start - 10 && re.test(x.t));
       if (said) { console.log(`  ${id}: "${a.raw}" moves to the chair's announcement at ${Math.round(said.s)} s (chapter ${Math.round(a.start)} s)`); a.start = said.s; }
+    }
+  }
+  for (const f of AGENDA_FIXES.filter(f => f.meeting === id)) {
+    if (agendaFrom !== "inferred") throw new Error(`${id}: data/agenda-fixes.json: the agenda is not read from the chair's words`);
+    if (f.at === undefined) {
+      const a = agenda.find(x => x.raw === `${f.n}. Punkt ${f.n}`);
+      if (!a) throw new Error(`${id}: data/agenda-fixes.json: no untitled item ${f.n} (the reader may title it now)`);
+      a.raw = `${f.n}. ${f.title}`;
+    } else {
+      if (agenda.some(x => Math.abs(x.start - f.at!) < 20)) throw new Error(`${id}: data/agenda-fixes.json: an item already starts near ${f.at} s`);
+      agenda.push({ start: f.at, raw: f.n ? `${f.n}. ${f.title}` : f.title });
+      agenda.sort((a, b) => a.start - b.start);
     }
   }
   // Before the first item ("Inledning") is the sound check and the chair's opening: procedural. With no
