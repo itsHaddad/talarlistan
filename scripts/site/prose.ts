@@ -53,14 +53,14 @@ export function offerBody(api: string, mail: string): string {
 ${mail}
 </section>
 
-<section class="section read">
+<section class="section">
 <h2>Så fungerar det</h2>
 <ol class="steps">
 <li>Vi skriver ut varje fullmäktigemöte i de kommuner du följer.</li>
 <li>Vi hittar inläggen där din fråga nämns.</li>
 <li>Du får ett mejl med vem som sa vad, partiet och tiden i kommunens inspelning.</li>
 </ol>
-<p>I fullmäktige hörs hur partierna resonerar, ofta innan frågan avgörs: om vindkraftsparken får kommunens tillstyrkan, om skolan läggs ner, om upphandlingen blir av.</p>
+<p class="read">I fullmäktige hörs hur partierna resonerar, ofta innan frågan avgörs: om vindkraftsparken får kommunens tillstyrkan, om skolan läggs ner, om upphandlingen blir av.</p>
 </section>
 
 <section class="section">
@@ -72,7 +72,8 @@ ${mail}
 </ul>
 </section>
 
-<section class="section read">
+<div class="pair lead-right">
+<section class="section">
 <h2>Piloten i vinter</h2>
 <ul>
 <li><strong>Pris:</strong> gratis i december och januari, utan bindning. Priset därefter sätter vi tillsammans med dem som är med.</li>
@@ -82,7 +83,7 @@ ${mail}
 </ul>
 </section>
 
-<section class="section read">
+<section class="section">
 <h2 id="anmalan">Anmäl intresse</h2>
 <p>Berätta vad ni vill bevaka, så hör vi av oss inom två arbetsdagar.</p>
 <form class="form" id="pilot" novalidate ${api ? `data-api="${api}"` : ""} data-contact="${CONTACT}" method="post" action="${api ? api + "/pilot" : "mailto:" + CONTACT}">
@@ -112,6 +113,7 @@ ${mail}
 </form>
 <p>Du kan också mejla <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
 </section>
+</div>
 </div>`;
 }
 
