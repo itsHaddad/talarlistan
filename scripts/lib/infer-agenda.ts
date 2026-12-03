@@ -32,7 +32,7 @@ const KINDS = String.raw`motion(?:er(?:na)?|en)?|medborgarförslag(?:en)?|interp
 const KIND_MOVE = new RegExp(String.raw`(?:^|[.!?]\s+)(?:(?:ja|och|så|okej)[,.!]?\s+)*(?:(?:då|nu)\s+(?:går|är|tar)\s+vi\s+(?:nu\s+|då\s+|inne\s+|vidare\s+|över\s+)*(?:in\s+på|till|på|upp)\s+((?:[A-Za-zÅÄÖåäöÉé-]+\s+){0,4}(?:${KINDS})${NUM_END}.*)|(?:och\s+)?(?:så|sen|sedan)\s+((?:meddelanden?|anmälningar|delgivningar)\s+(?:om|av|till)\s+.*))$`, "i");
 // The chair names the item in the next sentence: "Då är vi inne på miljöbokslut och då är det …", "Det är samma sak där,
 // årsredovisning ansvarsfrihet för …" (Gävle 15 June 2026).
-const LEAD = /^(?:(?:ja|och|så)[,.!]?\s+)*(?:(?:då|nu)\s+)?(?:är\s+vi\s+(?:nu\s+|då\s+)*(?:inne\s+)?på|det\s+är\s+(?:samma\s+sak\s+(?:där|här)[,\s]+)?|det\s+gäller|det\s+handlar\s+om)\s+/i;
+const LEAD = /^(?:(?:ja|och|så)[,.!]?\s+)*(?:(?:då|nu)\s+)?(?:är\s+vi\s+(?:nu\s+|då\s+)*(?:inne\s+)?på|det\s+är(?:\s+samma\s+sak\s+(?:där|här),?)?|på\s+(?:föredragnings|dag)(?:listan|ordningen)\s+har\s+vi|det\s+gäller|det\s+handlar\s+om)\s+/i;
 
 const ASIDE = /\b(?:dags för|kaffe|fika|paus|ajourn\p{L}*|rast)\b/iu;
 
@@ -43,7 +43,7 @@ function titleFrom(rest: string, again = true): string | null {
   const m = r.match(/^(.+?)(?:[.?!]|$)/);
   // The heading ends where the chair goes on ("avsägelser samt fyllnadsval och jag ger ordet till …", "interpellation och
   // den lyfter vi bort …").
-  const t = m?.[1]?.trim().replace(/,?\s+(?:och|men|så)\s+(?:då|det|den|vi|jag|så|här|nu|ni)(?![A-Za-zÅÄÖåäö]).*$/iu, "").replace(/\s+och\s+de\s+(?:publiceras|ska|kommer|har|är)(?!\p{L}).*$/iu, "").replace(/[,;]+$/, "").replace(/^["”“'»«]+|["”“'»«]+$/g, "").trim();
+  const t = m?.[1]?.trim().replace(/,?\s+(?:och|men|så)\s+(?:då|det|den|vi|jag|så|här|nu|ni)(?![A-Za-zÅÄÖåäö]).*$/iu, "").replace(/\s+och\s+de\s+(?:publiceras|ska|kommer|har|är)(?!\p{L}).*$/iu, "").replace(/,?\s+(?:jag|vi)\s+(?:lämnar|ger|öppnar|släpper)\s+ordet(?!\p{L}).*$/iu, "").replace(/[,;]+$/, "").replace(/^["”“'»«]+|["”“'»«]+$/g, "").trim();
   // Agenda headings do not start with a verb, "om" or a preposition, do not end in one ("Svar på"), and do
   // not talk about "vi" or "jag". One word is a heading only when it names a kind of item ("Interpellation").
   if (!t || (t.split(/\s+/).length < 2 && !HEADING.test(t)) || /^(och|men|så|då|vi|jag|här|om|ska|skall|kan|har|är|blir|bör|måste|kommer|var|det|den|att|från|till|av|med|för|nummer|på|i|som|finns|återges)(?!\p{L})/iu.test(t)) return null;
@@ -97,6 +97,8 @@ export function inferAgenda(segs: Seg[]): { start: number; raw: string }[] {
     const num = t.match(NUMBERED) ?? t.match(HEAD_NUM);
     // "ärende 4 av 41": the count of items is not part of the title.
     if (num) num[2] = num[2].replace(/^\s*(?:av|utav)\s+\d+(?![0-9])/i, "");
+    // "Punkt 2: Att resultatet i delårsrapporten …" is a point of a proposal or a report read out, not the agenda.
+    if (num && /^\s*[:,.]?\s*att\s/iu.test(num[2])) continue;
     if (num) {
       const v = /^\d+$/.test(num[1]) ? Number(num[1]) : WORDS[num[1].toLowerCase()];
       // The chair often names an item twice ("Vi går till punkt 9." … "punkten 9 och det är val av …"):
@@ -105,7 +107,7 @@ export function inferAgenda(segs: Seg[]): { start: number; raw: string }[] {
       if (v && v === lastN && prev?.n === v && /^\d+\. Punkt \d+$/.test(prev.raw)) { const tt = titleFrom(num[2]); if (tt) prev.raw = `${v}. ${tt}`; continue; }
       if (!v || v <= lastN || v > lastN + 15 || v > 80) continue;
       n = v; hit = true;
-      title = titleFrom(num[2]) ?? (bare(num[2]) || brokenOff(num[2]) || ASIDE.test(num[2]) ? headingFrom(segs, k, /(?:vilket\s+är|som\s+är\s*:)[\s.,:;!?]*$/iu.test(num[2])) : null);
+      title = titleFrom(num[2]) ?? (bare(num[2]) || brokenOff(num[2]) || ASIDE.test(num[2]) ? headingFrom(segs, k, /(?:vilket\s+är|som\s+är\s*:)[\s.,:;!?]*$|^\s*:\s*$/iu.test(num[2])) : null);
       // A short heading the next line goes on with ("vilken detaljplan" + "för del av Södra viken 18, Climate Arena").
       const go = segs[k + 1];
       if (title && title.split(/\s+/).length <= 3 && !/[.?!:]\s*$/.test(num[2]) && go && go.s - s.e <= 2.5 && /^(?:för|av|om|till|i|med|gällande|avseende|angående)\s/u.test(go.t.trim())) {
