@@ -202,7 +202,7 @@ function build(id: string): Meeting | null {
   // In the public's question time only known members show. A resident's next question often runs on under
   // the member who answered the last one (no chapter marks the resident), so a member's turn ends at the
   // chair's next hand-over and the rest is hidden too.
-  const PUBLIC_HANDOFF = /varsågod|nästa fråg|fråga åt gången|frågeställ|har ordet|ordet till/i;
+  const PUBLIC_HANDOFF = /varsågod|nästa fråg|fråga åt gången|frågeställ|har ordet|ordet till|replik|genmäle|vill du ha|du vill ha/i;
   const textOf = (a: number, b: number) => segs.filter(x => (x.s + x.e) / 2 >= a && (x.s + x.e) / 2 < b).map(x => x.t).join(" ").trim();
   const guardPublic = (item: Item) => {
     const kept: Turn[] = [];
@@ -221,6 +221,7 @@ function build(id: string): Meeting | null {
   //    (or the end of the item), are hidden like chaptered public question time: anything not said by a
   //    known member. The end is found late rather than early, so no resident's words show.
   const MEMBER_CUE = /ledamöternas fråg|ledamotens fråga|interpellation/i;
+  const QUESTION_TIME = /ledamöternas fråg|ledamotens fråg|frågestund|interpellation|en fråga till|min fråga till|riktar (min|en) fråga|frågor till|frågan är (ställd )?av|fråga från/i;
   const pass: Item[] = [];
   for (const item of items) {
     pass.push(item);
@@ -229,15 +230,29 @@ function build(id: string): Meeting | null {
     if (p < 0) continue;
     // Ends at the members' questions (a new item) or where the chair says the public's part is over (the
     // item goes on).
-    const q = item.turns.findIndex((t, x) => x > p && ((!t.speaker && MEMBER_CUE.test(t.text)) || PUBLIC_END.test(t.text)));
+    let q = item.turns.findIndex((t, x) => x > p && ((!t.speaker && MEMBER_CUE.test(t.text)) || PUBLIC_END.test(t.text)));
     const goesOn = q >= 0 && PUBLIC_END.test(item.turns[q].text);
+    // The chair's closing words often sit inside a member's turn (no chapter for the chair): the turn is cut
+    // after them, and what came before is the public part's last answer.
+    if (goesOn && item.turns[q].speaker) {
+      const t = item.turns[q];
+      const close = segs.find(x => x.s >= t.start && x.s < t.end && PUBLIC_END.test(x.t));
+      if (close && close.e < t.end - 5) {
+        item.turns.splice(q + 1, 0, { ...t, start: close.e, text: textOf(close.e, t.end) });
+        t.end = close.e; t.text = textOf(t.start, close.e);
+      }
+      q = q + 1 < item.turns.length ? q + 1 : -1;
+    }
     const after = q < 0 ? [] : item.turns.splice(q);
     const pubTurns = item.turns.splice(p);
     hidePublic(pubTurns);
     const pub: Item = { n: null, title: "Allmänhetens frågestund", start: pubTurns[0].start, end: after[0]?.start ?? item.end, procedural: false, publicQuestions: true, topics: [], turns: pubTurns };
     retopic(pub); pass.push(pub);
     if (after.length) {
-      const rest: Item = goesOn
+      // A procedural item does not go on for long after the public's questions: what follows with talk of
+      // questions is the members' question time.
+      const asQuestions = !goesOn || (item.procedural && after.some(t => !t.hidden && QUESTION_TIME.test(t.text)));
+      const rest: Item = !asQuestions
         ? { ...item, start: after[0].start, topics: [], turns: after }
         : { n: null, title: questionTitle(after.filter(t => !t.speaker).map(t => t.text).join(" ")), start: after[0].start, end: item.end, procedural: false, publicQuestions: false, topics: [], turns: after };
       retopic(rest); pass.push(rest);
@@ -247,7 +262,6 @@ function build(id: string): Meeting | null {
   // 2. Members' questions and interpellations: a procedural item with five minutes or more of speech after
   //    someone (often the chair) first speaks of them gets its own item from that moment. Speeches before the
   //    cue stay where they are; items already titled as questions are left alone.
-  const QUESTION_TIME = /ledamöternas fråg|frågestund|interpellation|en fråga till|frågor till|frågan är (ställd )?av|fråga från/i;
   const out: Item[] = [];
   for (const item of pass) {
     out.push(item);
@@ -262,11 +276,13 @@ function build(id: string): Meeting | null {
     item.end = q.start;
     retopic(q); out.push(q);
   }
+  // Splitting can leave a continuation with nothing in it.
+  const kept = out.filter((i, k) => i.turns.length || i.end > i.start || k === 0);
   // Text before the first chapter or between chapters with no speaker: keep it as the chair's/procedure turn (speaker null).
   return {
     id, kommun: { code, name: kName, slug: slugify(kName) }, date: rec.date ?? meta.title.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "",
     title: meta.title, source: { platform: meta.platform ?? rec.platform ?? "quickchannel", page: rec.page ?? meta.page, mediaid: meta.mediaid, poster: meta.poster ?? null },
-    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, agendaFrom, chapterClock: cal.info, spokenCorrections, chairTakeovers: chairTakeoverCount, items: out, speakers,
+    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, agendaFrom, chapterClock: cal.info, spokenCorrections, chairTakeovers: chairTakeoverCount, items: kept, speakers,
   };
 }
 
