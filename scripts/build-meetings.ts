@@ -159,6 +159,13 @@ function build(id: string): Meeting | null {
     chairStarts.push(...extra); chairTakeoverCount = extra.length;
   }
 
+  // The chair opening the public's question time ends whoever's turn the speaker system still shows
+  // (Halmstad, 26 November 2026: a resident's question ran on under a council member's name).
+  // Kalix, 27 April 2026: "det vi ska ha under den här punkten, det är allmänhetens frågestund".
+  const PUBLIC_MOVE = /(?:går\s+(?:vi\s+)?(?:nu\s+|då\s+)?(?:vidare\s+)?(?:till|på|in\s+på|över\s+till)|dags\s+för|då\s+har\s+vi|nu\s+har\s+vi|punkten|det\s+är|inne\s+på|börjar\s+(?:vi\s+)?med)\s+(?:den\s+|en\s+)?allmänhetens\s+fråg/i;
+  const PUBLIC_END = /lämna(?:r|t)?\s+(?:vi\s+)?(?:nu\s+)?allmänhetens\s+fråg|inne\s+på\s+den\s+politiska\s+debatten/i;
+  for (const s of segs) if (PUBLIC_MOVE.test(s.t)) chairStarts.push(s.s);
+
   const items: Item[] = agenda.map((a, i) => {
     const { n, title } = itemNumber(a.raw);
     const end = agenda[i + 1]?.start ?? dur;
@@ -189,12 +196,60 @@ function build(id: string): Meeting | null {
     item.topics = topicsFor(item.title, item.procedural ? "" : item.turns.map(t => t.text).join(" "));
   }
   // Question time often has no chapter of its own and hides in the item before it (Halmstad, 26 November
-  // 2026: 47 minutes of members' questions under "Val av justerare"). A procedural item with five minutes or
-  // more of speech after someone (often the chair) first speaks of questions or interpellations gets its own item from
-  // that moment. Speeches before the cue stay where they are.
-  const QUESTION_TIME = /ledamöternas fråg|allmänhetens fråg|frågestund|interpellation|en fråga till|frågor till|frågan är (ställd )?av|fråga från/i;
-  const out: Item[] = [];
+  // 2026: 47 minutes of questions under "Val av justerare"). Such parts get items of their own.
+  const questionTitle = (text: string) => /ledamöternas fråg|ledamotens fråga/i.test(text) ? "Ledamöternas frågestund"
+    : /interpellation/i.test(text) ? (/\bfråg(a|an|or)\b/i.test(text) ? "Interpellationer och frågor" : "Interpellationer") : "Frågor";
+  // In the public's question time only known members show. A resident's next question often runs on under
+  // the member who answered the last one (no chapter marks the resident), so a member's turn ends at the
+  // chair's next hand-over and the rest is hidden too.
+  const PUBLIC_HANDOFF = /varsågod|nästa fråg|fråga åt gången|frågeställ|har ordet|ordet till/i;
+  const textOf = (a: number, b: number) => segs.filter(x => (x.s + x.e) / 2 >= a && (x.s + x.e) / 2 < b).map(x => x.t).join(" ").trim();
+  const guardPublic = (item: Item) => {
+    const kept: Turn[] = [];
+    for (const t of item.turns) {
+      if (!(t.speaker && speakers[t.speaker]?.matched)) { t.hidden = "public"; t.text = ""; kept.push(t); continue; }
+      const cut = segs.find(x => x.s > t.start + 10 && x.s < t.end && PUBLIC_HANDOFF.test(x.t));
+      if (!cut) { kept.push(t); continue; }
+      kept.push({ ...t, end: cut.s, text: textOf(t.start, cut.s) }, { start: cut.s, end: t.end, speaker: null, label: null, text: "", hidden: "public" });
+    }
+    item.turns = kept;
+  };
+  const hidePublic = (ts: Turn[]) => { const tmp = { turns: ts } as Item; guardPublic(tmp); ts.splice(0, ts.length, ...tmp.turns); };
+  const retopic = (i: Item) => { i.topics = topicsFor(i.title, i.procedural ? "" : i.turns.map(t => t.text).join(" ")); };
+  for (const item of items) if (item.publicQuestions) guardPublic(item);
+  // 1. The public's questions, from the chair's cue to the members' questions or interpellations that follow
+  //    (or the end of the item), are hidden like chaptered public question time: anything not said by a
+  //    known member. The end is found late rather than early, so no resident's words show.
+  const MEMBER_CUE = /ledamöternas fråg|ledamotens fråga|interpellation/i;
+  const pass: Item[] = [];
   for (const item of items) {
+    pass.push(item);
+    if (item.publicQuestions) continue;
+    const p = item.turns.findIndex(t => !t.speaker && PUBLIC_MOVE.test(t.text));
+    if (p < 0) continue;
+    // Ends at the members' questions (a new item) or where the chair says the public's part is over (the
+    // item goes on).
+    const q = item.turns.findIndex((t, x) => x > p && ((!t.speaker && MEMBER_CUE.test(t.text)) || PUBLIC_END.test(t.text)));
+    const goesOn = q >= 0 && PUBLIC_END.test(item.turns[q].text);
+    const after = q < 0 ? [] : item.turns.splice(q);
+    const pubTurns = item.turns.splice(p);
+    hidePublic(pubTurns);
+    const pub: Item = { n: null, title: "Allmänhetens frågestund", start: pubTurns[0].start, end: after[0]?.start ?? item.end, procedural: false, publicQuestions: true, topics: [], turns: pubTurns };
+    retopic(pub); pass.push(pub);
+    if (after.length) {
+      const rest: Item = goesOn
+        ? { ...item, start: after[0].start, topics: [], turns: after }
+        : { n: null, title: questionTitle(after.filter(t => !t.speaker).map(t => t.text).join(" ")), start: after[0].start, end: item.end, procedural: false, publicQuestions: false, topics: [], turns: after };
+      retopic(rest); pass.push(rest);
+    }
+    item.end = pub.start; retopic(item);
+  }
+  // 2. Members' questions and interpellations: a procedural item with five minutes or more of speech after
+  //    someone (often the chair) first speaks of them gets its own item from that moment. Speeches before the
+  //    cue stay where they are; items already titled as questions are left alone.
+  const QUESTION_TIME = /ledamöternas fråg|frågestund|interpellation|en fråga till|frågor till|frågan är (ställd )?av|fråga från/i;
+  const out: Item[] = [];
+  for (const item of pass) {
     out.push(item);
     if (!item.procedural || item.publicQuestions || /fråg|interpellation/i.test(item.title)) continue;
     const j = item.turns.findIndex(t => !t.hidden && QUESTION_TIME.test(t.text));
@@ -202,15 +257,10 @@ function build(id: string): Meeting | null {
     // Five minutes of speech from the cue on (named, or unnamed and long enough to be a speech), at least one named.
     const after = item.turns.slice(j).filter(t => !t.hidden && (t.speaker || t.text.split(/\s+/).length >= 60));
     if (!after.some(t => t.speaker) || after.reduce((s, t) => s + t.end - t.start, 0) < 300) continue;
-    const chairText = item.turns.slice(j).filter(t => !t.speaker).map(t => t.text).join(" ");
     const rest = item.turns.splice(j);
-    const isPublic = /allmänhetens fråg/i.test(chairText);
-    const title = isPublic ? "Allmänhetens frågestund" : /ledamöternas fråg/i.test(chairText) ? "Ledamöternas frågestund" : /interpellation/i.test(chairText) ? (/\bfråg(a|an|or)\b/i.test(chairText) ? "Interpellationer och frågor" : "Interpellationer") : "Frågor";
-    const q: Item = { n: null, title, start: rest[0].start, end: item.end, procedural: false, publicQuestions: isPublic, topics: [], turns: rest };
+    const q: Item = { n: null, title: questionTitle(rest.filter(t => !t.speaker).map(t => t.text).join(" ")), start: rest[0].start, end: item.end, procedural: false, publicQuestions: false, topics: [], turns: rest };
     item.end = q.start;
-    if (isPublic) for (const t of rest) if (!(t.speaker && speakers[t.speaker]?.matched)) { t.hidden = "public"; t.text = ""; }
-    q.topics = topicsFor(q.title, rest.map(t => t.text).join(" "));
-    out.push(q);
+    retopic(q); out.push(q);
   }
   // Text before the first chapter or between chapters with no speaker: keep it as the chair's/procedure turn (speaker null).
   return {

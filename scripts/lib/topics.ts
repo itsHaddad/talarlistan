@@ -22,7 +22,8 @@ export const TOPICS: Topic[] = [
 ];
 
 export const PROCEDURAL = /^(\d+(\.\d+)*\.?\s*)?(inledning\s*$|innan mötet|före mötet|upprop|anmälningar|nya motioner|inkomna motioner|inkomna medborgarförslag|delgivningar|närvaro|val av justerare|val av protokolljusterare|justering|fastställande av föredragningslista|godkännande av dagordning|anmälan av|meddelanden|avsägelse|fyllnadsval|val av|vissa val|delgivning|inlämnade frågor|kungörelse|information om|tal till|sammanträdet|mötet|ajournering|paus)/i;
-export const PUBLIC_QUESTIONS = /allmänhetens frågestund|medborgarförslag.*(presentation|föredragning)|frågor från allmänheten/i;
+// A resident may present their own proposal when it is announced (Töreboda, 30 November 2026).
+export const PUBLIC_QUESTIONS = /allmänhetens fråg|medborgarförslag.*(presentation|föredragning)|presentation av medborgarförslag|anmälan (av|om) (nya |inkomna )?medborgarförslag|frågor från allmänheten/i;
 
 export function topicsFor(title: string, text: string): string[] {
   const out = new Set<string>();
