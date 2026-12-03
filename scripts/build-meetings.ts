@@ -18,7 +18,7 @@ export type Meeting = {
   id: string; kommun: { code: string; name: string; slug: string }; date: string; title: string;
   source: { platform: string; page: string; mediaid: string; poster: string | null };
   durationSec: number; model: string; transcribedAt: string; speakersFrom: "chapters" | "inferred" | "none"; agendaFrom: "chapters" | "inferred" | "none";
-  chapterClock?: ClockInfo; spokenCorrections?: number;
+  chapterClock?: ClockInfo; spokenCorrections?: number; chairTakeovers?: number;
   items: Item[]; speakers: Record<string, Speaker & { seconds: number; turns: number }>;
 };
 
@@ -43,6 +43,30 @@ function dedupe(segs: Seg[]): Seg[] {
     const prev = out.at(-1);
     if (prev && prev.t === s.t) { if (++run >= 2) continue; } else run = 0;
     out.push(s);
+  }
+  return out;
+}
+
+// The chair's decision procedure often follows the last speaker with no hand-over ("Kan fullmäktige besluta …",
+// "Jag finner att …"), so it stayed in that speaker's turn: 68 of 1,663 named turns on 2026-12-03, one of them a
+// V member credited with SD and M's motion "Nej till ytterligare vindkraft". Such a segment starts a chair turn,
+// moved back over at most two chair lead-ins ("Ingen mer har begärt ordet", "Vi har två yrkanden").
+const CHAIR_DECIDES = /\b(kan (kommun)?fullmäktige (besluta|bifalla|godkänna|anta|avslå|ställa sig)|ställer (kommun)?fullmäktige sig bakom|finner (jag )?att (det finns )?(en )?majoritet|jag finner att (kommun)?fullmäktige|ställer proposition|propositionsordning|ordet är fritt|vilka önskar|den som (vill|önskar) bifalla|ni som (anser|vill) (att )?bifalla)/i;
+const CHAIR_LEADS = /\b(ingen (mer|fler|annan) (har )?(begärt|anmält|är anmäld)|debatten är (avslutad|slut)|(vi|då) går (vi )?till beslut|vi har (ett|två|tre|fyra|följande) (förslag|yrkanden?)|har jag uppfattat|jag uppfattar att|yrkandena? (har|är) )/i;
+
+function chairTakeovers(segs: Seg[], named: number[], chair: number[]): number[] {
+  const out: number[] = [];
+  const owner = (t: number) => {
+    const n = Math.max(-1, ...named.filter(x => x <= t)), c = Math.max(-1, ...chair.filter(x => x <= t), ...out.filter(x => x <= t));
+    return n > c ? n : null; // the start of the named turn this moment belongs to, or null when the chair has it
+  };
+  for (let j = 0; j < segs.length; j++) {
+    if (!CHAIR_DECIDES.test(segs[j].t)) continue;
+    const from = owner(segs[j].s);
+    if (from === null) continue;
+    let k = j;
+    while (k > 0 && j - k < 2 && segs[k - 1].s > from && segs[k].s - segs[k - 1].e <= 30 && (CHAIR_LEADS.test(segs[k - 1].t) || CHAIR_DECIDES.test(segs[k - 1].t))) k--;
+    if (segs[k].s > from + 1) out.push(segs[k].s);
   }
   return out;
 }
@@ -129,6 +153,12 @@ function build(id: string): Meeting | null {
     spk.sort((a, b) => a.start - b.start);
   }
 
+  let chairTakeoverCount = 0;
+  if (process.env.NO_CHAIR_SPLIT !== "1") {
+    const extra = chairTakeovers(segs, spk.map(x => x.start), [...chairStarts, ...agenda.map(a => a.start)]);
+    chairStarts.push(...extra); chairTakeoverCount = extra.length;
+  }
+
   const items: Item[] = agenda.map((a, i) => {
     const { n, title } = itemNumber(a.raw);
     const end = agenda[i + 1]?.start ?? dur;
@@ -162,7 +192,7 @@ function build(id: string): Meeting | null {
   return {
     id, kommun: { code, name: kName, slug: slugify(kName) }, date: rec.date ?? meta.title.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "",
     title: meta.title, source: { platform: meta.platform ?? rec.platform ?? "quickchannel", page: rec.page ?? meta.page, mediaid: meta.mediaid, poster: meta.poster ?? null },
-    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, agendaFrom, chapterClock: cal.info, spokenCorrections, items, speakers,
+    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, agendaFrom, chapterClock: cal.info, spokenCorrections, chairTakeovers: chairTakeoverCount, items, speakers,
   };
 }
 
