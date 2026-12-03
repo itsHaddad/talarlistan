@@ -1,9 +1,11 @@
 // Screenshots and layout checks of the built site, run on a GitHub runner (node + Playwright).
 // Usage: node scripts/shots.mjs <base-url> <out-dir> <path,path,...>
 // For each path: 390x844 (phone), 1366x768 and 1920x1080, light and dark. Records console errors,
-// failed requests, sideways scroll, text that overflows its box and tap targets under 44 px on the phone.
+// failed requests, sideways scroll, text that overflows its box and tap targets under 44 px on the phone
+// (the gate's rule from measure.mjs: only links inside running text are exempt, not links alone in an li).
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { smallTargets, fmtTarget } from "./measure.mjs";
 
 const [base, out, list] = process.argv.slice(2);
 const paths = (list || "/").split(",").map(s => s.trim()).filter(Boolean);
@@ -27,7 +29,7 @@ for (const scheme of ["light", "dark"]) for (const s of sizes) {
     const t0 = Date.now();
     await page.goto(base + p, { waitUntil: "networkidle" });
     if (p.startsWith("/sok/")) await page.waitForTimeout(1500);
-    const checks = await page.evaluate((mobile) => {
+    const checks = await page.evaluate(() => {
       const doc = document.documentElement;
       const sideways = doc.scrollWidth > window.innerWidth + 1;
       const overflow = [];
@@ -36,20 +38,9 @@ for (const scheme of ["light", "dark"]) for (const s of sizes) {
         const r = el.getBoundingClientRect();
         if (r.width && (r.right > window.innerWidth + 1 || r.left < -1)) overflow.push(el.tagName + ": " + (el.textContent || "").trim().slice(0, 40));
       }
-      const small = [];
-      if (mobile) for (const el of document.querySelectorAll("a,button,input,summary")) {
-        if (el.matches(".skip")) continue;
-        let r = el.getBoundingClientRect(); const st = getComputedStyle(el);
-        const after = getComputedStyle(el, "::after");
-        if (after.content !== "none" && after.position === "absolute" && el.offsetParent) r = el.offsetParent.getBoundingClientRect();
-        const label = el.tagName === "INPUT" && (el.closest("label") || (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)));
-        if (label) { const lr = label.getBoundingClientRect(); if (lr.width * lr.height > r.width * r.height) r = lr; }
-        if (!r.width || st.visibility === "hidden" || st.display === "none") continue;
-        const inline = el.tagName === "A" && st.display === "inline" && el.closest("p,li,.src,.crumbs,.note,.r");
-        if (!inline && (r.height < 44 || r.width < 44)) small.push(`${el.tagName} ${Math.round(r.width)}x${Math.round(r.height)} "${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 30)}"`);
-      }
-      return { sideways, scrollWidth: doc.scrollWidth, overflow: overflow.slice(0, 8), small: small.slice(0, 12), height: doc.scrollHeight };
-    }, s.mobile);
+      return { sideways, scrollWidth: doc.scrollWidth, overflow: overflow.slice(0, 8), height: doc.scrollHeight };
+    });
+    checks.small = s.mobile ? (await page.evaluate(smallTargets, 44)).slice(0, 12).map(fmtTarget) : [];
     const file = `${out}/${p.replace(/^\/|\/$/g, "").replace(/[^A-Za-z0-9._-]+/g, "_") || "home"}-${s.name}-${scheme}.png`;
     await page.screenshot({ path: file, fullPage: false });
     if (s.name !== "1920") await page.screenshot({ path: file.replace(".png", "-full.png"), fullPage: true });

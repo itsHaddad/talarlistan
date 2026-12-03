@@ -1,0 +1,50 @@
+# The automated half of the design gate (review 2026-12-03, B1). Builds the site and measures it, served
+# compressed like Vercel, or measures a deployed base_url. Ends with GATE RUNNER: PASS, or GATE RUNNER: FAIL
+# followed by the failures, and then fails the job. Runs on dispatch, and when the gate's own files change;
+# the laptop never runs a browser for this.
+name: measure
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Measure this deployed site instead of the local build, e.g. https://talarlistan.vercel.app (empty = local build)'
+        default: ''
+      expect_commit:
+        description: 'Commit that build.txt must name (empty = the commit this run checks out)'
+        default: ''
+  # A change to the gate itself runs it. This also registers the workflow, so a branch can dispatch it
+  # before it is on main.
+  push:
+    paths:
+      - .github/workflows/measure.yml
+      - scripts/measure.mjs
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04  # Playwright 1.57 has no deps for 26.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      # Always built: the sitemap picks the pages and the text asserts read every built HTML file.
+      - name: Build
+        run: bun scripts/site/build.ts
+      - name: Browser
+        run: |
+          bun add playwright@1.57.0 >/dev/null
+          bunx playwright install --with-deps chromium >/dev/null
+      - name: Measure
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          EXPECT_COMMIT: ${{ inputs.expect_commit }}
+        run: node scripts/measure.mjs measure
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measure
+          path: measure/
+          retention-days: 30
