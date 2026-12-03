@@ -345,12 +345,15 @@ export function smallTargets(min = 44) {
     const box = el.getBoundingClientRect();
     if (box.right + scrollX <= 0 || box.bottom + scrollY <= 0 || (box.width <= 1 && box.height <= 1)) continue;
     if (st.display === "inline") {
+      // Chrome lays out a closed <details> when asked, so a control in one is measured as it will be once opened;
+      // its running text is hidden with it and counts too.
+      const open = shown(el);
       let block = el.parentElement;
       while (block && /^(inline|contents)$/.test(getComputedStyle(block).display)) block = block.parentElement;
       let n = 0;
       if (block) {
         const tw = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-        for (let t = tw.nextNode(); t && n < 2; t = tw.nextNode()) if (!t.parentElement.closest(CONTROL) && shown(t.parentElement)) n += words(t.data);
+        for (let t = tw.nextNode(); t && n < 2; t = tw.nextNode()) if (!t.parentElement.closest(CONTROL) && (!open || shown(t.parentElement))) n += words(t.data);
       }
       if (n >= 2) continue;
     }
@@ -875,7 +878,7 @@ footer li a { font-size: 14px; }
 <main><div id="shift"></div><h1>Självtest</h1><div class="bar"></div><span class="spin">*</span><span class="okgrow"></span><span class="okclip"></span>
 <p class="reveal">Den här texten syns aldrig.</p>
 <p>Läs mer i <a href="#villkor">villkoren</a> innan du börjar.</p>
-<details><summary style="min-height:44px">Mer</summary><span class="closedwide" style="display:block;white-space:nowrap">En rad i en stängd details som aldrig bryts och är bredare än telefonen</span></details>
+<details><summary style="min-height:44px">Mer</summary><span class="closedwide" style="display:block;white-space:nowrap">En rad i en stängd details som aldrig bryts och är bredare än telefonen</span><p>Läs i <a href="#dold">den dolda texten</a> innan du börjar.</p><ul><li><a href="#gomd" style="font-size:14px">Gömd länk</a></li></ul></details>
 <div class="wide"></div><img src="/finns-inte.png" alt=""></main>
 <footer><ul><li><a href="#om">Om sajten</a></li></ul></footer>
 <script>console.error("självtest"); setTimeout(function () { document.getElementById("shift").style.height = "400px"; }, 300);</script>
@@ -893,6 +896,7 @@ const SELFTEST_EXPECT = [
   ["CLS", "/bad/", /./, "the same block on the phone profile", /^phone/],
   ["sideways scroll", "/bad/", /div\.wide/, "a 500 px box at 320", /^320x640/],
   ["tap targets", "/bad/", /Om sajten/, "a 14 px link alone in an li"],
+  ["tap targets", "/bad/", /Gömd länk/, "the same link inside a closed details"],
   ["console and requests", "/bad/", /självtest/, "console.error"],
   ["console and requests", "/bad/", /finns-inte\.png/, "a missing image"],
   ["reduced motion", "/bad/", /animations at or after load/, "an endless spinner"],
@@ -911,6 +915,7 @@ const SELFTEST_EXPECT = [
 ];
 const SELFTEST_MUST_NOT = [
   ["tap targets", "/bad/", /villkoren/, "a link inside running text"],
+  ["tap targets", "/bad/", /dolda texten/, "a link inside running text in a closed details"],
   ["sideways scroll", "/bad/", /closedwide/, "a wide line inside a closed details, named as the cause"],
   ["reduced motion", "/bad/", /okgrow|okclip/, "bars that rest at none and grow to scaleX(1) or inset(0) with full motion"],
   ["phone profile", "/heavy/", /./, "the phone profile's own check on a throttled load"],
