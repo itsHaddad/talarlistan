@@ -1,0 +1,28 @@
+{
+ "id": "heby-2026-11-24",
+ "beam": 1,
+ "platform": "mediaflow",
+ "page": "https://play.mediaflow.com/ovp/11/85PE7XB4CO",
+ "mediaid": "85PE7XB4CO",
+ "title": "Kommunfullmäktige 24 november 2026",
+ "description": "",
+ "chapters": [],
+ "captions": null,
+ "poster": "https://assets.mediaflowpro.com/a/88056b5ceaa1fb910dc7ac9e58b7d79d/poster.jpg",
+ "from": 0,
+ "audioSec": 7200,
+ "audio": {
+  "pick": "mix",
+  "gain": 3.73,
+  "rms": {
+   "left": 844,
+   "right": 844,
+   "mix": 844
+  }
+ },
+ "model": "small",
+ "whisperSec": 1259,
+ "fetchSec": 47,
+ "transcribedAt": "2026-12-03T01:03:30.210Z",
+ "shards": 4
+}
