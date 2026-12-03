@@ -157,6 +157,7 @@
     var place = function () { var f = box.querySelector(".pagefind-ui__form"), d = box.querySelector(".pagefind-ui__drawer"); if (f && note.parentNode !== f) f.appendChild(note); if (f && d && note.nextSibling !== d) f.insertBefore(note, d); };
     place();
     box.addEventListener("input", function (e) { if (e.target.matches && e.target.matches(".pagefind-ui__search-input")) showNote(e.target.value); });
+    box.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".pagefind-ui__search-clear")) showNote(""); });
     new MutationObserver(place).observe(box, { childList: true, subtree: true });
     var q = new URLSearchParams(location.search).get("q");
     if (q) { ui.triggerSearch(q); showNote(q); }

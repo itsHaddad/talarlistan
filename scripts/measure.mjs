@@ -27,6 +27,7 @@ const SIZES = [
   { name: "1920", width: 1920, height: 1080, mobile: false },
 ];
 const NARROW = { name: "320", width: 320, height: 640, mobile: true };
+const TALL = { name: "1440x1300", width: 1440, height: 1300, mobile: false };
 // Phone profile: 4x slower CPU, 1.6 Mbit/s down, 750 kbit/s up, 150 ms latency (Lighthouse's mobile numbers).
 const PHONE = { cpu: 4, latency: 150, down: 1.6e6 / 8, up: 750e3 / 8 };
 const WINDOW_MS = 2000; // CLS and the "after load" checks run from load to load + 2 s
@@ -135,7 +136,7 @@ const KNOWN = [
   ["integritet", /^\/integritet\/$/],
 ];
 const OPTIONAL = new Set(["item", "item part"]); // agenda-item pages, and the later parts of a debate too long for one page
-const ORDER = ["home", "bevakning", "meeting", "meeting (median)", "item", "item part", "kommun", "person", "topic", "amne", "kommuner", "sok", "om", "integritet", "404"];
+const ORDER = ["home", "bevakning", "meeting", "meeting (median)", "meeting (quiet run)", "meeting (long title)", "item", "item part", "kommun", "person", "topic", "amne", "kommuner", "sok", "om", "integritet", "404"];
 const htmlFile = p => { const d = decodeURIComponent(p); return join(DIST, d.endsWith("/") ? d + "index.html" : d); };
 const sizeOf = f => { try { return statSync(f).size; } catch { return -1; } };
 // A path that fits no known type becomes a type of its own, named by its shape, so new page types get measured.
@@ -161,6 +162,15 @@ export function pickPages() {
       pages.push({ type: "meeting (median)", path: m.path, html: m.html, of: list.length, pick: "median" });
     }
   }
+  // Layout outliers among meetings (design review pass 4, B3): the longest run of points without debate, and the longest h1.
+  const meets = groups.get("meeting") ?? [];
+  const pickBy = (type, why, score) => {
+    let best = null;
+    for (const p of meets) { const n = score(readFileSync(htmlFile(p.path), "utf8")); if (n > (best?.n ?? 0)) best = { ...p, n }; }
+    if (best && !pages.some(x => x.path === best.path)) pages.push({ type, path: best.path, html: best.html, of: meets.length, pick: `${why}: ${best.n}` });
+  };
+  pickBy("meeting (quiet run)", "the longest run of points without debate", html => { let run = 0, max = 0; for (const m of html.matchAll(/class="row( quiet)?"/g)) { run = m[1] ? run + 1 : 0; max = Math.max(max, run); } return max; });
+  pickBy("meeting (long title)", "the longest h1, in characters", html => (/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? "").replace(/<[^>]+>/g, "").length);
   for (const [type] of KNOWN) if (!groups.has(type) && !OPTIONAL.has(type)) fail("page types", type, "sitemap", "missing", "no URL of this type in dist/sitemap.xml");
   // The sitemap leaves out the search page and the 404 page on purpose.
   if (existsSync(join(DIST, "sok", "index.html"))) {
@@ -185,6 +195,8 @@ export const TEXT_ASSERTS = [
   { name: "repeated item number", on: "html", re: /(?:§[\s\u00a0]*|class="num">)(\d+[\w.]*)<\/span>\s*(?:<span[^>]*>)?\1(?!\d)/u },
   // An item the chair did not number ended its breadcrumb in a bare "Punkt" (design review 2026-12-03, pass 2).
   { name: "bare Punkt crumb", on: "html", re: /aria-current="page">Punkt</ },
+  // Whisper's own tokens printed in a speech ("<|nospeech|> Varsågod Christofer Lundholm."; design review pass 4, B4).
+  { name: "speech-recogniser token", on: "text", re: /<\|/u },
 ];
 // What a page must have, by URL (design review 2026-12-03, pass 2, Småverk rule 10).
 export const PAGE_ASSERTS = [
@@ -246,11 +258,21 @@ export function residentNames(html, ok) {
 const NAMES_OK = "data/names-ok.json";
 const RESIDENT = "a resident's name?";
 const DEAD_LINK = "link to a speech that is not there";
+// Every link to a page of the site has to reach a built page (cold-user round, 2026-12-03: all 25 names in every kommun's
+// "Talare" list went to /kommun/undefined/politiker/…, and nothing here looked at links without a #t- anchor).
+const DEAD_PAGE = "link to a page that is not there";
+// The chair's words at the edge of a turn under a member's name: a hand-over phrase in its first 140 or last 220
+// characters (design review pass 4, B7, and the cold-user check, 2026-12-03). Build 0fb79cd had 343 such turns; cutting
+// at sentences leaves 33, each read and listed with its reason in data/chair-edges-ok.json (the member's own words, the
+// chair named as a speaker, or a known miss). Any turn not on that list fails, and so does an entry that matches nothing.
+const CHAIR_EDGE = "the chair's words at the edge of a member's turn";
+const CHAIR_EDGES_OK = "data/chair-edges-ok.json";
+const CHAIR_WORDS = [/varsågod/i, /har begärt ordet/i, /går ordet (?:vidare )?till/i, /kan vi (?:då )?(?:besluta|anse)/i, /replikskifte/i, /går vi (?:vidare )?till talarlistan/i, /jag finner att/i, /votering/i, /därefter [A-ZÅÄÖ][a-zåäöé]+ [A-ZÅÄÖ]/];
 /** The text checks over built pages ({ url, html }), the stylesheet and the names list. Also finds the page for the INP
  * stand-in: the largest built page with a "Läs hela inlägget" summary. */
-export function textHits(pages, css, namesOk = {}) {
-  const hits = Object.fromEntries([...TEXT_ASSERTS, ...PAGE_ASSERTS, { name: RESIDENT }, { name: DEAD_LINK }].map(a => [a.name, []]));
-  const ids = new Map(), maps = new Map(), links = [];
+export function textHits(pages, css, namesOk = {}, chairOk = {}) {
+  const hits = Object.fromEntries([...TEXT_ASSERTS, ...PAGE_ASSERTS, { name: RESIDENT }, { name: DEAD_LINK }, { name: DEAD_PAGE }, { name: CHAIR_EDGE }].map(a => [a.name, []]));
+  const ids = new Map(), maps = new Map(), links = [], pageLinks = [], edges = [];
   let files = 0, inpPage = null, inpSize = -1;
   for (const { url, html } of pages) {
     files++;
@@ -268,6 +290,13 @@ export function textHits(pages, css, namesOk = {}) {
     ids.set(url, new Set(Array.from(html.matchAll(/\sid="([^"]+)"/g), m => m[1])));
     const map = /<script type="application\/json" id="items">([\s\S]*?)<\/script>/.exec(html);
     if (map) try { maps.set(url, JSON.parse(map[1])); } catch { hits[DEAD_LINK].push({ page: url, context: "its #items map is not JSON" }); }
+    for (const m of html.matchAll(/<div class="turn([^"]*)"[^>]*data-pagefind-title="([^"]*)"[^>]*>[\s\S]*?<div class="say">([\s\S]*?)<\/div><\/div>/g)) {
+      if (/\b(?:chair|unnamed|hidden)\b/.test(m[1])) continue;
+      const say = toText(m[3].replace(/<summary>[\s\S]*?<\/summary>/g, " ").replace(/<span class="cont">[^<]*<\/span>/g, "")).replace(/\s+/g, " ").trim();
+      const head = say.slice(0, 140), tail = say.slice(-220), re = CHAIR_WORDS.find(r => r.test(head) || r.test(tail));
+      if (re) edges.push({ page: url, key: `${url} ${toText(m[2])}`, context: `${toText(m[2])}: ${re.test(head) ? head.slice(0, 110) + "…" : "…" + tail.slice(-110)}` });
+    }
+    for (const m of html.matchAll(/<a\b[^>]*?\shref="(\/[^"#?]*)[^"]*"/g)) if (/\/$|\.html$/.test(m[1]) && !m[1].startsWith("/api/")) pageLinks.push({ from: url, path: m[1] });
     for (const m of html.matchAll(/<a\b[^>]*?\shref="([^"]*#t-\d+)"[^>]*>([\s\S]*?)<\/a>/g)) links.push({ from: url, href: m[1], label: toText(m[2]).replace(/\s+/g, " ").trim().slice(0, 50) });
   }
   for (const l of links) {
@@ -279,9 +308,18 @@ export function textHits(pages, css, namesOk = {}) {
     if (fw && ids.get(fw[2])?.has(id)) continue;
     hits[DEAD_LINK].push({ page: l.from, context: `${l.href} ("${l.label}"): ${!ids.has(path) ? "no such page" : fw ? `the #items map sends it to ${fw[2]}, which has no ${id}` : `no ${id} on that page`}` });
   }
+  const deadPages = new Map();
+  for (const l of pageLinks) if (!ids.has(l.path)) { if (!deadPages.has(l.path)) deadPages.set(l.path, []); deadPages.get(l.path).push(l.from); }
+  for (const [path, from] of deadPages) hits[DEAD_PAGE].push({ page: from[0], context: `${path}: no such page, linked from ${from.length} page${from.length > 1 ? "s" : ""}` });
+  const listed = { own: 0, chair: 0, known: 0 }, seen = new Set();
+  for (const e of edges) {
+    const ok = chairOk[e.key];
+    if (ok) { listed[ok.kind] = (listed[ok.kind] ?? 0) + 1; seen.add(e.key); } else hits[CHAIR_EDGE].push({ page: e.page, context: e.context });
+  }
+  for (const k of Object.keys(chairOk)) if (!seen.has(k)) hits[CHAIR_EDGE].push({ page: k.slice(0, k.indexOf(" ")), context: `listed in ${CHAIR_EDGES_OK} but no longer found: ${k.slice(k.indexOf(" ") + 1)}` });
   hits["time outside the duration tokens"] = css == null ? [] : cssTimes(css).map(context => ({ page: "/assets/style.css", context }));
   hits["space outside the spacing tokens"] = css == null ? [] : cssSpaces(css).map(context => ({ page: "/assets/style.css", context }));
-  return { files, hits, inpPage };
+  return { files, hits, inpPage, chairEdges: { found: edges.length, listed } };
 }
 function* builtPages() {
   for (const f of walk(DIST)) yield { url: "/" + f.slice(DIST.length + 1).replace(/\\/g, "/").replace(/index\.html$/, ""), html: readFileSync(f, "utf8") };
@@ -296,7 +334,8 @@ function textReport(hits) {
 }
 export function textAsserts() {
   const cssFile = join(DIST, "assets", "style.css");
-  const r = textHits(builtPages(), existsSync(cssFile) ? readFileSync(cssFile, "utf8") : null, existsSync(NAMES_OK) ? JSON.parse(readFileSync(NAMES_OK, "utf8")) : {});
+  const chairOk = existsSync(CHAIR_EDGES_OK) ? JSON.parse(readFileSync(CHAIR_EDGES_OK, "utf8")).turns ?? {} : {};
+  const r = textHits(builtPages(), existsSync(cssFile) ? readFileSync(cssFile, "utf8") : null, existsSync(NAMES_OK) ? JSON.parse(readFileSync(NAMES_OK, "utf8")) : {}, chairOk);
   textReport(r.hits);
   return r;
 }
@@ -520,6 +559,47 @@ export function emptySide() {
   return runs.filter(r => r.y1 - r.y0 >= 360);
 }
 
+/** Elements drawn while they carry `hidden`: a display rule in the CSS beats the attribute (design review pass 4, B6: an
+ * empty, tinted kommun note under the search field). */
+export function hiddenDrawn() {
+  return [...document.querySelectorAll("[hidden]")].filter(e => e.checkVisibility()).slice(0, 8).map(e => {
+    const b = e.getBoundingClientRect(), cls = typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).join(".") : "";
+    return `${e.tagName.toLowerCase()}${cls} ${Math.round(b.width)}x${Math.round(b.height)} "${(e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40)}"`;
+  });
+}
+/** Page ground under the footer: how far its bottom is above the end of the page or of the window, whichever is lower
+ * (A, 28 Oct 2026: no empty space at the bottom of a big screen; design review pass 4, B2). Null without a footer. */
+export function footerGap() {
+  const f = document.querySelector("body > footer, body > .foot");
+  if (!f || !f.checkVisibility()) return null;
+  return Math.round(Math.max(innerHeight, document.documentElement.scrollHeight) - (f.getBoundingClientRect().bottom + scrollY));
+}
+/** Columns side by side start level: the first drawn element of the main column and of the column beside it share their
+ * top edge (design review pass 4, B5: the contents rail 32 px above the h1). "Drawn" is the first element down the chain of
+ * first children that has text of its own, a box (padding, border or fill) or is media or a control. */
+export function topEdges(tol = 4) {
+  const name = e => e.tagName.toLowerCase() + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
+  const first = el => {
+    for (let e = el; e; e = [...e.children].find(c => c.checkVisibility())) {
+      const cs = getComputedStyle(e);
+      if ([...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return e;
+      if (parseFloat(cs.paddingTop) > 0 || parseFloat(cs.borderTopWidth) > 0 || cs.backgroundColor !== "rgba(0, 0, 0, 0)" || /^(img|svg|canvas|video|input|button|select|textarea)$/.test(e.tagName.toLowerCase())) return e;
+    }
+    return el;
+  };
+  const out = [];
+  for (const g of document.querySelectorAll(".item-body:not(.solo)")) {
+    const kids = [...g.children].filter(c => c.checkVisibility());
+    if (kids.length < 2) continue;
+    const main = kids[0], right = main.getBoundingClientRect().right;
+    const side = kids.find(c => c !== main && c.getBoundingClientRect().left >= right - 1);
+    if (!side) continue;
+    const a = first(main), b = first(side), dy = Math.round(b.getBoundingClientRect().top - a.getBoundingClientRect().top);
+    if (Math.abs(dy) > tol) out.push({ a: name(a), b: name(b), dy });
+  }
+  return out;
+}
+
 /** Full motion: what animates around load, and the state each finite animation ends in. */
 export async function motionFinals() {
   const h = window.__mh, m = window.__m;
@@ -642,6 +722,9 @@ async function runView(browser, base, pg, v, out) {
     Object.assign(r, await page.evaluate(sideways, v.width));
     if (v.tap) { step = "tap targets"; r.small = await page.evaluate(smallTargets, BUDGET.tap); }
     step = "hit areas"; r.overlaps = await page.evaluate(overlaps);
+    step = "hidden"; r.hiddenDrawn = await page.evaluate(hiddenDrawn);
+    step = "footer"; r.footerGap = await page.evaluate(footerGap);
+    step = "top edges"; r.edges = await page.evaluate(topEdges, 4);
     if (v.empty) { step = "empty side"; r.empty = await page.evaluate(emptySide); }
     if (v.motion) { step = "motion"; r.finals = await page.evaluate(motionFinals); }
     if (v.reduced) { step = "reduced motion"; r.reduced = await page.evaluate(reducedCheck, v.finals ?? []); }
@@ -660,7 +743,7 @@ async function runView(browser, base, pg, v, out) {
   w.stop();
   r.errors = [...new Set(w.list)];
   const red = r.reduced;
-  const bad = r.error || r.errors.length || r.cls > BUDGET.cls || r.sideways || r.small?.length || r.overlaps?.length || r.empty?.length
+  const bad = r.error || r.errors.length || r.cls > BUDGET.cls || r.sideways || r.small?.length || r.overlaps?.length || r.empty?.length || r.hiddenDrawn?.length || r.footerGap > 1 || r.edges?.length
     || (red && (red.atLoad.length || red.after.length || red.running.length || red.notFinal.length || red.hidden.length));
   if (bad) {
     const f = join(out, `fail-${fileSlug(pg.type)}-${fileSlug(v.label)}.png`);
@@ -683,6 +766,8 @@ async function runType(browser, base, pg, out) {
   for (const p of plan) views.push(await runView(browser, base, pg, p, out));
   views.push(await runView(browser, base, pg, v(s390, "light", { reduced: true, finals: views[0].finals ?? [], label: "390 light, reduced motion" }), out));
   views.push(await runView(browser, base, pg, v(NARROW, "light", { label: "320x640 light" }), out));
+  // The shortest page on a tall screen: the footer has to reach the bottom (design review pass 4, B2).
+  if (pg.type === "404") views.push(await runView(browser, base, pg, v(TALL, "light", { label: "1440x1300 light" }), out));
   return views;
 }
 
@@ -865,6 +950,26 @@ async function formRun(browser, base, path, sel = "form") {
   return r;
 }
 
+/** Clearing a search clears what it showed (design review pass 4, B6): after "Rensa" the kommun note for Ånge is gone. */
+async function clearRun(browser, base, path) {
+  const ctx = await browser.newContext(contextOptions({ ...SIZES[0], scheme: "light" }));
+  const page = await ctx.newPage();
+  const r = { path };
+  try {
+    await page.goto(base + path + "?q=" + encodeURIComponent("Ånge"), { waitUntil: "load", timeout: 60000 });
+    await page.waitForFunction(() => document.querySelector(".kommun-note")?.checkVisibility(), null, { timeout: 10000 });
+    r.before = await page.evaluate(() => document.querySelector(".kommun-note").textContent.replace(/\s+/g, " ").trim().slice(0, 80));
+    await page.locator(".pagefind-ui__search-clear").first().click({ timeout: 5000 });
+    await page.waitForTimeout(500);
+    r.after = await page.evaluate(() => !!document.querySelector(".kommun-note")?.checkVisibility());
+  } catch (e) { r.error = String(e?.message ?? e).split("\n")[0].slice(0, 300); }
+  await ctx.close();
+  const view = "390 light, ?q=Ånge, then Rensa";
+  if (r.error) fail("search clear", path, view, "not measured", r.error);
+  else if (r.after) fail("search clear", path, view, "the kommun note is still drawn", `"${r.before}" stays after Rensa`);
+  return r;
+}
+
 /** Runs fn over items, n at a time. */
 async function pool(items, n, fn) {
   const out = new Array(items.length);
@@ -894,6 +999,9 @@ function judgeView(pg, v) {
   if (v.sideways) fail("sideways scroll", pg.path, v.view, `${v.scrollWidth} px wide in a ${v.width} px viewport`, (v.culprits ?? []).join("; "));
   if (v.small?.length) fail("tap targets", pg.path, v.view, `${v.small.length} under ${BUDGET.tap} px`, v.small.slice(0, 4).map(fmtTarget).join("; ") + (v.small.length > 4 ? `; and ${v.small.length - 4} more in measure.json` : ""));
   if (v.overlaps?.length) fail("hit areas overlap", pg.path, v.view, `${v.overlaps.length} pairs`, v.overlaps.slice(0, 4).map(o => `"${o.a}" and "${o.b}" share ${o.x}x${o.y} px`).join("; ") + (v.overlaps.length > 4 ? `; and ${v.overlaps.length - 4} more in measure.json` : ""));
+  if (v.hiddenDrawn?.length) fail("hidden but drawn", pg.path, v.view, `${v.hiddenDrawn.length} element${v.hiddenDrawn.length > 1 ? "s" : ""}`, v.hiddenDrawn.join("; ") + ": painted though it carries hidden");
+  if (v.footerGap > 1) fail("ground under the footer", pg.path, v.view, `${v.footerGap} px`, "the footer stops above the bottom of the window (A, 28 Oct 2026)");
+  if (v.edges?.length) fail("top edges", pg.path, v.view, v.edges.map(e => `${e.b} ${e.dy > 0 ? "+" : ""}${e.dy} px from ${e.a}`).join("; "), "columns side by side start level, within 4 px");
   if (v.empty?.length) fail("empty side", pg.path, v.view, v.empty.map(e => `${e.side} ${e.gap} px empty at y ${e.y0}-${e.y1}`).join("; "), "UiStandard \"No empty side\": over max(320 px, 30% of the container) for 360 px or more");
   const red = v.reduced;
   if (red) {
@@ -949,7 +1057,7 @@ function judge(pages, matrix, phone, inp) {
   }
 }
 
-const CHECK_ORDER = ["runner self-test", "build stamp", "page types", "load", "console and requests", "text", "CLS", "LCP", "bytes", "INP stand-in", "form", "tap targets", "hit areas overlap", "empty side", "sideways scroll", "reduced motion", "theme toggle", "phone profile"];
+const CHECK_ORDER = ["runner self-test", "build stamp", "page types", "load", "console and requests", "text", "CLS", "LCP", "bytes", "INP stand-in", "form", "tap targets", "hit areas overlap", "empty side", "top edges", "ground under the footer", "hidden but drawn", "search clear", "sideways scroll", "reduced motion", "theme toggle", "phone profile"];
 /** The same finding in several views becomes one line that names them all. */
 function grouped() {
   const map = new Map();
@@ -1025,6 +1133,7 @@ footer li a { font-size: 14px; }
 <header><button class="theme" type="button" aria-label="Tema" style="width:48px;height:48px">T</button></header>
 <main><div id="shift"></div><h1>Självtest</h1><div class="bar"></div><span class="spin">*</span><span class="okgrow"></span><span class="okclip"></span>
 <p class="reveal">Den här texten syns aldrig.</p>
+<p hidden style="display:block;background:#dde">Dold men ritad</p><p hidden>Riktigt dold</p>
 <p>Läs mer i <a href="#villkor">villkoren</a> innan du börjar.</p>
 <details><summary style="min-height:44px">Mer</summary><span class="closedwide" style="display:block;white-space:nowrap">En rad i en stängd details som aldrig bryts och är bredare än telefonen</span><p>Läs i <a href="#dold">den dolda texten</a> innan du börjar.</p><ul><li><a href="#gomd" style="font-size:14px">Gömd länk</a></li></ul><p><a href="#skymd" style="font-size:14px">Skymd länk</a><span style="display:none">text som aldrig visas här alls</span></p></details>
 <div style="margin:48px 0"><a href="#o1" style="display:inline-block;padding:20px 0;margin:-20px 0">Ett överlapp</a><br><a href="#o2" style="display:inline-block;padding:20px 0;margin:-20px 0">Två överlapp</a></div>
@@ -1065,8 +1174,15 @@ const SELFTEST_EXPECT = [
   ["tap targets", "/bad/", /Skymd länk/, "a link in a closed details whose only text beside it is display: none"],
   ["hit areas overlap", "/bad/", /Ett överlapp/, "two links whose padding reaches over each other"],
   ["empty side", "/empty/", /right \d+ px empty/, "a 44rem column in a 74rem container", /^1366 light$/],
+  ["hidden but drawn", "/bad/", /Dold men ritad/, "a paragraph drawn while it carries hidden"],
+  ["ground under the footer", "/kort/", /\d+ px/, "a short page whose footer stops high", /^1366 light$/],
+  ["top edges", "/kanter/", /-32 px from h1/, "a rail 32 px above the h1 beside it", /^1366 light$/],
+  ["search clear", "/rensa/", /still drawn/, "a kommun note that outlives Rensa"],
   ["text", "/selftest/fraga/", /name\? Gunnel,/, "a resident's name in the reply after a withheld turn"],
   ["text", "/selftest/fraga/", /#t-30 /, "a link to a speech that is not on its page"],
+  ["text", "/selftest/ordf/", /går ordet till nästa talare/, "the chair's hand-over at the end of a member's turn"],
+  ["text", "/selftest/ordf/", /speech-recogniser token.*nospeech/, "a speech-recogniser token in the chair's words"],
+  ["text", "/selftest/fraga/", /\/kommun\/undefined\/politiker\/x\/: no such page/, "a link to a page that does not exist"],
   ["text", "/assets/style.css", /margin: 1\.25rem 0/, "a margin of 1.25rem outside the spacing tokens"],
   ["console and requests", "/csp/", /Content Security Policy/, "an inline script against the CSP the page is served with", /^1366 light$/],
 ];
@@ -1081,8 +1197,13 @@ const SELFTEST_MUST_NOT = [
   ["form", "/form-good/", /./, "a form with novalidate and a message under each field"],
   ["hit areas overlap", "/bad/", /Kant/, "two 44 px links side by side in a row"],
   ["empty side", "/columns/", /./, "two full columns"],
+  ["hidden but drawn", "/bad/", /Riktigt dold/, "a hidden paragraph that is not drawn"],
+  ["ground under the footer", "/kort-ok/", /./, "a short page whose footer fills the window"],
+  ["top edges", "/kanter-ok/", /./, "a rail level with the h1 beside it"],
+  ["search clear", "/rensa-ok/", /./, "a kommun note that Rensa hides"],
   ["text", "/selftest/fraga/", /name\? (?:Susanne|Andersson|Kalix|Tack|Om),/, "a speaker's own name, a listed place, and words that start a sentence"],
   ["text", "/selftest/fraga/", /#t-(?:20|45) /, "a link to a speech on its page, and one the #items map sends on to the next part"],
+  ["text", "/selftest/fraga/", /selftest\/lang\/: no such page|bevaka=x/, "a link to a page that exists, with a query and a hash"],
   ["text", "/assets/style.css", /padding: var|gap: \.1em|--s-|hover/, "token spacing, an em nudge, the token block, and a selector called gap"],
 ];
 // A 44rem column of text in a 74rem container, and the same container in two full columns.
@@ -1091,14 +1212,25 @@ const wrapPage = (title, body) => `<!doctype html><html lang="sv"><head><meta ch
 <body><header><div class="wrap"><b>${title}</b></div></header><main class="wrap">${body}</main></body></html>`;
 const para = `<p>${"Det här stycket är långt nog att fylla en rad i en spalt på skrivbordet och lite till, så att sidan blir hög. ".repeat(4)}</p>`;
 const EMPTY_PAGES = { empty: wrapPage("Tom sida", `<div style="max-width:44rem">${para.repeat(12)}</div>`), columns: wrapPage("Två spalter", `<div class="cols"><div>${para.repeat(6)}</div><div>${para.repeat(6)}</div></div>`) };
+// A short page whose footer stops high, and one whose footer fills the window; a rail 32 px above the h1 beside it, and one level with it.
+const shortPage = (title, fill) => `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>
+<style>body { margin: 0; font: 17px/1.6 sans-serif; ${fill ? "min-height: 100svh; display: flex; flex-direction: column;" : ""} } footer { background: #eee; padding: 1rem; ${fill ? "flex: 1 0 auto;" : ""} }</style></head>
+<body><header><b>${title}</b></header><main><p>En kort sida.</p></main><footer>Sidfot</footer></body></html>`;
+const railPage = (title, railTop) => wrapPage(title, `<div class="item-body" style="display:grid;grid-template-columns:minmax(0,1fr) 16rem;column-gap:3rem"><div><h1 style="margin:80px 0 0">${title}</h1>${para}</div><aside style="margin-top:${railTop}px;padding:4px 12px"><b>På sidan</b></aside></div>`);
+Object.assign(EMPTY_PAGES, { kort: shortPage("Kort sida", false), "kort-ok": shortPage("Kort sida som fyller", true), kanter: railPage("Kanter", 48), "kanter-ok": railPage("Kanter i linje", 80) });
+// A search whose "Rensa" leaves the kommun note standing, and one whose "Rensa" hides it.
+const clearPage = hides => `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rensa</title></head><body><main><form class="pagefind-ui__form"><input class="pagefind-ui__search-input" aria-label="Sök" value="Ånge"><button type="button" class="pagefind-ui__search-clear" style="min-height:44px">Rensa</button><p class="kommun-note">Ånge är inte med än.</p></form></main>
+<script>document.querySelector(".pagefind-ui__search-clear").addEventListener("click", function () { document.querySelector(".pagefind-ui__search-input").value = "";${hides ? " document.querySelector(\".kommun-note\").hidden = true;" : ""} });</script></body></html>`;
+const CLEAR_PAGES = { rensa: clearPage(false), "rensa-ok": clearPage(true) };
 // A withheld turn and a reply that names the resident; links to a speech on its page, to one that is not there, and to
 // one a debate's first part sends on to its second.
 // A raw margin among token spacing, an em nudge, the token block, and a selector that happens to be called gap.
 const PLANT_CSS = `:root { --s-2: .5rem; --s-4: 1rem; } .a { margin: 1.25rem 0; padding: var(--s-2) calc(var(--s-4) * -1); gap: .1em; } .gap:hover { color: teal; }`;
 export const TEXT_PLANTS = [
-  { url: "/selftest/fraga/", html: `<main><div class="turn hidden" id="t-10"><h3>Allmänheten</h3><div class="say"><p>Inlägg från allmänheten publiceras inte.</p></div></div><div class="turn" data-party="S" id="t-20" data-pagefind-title="Susanne Andersson (S), 0:20"><h3><a class="who" href="/p/">Susanne Andersson</a></h3><div class="say"><p>Tack för frågan. Om det var svar på din fråga, Gunnel? Det sa också Susanne Andersson, och Kalix växer.</p></div></div><a href="/selftest/fraga/#t-20">finns</a> <a href="/selftest/fraga/#t-30">saknas</a> <a href="/selftest/lang/#t-45">vidare</a></main>` },
+  { url: "/selftest/fraga/", html: `<main><div class="turn hidden" id="t-10"><h3>Allmänheten</h3><div class="say"><p>Inlägg från allmänheten publiceras inte.</p></div></div><div class="turn" data-party="S" id="t-20" data-pagefind-title="Susanne Andersson (S), 0:20"><h3><a class="who" href="/selftest/lang/">Susanne Andersson</a></h3><div class="say"><p>Tack för frågan. Om det var svar på din fråga, Gunnel? Det sa också Susanne Andersson, och Kalix växer.</p></div></div><a href="/selftest/fraga/#t-20">finns</a> <a href="/selftest/fraga/#t-30">saknas</a> <a href="/selftest/lang/#t-45">vidare</a> <a href="/kommun/undefined/politiker/x/">trasig</a> <a href="/selftest/lang/?bevaka=x#pilot">fråga</a></main>` },
   { url: "/selftest/lang/", html: `<main><script type="application/json" id="items">[[40,90,"/selftest/lang/del-2/"]]</script></main>` },
   { url: "/selftest/lang/del-2/", html: `<main><div class="turn" id="t-45"></div></main>` },
+  { url: "/selftest/ordf/", html: `<main><div class="turn chair" id="t-48" data-pagefind-title="Ordföranden och övrigt, 0:48"><h3>Ordföranden och övrigt</h3><div class="say"><p>&lt;|nospeech|&gt; Varsågod Per.</p></div></div><div class="turn" data-party="M" id="t-50" data-pagefind-title="Per Svensson (M), 0:50"><h3><a class="who" href="/selftest/lang/">Per Svensson</a></h3><div class="say"><p>Vi yrkar bifall till förslaget. Tack. Då går ordet till nästa talare. Varsågod!</p></div></div></main>` },
 ];
 // Three forms with two required fields: one left to the browser's bubbles, one that leaves the page on an empty
 // submit, and one done right (novalidate, a message under each field, no navigation).
@@ -1126,8 +1258,8 @@ async function selfTest(browser, out) {
   const site = mkdtempSync(join(tmpdir(), "measure-selftest-"));
   mkdirSync(dir, { recursive: true });
   const CSP_PAGE = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CSP</title></head><body><h1>CSP</h1><script>document.title = "körd";</script></body></html>`;
-  for (const d of ["bad", "heavy", "worker", "fonts", "csp", ...Object.keys(FORM_PAGES), ...Object.keys(EMPTY_PAGES)]) mkdirSync(join(site, d));
-  for (const [d, html] of Object.entries({ ...FORM_PAGES, ...EMPTY_PAGES, csp: CSP_PAGE })) writeFileSync(join(site, d, "index.html"), html);
+  for (const d of ["bad", "heavy", "worker", "fonts", "csp", ...Object.keys(FORM_PAGES), ...Object.keys(EMPTY_PAGES), ...Object.keys(CLEAR_PAGES)]) mkdirSync(join(site, d));
+  for (const [d, html] of Object.entries({ ...FORM_PAGES, ...EMPTY_PAGES, ...CLEAR_PAGES, csp: CSP_PAGE })) writeFileSync(join(site, d, "index.html"), html);
   writeFileSync(join(site, "bad", "index.html"), BAD_PAGE);
   writeFileSync(join(site, "heavy", "index.html"), heavyPage(randomBytes(675 * 1024).toString("base64")));
   writeFileSync(join(site, "worker", "index.html"), WORKER_PAGE);
@@ -1151,6 +1283,7 @@ async function selfTest(browser, out) {
     }
     judge(pages, matrix, phone, await inpRun(browser, base, "/heavy/"));
     for (const d of Object.keys(FORM_PAGES)) await formRun(browser, base, `/${d}/`);
+    for (const d of Object.keys(CLEAR_PAGES)) await clearRun(browser, base, `/${d}/`);
     for (const d of [...Object.keys(EMPTY_PAGES), "csp"]) {
       const pg = { type: "self-test", path: `/${d}/` };
       judgeView(pg, await runView(browser, base, pg, { ...SIZES[1], scheme: "light", label: "1366 light", empty: true }, dir));
@@ -1178,7 +1311,7 @@ async function main() {
   console.log(`page types: ${pages.map(p => `${p.type} ${p.path}`).join(", ")}`);
   const text = textAsserts();
   report.text = { files: text.files, hits: text.hits };
-  console.log(`text asserts: ${text.files} HTML files, ${Object.values(text.hits).reduce((n, l) => n + l.length, 0)} hits`);
+  console.log(`text asserts: ${text.files} HTML files, ${Object.values(text.hits).reduce((n, l) => n + l.length, 0)} hits; the chair's words at the edge of ${text.chairEdges.found} member turns, on the reviewed list: ${text.chairEdges.listed.own} own words, ${text.chairEdges.listed.chair} the chair named, ${text.chairEdges.listed.known} known misses`);
 
   let server = null, base = base0;
   if (!base0) { server = await serveDist(DIST, vercelHeaders()); base = `http://127.0.0.1:${server.address().port}`; }
@@ -1208,6 +1341,10 @@ async function main() {
     if (text.inpPage) {
       inp = await inpRun(browser, base, text.inpPage);
       console.log(`INP stand-in ${inp.path}: clicks ${inp.clicks.map(k => ms(k.value)).join(", ")}, median ${ms(inp.value)}${inp.error ? ", " + inp.error : ""}`);
+    }
+    if (pages.some(p => p.type === "sok")) {
+      const c = (report.clear = await clearRun(browser, base, "/sok/"));
+      console.log(`search clear /sok/?q=Ånge: the note read "${c.before ?? ""}", drawn after Rensa ${c.after ?? "n/a"}${c.error ? ", " + c.error : ""}`);
     }
     if (pages.some(p => p.type === "bevakning")) {
       const f = (report.form = await formRun(browser, base, "/bevakning/", "#pilot"));
