@@ -4,15 +4,18 @@
 //   EXPECT_COMMIT  the commit build.txt must name (default: GITHUB_SHA, else git HEAD)
 // Checks: build stamp; every page type from dist/sitemap.xml at 390, 1366 and 1920 in light and dark, once with
 // reduced motion and once at 320 x 640; CLS; LCP and bytes on the wire on a phone profile; an INP stand-in;
-// tap targets at 390; text asserts over every built HTML file; console errors and failed requests.
+// tap targets at 390; text asserts over every built HTML file; console errors and failed requests. First it
+// runs the same checks on two pages made to break them, and a detector that misses is a failure too.
 // Writes <out>/measure.json and a table to $GITHUB_STEP_SUMMARY. The last summary line is "GATE RUNNER: PASS",
 // or "GATE RUNNER: FAIL" followed by the failures, one per line, and the exit code is 1.
 // scripts/shots.mjs imports smallTargets from here, so both scripts apply the same tap-target rule.
 import { createServer } from "node:http";
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync, appendFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, existsSync, statSync, readdirSync, appendFileSync } from "node:fs";
 import { join, extname, resolve } from "node:path";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import zlib from "node:zlib";
 
 export const BUDGET = { cls: 0.1, lcpMs: 2500, bytes: 120 * 1024, inpMs: 200, tap: 44 };
@@ -147,7 +150,7 @@ export function pickPages() {
   // The sitemap leaves out the search page and the 404 page on purpose.
   if (existsSync(join(DIST, "sok", "index.html"))) {
     const q = pages.find(p => p.type === "topic")?.path.split("/")[2] || "budget";
-    pages.push({ type: "sok", path: `/sok/?q=${encodeURIComponent(q)}`, html: sizeOf(join(DIST, "sok", "index.html")), of: 1, pick: "with a query, as the home page's search sends it" });
+    pages.push({ type: "sok", path: `/sok/?q=${encodeURIComponent(q)}`, html: sizeOf(join(DIST, "sok", "index.html")), of: 1, pick: "with a query, as the home search sends" });
   } else fail("page types", "/sok/", "dist", "missing", "dist/sok/index.html was not built");
   if (existsSync(join(DIST, "404.html"))) pages.push({ type: "404", path: "/finns-inte-matning/", html: sizeOf(join(DIST, "404.html")), of: 1, pick: "an unknown path" });
   else fail("page types", "/404.html", "dist", "missing", "dist/404.html was not built");
@@ -254,7 +257,9 @@ export function initProbe() {
   });
 }
 
-/** Sideways scroll at the given viewport width, and where the overflow starts (outside any scroll box). */
+/** Sideways scroll at the given viewport width, and where the overflow starts, outside any scroll box: a box that
+ * sticks out while its parent does not, or text wider than its box (a long compound word). A phone browser may
+ * widen the layout viewport to fit such a page instead of scrolling, so a wider innerWidth counts too. */
 export function sideways(width) {
   const se = document.scrollingElement || document.documentElement;
   const scrollWidth = Math.max(se.scrollWidth, document.body ? document.body.scrollWidth : 0);
@@ -263,15 +268,20 @@ export function sideways(width) {
   const moved = Math.max(scrollX, se.scrollLeft);
   scrollTo(x0, y0);
   const bad = scrollWidth > width + 1 || innerWidth > width + 1 || moved > 0;
+  const limit = width + 1;
+  const describe = el => (window.__mh ? window.__mh.describe(el) : el.tagName);
+  const right = el => el.getBoundingClientRect().right + scrollX;
+  const textOut = el => getComputedStyle(el).overflowX === "visible" && el.scrollWidth > el.clientWidth + 1 && el.getBoundingClientRect().left + scrollX + el.scrollWidth > limit;
+  const clipped = el => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== "visible") return true; return false; };
   const culprits = [];
   if (bad) for (const el of document.body.querySelectorAll("*")) {
     const r = el.getBoundingClientRect();
-    if (!r.width || r.right + scrollX <= width + 1) continue;
+    if (!r.width && !r.height) continue;
     const p = el.parentElement;
-    if (p && p !== document.body && p.getBoundingClientRect().right + scrollX > width + 1) continue;
-    let clipped = false;
-    for (let a = p; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== "visible") { clipped = true; break; }
-    if (!clipped) culprits.push((window.__mh ? window.__mh.describe(el) : el.tagName) + " to " + Math.round(r.right + scrollX) + " px");
+    const box = r.right + scrollX > limit && !(p && p !== document.body && right(p) > limit);
+    const text = !box && r.right + scrollX <= limit && textOut(el) && ![...el.children].some(c => right(c) > limit || textOut(c));
+    if ((!box && !text) || clipped(el)) continue;
+    culprits.push(describe(el) + (box ? ` to ${Math.round(r.right + scrollX)} px` : `: text ${el.scrollWidth} px wide in a ${el.clientWidth} px box`));
     if (culprits.length >= 4) break;
   }
   return { sideways: bad, scrollWidth, innerWidth, moved, zoom: window.visualViewport ? visualViewport.scale : 1, culprits };
@@ -525,7 +535,7 @@ async function phoneRun(browser, base, pg) {
     if (left > 0) await sleep(left);
     const m = await page.evaluate(() => {
       const n = performance.getEntriesByType("navigation")[0];
-      return { lcp: window.__m.lcp, lcpError: window.__m.lcpError || null, cls: window.__m.cls, nav: n ? { ttfb: n.responseStart - n.requestStart, download: n.responseEnd - n.responseStart, load: n.loadEventEnd } : null };
+      return { lcp: window.__m.lcp, lcpError: window.__m.lcpError || null, cls: window.__m.cls, nav: n ? { ttfb: n.responseStart, responseEnd: n.responseEnd, download: n.responseEnd - n.responseStart, bytes: n.encodedBodySize, load: n.loadEventEnd } : null };
     });
     Object.assign(r, { lcp: m.lcp, cls: +m.cls.toFixed(4), nav: m.nav });
     if (m.lcpError) r.lcpError = m.lcpError;
@@ -644,7 +654,11 @@ function judge(pages, matrix, phone, inp) {
     else if (lcp > BUDGET.lcpMs) fail("LCP", pg.path, PHONE_VIEW, `${(lcp / 1000).toFixed(2)} s`, `budget ${BUDGET.lcpMs / 1000} s; median of ${lcps.map(t => (t / 1000).toFixed(2)).join(", ")} s; element ${p.lcp?.el}`);
     if (p.bytes > BUDGET.bytes) fail("bytes", pg.path, PHONE_VIEW, kb(p.bytes), `budget ${kb(BUDGET.bytes)}; ` + Object.entries(p.byType).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${kb(n)}`).join(", "));
     if (p.cls > BUDGET.cls) fail("CLS", pg.path, PHONE_VIEW, p.cls.toFixed(3), `budget ${BUDGET.cls}`);
-    if (p.nav && p.nav.ttfb < PHONE.latency * 0.9) fail("phone profile", pg.path, PHONE_VIEW, `TTFB ${Math.round(p.nav.ttfb)} ms`, `the ${PHONE.latency} ms latency was not applied (${p.throttle})`);
+    // The runner checks its own throttle: Chromium adds the latency while the body is read, so the document cannot
+    // be complete before it, and a large document cannot arrive faster than the profile's bandwidth.
+    const nav = p.nav;
+    if (nav && nav.responseEnd < PHONE.latency * 0.9) fail("phone profile", pg.path, PHONE_VIEW, `document complete after ${Math.round(nav.responseEnd)} ms`, `the ${PHONE.latency} ms latency was not applied (${p.throttle})`);
+    if (nav && nav.bytes >= 32 * 1024 && nav.bytes / Math.max(nav.download, 1) * 1000 > PHONE.down * 1.3) fail("phone profile", pg.path, PHONE_VIEW, `${kb(nav.bytes)} in ${Math.round(nav.download)} ms`, `faster than ${PHONE.down * 8 / 1e6} Mbit/s: the bandwidth limit was not applied (${p.throttle})`);
   });
   const view = "390 light, 4x CPU";
   if (!inp) fail("INP stand-in", "-", view, "not measured", "no built page has a \"Läs hela inlägget\" summary");
@@ -655,7 +669,7 @@ function judge(pages, matrix, phone, inp) {
   }
 }
 
-const CHECK_ORDER = ["build stamp", "page types", "load", "console and requests", "text", "CLS", "LCP", "bytes", "INP stand-in", "tap targets", "sideways scroll", "reduced motion", "theme toggle", "phone profile"];
+const CHECK_ORDER = ["runner self-test", "build stamp", "page types", "load", "console and requests", "text", "CLS", "LCP", "bytes", "INP stand-in", "tap targets", "sideways scroll", "reduced motion", "theme toggle", "phone profile"];
 /** The same finding in several views becomes one line that names them all. */
 function grouped() {
   const map = new Map();
@@ -688,11 +702,14 @@ function markdown(report, rows, groups) {
   const b = report.build;
   const L = [`## Gate runner: ${groups.length ? `FAIL, ${groups.length} findings` : "PASS"}`, ""];
   L.push(`Measured ${report.served} in ${report.browser}. Budgets: CLS ${BUDGET.cls}, LCP ${BUDGET.lcpMs / 1000} s and ${kb(BUDGET.bytes)} on the phone profile (390 px, 4x CPU, 1.6 Mbit/s, 150 ms), INP stand-in ${BUDGET.inpMs} ms, tap targets ${BUDGET.tap} px at 390.`, "");
+  const st = report.selftest;
+  if (st) L.push(`**Runner self-test:** ${st.caught} of ${st.of} planted faults caught, ${st.false_alarms.length} false alarms${[...st.missed, ...st.false_alarms].map(m => "; " + c(m)).join("")}.`, "");
   L.push(`**Build stamp:** dist/build.txt \`${sha(b.local)}\`, expected \`${sha(b.expected)}\` (${b.expected_from})${b.base_url ? `, live ${c(b.url)} \`${sha(b.live ?? b.error)}\`` : ""}: ${b.ok ? "ok" : "FAIL"}.`, "");
   L.push("| Page type | Path | HTML | On the wire | LCP | CLS, worst view | INP | Taps under 44 px | Sideways | Errors |", "|---|---|--:|--:|--:|--:|--:|--:|---|--:|");
   for (const r of rows) {
     const flag = (bad, s) => (bad ? `**${s}**` : s);
-    L.push(`| ${c(r.type)} (${r.pick}${r.of > 1 ? ` of ${r.of}` : ""}) | \`${c(r.path)}\` | ${kb(r.html)} | ${flag(r.bytes > BUDGET.bytes, kb(r.bytes))} | ${flag(r.lcp == null || r.lcp > BUDGET.lcpMs, r.lcp == null ? "n/a" : (r.lcp / 1000).toFixed(2) + " s")} | ${flag(r.cls > BUDGET.cls, r.cls == null ? "n/a" : r.cls.toFixed(3))} ${c(r.clsAt)} | ${r.inp == null ? "" : flag(r.inp > BUDGET.inpMs, r.inp + " ms")} | ${flag(r.taps > 0, r.taps)} | ${r.sideways.length ? "**" + c(r.sideways.join(", ")) + "**" : "none"} | ${flag(r.errors > 0, r.errors)} |`);
+    const note = r.of > 1 ? `${r.type.includes(r.pick) ? "" : r.pick + " "}of ${r.of}` : r.pick === "only" ? "" : r.pick;
+    L.push(`| ${c(r.type)}${note ? ` (${c(note)})` : ""} | \`${c(r.path)}\` | ${kb(r.html)} | ${flag(r.bytes > BUDGET.bytes, kb(r.bytes))} | ${flag(r.lcp == null || r.lcp > BUDGET.lcpMs, r.lcp == null ? "n/a" : (r.lcp / 1000).toFixed(2) + " s")} | ${flag(r.cls > BUDGET.cls, r.cls == null ? "n/a" : r.cls.toFixed(3))} ${c(r.clsAt)} | ${r.inp == null ? "" : flag(r.inp > BUDGET.inpMs, r.inp + " ms")} | ${flag(r.taps > 0, r.taps)} | ${r.sideways.length ? "**" + c(r.sideways.join(", ")) + "**" : "none"} | ${flag(r.errors > 0, r.errors)} |`);
   }
   const inp = report.inp;
   if (inp) L.push("", `**INP stand-in:** ${inp.value == null ? "not measured" : inp.value + " ms"} on \`${c(inp.path)}\`, "${c(inp.label)}", clicks ${inp.clicks.map(k => `${k.value} ms${k.eventTiming == null ? " (next frame)" : ""}`).join(", ")}${inp.error ? `; ${c(inp.error)}` : ""}.`);
@@ -705,6 +722,84 @@ function markdown(report, rows, groups) {
   for (const g of groups) L.push(`- **${c(g.check)}** \`${c(g.page)}\` (${c(g.views.join(", "))}): ${c(g.value)}${g.detail ? `. ${c(g.detail)}` : ""}`);
   L.push("", groups.length ? "GATE RUNNER: FAIL" : "GATE RUNNER: PASS");
   return L.join("\n");
+}
+
+// ---------- self-test: every detector must catch a page made to break its rule ----------
+const BAD_PAGE = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Självtest</title>
+<style>
+body { margin: 0; font: 16px/1.5 sans-serif; }
+.wide { width: 500px; height: 10px; background: #ccc; }
+.bar { height: 20px; background: teal; transform: scaleX(0); transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) { .bar { animation: grow .3s ease-out forwards; } }
+@keyframes grow { to { transform: scaleX(1); } }
+.spin { display: inline-block; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.reveal { opacity: 0; }
+footer li a { font-size: 14px; }
+</style></head><body>
+<header><button class="theme" type="button" aria-label="Tema" style="width:48px;height:48px">T</button></header>
+<main><div id="shift"></div><h1>Självtest</h1><div class="bar"></div><span class="spin">*</span>
+<p class="reveal">Den här texten syns aldrig.</p>
+<p>Läs mer i <a href="#villkor">villkoren</a> innan du börjar.</p>
+<div class="wide"></div><img src="/finns-inte.png" alt=""></main>
+<footer><ul><li><a href="#om">Om sajten</a></li></ul></footer>
+<script>console.error("självtest"); setTimeout(function () { document.getElementById("shift").style.height = "400px"; }, 300);</script>
+</body></html>`;
+// 675 KB that does not compress before the only heading, and a click handler that blocks for 300 ms.
+const heavyPage = filler => `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tung</title></head><body>
+<div hidden>${filler}</div><h1 style="font-size:64px">Sist</h1>
+<details><summary><span class="open">Läs hela inlägget (100 ord)</span></summary><p>Text.</p></details>
+<script>document.querySelector("summary").addEventListener("click", function () { var t = performance.now(); while (performance.now() - t < 300) {} });</script>
+</body></html>`;
+const SELFTEST_EXPECT = [
+  ["CLS", "/bad/", /./, "a 400 px block pushed in at the top after load"],
+  ["sideways scroll", "/bad/", /div\.wide/, "a 500 px box"],
+  ["tap targets", "/bad/", /Om sajten/, "a 14 px link alone in an li"],
+  ["console and requests", "/bad/", /självtest/, "console.error"],
+  ["console and requests", "/bad/", /finns-inte\.png/, "a missing image"],
+  ["reduced motion", "/bad/", /animations at or after load/, "an endless spinner"],
+  ["reduced motion", "/bad/", /not in their final state/, "a bar that only grows when motion is welcome"],
+  ["reduced motion", "/bad/", /invisible at rest/, "text held at opacity 0"],
+  ["theme toggle", "/bad/", /./, "a toggle that does nothing"],
+  ["LCP", "/heavy/", /./, "a heading after 675 KB"],
+  ["bytes", "/heavy/", /./, "675 KB on the wire"],
+  ["INP stand-in", "/heavy/", /./, "a 300 ms click handler"],
+];
+const SELFTEST_MUST_NOT = [
+  ["tap targets", "/bad/", /villkoren/, "a link inside running text"],
+  ["phone profile", "/heavy/", /./, "the phone profile's own check on a throttled load"],
+];
+
+async function selfTest(browser, out) {
+  const dir = join(out, "selftest"); // screenshots of the planted faults
+  const site = mkdtempSync(join(tmpdir(), "measure-selftest-"));
+  mkdirSync(dir, { recursive: true });
+  mkdirSync(join(site, "bad"));
+  mkdirSync(join(site, "heavy"));
+  writeFileSync(join(site, "bad", "index.html"), BAD_PAGE);
+  writeFileSync(join(site, "heavy", "index.html"), heavyPage(randomBytes(675 * 1024).toString("base64")));
+  writeFileSync(join(site, "404.html"), "<!doctype html><title>404</title>");
+  const server = await serveDist(site);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const pages = [{ type: "self-test", path: "/bad/" }, { type: "self-test heavy", path: "/heavy/" }];
+  const start = failures.length;
+  try {
+    const matrix = [await runType(browser, base, pages[0], dir), []];
+    const phone = [];
+    for (const pg of pages) {
+      const runs = [await phoneRun(browser, base, pg)];
+      if (runs[0].lcp?.t > BUDGET.lcpMs) for (let k = 0; k < 2; k++) runs.push(await phoneRun(browser, base, pg));
+      phone.push(runs);
+    }
+    judge(pages, matrix, phone, await inpRun(browser, base, "/heavy/"));
+  } finally { server.close(); }
+  const found = failures.splice(start);
+  const hit = ([check, page, re]) => found.some(f => f.check === check && f.page === page && re.test(f.value + " " + f.detail));
+  const missed = SELFTEST_EXPECT.filter(e => !hit(e)).map(e => `${e[0]} missed ${e[3]}`);
+  const false_alarms = SELFTEST_MUST_NOT.filter(hit).map(e => `${e[0]} fired on ${e[3]}`);
+  for (const m of missed) fail("runner self-test", "selftest", "-", "detector missed", m);
+  for (const m of false_alarms) fail("runner self-test", "selftest", "-", "false alarm", m);
+  return { caught: SELFTEST_EXPECT.length - missed.length, of: SELFTEST_EXPECT.length, missed, false_alarms, found };
 }
 
 // ---------- main ----------
@@ -730,6 +825,9 @@ async function main() {
   report.browser = "Chromium " + browser.version();
   let matrix, phone = [], inp = null;
   try {
+    const s0 = Date.now();
+    report.selftest = await selfTest(browser, out);
+    console.log(`runner self-test: ${report.selftest.caught} of ${report.selftest.of} planted faults caught, ${report.selftest.false_alarms.length} false alarms, in ${Math.round((Date.now() - s0) / 1000)} s${[...report.selftest.missed, ...report.selftest.false_alarms].map(m => "; " + m).join("")}`);
     const t0 = Date.now();
     matrix = await pool(pages, 4, async pg => {
       const views = await runType(browser, base, pg, out);
@@ -742,7 +840,7 @@ async function main() {
       const runs = [await phoneRun(browser, base, pg)];
       if (runs[0].lcp?.t > BUDGET.lcpMs) for (let k = 0; k < 2; k++) runs.push(await phoneRun(browser, base, pg));
       phone.push(runs);
-      console.log(`phone ${pg.type} ${pg.path}: LCP ${runs.map(r => ms(r.lcp?.t)).join(", ")}, ${kb(runs[0].bytes)} on the wire, CLS ${runs[0].cls ?? "n/a"}, TTFB ${ms(runs[0].nav?.ttfb)}${runs[0].error ? ", " + runs[0].error : ""}`);
+      console.log(`phone ${pg.type} ${pg.path}: LCP ${runs.map(r => ms(r.lcp?.t)).join(", ")}, ${kb(runs[0].bytes)} on the wire, CLS ${runs[0].cls ?? "n/a"}, document complete at ${ms(runs[0].nav?.responseEnd)}${runs[0].error ? ", " + runs[0].error : ""}`);
     }
     if (text.inpPage) {
       inp = await inpRun(browser, base, text.inpPage);
