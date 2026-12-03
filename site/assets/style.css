@@ -561,6 +561,8 @@ details.more[open] > summary .open, details.more:not([open]) > summary .close { 
   /* /sok/: filters beside the results, so the first hits are in the first screen. */
   .wrap.read > .search-wrap, .wrap.read > #search { max-width: none; }
   .search-start { max-width: calc(15rem + var(--s-7) + 40rem); }
+  /* The 404 way on, as wide as /sok/'s start panel: in the reading column it left a 474 px empty side (gate on de34feb). */
+  .wrap.read > .way-on { max-width: calc(15rem + var(--s-7) + 40rem); }
   #search .pagefind-ui__drawer { display: grid; grid-template-columns: 15rem minmax(0, 40rem); column-gap: var(--s-7); align-items: start; }
   #search .pagefind-ui__filter-panel { position: sticky; top: var(--s-4); }
   #search .pagefind-ui__form { max-width: calc(15rem + var(--s-7) + 40rem); }
