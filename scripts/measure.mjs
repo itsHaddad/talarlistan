@@ -303,6 +303,8 @@ export function sideways(width) {
   const clipped = el => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== "visible") return true; return false; };
   const culprits = [];
   if (bad) for (const el of document.body.querySelectorAll("*")) {
+    // Inside a closed <details> Chrome still lays content out when asked, but it is not drawn and cannot widen the page.
+    if (el.checkVisibility && !el.checkVisibility()) continue;
     const r = el.getBoundingClientRect();
     if (!r.width && !r.height) continue;
     const p = el.parentElement;
@@ -873,6 +875,7 @@ footer li a { font-size: 14px; }
 <main><div id="shift"></div><h1>Självtest</h1><div class="bar"></div><span class="spin">*</span><span class="okgrow"></span><span class="okclip"></span>
 <p class="reveal">Den här texten syns aldrig.</p>
 <p>Läs mer i <a href="#villkor">villkoren</a> innan du börjar.</p>
+<details><summary style="min-height:44px">Mer</summary><span class="closedwide" style="display:block;white-space:nowrap">En rad i en stängd details som aldrig bryts och är bredare än telefonen</span></details>
 <div class="wide"></div><img src="/finns-inte.png" alt=""></main>
 <footer><ul><li><a href="#om">Om sajten</a></li></ul></footer>
 <script>console.error("självtest"); setTimeout(function () { document.getElementById("shift").style.height = "400px"; }, 300);</script>
@@ -908,6 +911,7 @@ const SELFTEST_EXPECT = [
 ];
 const SELFTEST_MUST_NOT = [
   ["tap targets", "/bad/", /villkoren/, "a link inside running text"],
+  ["sideways scroll", "/bad/", /closedwide/, "a wide line inside a closed details, named as the cause"],
   ["reduced motion", "/bad/", /okgrow|okclip/, "bars that rest at none and grow to scaleX(1) or inset(0) with full motion"],
   ["phone profile", "/heavy/", /./, "the phone profile's own check on a throttled load"],
   ["bytes", "/worker/", /not counted/, "a worker's requests left out of the count"],
