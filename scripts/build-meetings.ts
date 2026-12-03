@@ -310,6 +310,16 @@ function build(id: string): Meeting | null {
 // "Och Eva för din fråga" (Halmstad 2026-11-26, § 3). A rule takes the answer form after a withheld turn; a kept list,
 // data/redact.json, takes what the rule cannot tell from a councillor's first name ("tack så mycket, Eva.").
 const ASKER = /(\b(?:[Tt]ack|[Oo]ch|[Tt]ackar)(?:\s+så(?:\s+(?:hemskt|väldigt))?\s+mycket)?,?\s+)(\p{Lu}\p{Ll}{2,})(,?\s+för\s+(?:din|ditt|dina|er|ert|era)\s+(?:fråga|frågor|förslag|frågeställning|synpunkt|synpunkter|inlägg)(?!\p{L}))/gu;
+// The other forms a reply takes (design review pass 3, P1): "din fråga, Gaute?" (Kalix 2026-04-27), "om <namn> har en
+// följdfråga? Är <namn> på plats?" (Varberg 2026-10-20), "det är <namn>, har rätt att ställa en följdfråga" (Varberg
+// 2026-09-22). Each keeps ASKER's scope: only turns after a withheld turn, where Halmstad 2026-10-22's councillor
+// ("Tack för din fråga, <namn>." in Ledamöternas frågestund, no withheld turn) stays named.
+const RESIDENT = [
+  /((?<!\p{L})(?:din|er)\s+fråga,\s+)(\p{Lu}\p{Ll}{2,})()(?=\s*[?!.])/gu,
+  /((?<!\p{L})om\s+)(\p{Lu}\p{Ll}{2,}(?:\s+\p{Lu}\p{Ll}{2,})?)(\s+har\s+en\s+följdfråga)/gu,
+  /((?<!\p{L})[Ää]r\s+)(\p{Lu}\p{Ll}{2,})(\s+på\s+plats)/gu,
+  /((?<!\p{L})det\s+är\s+)(\p{Lu}\p{Ll}{2,}(?:\s+\p{Lu}\p{Ll}{2,})?)(,?\s+(?:som\s+)?har\s+rätt\s+att\s+ställa\s+en\s+följdfråga)/gu,
+];
 const NOT_A_NAME = new Set(["Herr", "Fru", "Ordförande", "Alla", "Allihop", "Ledamot"]);
 const REDACT: { meeting: string; find: string; replace: string }[] = existsSync("data/redact.json") ? JSON.parse(readFileSync("data/redact.json", "utf8")) : [];
 function redactResidents(m: Meeting): number {
@@ -317,7 +327,10 @@ function redactResidents(m: Meeting): number {
   for (const item of m.items) {
     const first = item.turns.findIndex(t => t.hidden === "public");
     if (first < 0) continue;
-    for (const t of item.turns.slice(first + 1)) if (t.text) t.text = t.text.replace(ASKER, (all, a, name, b) => (NOT_A_NAME.has(name) ? all : (n++, `${a}[namn]${b}`)));
+    for (const t of item.turns.slice(first + 1)) {
+      if (!t.text) continue;
+      for (const re of [ASKER, ...RESIDENT]) t.text = t.text.replace(re, (all, a, name, b) => (NOT_A_NAME.has(name) ? all : (n++, `${a}[namn]${b}`)));
+    }
   }
   for (const r of REDACT.filter(r => r.meeting === m.id)) {
     let hit = 0;
