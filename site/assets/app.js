@@ -49,6 +49,15 @@
   window.addEventListener("hashchange", reveal);
   reveal();
 
+  // "Visa mindre" sits at the foot of a long speech; closing it there left the reader far below, among the next
+  // speeches. The speech's start comes back into view instead (design review pass 3, should-fix 2).
+  document.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (d.tagName !== "DETAILS" || d.open) return;
+    var t = d.closest(".turn");
+    if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+  }, true);
+
   // ---- the home figures count up once; the final value is in the HTML and holds the width ----
   var fmt = window.Intl ? new Intl.NumberFormat("sv-SE") : null;
   if (!reduce && window.requestAnimationFrame) document.querySelectorAll(".count[data-to]").forEach(function (c) {
