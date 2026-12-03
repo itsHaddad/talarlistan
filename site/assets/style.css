@@ -14,6 +14,9 @@
   /* Three radii: cards, controls, pills. */
   --r: 12px; --r-sm: 8px; --r-pill: 999px;
   --maxw: 74rem; --read: 44rem;
+  /* Spacing: the Webdesign scale (design review pass 3, S1). */
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 5rem;
+  --section: clamp(3.5rem, 2.6rem + 4vw, 5rem);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --dur-press: 150ms; --ease-out: cubic-bezier(.22, 1, .36, 1);
@@ -474,4 +477,61 @@ details.more[open] > summary .open, details.more:not([open]) > summary .close { 
 @media (prefers-reduced-motion: no-preference) {
   .btn, a.chip, .theme { transition-property: background-color, border-color, color, transform; }
   .btn:active, a.chip:active, .theme:active { transform: scale(.97); }
+}
+
+/* Desktop layout: rails and columns (design review pass 3, E1) */
+/* UiStandard "No empty side" (A, 2026-12-03). A reading page is a column of about 75 characters on the shared left edge
+   with a rail beside it of what belongs there (the speaking order, the bars, the page's sections), kept in view as the
+   column scrolls. Below 1100 px the same blocks stack in source order at the reading measure, as before. */
+.wrap.read > .item-body { max-width: none; }
+.item-body > * { max-width: var(--read); }
+.toc, .related { display: none; }
+/* A long title wraps beside its count instead of pushing the count onto a line of its own. */
+.related .list > li > span:first-child { flex: 1 1 0; min-width: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.prose .toc li { margin: 0; }
+.toc a { display: flex; align-items: center; min-height: 44px; padding-inline: var(--s-3); border-left: 2px solid var(--line); color: var(--ink-2); text-decoration: none; line-height: 1.3; }
+.toc a:hover { color: var(--accent-2); border-left-color: var(--accent); }
+.prose .toc h2 { font-family: var(--font); letter-spacing: 0; margin-top: 0; }
+@media (min-width: 1100px) {
+  .item-body:not(.solo) { display: grid; grid-template-columns: minmax(0, 36rem) minmax(16rem, 1fr); grid-template-rows: auto 1fr; column-gap: var(--s-7); align-items: start; }
+  .item-body > * { grid-column: 1; }
+  .item-body > .rail { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: var(--s-4); max-height: calc(100svh - var(--s-6)); overflow: auto; overscroll-behavior: contain; }
+  /* A rail without a frame of its own keeps room for the rows' hover fill and the focus ring inside its scroll box. */
+  .item-body > .rail:not(.strip) { padding: var(--s-1) var(--s-3); margin: calc(-1 * var(--s-1)) calc(-1 * var(--s-3)); }
+  /* The contents start level with the title, which sits under the page's top gap (.head.top-gap). */
+  .item-body > .rail.toc { display: block; margin-top: var(--s-7); }
+  .item-body > .rail.related { display: block; }
+  /* Beside the quotes a chart needs its name; a phone shows it under the person's figures without one, as before. */
+  .rail .sr.h-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+  /* /moten/ and /amne/: the rows in two columns. */
+  .wrap.read > .cols, .wrap.read > .wide { max-width: none; }
+  .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-7); }
+  .list.cols { display: grid; border-top: 0; }
+  .list.cols > li:nth-child(-n+2) { border-top: 1px solid var(--line); }
+}
+/* /kommuner/: the län side by side; at 390 one column, as before. */
+.lans { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); column-gap: var(--s-7); align-items: start; }
+/* Home: the newest meetings under the figures, in the hero's left column beside the newest debate. */
+.recent > h2 { font-size: 1rem; font-family: var(--font); letter-spacing: 0; color: var(--muted); font-weight: 650; margin: 0 0 var(--s-2); }
+/* Home and /bevakning/: two sections side by side. */
+.pair > * { max-width: var(--read); }
+@media (min-width: 1024px) {
+  .hero { grid-template-rows: auto auto 1fr; }
+  .hero > .strip { grid-row: 1 / span 3; }
+  .hero > .recent { grid-column: 1; grid-row: 3; margin-top: var(--s-6); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-7); align-items: start; }
+  .pair.lead-right { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .pair > * { max-width: none; }
+  /* /bevakning/: name and organisation on one row, so the form ends near the terms beside it (no empty side under them). */
+  .pair .form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-4); }
+  .pair .form > * { grid-column: 1 / -1; }
+  .pair .form > .field:nth-of-type(-n+2) { grid-column: auto; }
+  /* /bevakning/: the three steps side by side, on the same columns as the offer cards under them. */
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-4); }
+  /* /sok/: filters beside the results, so the first hits are in the first screen. */
+  .wrap.read > #search { max-width: none; }
+  #search .pagefind-ui__drawer { display: grid; grid-template-columns: 15rem minmax(0, 40rem); column-gap: var(--s-7); align-items: start; }
+  #search .pagefind-ui__filter-panel { position: sticky; top: var(--s-4); }
+  #search .pagefind-ui__form { max-width: calc(15rem + var(--s-7) + 40rem); }
 }
