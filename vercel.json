@@ -37,7 +37,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-QXwAzQPxWNB1V/C3WCykHsZd1bZx9XK6Nc+LEPpH1gs=' 'wasm-unsafe-eval'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-qXWV/Azno9NZuxadTYQIfL9KJqsjlIYQnqKOWtYkQY0=' 'wasm-unsafe-eval'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
         },
         {
           "key": "X-Robots-Tag",

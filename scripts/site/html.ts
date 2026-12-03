@@ -24,9 +24,11 @@ const LOGO = `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"
 const SUN = `<svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
 const MOON = `<svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg>`;
 
-// The one inline script: the chosen theme before first paint, and the browser bar's colour with it.
+// The one inline script: the chosen theme before first paint, and the browser bar's colour with it. An address with a
+// query hides /sok/'s start panel, and on /sok/ starts the search engine and fetches the first five hits while the rest of
+// the page loads; Pagefind's UI then finds the engine running and the hits cached, as both import the same module.
 // Its SHA-256 is in the Content-Security-Policy (vercel.json); build.ts checks they match.
-export const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t){document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==="dark"?"#101216":"#f7f6f2"})}if(/[?&]q=[^&]/.test(location.search))document.documentElement.classList.add("has-q")}catch(e){}`;
+export const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t){document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==="dark"?"#101216":"#f7f6f2"})}var q=new URLSearchParams(location.search).get("q");if(q){document.documentElement.classList.add("has-q");if(location.pathname==="/sok/")import("/pagefind/pagefind.js").then(function(p){return p.search(q)}).then(function(r){return Promise.all(r.results.slice(0,5).map(function(x){return x.data()}))}).catch(function(){})}}catch(e){}`;
 
 export type PageOpts = {
   path: string; title: string; description: string; body: string; section?: string;
@@ -59,7 +61,7 @@ ${o.noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/source-serif-4-650.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/talarlistan-serif-650.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v=${BUILD}">
 <script>${THEME_SCRIPT}</script>
 ${o.head ?? ""}
