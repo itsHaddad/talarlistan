@@ -378,13 +378,37 @@ export function reducedCheck(finals) {
   const h = window.__mh, m = window.__m;
   const after = m.anim.filter(a => m.loadAt !== null && a.t >= m.loadAt - 1);
   const running = document.getAnimations().filter(a => a.playState === "running" || a.pending).map(h.anim);
+  // Compared as drawn, not as written: an animation that ends at scaleX(1) or inset(0 0% 0 0) leaves the same
+  // picture as "none", which is where reduced motion rests (the first run on main flagged 243 such bars).
+  const zero = s => s.trim().split(/\s+/).every(x => parseFloat(x) === 0);
+  const drawn = (k, v) => {
+    if (v == null) return v;
+    v = String(v).trim();
+    if (k === "transform") {
+      const mm = /^matrix(3d)?\(([^)]+)\)$/.exec(v);
+      if (!mm) return v;
+      const n = mm[2].split(",").map(Number), id = mm[1] ? [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] : [1, 0, 0, 1, 0, 0];
+      return id.every((x, i) => Math.abs(n[i] - x) < 1e-3) ? "none" : n.map(x => Math.round(x * 1000) / 1000).join(",");
+    }
+    if (k === "clipPath") {
+      const ins = /^inset\((.*)\)$/.exec(v);
+      if (!ins) return v;
+      const [box, round] = ins[1].split(/\s+round\s+/);
+      return zero(box) && (!round || zero(round.replace(/\//g, " "))) ? "none" : v;
+    }
+    if (k === "translate") return zero(v.replace(/none/, "0")) ? "none" : v;
+    if (k === "scale") return v === "none" || v.split(/\s+/).every(x => parseFloat(x) === 1) ? "none" : v;
+    if (k === "rotate") return v === "none" || /^0(deg|rad|turn)?$/.test(v) ? "none" : v;
+    if (k === "opacity") return String(Math.round(parseFloat(v) * 100) / 100);
+    return v;
+  };
   const notFinal = [];
   for (const t of finals || []) {
     if (t.infinite || !t.state) continue;
     const el = document.querySelector(t.path);
     if (!el) continue;
     const now = h.state(el, t.pseudo);
-    for (const k of Object.keys(t.state)) if (now[k] !== t.state[k]) { notFinal.push({ el: t.desc, prop: k, now: now[k], final: t.state[k] }); break; }
+    for (const k of Object.keys(t.state)) if (drawn(k, now[k]) !== drawn(k, t.state[k])) { notFinal.push({ el: t.desc, prop: k, now: now[k], final: t.state[k] }); break; }
   }
   const collapsed = v => { const mm = /^matrix\(([^)]+)\)$/.exec(v); if (!mm) return false; const [a, b, c, d] = mm[1].split(",").map(Number); return Math.hypot(a, b) < 0.01 || Math.hypot(c, d) < 0.01; };
   const hidden = [];
@@ -762,9 +786,13 @@ body { margin: 0; font: 16px/1.5 sans-serif; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .reveal { opacity: 0; }
 footer li a { font-size: 14px; }
+.okgrow, .okclip { display: block; height: 10px; background: teal; transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) { .okgrow { transform: scaleX(0); animation: okgrow .3s ease-out forwards; } .okclip { clip-path: inset(0 100% 0 0); animation: okclip .3s ease-out forwards; } }
+@keyframes okgrow { to { transform: scaleX(1); } }
+@keyframes okclip { to { clip-path: inset(0 0% 0 0); } }
 </style></head><body>
 <header><button class="theme" type="button" aria-label="Tema" style="width:48px;height:48px">T</button></header>
-<main><div id="shift"></div><h1>Självtest</h1><div class="bar"></div><span class="spin">*</span>
+<main><div id="shift"></div><h1>Självtest</h1><div class="bar"></div><span class="spin">*</span><span class="okgrow"></span><span class="okclip"></span>
 <p class="reveal">Den här texten syns aldrig.</p>
 <p>Läs mer i <a href="#villkor">villkoren</a> innan du börjar.</p>
 <div class="wide"></div><img src="/finns-inte.png" alt=""></main>
@@ -797,6 +825,7 @@ const SELFTEST_EXPECT = [
 ];
 const SELFTEST_MUST_NOT = [
   ["tap targets", "/bad/", /villkoren/, "a link inside running text"],
+  ["reduced motion", "/bad/", /okgrow|okclip/, "bars that rest at none and grow to scaleX(1) or inset(0) with full motion"],
   ["phone profile", "/heavy/", /./, "the phone profile's own check on a throttled load"],
   ["bytes", "/worker/", /not counted/, "a worker's requests left out of the count"],
 ];
