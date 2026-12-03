@@ -185,6 +185,19 @@ export function cssTimes(css) {
   const body = css.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/--[\w-]+\s*:[^;}]*/g, " ");
   return [...body.matchAll(/(?<![\w.-])(?:\d*\.)?\d+m?s(?![\w-])/g)].map(m => body.slice(Math.max(0, m.index - 50), m.index + m[0].length + 10).replace(/\s+/g, " ").trim());
 }
+/** Spacing lives in the scale (--s-1 to --s-9, --section), so the rhythm of every page comes from one place (design
+ * review 2026-12-03, pass 3, S1: 38 raw values from .05em to 4.5rem). A rem or px length in a margin, padding or gap
+ * declaration is a finding; 0, auto, percentages, tokens and em values under .2em (nudges that scale with the text)
+ * are not. The token block itself is custom properties, which this does not read. */
+export function cssSpaces(css) {
+  const body = css.replace(/\/\*[\s\S]*?\*\//g, " ");
+  const out = [];
+  for (const m of body.matchAll(/(?<=[{;]\s*)((?:scroll-)?(?:margin|padding)(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?|(?:row-|column-|grid-)?gap)\s*:\s*([^;}]*)/g)) {
+    const raw = [...m[2].matchAll(/(?<![\w.-])-?((?:\d*\.)?\d+)(rem|px|em)(?![\w-])/g)].filter(([, n, u]) => +n !== 0 && !(u === "em" && +n < 0.2));
+    if (raw.length) out.push(`${m[1]}: ${m[2].trim()}`);
+  }
+  return out;
+}
 const toText = html => html
   .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ")
   .replace(/<[^>]+>/g, "")
@@ -255,6 +268,7 @@ export function textHits(pages, css, namesOk = {}) {
     hits[DEAD_LINK].push({ page: l.from, context: `${l.href} ("${l.label}"): ${!ids.has(path) ? "no such page" : fw ? `the #items map sends it to ${fw[2]}, which has no ${id}` : `no ${id} on that page`}` });
   }
   hits["time outside the duration tokens"] = css == null ? [] : cssTimes(css).map(context => ({ page: "/assets/style.css", context }));
+  hits["space outside the spacing tokens"] = css == null ? [] : cssSpaces(css).map(context => ({ page: "/assets/style.css", context }));
   return { files, hits, inpPage };
 }
 function* builtPages() {
@@ -1041,6 +1055,7 @@ const SELFTEST_EXPECT = [
   ["empty side", "/empty/", /right \d+ px empty/, "a 44rem column in a 74rem container", /^1366 light$/],
   ["text", "/selftest/fraga/", /name\? Gunnel,/, "a resident's name in the reply after a withheld turn"],
   ["text", "/selftest/fraga/", /#t-30 /, "a link to a speech that is not on its page"],
+  ["text", "/assets/style.css", /margin: 1\.25rem 0/, "a margin of 1.25rem outside the spacing tokens"],
 ];
 const SELFTEST_MUST_NOT = [
   ["tap targets", "/bad/", /villkoren/, "a link inside running text"],
@@ -1055,6 +1070,7 @@ const SELFTEST_MUST_NOT = [
   ["empty side", "/columns/", /./, "two full columns"],
   ["text", "/selftest/fraga/", /name\? (?:Susanne|Andersson|Kalix|Tack|Om),/, "a speaker's own name, a listed place, and words that start a sentence"],
   ["text", "/selftest/fraga/", /#t-(?:20|45) /, "a link to a speech on its page, and one the #items map sends on to the next part"],
+  ["text", "/assets/style.css", /padding: var|gap: \.1em|--s-|hover/, "token spacing, an em nudge, the token block, and a selector called gap"],
 ];
 // A 44rem column of text in a 74rem container, and the same container in two full columns.
 const wrapPage = (title, body) => `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>
@@ -1064,6 +1080,8 @@ const para = `<p>${"Det här stycket är långt nog att fylla en rad i en spalt 
 const EMPTY_PAGES = { empty: wrapPage("Tom sida", `<div style="max-width:44rem">${para.repeat(12)}</div>`), columns: wrapPage("Två spalter", `<div class="cols"><div>${para.repeat(6)}</div><div>${para.repeat(6)}</div></div>`) };
 // A withheld turn and a reply that names the resident; links to a speech on its page, to one that is not there, and to
 // one a debate's first part sends on to its second.
+// A raw margin among token spacing, an em nudge, the token block, and a selector that happens to be called gap.
+const PLANT_CSS = `:root { --s-2: .5rem; --s-4: 1rem; } .a { margin: 1.25rem 0; padding: var(--s-2) calc(var(--s-4) * -1); gap: .1em; } .gap:hover { color: teal; }`;
 export const TEXT_PLANTS = [
   { url: "/selftest/fraga/", html: `<main><div class="turn hidden" id="t-10"><h3>Allmänheten</h3><div class="say"><p>Inlägg från allmänheten publiceras inte.</p></div></div><div class="turn" data-party="S" id="t-20" data-pagefind-title="Susanne Andersson (S), 0:20"><h3><a class="who" href="/p/">Susanne Andersson</a></h3><div class="say"><p>Tack för frågan. Om det var svar på din fråga, Gunnel? Det sa också Susanne Andersson, och Kalix växer.</p></div></div><a href="/selftest/fraga/#t-20">finns</a> <a href="/selftest/fraga/#t-30">saknas</a> <a href="/selftest/lang/#t-45">vidare</a></main>` },
   { url: "/selftest/lang/", html: `<main><script type="application/json" id="items">[[40,90,"/selftest/lang/del-2/"]]</script></main>` },
@@ -1108,7 +1126,7 @@ async function selfTest(browser, out) {
   const base = `http://127.0.0.1:${server.address().port}`;
   const pages = [{ type: "self-test", path: "/bad/" }, { type: "self-test heavy", path: "/heavy/" }, { type: "self-test worker", path: "/worker/" }, { type: "self-test fonts", path: "/fonts/" }];
   const start = failures.length;
-  textReport(textHits(TEXT_PLANTS, null, { words: ["Kalix"] }).hits);
+  textReport(textHits(TEXT_PLANTS, PLANT_CSS, { words: ["Kalix"] }).hits);
   try {
     const matrix = [await runType(browser, base, pages[0], dir), [], [], []];
     const phone = [];
