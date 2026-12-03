@@ -8,6 +8,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://talarlistan-api.itshaddad.workers.dev/:path*"
+    },
+    {
+      "source": "/8b6476923e34e6f1b903a725880020cd.txt",
+      "destination": "/assets/8b6476923e34e6f1b903a725880020cd.txt"
     }
   ],
   "headers": [
