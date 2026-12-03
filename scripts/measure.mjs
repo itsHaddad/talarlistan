@@ -5,7 +5,7 @@
 // Checks: build stamp; every page type from dist/sitemap.xml at 390, 1366 and 1920 in light and dark, once with
 // reduced motion and once at 320 x 640; CLS; LCP and bytes on the wire on a phone profile; an INP stand-in;
 // tap targets at 390; text asserts over every built HTML file; console errors and failed requests. First it
-// runs the same checks on two pages made to break them, and a detector that misses is a failure too.
+// runs the same checks on three pages made to break them, and a detector that misses is a failure too.
 // Writes <out>/measure.json and a table to $GITHUB_STEP_SUMMARY. The last summary line is "GATE RUNNER: PASS",
 // or "GATE RUNNER: FAIL" followed by the failures, one per line, and the exit code is 1.
 // scripts/shots.mjs imports smallTargets from here, so both scripts apply the same tap-target rule.
@@ -509,27 +509,31 @@ async function phoneRun(browser, base, pg) {
   const url = base + pg.path;
   const w = watch(page, url, pg.type === "404");
   const cdp = await ctx.newCDPSession(page);
-  const reqs = new Map();
-  let inflight = 0, last = Date.now();
-  cdp.on("Network.requestWillBeSent", e => {
-    if (e.request.url.startsWith("data:")) return;
-    if (!reqs.has(e.requestId)) { inflight++; reqs.set(e.requestId, { url: e.request.url, type: e.type || "Other" }); }
+  // Requests and bytes come from Playwright's network events: it takes the sizes from Network.loadingFinished's
+  // encodedDataLength on every session, the page's web workers included (search runs Pagefind in one, and its index
+  // never reached a CDP session of our own on the page). That session's total is kept as a cross-check. A worker is
+  // throttled with its page.
+  const reqs = new Map(), sized = [];
+  let last = Date.now(), pageSession = 0;
+  page.on("request", q => {
     last = Date.now();
+    if (!q.url().startsWith("data:")) reqs.set(q, { url: q.url(), type: q.resourceType(), done: false });
   });
-  cdp.on("Network.responseReceived", e => {
-    const q = reqs.get(e.requestId);
-    if (!q) return;
-    q.type = e.type || q.type; q.status = e.response.status; q.protocol = e.response.protocol;
-    q.encoding = Object.entries(e.response.headers || {}).find(([k]) => k.toLowerCase() === "content-encoding")?.[1] || "";
+  page.on("requestfinished", q => {
+    last = Date.now();
+    const e = reqs.get(q);
+    if (!e) return;
+    e.done = true;
+    sized.push(Promise.all([q.sizes(), q.response()]).then(([s, resp]) => {
+      Object.assign(e, { bytes: s.responseHeadersSize + s.responseBodySize, status: resp?.status(), encoding: resp?.headers()["content-encoding"] ?? "" });
+    }, err => { e.sizeError = String(err?.message ?? err).split("\n")[0].slice(0, 120); }));
   });
-  const done = (id, bytes, err) => {
-    const q = reqs.get(id);
-    if (!q || q.bytes !== undefined) return;
-    q.bytes = bytes; if (err) q.failed = err;
-    inflight--; last = Date.now();
-  };
-  cdp.on("Network.loadingFinished", e => done(e.requestId, e.encodedDataLength));
-  cdp.on("Network.loadingFailed", e => done(e.requestId, 0, e.errorText));
+  page.on("requestfailed", q => {
+    last = Date.now();
+    const e = reqs.get(q);
+    if (e) Object.assign(e, { done: true, bytes: 0, failed: q.failure()?.errorText ?? "failed" });
+  });
+  cdp.on("Network.loadingFinished", e => { pageSession += e.encodedDataLength; });
   const r = {};
   try {
     await cdp.send("Network.enable");
@@ -538,7 +542,8 @@ async function phoneRun(browser, base, pg) {
     await page.goto(url, { waitUntil: "load", timeout: 120000 });
     const loaded = Date.now();
     // Wait for the network to go quiet (search loads its index after load), and at least load + 2 s.
-    while (Date.now() - loaded < 20000 && (inflight > 0 || Date.now() - last < 500)) await sleep(100);
+    const busy = () => [...reqs.values()].some(e => !e.done);
+    while (Date.now() - loaded < 20000 && (busy() || Date.now() - last < 500)) await sleep(100);
     const left = WINDOW_MS - (Date.now() - loaded);
     if (left > 0) await sleep(left);
     const m = await page.evaluate(() => {
@@ -550,11 +555,15 @@ async function phoneRun(browser, base, pg) {
   } catch (e) { r.error = String(e?.message ?? e).split("\n")[0].slice(0, 300); }
   w.stop();
   r.errors = [...new Set(w.list)];
+  await Promise.all(sized);
   const list = [...reqs.values()];
-  r.requests = list.map(q => ({ url: q.url.replace(/^https?:\/\/[^/]+/, ""), type: q.type, status: q.status, encoding: q.encoding, bytes: q.bytes ?? null, failed: q.failed }));
+  const short = u => u.replace(/^https?:\/\/[^/]+/, "");
+  r.requests = list.map(q => ({ url: short(q.url), type: q.type, status: q.status, encoding: q.encoding, bytes: q.bytes ?? null, failed: q.failed, unfinished: !q.done || undefined, sizeError: q.sizeError }));
   r.bytes = list.reduce((n, q) => n + (q.bytes ?? 0), 0);
+  r.bytesPageSession = pageSession;
+  r.unfinished = list.filter(q => !q.done || q.sizeError).map(q => short(q.url));
   r.byType = {};
-  for (const q of list) r.byType[q.type.toLowerCase()] = (r.byType[q.type.toLowerCase()] ?? 0) + (q.bytes ?? 0);
+  for (const q of list) r.byType[q.type] = (r.byType[q.type] ?? 0) + (q.bytes ?? 0);
   await ctx.close();
   return r;
 }
@@ -668,6 +677,7 @@ function judge(pages, matrix, phone, inp) {
     if (lcp == null) fail("LCP", pg.path, PHONE_VIEW, "not measured", p.lcpError ?? "no largest-contentful-paint entry");
     else if (lcp > BUDGET.lcpMs) fail("LCP", pg.path, PHONE_VIEW, `${(lcp / 1000).toFixed(2)} s`, `budget ${BUDGET.lcpMs / 1000} s; median of ${lcps.map(t => (t / 1000).toFixed(2)).join(", ")} s; element ${p.lcp?.el}`);
     if (p.bytes > BUDGET.bytes) fail("bytes", pg.path, PHONE_VIEW, kb(p.bytes), `budget ${kb(BUDGET.bytes)}; ` + Object.entries(p.byType).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${kb(n)}`).join(", "));
+    if (p.unfinished?.length) fail("bytes", pg.path, PHONE_VIEW, `${p.unfinished.length} requests not counted`, `still loading, or without a size, 20 s after load: ${p.unfinished.slice(0, 4).join(", ")}`);
     if (p.cls > BUDGET.cls) fail("CLS", pg.path, PHONE_VIEW, p.cls.toFixed(3), clsDetail(p));
     // The runner checks its own throttle: Chromium adds the latency while the body is read, so the document cannot
     // be complete before it, and a large document cannot arrive faster than the profile's bandwidth.
@@ -783,27 +793,36 @@ const SELFTEST_EXPECT = [
   ["LCP", "/heavy/", /./, "a heading after 675 KB"],
   ["bytes", "/heavy/", /./, "675 KB on the wire"],
   ["INP stand-in", "/heavy/", /./, "a 300 ms click handler"],
+  ["bytes", "/worker/", /fetch 20\d\.\d KB/, "200 KB fetched by a web worker", /^phone/],
 ];
 const SELFTEST_MUST_NOT = [
   ["tap targets", "/bad/", /villkoren/, "a link inside running text"],
   ["phone profile", "/heavy/", /./, "the phone profile's own check on a throttled load"],
+  ["bytes", "/worker/", /not counted/, "a worker's requests left out of the count"],
 ];
+// A small page whose web worker fetches 200 KB that does not compress, as search does with its index.
+const WORKER_PAGE = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Arbetare</title></head><body>
+<h1>Arbetare</h1><script>new Worker("/worker.js").onmessage = function (e) { document.title = "Hämtat " + e.data; };</script>
+</body></html>`;
+const WORKER_JS = `fetch("/blob.bin").then(function (r) { return r.arrayBuffer(); }).then(function (b) { postMessage(b.byteLength); });\n`;
 
 async function selfTest(browser, out) {
   const dir = join(out, "selftest"); // screenshots of the planted faults
   const site = mkdtempSync(join(tmpdir(), "measure-selftest-"));
   mkdirSync(dir, { recursive: true });
-  mkdirSync(join(site, "bad"));
-  mkdirSync(join(site, "heavy"));
+  for (const d of ["bad", "heavy", "worker"]) mkdirSync(join(site, d));
   writeFileSync(join(site, "bad", "index.html"), BAD_PAGE);
   writeFileSync(join(site, "heavy", "index.html"), heavyPage(randomBytes(675 * 1024).toString("base64")));
+  writeFileSync(join(site, "worker", "index.html"), WORKER_PAGE);
+  writeFileSync(join(site, "worker.js"), WORKER_JS);
+  writeFileSync(join(site, "blob.bin"), randomBytes(200 * 1024));
   writeFileSync(join(site, "404.html"), "<!doctype html><title>404</title>");
   const server = await serveDist(site);
   const base = `http://127.0.0.1:${server.address().port}`;
-  const pages = [{ type: "self-test", path: "/bad/" }, { type: "self-test heavy", path: "/heavy/" }];
+  const pages = [{ type: "self-test", path: "/bad/" }, { type: "self-test heavy", path: "/heavy/" }, { type: "self-test worker", path: "/worker/" }];
   const start = failures.length;
   try {
-    const matrix = [await runType(browser, base, pages[0], dir), []];
+    const matrix = [await runType(browser, base, pages[0], dir), [], []];
     const phone = [];
     for (const pg of pages) {
       const runs = [await phoneRun(browser, base, pg)];
@@ -859,7 +878,7 @@ async function main() {
       const runs = [await phoneRun(browser, base, pg)];
       if (runs[0].lcp?.t > BUDGET.lcpMs) for (let k = 0; k < 2; k++) runs.push(await phoneRun(browser, base, pg));
       phone.push(runs);
-      console.log(`phone ${pg.type} ${pg.path}: LCP ${runs.map(r => ms(r.lcp?.t)).join(", ")}, ${kb(runs[0].bytes)} on the wire, CLS ${runs[0].cls ?? "n/a"}, document complete at ${ms(runs[0].nav?.responseEnd)}${runs[0].error ? ", " + runs[0].error : ""}`);
+      console.log(`phone ${pg.type} ${pg.path}: LCP ${runs.map(r => ms(r.lcp?.t)).join(", ")}, ${kb(runs[0].bytes)} on the wire (${runs[0].requests.length} requests; the page's own CDP session saw ${kb(runs[0].bytesPageSession)}), CLS ${runs[0].cls ?? "n/a"}, document complete at ${ms(runs[0].nav?.responseEnd)}${runs[0].error ? ", " + runs[0].error : ""}`);
     }
     if (text.inpPage) {
       inp = await inpRun(browser, base, text.inpPage);
