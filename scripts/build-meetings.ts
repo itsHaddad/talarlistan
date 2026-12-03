@@ -94,6 +94,7 @@ const NAMED_CALL = new RegExp([
   "\\b(?:[Dd]är hittar vi|[Dd]å tar vi) \\p{Lu}\\p{Ll}+(?:[ -]\\p{Lu}\\p{Ll}+)+",
   "\\b[Rr]eplik (?:från|av) \\p{Lu}\\p{Ll}+",
   "\\b[Vv]i börjar (?:då |nu )?med \\p{Lu}\\p{Ll}+(?:[ -]\\p{Lu}\\p{Ll}+)+",
+  "\\b[Dd]å står \\p{Lu}\\p{Ll}+(?:[ -]\\p{Lu}\\p{Ll}+)+",
   "\\p{Lu}\\p{Ll}+(?: \\p{Lu}\\p{Ll}+)+,? begär(?:t|s)? (?:ordet|replik|genmäle)",
 ].join("|"), "u");
 const HAND = /varsågo\p{L}*|(?<!\b(?:jag|vi) )har begärt (?:ordet|replik|genmäle)|begär(?:s|t)? (?:ordet|replik|genmäle) (?:av|från)|(?:ordet|replik|genmäle) (?:har )?begärts (?:av|från)|har begärts av|(?:(?:ger|lämnar)(?: jag)?(?: över)? |går )ordet (?:vidare |istället |sedan |nu )?(?:till|över)|ordet går (?:vidare |istället |sedan |nu )?(?:till|över)|kommer ordet (?:att )?gå (?:vidare )?till|nästa (?:talare|person på talarlistan)|\bpå tur\b|vilka repliker|replik på (?:det|detta)|vill (?:också )?replikera|välkommen (?:fram|upp)\b|välkomna(?:r)? (?:jag |vi )?(?:upp|fram)\b|^vars(?:[,.!]|$)|(?:inga|ingen) (?:fler|mer|annan) som (?:begär|begärt|önskar|vill ha) ordet/iu;
@@ -197,7 +198,7 @@ const TARGETS = [
   new RegExp(String.raw`[Oo]rdet\s+(?:vidare\s+|istället\s+)?(?:till|åt)\s+(?:(?:vice|förste|andre|kommunstyrelsens|ordförande[n]?|motionären|interpellanten|kommunalrådet|oppositionsrådet)\s+)*${NAME}`, "u"),
   new RegExp(String.raw`begärts?\s+av\s+${NAME}`, "u"),
   new RegExp(String.raw`${NAME},?\s+(?:${PARTY_})?varsågo`, "u"),
-  new RegExp(String.raw`(?:[Nn]ästa talare är|[Nn]äst på tur(?: är)?|[Dd]å är det|[Ss]en har vi|[Oo]ch sen har vi|[Dd]å har vi|[Dd]å tar vi|[Dd]är hittar vi|[Vv]älkommen (?:fram|upp),?|[Vv]älkomna(?:r)? (?:jag |vi )?(?:upp|fram),?|[Vv]i börjar (?:då |nu )?med|[Rr]eplik (?:från|av))\s+${NAME}`, "u"),
+  new RegExp(String.raw`(?:[Nn]ästa talare är|[Nn]äst på tur(?: är)?|[Dd]å är det|[Ss]en har vi|[Oo]ch sen har vi|[Dd]å har vi|[Dd]å tar vi|[Dd]är hittar vi|[Vv]älkommen (?:fram|upp),?|[Vv]älkomna(?:r)? (?:jag |vi )?(?:upp|fram),?|[Vv]i börjar (?:då |nu )?med|[Rr]eplik (?:från|av)|[Dd]å står)\s+${NAME}`, "u"),
   new RegExp(String.raw`^(?:(?:[Oo]ch )?(?:[Nn]u |[Dd]å )?(?:[Hh]ar|[Ää]r det)\s+)?${NAME},\s*(?:\p{Lu}\p{Ll}+(?:erna|partiet)|[A-ZÅÄÖ]{1,3})\b(?:[,.!]?\s*(?:(?:och )?(?:vars\u00E5go\p{L}*|replik\p{L}*|genm\u00E4le|d\u00E4refter|sedan)\b.*)?)?[.!?]?$`, "u"),
 ];
 function targetOf(x: string): string | null | undefined {
@@ -244,6 +245,9 @@ function chairEdges(turns: Turn[], segs: Seg[]): Turn[] {
     // The chair thanks the speaker by name at the end ("Tack för det, Anna Olofsdotter, Moderaterna."; "Tackar, Peter."): no
     // one thanks themself, so a short thanks naming this speaker in the turn's last 30 words is the chair's. After a call it
     // is the next speaker's ("Varsågod Erik." "Tack Elisabeth för din fråga." at the end of Elisabeth's turn).
+    // A bare party name ending the member's words is the chair calling or thanking ("… i valberedningen. Tack!
+    // Centerpartiet."; "Tack! Vänsterpartiet. Då går ordet över till …").
+    { let k = n - 1; while (k > 0 && S[k].kind !== "own") k--; if (k > 0 && /^\p{Lu}\p{Ll}+(?:erna|partiet)[.!]?$/u.test(S[k].t)) S[k].kind = "chair"; }
     const afterCall = (i: number) => { for (let j = i - 1; j >= 0 && S[j].kind !== "own"; j--) if (S[j].kind === "hand") return true; return false; };
     for (let i = n - 1, w = 0; i >= 0 && (w += S[i].w) <= 30; i--) if (S[i].kind === "own" && S[i].w <= 14 && /^Tack(?:ar)?\b/u.test(S[i].t) && namedIn(t, S[i].t.replace(/^\p{L}+/u, "").replace(/\b(?:ordförande|ordföranden|presidiet|ledamöter|åhörare)\b/giu, "")) && !afterCall(i)) S[i].kind = "chair";
     const fo = S.findIndex(s => s.kind === "own");
@@ -577,9 +581,9 @@ function build(id: string): Meeting | null {
 }
 
 // Reviewed cuts (data/chair-cuts.json): the chair's words that the sentence rules leave inside a member's turn, each read
-// in the transcript (design review pass 4, B7). A part goes to the chair, to no name (a guest such as the auditor), or
-// stays the speaker's; its time is the turn's, shared by characters. An entry that no longer matches stops the build.
-type Cut = { meeting: string; at: number; speaker: string; first?: "chair" | "unnamed"; split?: [string, "chair" | "unnamed" | "speaker"][]; why: string };
+// in the transcript (design review pass 4, B7). A part goes to the chair, to no name (a guest such as the auditor), stays
+// the speaker's, or is dropped (the recogniser's junk: quoted fragments, a phrase looping); its time is the turn's, shared by characters. An entry that no longer matches stops the build.
+type Cut = { meeting: string; at: number; speaker: string; first?: "chair" | "unnamed" | "drop"; split?: [string, "chair" | "unnamed" | "speaker" | "drop"][]; why: string };
 const CUTS: Cut[] = existsSync("data/chair-cuts.json") ? JSON.parse(readFileSync("data/chair-cuts.json", "utf8")).cuts : [];
 function applyCuts(id: string, items: Item[]) {
   for (const c of CUTS) {
@@ -598,7 +602,7 @@ function applyCuts(id: string, items: Item[]) {
       if (b.as === "speaker") return piece;
       const { chair: _c, ...rest } = piece;
       return b.as === "chair" ? { ...rest, speaker: null, label: null, chair: true } : { ...rest, speaker: null, label: null };
-    }).filter(p => p.text);
+    }).filter((p, j) => p.text && bounds[j].as !== "drop");
     hit.item.turns.splice(hit.k, 1, ...parts);
   }
 }
