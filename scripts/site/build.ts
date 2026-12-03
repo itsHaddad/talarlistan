@@ -724,7 +724,7 @@ function searchPage() {
 </div>`;
   put("/sok/", page({
     path: "/sok/", title: "Sök", description: "Sök i vad som sägs i Sveriges kommunfullmäktige.", body, section: "/sok/", noindex: true,
-    head: `<link rel="stylesheet" href="/pagefind/pagefind-ui.css">`,
+    head: `<link rel="stylesheet" href="/pagefind/pagefind-ui.css"><link rel="modulepreload" href="/pagefind/pagefind.js">`,
     scripts: `<script src="/pagefind/pagefind-ui.js"></script>`,
   }));
 }

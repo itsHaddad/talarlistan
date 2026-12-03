@@ -107,6 +107,15 @@
       element: "#search", showSubResults: true, showImages: false, showEmptyFilters: false, resetStyles: false, excerptLength: 28,
       translations: { placeholder: "Sök på ord, frågor eller namn", search_label: "Sök i debatterna", filters_label: "Filtrera", many_results: "[COUNT] träffar för ”[SEARCH_TERM]”", one_result: "1 träff för ”[SEARCH_TERM]”", zero_results: "Inga träffar för ”[SEARCH_TERM]”", load_more: "Visa fler träffar", clear_search: "Rensa", searching: "Söker efter ”[SEARCH_TERM]” …" },
     });
+    // The first search waits for the engine (about 160 KB, nearly 2 s on a phone). While the status says "Söker", or hits
+    // are still being filled in, a line runs along the foot of the field (UiStandard: every wait over a second gets a
+    // moving indicator). It sits in the field's frame, outside the flow, so nothing moves when it shows.
+    var bar = document.createElement("div"); bar.className = "busy-bar"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = "<span></span>";
+    var form = box.querySelector(".pagefind-ui__form"); if (form) form.prepend(bar); else box.prepend(bar);
+    new MutationObserver(function () {
+      var msg = box.querySelector(".pagefind-ui__message");
+      box.classList.toggle("busy", (!!msg && /^Söker/.test(msg.textContent)) || !!box.querySelector(".pagefind-ui__loading"));
+    }).observe(box, { childList: true, subtree: true, characterData: true });
     var q = new URLSearchParams(location.search).get("q");
     if (q) ui.triggerSearch(q);
   }

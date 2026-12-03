@@ -398,7 +398,15 @@ mark { background: var(--mark); color: inherit; border-radius: 0; padding: 0 .1e
 .pagefind-ui__filter-value:hover { background: var(--accent-bg); border-radius: var(--r-sm); }
 /* Pagefind's own rules carry a scoped class: the #search prefix lets ours win. */
 /* The results fill a reserved first screen, so the footer never moves inside the view while they arrive. */
-#search { min-height: 100svh; }
+#search { min-height: 100svh; position: relative; }
+/* While a search loads, a line runs along the foot of the field, inside its frame (app.js). With reduced motion it
+   stands still, and the status line above the hits says what is happening. */
+#search .busy-bar { position: absolute; left: var(--r-sm); right: var(--r-sm); top: 62px; height: 2px; overflow: hidden; visibility: hidden; pointer-events: none; }
+#search.busy .busy-bar { visibility: visible; }
+#search .busy-bar span { display: block; width: 40%; height: 100%; background: var(--accent); transform: translateX(-100%); }
+@media (prefers-reduced-motion: no-preference) { #search.busy .busy-bar span { animation: sweep var(--dur-hero) var(--ease-out) infinite; } }
+@media (prefers-reduced-motion: reduce) { #search .busy-bar span { width: 100%; transform: none; } }
+@keyframes sweep { to { transform: translateX(250%); } }
 /* Pagefind draws each hit as a placeholder and fills it in when its text arrives, which pushed the hits below it
    down (CLS 0.12-0.16). Show a hit only once it and every hit above it are filled in, and keep "Visa fler träffar"
    out of the way meanwhile (unless it has focus), so hits are only ever added below what is on screen. */
