@@ -284,7 +284,16 @@ const CHAIR_WORDS = [/varsågod/i, /har begärt ordet/i, /går ordet (?:vidare )
   /kommer ordet att gå till|göra sig redo|nästa anmälda talare|lämnar jag (?:över )?ordet till/iu,
   /talarlistan,? (?:är |var )?tom\b|(?:är|var) talarlistan tom|redo att gå till beslut|kan vi (?:därmed |då )?avsluta (?:överläggningen|debatten)|propositionen godtas/iu,
   /(?:^|[.!?¶] )(?:och )?(?:då )?beslutar (?:då )?(?:kommun)?fullmäktige\b/iu,
-  /\bvarsol\b|häng kvar/iu, /(?:^|[.!?] )(?:och )?(?:då )?(?:inget|ingen) (?:mer |fler )?(?:genmäle|replik)\b/iu];
+  /\bvarsol\b|häng kvar/iu, /(?:^|[.!?] )(?:och )?(?:då )?(?:inget|ingen) (?:mer |fler )?(?:genmäle|replik)\b/iu,
+  // Calls the chair's thanks were followed by (design review pass 6, B7).
+  /välkomnar (?:vi|jag|du)(?: upp| fram)? \p{Lu}/u, /genmäle (?:är )?begärt/iu, /dags för \p{Lu}\p{Ll}+(?:[ -]\p{Lu}\p{Ll}+)+/u];
+// Three structural checks next to the phrases (design review pass 6, B7): the turn's own speaker thanked by name in its last
+// 160 characters ("… Tack för det Roger Jönsson, Socialdemokraterna. Då välkomnar vi …": 61 turns on 39bcd87); a call to
+// its own speaker in the first 200; a named turn of 20 words or fewer that is procedure ("Då är det replikrätt avslutat.").
+const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const thanksOwn = first => new RegExp(`(?:^|[.!?¶] )(?:(?:så|och|ja|okej|då),? )?tack(?:ar)?(?: så mycket| för det)*,? ${esc(first)}(?![\\p{L}])`, "iu");
+const callOwn = first => new RegExp(`(?:varsågo\\p{L}*|ordet (?:\\p{L}+ ){0,2}till|välkomnar (?:vi|jag|du)(?: upp| fram)?|(?:replik|genmäle) (?:är |har )?(?:begärd|begärt|begärts) (?:av|från)|dags för),? (?:\\p{L}+ ){0,2}?${esc(first)}(?![\\p{L}])`, "iu");
+const SHORT_PROCEDURE = /talarlistan|replik|genmäle|nästa punkt|\bpaus\b|justera|ordet går/iu;
 // A member's words in the chair's turn (design review pass 5, B8): after the first call in a turn shown as "Ordföranden och
 // övrigt", 12 words or more that hold what a member says and the chair does not. True exceptions (a chair who speaks to the
 // matter) go on data/chair-edges-ok.json under "chairTurns", with the reason.
@@ -339,7 +348,12 @@ export function textHits(pages, css, namesOk = {}, chairOk = {}, memberOk = {}) 
       // A turn without a name is a member's statement when it opens like a speech ("Ordförande, ledamöter …").
       if (/\b(?:chair|hidden)\b/.test(m[1]) || (/\bunnamed\b/.test(m[1]) && !SPEECH_OPENS.test(say))) continue;
       const head = say.slice(0, 140), tail = say.slice(-220), re = CHAIR_WORDS.find(r => r.test(head) || r.test(tail));
-      if (re) edges.push({ page: url, key: `${url} ${toText(m[2])}`, context: `${toText(m[2])}: ${re.test(head) ? head.slice(0, 110) + "…" : "…" + tail.slice(-110)}` });
+      const fn = toText(m[2]).split(/[\s,(]/)[0], named = !/\bunnamed\b/.test(m[1]) && fn.length >= 2;
+      let why = re ? (re.test(head) ? head.slice(0, 110) + "…" : "…" + tail.slice(-110)) : "";
+      if (!why && named && thanksOwn(fn).test(say.slice(-160))) why = "thanks to its own speaker: …" + say.slice(-110);
+      if (!why && named && callOwn(fn).test(say.slice(0, 200))) why = "a call to its own speaker: " + say.slice(0, 110) + "…";
+      if (!why && named && (say.match(/\p{L}+/gu) ?? []).length <= 20 && SHORT_PROCEDURE.test(say)) why = "a short turn of procedure: " + say;
+      if (why) edges.push({ page: url, key: `${url} ${toText(m[2])}`, context: `${toText(m[2])}: ${why}` });
     }
     for (const m of html.matchAll(/<a\b[^>]*?\shref="(\/[^"#?]*)[^"]*"/g)) if (/\/$|\.html$/.test(m[1]) && !m[1].startsWith("/api/")) pageLinks.push({ from: url, path: m[1] });
     for (const m of html.matchAll(/<a\b[^>]*?\shref="([^"]*#t-\d+)"[^>]*>([\s\S]*?)<\/a>/g)) links.push({ from: url, href: m[1], label: toText(m[2]).replace(/\s+/g, " ").trim().slice(0, 50) });
@@ -1288,6 +1302,8 @@ const SELFTEST_EXPECT = [
   ["text", "/selftest/fraga/", /name\? Gunnel,/, "a resident's name in the reply after a withheld turn"],
   ["text", "/selftest/fraga/", /#t-30 /, "a link to a speech that is not on its page"],
   ["text", "/selftest/ordf/", /går ordet till nästa talare/, "the chair's hand-over at the end of a member's turn"],
+  ["text", "/selftest/tack/", /Anna Svensson \(M\).*Tack för det Anna Svensson/, "the chair thanking the member by name, then calling the next (design review pass 6, B7)"],
+  ["text", "/selftest/tack/", /Per Olsson \(S\).*replikrätt avslutat/, "a short member turn that is the chair's procedure (design review pass 6, B7)"],
   ["text", "/selftest/ordf/", /speech-recogniser token.*nospeech/, "a speech-recogniser token in the chair's words"],
   ["text", "/selftest/ordf/", /Replik begärd av Anna Berg/, "the chair's replik call at the end of a member's turn, in the wider grammar"],
   ["text", "/selftest/ordf/", /member's words in the chair's turn.*Jag yrkar bifall/, "a member's speech after the chair's call, in the chair's turn"],
@@ -1347,6 +1363,7 @@ export const TEXT_PLANTS = [
   { url: "/selftest/fraga/", html: `<main><div class="turn hidden" id="t-10"><h3>Allmänheten</h3><div class="say"><p>Inlägg från allmänheten publiceras inte.</p></div></div><div class="turn" data-party="S" id="t-20" data-pagefind-title="Susanne Andersson (S), 0:20"><h3><a class="who" href="/selftest/lang/">Susanne Andersson</a></h3><div class="say"><p>Tack för frågan. Om det var svar på din fråga, Gunnel? Det sa också Susanne Andersson, och Kalix växer.</p></div></div><a href="/selftest/fraga/#t-20">finns</a> <a href="/selftest/fraga/#t-30">saknas</a> <a href="/selftest/lang/#t-45">vidare</a> <a href="/kommun/undefined/politiker/x/">trasig</a> <a href="/selftest/lang/?bevaka=x#pilot">fråga</a></main>` },
   { url: "/selftest/lang/", html: `<main><script type="application/json" id="items">[[40,90,"/selftest/lang/del-2/"]]</script></main>` },
   { url: "/selftest/lang/del-2/", html: `<main><div class="turn" id="t-45"></div></main>` },
+  { url: "/selftest/tack/", html: `<main><div class="turn" data-party="M" id="t-60" data-pagefind-title="Anna Svensson (M), 1:00"><h3>Anna Svensson</h3><div class="say"><p>Vi har läst förslaget noga och ser att det håller över hela perioden. Jag yrkar bifall. Tack för det Anna Svensson, Moderaterna. Då välkomnar vi Per Olsson.</p></div></div><div class="turn" data-party="S" id="t-70" data-pagefind-title="Per Olsson (S), 1:10"><h3>Per Olsson</h3><div class="say"><p>Då är det replikrätt avslutat.</p></div></div></main>` },
   { url: "/selftest/ordf/", html: `<main><div class="turn chair" id="t-48" data-pagefind-title="Ordföranden och övrigt, 0:48"><h3>Ordföranden och övrigt</h3><div class="say"><p>&lt;|nospeech|&gt; Varsågod Per.</p></div></div><div class="turn" data-party="M" id="t-50" data-pagefind-title="Per Svensson (M), 0:50"><h3><a class="who" href="/selftest/lang/">Per Svensson</a></h3><div class="say"><p>Vi yrkar bifall till förslaget. Tack. Då går ordet till nästa talare. Varsågod!</p></div></div><div class="turn chair" id="t-52" data-pagefind-title="Ordföranden och övrigt, 0:52"><h3>Ordföranden och övrigt</h3><div class="say"><p>Varsågod Per. Tack ordförande. Jag yrkar bifall till förslaget om nya cykelbanor i centrum och på landsbygden.</p></div></div><div class="turn" data-party="S" id="t-54" data-pagefind-title="Eva Ek (S), 0:54"><h3><a class="who" href="/selftest/lang/">Eva Ek</a></h3><div class="say"><p>Det här är en bra satsning för hela kommunen och vi står bakom den. Tack. Replik begärd av Anna Berg, Moderaterna.</p></div></div><div class="turn chair" id="t-56" data-pagefind-title="Ordföranden och övrigt, 0:56"><h3>Ordföranden och övrigt</h3><div class="say"><p>Jag föreslår att vi ajournerar oss i tio minuter och att vi sedan går vidare. Varsågod Per.</p></div></div></main>` },
   { url: "/kommun/selftest/2026-01-01/3-budget/", html: `<main><h1>Budget 2027</h1><div class="turn unnamed" id="t-0" data-pagefind-title="Talare utan namn, 0:00"><h3>Talare utan namn</h3><div class="say"><p>God kväll allihopa och välkomna till vårt sammanträde i kommunfullmäktige. Vi börjar med upprop.</p></div></div></main>` },
   { url: "/kommun/selftest/2026-01-01/1-motets-oppnande/", html: `<main><h1>Mötets öppnande</h1><div class="turn unnamed" id="t-0" data-pagefind-title="Talare utan namn, 0:00"><h3>Talare utan namn</h3><div class="say"><p>God kväll allihopa och välkomna till vårt sammanträde i kommunfullmäktige. Vi börjar med upprop.</p></div></div></main>` },

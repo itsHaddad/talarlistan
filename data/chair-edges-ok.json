@@ -29,10 +29,6 @@
    "kind": "own",
    "why": "his own request: \"Jag vill begära ajournering av det här mötet …\""
   },
-  "/kommun/varberg/2026-09-22/17-kop-av-fastighet-ramstorp-3-73-i-veddige-ks-2026-0115-1/ Filip Zackrisson (L), 44:20": {
-   "kind": "own",
-   "why": "his own farewell verse: \"Nu slipper du tjötet och voteringens surr.\""
-  },
   "/kommun/varberg/2026-09-22/31-svar-pa-motion-om-att-arrangera-demokratidagar-i-varberg-ks/ Jeanette Qvist (S), 3:19:06": {
    "kind": "own",
    "why": "her own words to the other groups: \"ni får gärna ajournera er om ni vill ta en överläggning\""
@@ -45,13 +41,9 @@
    "kind": "own",
    "why": "his own words: \"jag kommer säkert tillbaks och begär replik\""
   },
-  "/kommun/lerum/2026-11-19/7-budget-2027-med-plan-2028-2029/ Eva Andersson (C), 4:54:00": {
+  "/kommun/ostersund/2026-11-16/1-upprop-protokollets-justering-samt-faststallande-av/ Nils Lindberg (S), 3:33": {
    "kind": "own",
-   "why": "her own words: \"Vi får väl se hur det går i voteringen …\""
-  },
-  "/kommun/lerum/2026-11-19/7-budget-2027-med-plan-2028-2029/ Eva Andersson (C), 3:03:49": {
-   "kind": "own",
-   "why": "her own request to the presidium: \"nästa gång vi tar en ajournering …\""
+   "why": "his own nomination: \"Jag skulle vilja föreslå Maria Nerpin till ordinarie ersättare och justerare …\""
   }
  },
  "chairTurns": {
@@ -60,6 +52,9 @@
   },
   "/kommun/lekeberg/2026-11-30/16-lottning-av-platser-i-namnder-och-styrelser-infor/ Ordföranden och övrigt, 2:39:33": {
    "why": "the chair asks whether someone else also wants a point of order, then proposes to adjourn: \"jag föreslår att vi ajournerar mötet fram till klockan 19.43\""
+  },
+  "/kommun/lerum/2026-11-19/7-budget-2027-med-plan-2028-2029/ Ordföranden och övrigt, 3:52:18": {
+   "why": "the chair's own proposal of a break: \"Jag föreslår att vi tar en halvtimmes ajournering men innan jag ställer frågan …\" (the runner's re-check, 3 Dec)"
   }
  }
 }

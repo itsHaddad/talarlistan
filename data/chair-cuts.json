@@ -62,18 +62,6 @@
       "why": "After his question the chair gives the floor to Fredrik, whose first words follow."
     },
     {
-      "meeting": "vastervik-2026-11-02",
-      "at": 27187,
-      "speaker": "Daniel Gynnerfelt",
-      "split": [
-        [
-          "Nu har vi ingen mer talare anmäld under denna punkt.",
-          "chair"
-        ]
-      ],
-      "why": "After his \"Tack!\" the chair closes the item."
-    },
-    {
       "meeting": "lerum-2026-11-19",
       "at": 1200,
       "speaker": "Vincent Nordgren",
@@ -110,18 +98,6 @@
       "why": "He asks the chair a procedural question at the end of his replik; the chair's answer follows."
     },
     {
-      "meeting": "ulricehamn-2026-10-29",
-      "at": 8459,
-      "speaker": "Ruza Källström",
-      "split": [
-        [
-          "Ingen mer talare anmäld? Gå till beslut.",
-          "chair"
-        ]
-      ],
-      "why": "The chair takes the decision and opens the elections."
-    },
-    {
       "meeting": "halmstad-2026-11-26",
       "at": 7362,
       "speaker": "Christofer Lundholm",
@@ -134,18 +110,6 @@
       "why": "After his \"Tack!\" the chair sums up the motions and runs the vote."
     },
     {
-      "meeting": "habo-2026-11-23",
-      "at": 1715,
-      "speaker": "Robin Jansson Eriksson",
-      "split": [
-        [
-          "Då är tallistan tom.",
-          "chair"
-        ]
-      ],
-      "why": "After his motion the chair runs the vote."
-    },
-    {
       "meeting": "kalix-2026-04-27",
       "at": 1368,
       "speaker": "Anette Wernersson",
@@ -156,18 +120,6 @@
         ]
       ],
       "why": "After her speech the chair thanks the presenter and takes the roll call, with the exchange about a substitute's seat."
-    },
-    {
-      "meeting": "kiruna-2026-11-09",
-      "at": 2047,
-      "speaker": "Gunnar Selberg",
-      "split": [
-        [
-          "Tack Gunnar. Nu innan jag släpper in näste man på talarlistan",
-          "chair"
-        ]
-      ],
-      "why": "The chair thanks him and explains the replik rules."
     },
     {
       "meeting": "kiruna-2026-11-09",
@@ -334,18 +286,6 @@
     },
     {
       "meeting": "ystad-2026-11-19",
-      "at": 9565,
-      "speaker": "Anders Malmquist",
-      "split": [
-        [
-          "Tack för det Anders Malmquist, Socialdemokraterna.",
-          "chair"
-        ]
-      ],
-      "why": "The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"
-    },
-    {
-      "meeting": "ystad-2026-11-19",
       "at": 29175,
       "speaker": "Sverker Meyer",
       "split": [
@@ -355,30 +295,6 @@
         ]
       ],
       "why": "The chair thanks him by name (misheard). (thanks-by-name sweep, 3 Dec)"
-    },
-    {
-      "meeting": "lerum-2026-11-19",
-      "at": 15290,
-      "speaker": "Glenn Sjögren",
-      "split": [
-        [
-          "Tack, Glenn Sjögren, Sverigedemokraterna.",
-          "chair"
-        ]
-      ],
-      "why": "The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"
-    },
-    {
-      "meeting": "kalix-2026-04-27",
-      "at": 17309,
-      "speaker": "Inga-Lis Samuelsson",
-      "split": [
-        [
-          "Tack för det Inga-Lis! Föredömligt inom tiden.",
-          "chair"
-        ]
-      ],
-      "why": "The chair thanks her by name and notes the time (thanks-by-name sweep, 3 Dec)"
     },
     {
       "meeting": "vastervik-2026-11-02",
@@ -449,18 +365,6 @@
     },
     {
       "meeting": "lerum-2026-11-19",
-      "at": 11029,
-      "speaker": "Eva Andersson",
-      "split": [
-        [
-          "Det tar vi till oss.",
-          "chair"
-        ]
-      ],
-      "why": "The chair's answer to her request about the microphones. (runner's wider grammar, 3 Dec)"
-    },
-    {
-      "meeting": "lerum-2026-11-19",
       "at": 14465,
       "speaker": "Fredrik Ängdervik",
       "split": [
@@ -518,13 +422,6 @@
         ]
       ],
       "why": "His motion is followed by the chair's call to Malin Östh and her thanks (runner's wider grammar, 3 Dec)."
-    },
-    {
-      "meeting": "habo-2026-11-23",
-      "at": 6634,
-      "speaker": "Johan Karim Dahmane",
-      "first": "chair",
-      "why": "The whole turn is the chair after his nomination is read out: \"Kan kommunfullmäktige fatta beslut i enlighet med valberedningen? Nej förlåt, jag lämnar ordet fritt.\" (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
     },
     {
       "meeting": "varberg-2026-10-20",
@@ -653,6 +550,139 @@
       "speaker": "Martin Eliasson",
       "first": "chair",
       "why": "\"… går till Martin Eliasson\" is the chair's election result, not a call: \"Socialdemokrat från Solna och ersätta platsen vakanser så länge från Moderaterna. Finner frågan, men jag besvarar.\" (sweep of the chair's procedure anywhere in a turn, 3 Dec)."
+    },
+    {
+      "meeting": "hudiksvall-2026-02-23",
+      "at": 7826.49,
+      "speaker": "Peter Asp-Vilén",
+      "split": [
+        [
+          "Vi har inte heller rekommenderat.",
+          "drop"
+        ]
+      ],
+      "why": "The recogniser loops over the end of his speech: \"Vi har inte heller rekommenderat. Det har vi inte.\" again and again for 30 seconds. (cold user's re-check of 2ca0a7c and the sweep for loops, 3 Dec)."
+    },
+    {
+      "meeting": "hudiksvall-2026-02-23",
+      "at": 7952.6,
+      "speaker": "Ulrica Högbergh",
+      "first": "drop",
+      "split": [
+        [
+          "Då börjar man säga",
+          "speaker"
+        ]
+      ],
+      "why": "\"Inte heller. Nej.\" is the tail of the loop before her speech. (cold user's re-check of 2ca0a7c and the sweep for loops, 3 Dec)."
+    },
+    {
+      "meeting": "hudiksvall-2026-02-23",
+      "at": 8435.34,
+      "speaker": "",
+      "first": "chair",
+      "why": "Seven minutes under no name: the chair's propositions, a manual roll-call vote (the chair reads the names, the members answer ja or nej) and the result, 44 ja and 7 nej. The roll call is the chair's, as with upprop. (cold user's re-check of 2ca0a7c and the sweep for loops, 3 Dec)."
+    },
+    {
+      "meeting": "vastervik-2026-11-02",
+      "at": 1677,
+      "speaker": "Reem Alhaddad",
+      "first": "drop",
+      "split": [
+        [
+          "Kan vi då utse Andreas?",
+          "chair"
+        ]
+      ],
+      "why": "The recogniser's junk (\"Ordet för tillför tillrän till försträn …\"), then the chair: \"Kan vi då utse Andreas? … Då har vi förslag till andre vice ordförande.\" (cold user's re-check of 2ca0a7c and the sweep for loops, 3 Dec)."
+    },
+    {
+      "meeting": "vastervik-2026-11-02",
+      "at": 23907,
+      "speaker": "Reem Alhaddad",
+      "split": [
+        [
+          "Så här är det.",
+          "chair"
+        ]
+      ],
+      "why": "Her ordningsfråga asks for a short break; the chair answers: \"Så här är det. Vi har kaffe planerat till klockan halv … en talare kvar … Andreas Billtorp.\" (cold user's re-check of 2ca0a7c and the sweep for loops, 3 Dec)."
+    },
+    {
+      "meeting": "vastervik-2026-11-02",
+      "at": 27293,
+      "speaker": "Reem Alhaddad",
+      "split": [
+        [
+          "som \"uppdrag\" som vidrag",
+          "drop"
+        ],
+        [
+          "Det handlar om möjligheten",
+          "speaker"
+        ]
+      ],
+      "why": "The recogniser stumbles at the start of her speech (\"som det somår somår somåde om …\"); the rest is hers. (cold user's re-check of 2ca0a7c and the sweep for loops, 3 Dec)."
+    },
+    {
+      "meeting": "sater-2026-11-26",
+      "at": 5115.27,
+      "speaker": "Tintin Willfox",
+      "first": "chair",
+      "why": "The chair's words: \"Jaså, en replik? Okej, Fintin. Centern blev apostroferad\" (the runner's structural checks, design review pass 6, B7; 3 Dec)."
+    },
+    {
+      "meeting": "lerum-2026-11-19",
+      "at": 17649.8,
+      "speaker": "Eva Andersson",
+      "first": "unnamed",
+      "why": "The speech after the chair's call to Anette Holgersson (V) (\"Då går ordet vidare till Annette Holger och herr Holgersson, … V\"). It says \"Och Vänsterpartiet ställer sig bakom Miljöpartiets yrkande\", so it is not Eva Andersson's (C), though the speaker list says so (the runner's structural checks, design review pass 6, B7; 3 Dec)."
+    },
+    {
+      "meeting": "katrineholm-2026-11-16",
+      "at": 6025.01,
+      "speaker": "Ewa Callhammar",
+      "first": "chair",
+      "why": "The chair on the rules: \"Då är det alltså normala regler som gäller med replikrätt.\" (the runner's structural checks, design review pass 6, B7; 3 Dec)."
+    },
+    {
+      "meeting": "solna-2026-11-24",
+      "at": 9504.34,
+      "speaker": "Samuel Klippfalk",
+      "first": "chair",
+      "why": "The chair opening the item: \"Klippfalk. Krivalk. Uteserveringar och talarlistan är öppen.\" (the runner's structural checks, design review pass 6, B7; 3 Dec)."
+    },
+    {
+      "meeting": "varberg-2026-09-22",
+      "at": 2659.57,
+      "speaker": "Filip Zackrisson",
+      "split": [
+        [
+          "Tack för det och då har jag ingen mer på talarlistan.",
+          "chair"
+        ]
+      ],
+      "why": "His speech ends at \"Så jag yrkar bifall. Tack!\"; then the chair closes the list, puts the decision and reads the tribute to Eva (\"Stort tack för din insats med fyrfaldigt hurra!\") (the cold user's re-check of 39bcd87, 3 Dec)."
+    },
+    {
+      "meeting": "kristianstad-2026-11-10",
+      "at": 5738.59,
+      "speaker": "Mikael Persson",
+      "first": "chair",
+      "split": [
+        [
+          "Ja, jag brukar hitta till talarstolen ändå",
+          "speaker"
+        ]
+      ],
+      "why": "The chair's \"Hans box fungerar inte. Så vi ska försöka vara uppmärksamma när han viftar.\" opens his turn (the cold user's re-check of 39bcd87, 3 Dec)."
+    },
+    {
+      "meeting": "hudiksvall-2026-02-23",
+      "at": 8052.8,
+      "speaker": "Lina Johnsson",
+      "first": "chair",
+      "why": "The chair's \"Nu är det tre minuter bara så att du vet det.\"; her speech begins after the next call (the cold user's re-check of 39bcd87, 3 Dec)."
     }
   ]
 }
