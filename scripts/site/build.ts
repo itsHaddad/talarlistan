@@ -52,12 +52,13 @@ const plural = (n: number, one: string, many: string) => `${nf.format(n)} ${n ==
 const minutes = (sec: number) => sec >= 3600 ? `${Math.floor(sec / 3600)} h ${Math.round((sec % 3600) / 60)} min` : `${Math.max(1, Math.round(sec / 60))} min`;
 const dur = (t: Turn) => Math.max(0, t.end - t.start);
 const span = (sec: number) => (sec < 59.5 ? `${Math.max(1, Math.round(sec))} s` : minutes(sec));
-const speakingTurns = (i: Item) => i.turns.filter(t => t.speaker && !t.hidden);
+// A turn without text prints nothing (turnHtml), so lists, counts and links leave it out too (design review pass 3, D1).
+const speakingTurns = (i: Item) => i.turns.filter(t => t.speaker && !t.hidden && t.text);
 // Text without a sure name: 60 words or more is a speech and stays in the running order; shorter is the
 // chair's procedure and folds away at the end of the item.
 const UNNAMED_SPEECH = 60;
 const unnamedSpeech = (t: Turn) => !t.speaker && !t.hidden && words(t.text) >= UNNAMED_SPEECH;
-const speechTurns = (i: Item) => i.turns.filter(t => (t.speaker && !t.hidden) || (!i.procedural && unnamedSpeech(t)));
+const speechTurns = (i: Item) => i.turns.filter(t => (t.speaker && !t.hidden && t.text) || (!i.procedural && unnamedSpeech(t)));
 // A debate needs a named speech. Without one, the text is the chair reading out the proposal (195 of 394
 // such items on 3 December 2026), unless the recording names no one at all.
 const nameless = new Set<Item>();
@@ -141,7 +142,7 @@ function windSummary(c: NonNullable<ReturnType<typeof windCounts>>): string {
 type Said = { m: Meeting; item: Item; turn: Turn };
 const people = new Map<string, { key: string; name: string; party: string | null; partyName: string | null; role: string | null; matched: boolean; kommun: Meeting["kommun"]; said: Said[]; seconds: number }>();
 for (const m of meetings) for (const item of m.items) for (const turn of item.turns) {
-  if (!turn.speaker || turn.hidden) continue;
+  if (!turn.speaker || turn.hidden || !turn.text) continue;
   const sp = m.speakers[turn.speaker];
   if (!sp) continue;
   const id = m.kommun.code + ":" + sp.key;
@@ -342,7 +343,7 @@ function itemPage(m: Meeting, i: Item, prev: Item | undefined, next: Item | unde
     const body = `<div class="wrap read">
 ${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dateSv(m.date), meetingPath(m)], ...(i.n ? [[`§\u00a0${i.n}`, k ? partPath(m, i, 0) : null] as [string, string | null]] : []), ...(k ? [[`Del ${k + 1}`, null] as [string, string | null]] : [])])}
 <div class="head" data-pagefind-ignore>
-<p class="kicker"><a href="${meetingPath(m)}">Kommunfullmäktige i ${esc(kname)}, ${nb(dateSv(m.date))}</a></p>
+<p class="kicker">Kommunfullmäktige i ${esc(kname)}, ${nb(dateSv(m.date))}</p>
 <h1>${esc(itemTitle(i))}</h1>
 <ul class="facts"><li><strong>${ts.length}</strong> inlägg</li>${nSpk ? `<li><strong>${nSpk}</strong> talare</li>` : ""}<li><strong>${nb(minutes(Math.max(60, i.end - i.start)))}</strong> i inspelningen, från ${clock(i.start)}</li></ul>
 ${partLine}
