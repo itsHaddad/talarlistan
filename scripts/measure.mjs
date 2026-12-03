@@ -229,14 +229,23 @@ export function initProbe() {
     return { opacity: s.opacity, transform: s.transform, translate: s.translate, scale: s.scale, rotate: s.rotate, visibility: s.visibility, clipPath: s.clipPath };
   };
   const anim = a => ({ name: a.animationName || a.transitionProperty || a.id || a.constructor.name, state: a.playState, el: describe(a.effect && a.effect.target) + ((a.effect && a.effect.pseudoElement) || "") });
-  const m = (window.__m = { cls: 0, shifts: [], lcp: null, anim: [], animEls: [], loadAt: null, atLoad: [] });
+  const m = (window.__m = { cls: 0, clsChrome: 0, shifts: [], fcp: null, lcp: null, anim: [], animEls: [], loadAt: null, atLoad: [] });
   window.__mh = { path, describe, state, anim };
   try {
     new PerformanceObserver(list => {
+      for (const e of list.getEntries()) if (e.name === "first-contentful-paint") m.fcp = Math.round(e.startTime);
+    }).observe({ type: "paint", buffered: true });
+  } catch (e) { m.fcpError = String(e); }
+  // Chrome marks shifts in the 500 ms after a viewport change as "after input", and phone emulation changes the
+  // viewport while the page loads, so early shifts at 390 and 320 came out as CLS 0 while the same shifts counted at
+  // 1366 (Lighthouse ignores the flag for this reason too). The runner gives no input before it reads CLS, so every
+  // shift counts; clsChrome is what the web-vitals library would report from the same entries.
+  try {
+    new PerformanceObserver(list => {
       for (const e of list.getEntries()) {
-        if (e.hadRecentInput) continue;
         m.cls += e.value;
-        if (m.shifts.length < 8) m.shifts.push({ t: Math.round(e.startTime), value: +e.value.toFixed(4), nodes: (e.sources || []).slice(0, 3).map(s => describe(s.node)) });
+        if (!e.hadRecentInput) m.clsChrome += e.value;
+        if (m.shifts.length < 8) m.shifts.push({ t: Math.round(e.startTime), value: +e.value.toFixed(4), flagged: e.hadRecentInput || undefined, nodes: (e.sources || []).slice(0, 3).map(s => describe(s.node)) });
       }
     }).observe({ type: "layout-shift", buffered: true });
   } catch (e) { m.clsError = String(e); }
@@ -434,9 +443,8 @@ async function runView(browser, base, pg, v, out) {
     r.status = resp?.status() ?? null;
     await page.waitForTimeout(WINDOW_MS);
     step = "measure";
-    const m = await page.evaluate(() => ({ cls: window.__m.cls, shifts: window.__m.shifts, clsError: window.__m.clsError || null }));
-    r.cls = +m.cls.toFixed(4);
-    r.shifts = m.shifts;
+    const m = await page.evaluate(() => ({ cls: window.__m.cls, clsChrome: window.__m.clsChrome, shifts: window.__m.shifts, fcp: window.__m.fcp, loadAt: window.__m.loadAt, clsError: window.__m.clsError || null }));
+    Object.assign(r, { cls: +m.cls.toFixed(4), clsChrome: +m.clsChrome.toFixed(4), shifts: m.shifts, fcp: m.fcp, loadAt: m.loadAt == null ? null : Math.round(m.loadAt) });
     if (m.clsError) r.clsError = m.clsError;
     Object.assign(r, await page.evaluate(sideways, v.width));
     if (v.tap) { step = "tap targets"; r.small = await page.evaluate(smallTargets, BUDGET.tap); }
@@ -535,9 +543,9 @@ async function phoneRun(browser, base, pg) {
     if (left > 0) await sleep(left);
     const m = await page.evaluate(() => {
       const n = performance.getEntriesByType("navigation")[0];
-      return { lcp: window.__m.lcp, lcpError: window.__m.lcpError || null, cls: window.__m.cls, nav: n ? { ttfb: n.responseStart, responseEnd: n.responseEnd, download: n.responseEnd - n.responseStart, bytes: n.encodedBodySize, load: n.loadEventEnd } : null };
+      return { lcp: window.__m.lcp, lcpError: window.__m.lcpError || null, cls: window.__m.cls, clsChrome: window.__m.clsChrome, shifts: window.__m.shifts, nav: n ? { ttfb: n.responseStart, responseEnd: n.responseEnd, download: n.responseEnd - n.responseStart, bytes: n.encodedBodySize, load: n.loadEventEnd } : null };
     });
-    Object.assign(r, { lcp: m.lcp, cls: +m.cls.toFixed(4), nav: m.nav });
+    Object.assign(r, { lcp: m.lcp, cls: +m.cls.toFixed(4), clsChrome: +m.clsChrome.toFixed(4), shifts: m.shifts, nav: m.nav });
     if (m.lcpError) r.lcpError = m.lcpError;
   } catch (e) { r.error = String(e?.message ?? e).split("\n")[0].slice(0, 300); }
   w.stop();
@@ -614,6 +622,13 @@ async function pool(items, n, fn) {
 const PHONE_VIEW = "phone: 390, 4x CPU, 1.6 Mbit/s, 150 ms";
 const PALETTE_KEYS = ["scheme", "bg", "ink", "header", "line", "link"];
 
+/** The budget, the share Chrome would have left out (see initProbe), and each shift: when, how much, which elements. */
+const clsDetail = r => [
+  `budget ${BUDGET.cls}`,
+  r.clsChrome != null && r.cls - r.clsChrome > 0.0005 ? `${(r.cls - r.clsChrome).toFixed(3)} of it Chrome flags as after input though the runner gave none, so web-vitals would report ${r.clsChrome.toFixed(3)}` : "",
+  ...(r.shifts ?? []).map(s => `${s.value} at ${s.t} ms${s.flagged ? " (flagged)" : ""}: ${s.nodes.join(", ")}`),
+].filter(Boolean).join("; ");
+
 function judge(pages, matrix, phone, inp) {
   pages.forEach((pg, i) => {
     const views = matrix[i];
@@ -622,7 +637,7 @@ function judge(pages, matrix, phone, inp) {
       if (pg.type === "404" && v.status != null && v.status !== 404) fail("load", pg.path, v.view, `HTTP ${v.status} for an unknown path`, "expected 404 with the 404 page");
       for (const e of v.errors) fail("console and requests", pg.path, v.view, e);
       if (v.clsError) fail("CLS", pg.path, v.view, "not measured", v.clsError);
-      if (v.cls > BUDGET.cls) fail("CLS", pg.path, v.view, v.cls.toFixed(3), `budget ${BUDGET.cls}; ` + (v.shifts ?? []).map(s => `${s.value} at ${s.t} ms: ${s.nodes.join(", ")}`).join("; "));
+      if (v.cls > BUDGET.cls) fail("CLS", pg.path, v.view, v.cls.toFixed(3), clsDetail(v));
       if (v.sideways) fail("sideways scroll", pg.path, v.view, `${v.scrollWidth} px wide in a ${v.width} px viewport`, (v.culprits ?? []).join("; "));
       if (v.small?.length) fail("tap targets", pg.path, v.view, `${v.small.length} under ${BUDGET.tap} px`, v.small.slice(0, 4).map(fmtTarget).join("; ") + (v.small.length > 4 ? `; and ${v.small.length - 4} more in measure.json` : ""));
       const red = v.reduced;
@@ -653,7 +668,7 @@ function judge(pages, matrix, phone, inp) {
     if (lcp == null) fail("LCP", pg.path, PHONE_VIEW, "not measured", p.lcpError ?? "no largest-contentful-paint entry");
     else if (lcp > BUDGET.lcpMs) fail("LCP", pg.path, PHONE_VIEW, `${(lcp / 1000).toFixed(2)} s`, `budget ${BUDGET.lcpMs / 1000} s; median of ${lcps.map(t => (t / 1000).toFixed(2)).join(", ")} s; element ${p.lcp?.el}`);
     if (p.bytes > BUDGET.bytes) fail("bytes", pg.path, PHONE_VIEW, kb(p.bytes), `budget ${kb(BUDGET.bytes)}; ` + Object.entries(p.byType).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${kb(n)}`).join(", "));
-    if (p.cls > BUDGET.cls) fail("CLS", pg.path, PHONE_VIEW, p.cls.toFixed(3), `budget ${BUDGET.cls}`);
+    if (p.cls > BUDGET.cls) fail("CLS", pg.path, PHONE_VIEW, p.cls.toFixed(3), clsDetail(p));
     // The runner checks its own throttle: Chromium adds the latency while the body is read, so the document cannot
     // be complete before it, and a large document cannot arrive faster than the profile's bandwidth.
     const nav = p.nav;
@@ -708,8 +723,9 @@ function markdown(report, rows, groups) {
   L.push("| Page type | Path | HTML | On the wire | LCP | CLS, worst view | INP | Taps under 44 px | Sideways | Errors |", "|---|---|--:|--:|--:|--:|--:|--:|---|--:|");
   for (const r of rows) {
     const flag = (bad, s) => (bad ? `**${s}**` : s);
-    const note = r.of > 1 ? `${r.type.includes(r.pick) ? "" : r.pick + " "}of ${r.of}` : r.pick === "only" ? "" : r.pick;
-    L.push(`| ${c(r.type)}${note ? ` (${c(note)})` : ""} | \`${c(r.path)}\` | ${kb(r.html)} | ${flag(r.bytes > BUDGET.bytes, kb(r.bytes))} | ${flag(r.lcp == null || r.lcp > BUDGET.lcpMs, r.lcp == null ? "n/a" : (r.lcp / 1000).toFixed(2) + " s")} | ${flag(r.cls > BUDGET.cls, r.cls == null ? "n/a" : r.cls.toFixed(3))} ${c(r.clsAt)} | ${r.inp == null ? "" : flag(r.inp > BUDGET.inpMs, r.inp + " ms")} | ${flag(r.taps > 0, r.taps)} | ${r.sideways.length ? "**" + c(r.sideways.join(", ")) + "**" : "none"} | ${flag(r.errors > 0, r.errors)} |`);
+    const note = r.of > 1 ? `${r.pick} of ${r.of}` : r.pick === "only" ? "" : r.pick;
+    const label = r.of > 1 && r.type.endsWith(`(${r.pick})`) ? r.type.replace(/\)$/, ` of ${r.of})`) : r.type + (note ? ` (${note})` : "");
+    L.push(`| ${c(label)} | \`${c(r.path)}\` | ${kb(r.html)} | ${flag(r.bytes > BUDGET.bytes, kb(r.bytes))} | ${flag(r.lcp == null || r.lcp > BUDGET.lcpMs, r.lcp == null ? "n/a" : (r.lcp / 1000).toFixed(2) + " s")} | ${flag(r.cls > BUDGET.cls, r.cls == null ? "n/a" : r.cls.toFixed(3))} ${c(r.clsAt)} | ${r.inp == null ? "" : flag(r.inp > BUDGET.inpMs, r.inp + " ms")} | ${flag(r.taps > 0, r.taps)} | ${r.sideways.length ? "**" + c(r.sideways.join(", ")) + "**" : "none"} | ${flag(r.errors > 0, r.errors)} |`);
   }
   const inp = report.inp;
   if (inp) L.push("", `**INP stand-in:** ${inp.value == null ? "not measured" : inp.value + " ms"} on \`${c(inp.path)}\`, "${c(inp.label)}", clicks ${inp.clicks.map(k => `${k.value} ms${k.eventTiming == null ? " (next frame)" : ""}`).join(", ")}${inp.error ? `; ${c(inp.error)}` : ""}.`);
@@ -751,9 +767,12 @@ const heavyPage = filler => `<!doctype html><html lang="sv"><head><meta charset=
 <details><summary><span class="open">Läs hela inlägget (100 ord)</span></summary><p>Text.</p></details>
 <script>document.querySelector("summary").addEventListener("click", function () { var t = performance.now(); while (performance.now() - t < 300) {} });</script>
 </body></html>`;
+// [check, page, what the finding must say, what was planted, the view it must be found in (any if left out)]
 const SELFTEST_EXPECT = [
-  ["CLS", "/bad/", /./, "a 400 px block pushed in at the top after load"],
-  ["sideways scroll", "/bad/", /div\.wide/, "a 500 px box"],
+  ["CLS", "/bad/", /./, "a 400 px block pushed in at the top after load, at 1366", /^1366 light$/],
+  ["CLS", "/bad/", /./, "the same block at 390", /^390 light$/],
+  ["CLS", "/bad/", /./, "the same block on the phone profile", /^phone/],
+  ["sideways scroll", "/bad/", /div\.wide/, "a 500 px box at 320", /^320x640/],
   ["tap targets", "/bad/", /Om sajten/, "a 14 px link alone in an li"],
   ["console and requests", "/bad/", /självtest/, "console.error"],
   ["console and requests", "/bad/", /finns-inte\.png/, "a missing image"],
@@ -794,7 +813,7 @@ async function selfTest(browser, out) {
     judge(pages, matrix, phone, await inpRun(browser, base, "/heavy/"));
   } finally { server.close(); }
   const found = failures.splice(start);
-  const hit = ([check, page, re]) => found.some(f => f.check === check && f.page === page && re.test(f.value + " " + f.detail));
+  const hit = ([check, page, re, , view]) => found.some(f => f.check === check && f.page === page && (!view || view.test(f.view)) && re.test(f.value + " " + f.detail));
   const missed = SELFTEST_EXPECT.filter(e => !hit(e)).map(e => `${e[0]} missed ${e[3]}`);
   const false_alarms = SELFTEST_MUST_NOT.filter(hit).map(e => `${e[0]} fired on ${e[3]}`);
   for (const m of missed) fail("runner self-test", "selftest", "-", "detector missed", m);
