@@ -560,6 +560,7 @@ function build(id: string): Meeting | null {
   // Splitting can leave a continuation with nothing in it.
   const kept = out.filter((i, k) => i.turns.length || i.end > i.start || k === 0);
   for (const item of kept) item.turns = chairEdges(item.turns, segs);
+  applyCuts(id, kept);
   // Speaking time is the speech in a turn, not its span: a break inside one (Ystad 2026-11-19, a fika break of 13 minutes
   // under one speaker's name) or a long silence counts only its words. A segment counts at most one second a word, plus 3.
   for (const item of kept) for (const t of item.turns) {
@@ -573,6 +574,33 @@ function build(id: string): Meeting | null {
     title: meta.title, source: { platform: meta.platform ?? rec.platform ?? "quickchannel", page: rec.page ?? meta.page, mediaid: meta.mediaid, poster: meta.poster ?? null },
     durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, agendaFrom, chapterClock: cal.info, spokenCorrections, chairTakeovers: chairTakeoverCount, items: kept, speakers,
   };
+}
+
+// Reviewed cuts (data/chair-cuts.json): the chair's words that the sentence rules leave inside a member's turn, each read
+// in the transcript (design review pass 4, B7). A part goes to the chair, to no name (a guest such as the auditor), or
+// stays the speaker's; its time is the turn's, shared by characters. An entry that no longer matches stops the build.
+type Cut = { meeting: string; at: number; speaker: string; first?: "chair" | "unnamed"; split?: [string, "chair" | "unnamed" | "speaker"][]; why: string };
+const CUTS: Cut[] = existsSync("data/chair-cuts.json") ? JSON.parse(readFileSync("data/chair-cuts.json", "utf8")).cuts : [];
+function applyCuts(id: string, items: Item[]) {
+  for (const c of CUTS) {
+    if (c.meeting !== id) continue;
+    let hit: { item: Item; k: number } | null = null;
+    for (const item of items) { const k = item.turns.findIndex(t => !!t.label?.startsWith(c.speaker) && Math.abs(t.start - c.at) <= 2); if (k >= 0) { hit = { item, k }; break; } }
+    if (!hit) throw new Error(`${id}: data/chair-cuts.json: no turn by ${c.speaker} at ${c.at}`);
+    const t = hit.item.turns[hit.k];
+    const marks = (c.split ?? []).map(([m, as]) => ({ i: t.text.indexOf(m), as }));
+    if (marks.some(x => x.i <= 0)) throw new Error(`${id}: data/chair-cuts.json: a split's text is not in ${c.speaker}'s turn at ${c.at}`);
+    const time = (i: number) => t.start + (t.end - t.start) * i / t.text.length;
+    const bounds = [{ i: 0, as: c.first ?? "speaker" }, ...marks.sort((a, b) => a.i - b.i)];
+    const parts: Turn[] = bounds.map((b, j) => {
+      const e = j + 1 < bounds.length ? bounds[j + 1].i : t.text.length;
+      const piece: Turn = { ...t, start: time(b.i), end: time(e), text: t.text.slice(b.i, e).trim() };
+      if (b.as === "speaker") return piece;
+      const { chair: _c, ...rest } = piece;
+      return b.as === "chair" ? { ...rest, speaker: null, label: null, chair: true } : { ...rest, speaker: null, label: null };
+    }).filter(p => p.text);
+    hit.item.turns.splice(hit.k, 1, ...parts);
+  }
 }
 
 // Residents' names. Their own words are withheld (hidden = "public"), but a councillor's answer can still name them:

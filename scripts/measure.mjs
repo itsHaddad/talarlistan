@@ -262,9 +262,10 @@ const DEAD_LINK = "link to a speech that is not there";
 // "Talare" list went to /kommun/undefined/politiker/…, and nothing here looked at links without a #t- anchor).
 const DEAD_PAGE = "link to a page that is not there";
 // The chair's words at the edge of a turn under a member's name: a hand-over phrase in its first 140 or last 220
-// characters (design review pass 4, B7, and the cold-user check, 2026-12-03). Build 0fb79cd had 343 such turns; cutting
-// at sentences leaves 33, each read and listed with its reason in data/chair-edges-ok.json (the member's own words, the
-// chair named as a speaker, or a known miss). Any turn not on that list fails, and so does an entry that matches nothing.
+// characters (design review pass 4, B7, and the cold-user check, 2026-12-03). Build 0fb79cd had 343 such turns. Cutting
+// at sentences, and 28 reviewed cuts in data/chair-cuts.json, leave 6: members' own words in the chair's vocabulary
+// ("Jag har begärt ordet.", "Vad kommer hända i den voteringen?"), each listed with its reason in data/chair-edges-ok.json.
+// Any turn not on that list fails, and so does an entry that matches nothing.
 const CHAIR_EDGE = "the chair's words at the edge of a member's turn";
 const CHAIR_EDGES_OK = "data/chair-edges-ok.json";
 const CHAIR_WORDS = [/varsågod/i, /har begärt ordet/i, /går ordet (?:vidare )?till/i, /kan vi (?:då )?(?:besluta|anse)/i, /replikskifte/i, /går vi (?:vidare )?till talarlistan/i, /jag finner att/i, /votering/i, /därefter [A-ZÅÄÖ][a-zåäöé]+ [A-ZÅÄÖ]/];
@@ -1311,7 +1312,7 @@ async function main() {
   console.log(`page types: ${pages.map(p => `${p.type} ${p.path}`).join(", ")}`);
   const text = textAsserts();
   report.text = { files: text.files, hits: text.hits };
-  console.log(`text asserts: ${text.files} HTML files, ${Object.values(text.hits).reduce((n, l) => n + l.length, 0)} hits; the chair's words at the edge of ${text.chairEdges.found} member turns, on the reviewed list: ${text.chairEdges.listed.own} own words, ${text.chairEdges.listed.chair} the chair named, ${text.chairEdges.listed.known} known misses`);
+  console.log(`text asserts: ${text.files} HTML files, ${Object.values(text.hits).reduce((n, l) => n + l.length, 0)} hits; the chair's words at the edge of ${text.chairEdges.found} member turns, on the reviewed list: ${Object.entries(text.chairEdges.listed).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(", ") || "none"}`);
 
   let server = null, base = base0;
   if (!base0) { server = await serveDist(DIST, vercelHeaders()); base = `http://127.0.0.1:${server.address().port}`; }

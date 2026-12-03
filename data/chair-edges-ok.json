@@ -1,46 +1,6 @@
 {
- "about": "Member turns whose first 140 or last 220 characters hold the chair's words, each read and classed (design review pass 4, B7; 2026-12-03). own: the member's own words use the chair's vocabulary. chair: the meeting's chair, named in the speaker list, speaking as chair. known: the chair's words the cut at sentences does not reach yet. The runner fails on any turn not listed here, and on any entry that no longer matches.",
+ "about": "Member turns whose first 140 or last 220 characters hold the chair's words but are the member's own (own), each read in the transcript (design review pass 4, B7; 2026-12-03). The chair's words the sentence rules miss are cut in data/chair-cuts.json instead. The runner fails on any turn not listed here, and on any entry that no longer matches.",
  "turns": {
-  "/kommun/gavle/2026-11-23/5-val-av-kommunalrad-for-tiden/ Peter Johansson (M), 2:02:00": {
-   "kind": "known",
-   "why": "the chair's decision opens the turn: \"Peter, jag finner att talarlistan är tom …\""
-  },
-  "/kommun/varberg/2026-09-22/19-antagande-av-arkitekturstrategiskt-program-ks-2025-0747-8/ Håkan Cullberg (VP), 1:56:12": {
-   "kind": "known",
-   "why": "the chair's decision ends the turn: \"Är det rätt uppfatt? Kan vi besluta …\""
-  },
-  "/kommun/vadstena/2026-11-24/14-fyllnadsval-forsta-vice-ordforande-i-kommunstyrelsen/ Karolina Hoff (S), 33:03": {
-   "kind": "known",
-   "why": "her nomination and the chair's \"Kan vi besluta.\" are one run of words"
-  },
-  "/kommun/nykoping/2026-11-10/2-aterges-endast-i-dagordningen-som-en-upplysning/ Tommy Jonsson (M), 1:08:05": {
-   "kind": "known",
-   "why": "the chair's \"Går vi vidare till beslutsärande 11?\" and the next item's title end the turn"
-  },
-  "/kommun/vilhelmina/2026-11-30/38-redovisning-av-medborgarforslag/ Åsa Össbo (V), 5:38:21": {
-   "kind": "known",
-   "why": "the chair's \"kan vi anse då den här informationen delgiven fullmäktige?\" ends the turn"
-  },
-  "/kommun/vilhelmina/2026-11-30/13-budget-2027-forandrade-planeringsforutsattningar/ Eric Axelsson (SD), 4:19:49": {
-   "kind": "known",
-   "why": "the chair's \"… talar Lissan Tomme, då säger Lars Eliasson och därefter Max Fredriksson.\" ends the turn"
-  },
-  "/kommun/vilhelmina/2026-11-30/13-budget-2027-forandrade-planeringsforutsattningar/ Isak Strömberg (S), 4:27:58": {
-   "kind": "known",
-   "why": "the chair's \"Ingen har …\" ends the turn, cut off at the recording's segment"
-  },
-  "/kommun/vastervik/2026-06-16/5-revisorerna-har-ordet/ Elin Sjölander Landerdahl (M), 38:44": {
-   "kind": "chair",
-   "why": "she chairs the meeting and calls Per Sverud; the speaker list does not switch to him, so his report follows under her name"
-  },
-  "/kommun/vastervik/2026-06-16/21-motion-infor-mentorskapsprogram-svar/ Elin Sjölander Landerdahl (M), 3:53:37": {
-   "kind": "chair",
-   "why": "she chairs the meeting: \"Förslag till beslut, Sofie, varsågod.\""
-  },
-  "/kommun/vastervik/2026-11-02/26-23-b-budget-2027-och-ekonomisk-planering-2028-2029-for/ Akko Karlsson (MP), 5:43:10": {
-   "kind": "known",
-   "why": "the chair's \"Nu har vi begärt ordet igen, kan du ta det? …\" ends the turn"
-  },
   "/kommun/vastervik/2026-11-02/26-23-b-budget-2027-och-ekonomisk-planering-2028-2029-for/ Joen Sjölander (M), 5:51:56": {
    "kind": "own",
    "why": "his own words: \"Jag gissar på att vi tar en votering …\""
@@ -49,89 +9,21 @@
    "kind": "own",
    "why": "her own question: \"Vad kommer hända i den voteringen?\""
   },
-  "/kommun/vastervik/2026-11-02/9-information-om-it-granskning-aterrapportering/ Joen Sjölander (M), 1:04:54": {
-   "kind": "known",
-   "why": "the chair's \"Vi har ytterligare en som har begärt ordet …\" and Fredrik's first words end the turn"
-  },
-  "/kommun/vastervik/2026-11-02/28-23-d-budget-2027-och-ekonomisk-planering-2028-2029-for/ Daniel Gynnerfelt (V), 7:33:07": {
-   "kind": "known",
-   "why": "the chair's talk about who asked for the floor ends the turn"
-  },
   "/kommun/ystad/2026-11-19/17-budget-2027-samt-ekonomiplan-for-2028-2029-och-2030/ Anne Olofsdotter (M), 4:35:18": {
    "kind": "own",
    "why": "her own words: \"Så det är bara varsågoda och kör efter arbetsskor.\""
-  },
-  "/kommun/laholm/2026-03-31/1-information-fran-laholmshem-ab/ Bertil Johansson (Lap), 56:42": {
-   "kind": "known",
-   "why": "the chair's \"Då har vi punkten 2. Varsågod Matilda.\" and what follows end the turn"
-  },
-  "/kommun/lerum/2026-11-19/11-val-till-kommunfullmaktiges-presidium-2026-2030/ Vincent Nordgren (M), 20:00": {
-   "kind": "known",
-   "why": "the chair's \"Då är det förslag på andre vice ordförande …\" ends the turn"
   },
   "/kommun/lerum/2026-11-19/7-budget-2027-med-plan-2028-2029/ Christian Eberstein (KD), 3:12:58": {
    "kind": "own",
    "why": "his own words: \"… för nu är det bara replikskifte, med helheten …\""
   },
-  "/kommun/lerum/2026-11-19/7-budget-2027-med-plan-2028-2029/ Dennis Ramberg (M), 3:16:07": {
-   "kind": "known",
-   "why": "the chair's reminder about the four repliker ends the turn"
-  },
   "/kommun/lerum/2026-11-19/7-budget-2027-med-plan-2028-2029/ Fredrik Ängdervik (MP), 4:01:05": {
-   "kind": "known",
-   "why": "the chair's \"Ett ögonblick … de begränsningar som systemet medger\" ends the turn"
-  },
-  "/kommun/lerum/2026-11-19/7-budget-2027-med-plan-2028-2029/ Christian Eberstein (KD), 4:53:24": {
-   "kind": "known",
-   "why": "the chair's call for Vincent Nordgren and his first sentence end the turn"
-  },
-  "/kommun/ulricehamn/2026-10-29/25-motion-ulricehamns-kommun-for-alla-aldrar-s/ Ruza Källström (S), 2:20:59": {
-   "kind": "known",
-   "why": "the chair's \"… Örjan Wallin, Kristdemokraterna, har begärt ordet\" ends the turn"
-  },
-  "/kommun/katrineholm/2026-11-16/5-overgripande-plan-med-budget-2027-2029/ Victoria Barrsäter (C), 2:56:39": {
-   "kind": "chair",
-   "why": "she chairs the meeting and gives Alexander a replik; his first words follow under her name"
-  },
-  "/kommun/katrineholm/2026-11-16/5-overgripande-plan-med-budget-2027-2029/ Victoria Barrsäter (C), 5:47:00": {
-   "kind": "chair",
-   "why": "she chairs the meeting: \"… ingen ytterligare replik i det replikskiftet. Och då går vi tillbaka …\""
-  },
-  "/kommun/halmstad/2026-11-26/10-godkannande-av-utredning-samt-beslut-om-inrattande-av-och/ Christofer Lundholm (M), 2:02:42": {
-   "kind": "known",
-   "why": "the chair's voting instructions (\"trycker på grön knapp\") end the turn"
-  },
-  "/kommun/habo/2026-11-23/2-beslut-skattesats-ar-2027/ Robin Jansson Eriksson (V), 28:35": {
-   "kind": "known",
-   "why": "the chair's decision and \"Reservation Sverigedemokraterna.\" end the turn"
-  },
-  "/kommun/toreboda/2026-10-26/12-besvarande-av-medborgarforslag-gallande-tung-fordonstrafik/ Johan Cord (S), 1:12:31": {
-   "kind": "known",
-   "why": "the chair's \"… har Stefan Nilsson och Ann-Charlotte Karlsson yrkat bifall\" opens the turn"
-  },
-  "/kommun/kalix/2026-04-27/1-information-komkat/ Anette Wernersson (S), 22:48": {
-   "kind": "known",
-   "why": "the chair's call for Karl Otto Jällman and \"Då ska vi se här.\" end the turn"
-  },
-  "/kommun/hudiksvall/2026-02-23/11-stallningstagande-till-ansokan-om-vindkraftspark-tigerberget/ Ulrica Högbergh (V), 2:12:33": {
-   "kind": "known",
-   "why": "the chair's \"Nu är det tre minuter bara så att du vet det.\" ends the turn"
+   "kind": "own",
+   "why": "his own question to the chair: \"… när ett replikskifte redan är igång? Om du förstod frågan?\""
   },
   "/kommun/hudiksvall/2026-02-23/23-motion-aterkop-av-fjarrvarmeverket/ Peter Asp-Vilén (SD), 2:55:08": {
    "kind": "own",
    "why": "his own opening: \"Jag har begärt ordet. Tack ordförande …\""
-  },
-  "/kommun/kiruna/2026-11-09/7-delarsrapport-kiruna-kommun-2026/ Gunnar Selberg (C), 34:07": {
-   "kind": "known",
-   "why": "the chair's \"Mats spel replik Gunnar, genmäle …\" ends the turn"
-  },
-  "/kommun/kiruna/2026-11-09/7-delarsrapport-kiruna-kommun-2026/ Gunnar Selberg (C), 42:58": {
-   "kind": "known",
-   "why": "an exchange with the chair about the replik rules ends the turn"
-  },
-  "/kommun/kiruna/2026-11-09/7-delarsrapport-kiruna-kommun-2026/ Sten Nylén (SJV), 43:50": {
-   "kind": "known",
-   "why": "the chair's \"då är det här replikskiftet avslut…\" shares his first sentence, with no full stop between"
   }
  }
 }
