@@ -156,8 +156,10 @@
     };
     var place = function () { var f = box.querySelector(".pagefind-ui__form"), d = box.querySelector(".pagefind-ui__drawer"); if (f && note.parentNode !== f) f.appendChild(note); if (f && d && note.nextSibling !== d) f.insertBefore(note, d); };
     place();
-    box.addEventListener("input", function (e) { if (e.target.matches && e.target.matches(".pagefind-ui__search-input")) showNote(e.target.value); });
-    box.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".pagefind-ui__search-clear")) showNote(""); });
+    // Once the query is gone, the start panel may show again (the head script hid it for an address with a query).
+    var unq = function () { document.documentElement.classList.remove("has-q"); };
+    box.addEventListener("input", function (e) { if (e.target.matches && e.target.matches(".pagefind-ui__search-input")) { showNote(e.target.value); if (!e.target.value) unq(); } });
+    box.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".pagefind-ui__search-clear")) { showNote(""); unq(); } });
     new MutationObserver(place).observe(box, { childList: true, subtree: true });
     var q = new URLSearchParams(location.search).get("q");
     if (q) { ui.triggerSearch(q); showNote(q); }

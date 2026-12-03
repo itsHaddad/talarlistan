@@ -368,11 +368,13 @@ function* builtPages() {
   for (const f of walk(DIST)) yield { url: "/" + f.slice(DIST.length + 1).replace(/\\/g, "/").replace(/index\.html$/, ""), html: readFileSync(f, "utf8") };
 }
 /** One "text" failure per check that found something. */
-function textReport(hits) {
+function textReport(hits, show = 3) {
   for (const [name, list] of Object.entries(hits)) {
     if (!list.length) continue;
-    const shown = list.slice(0, 3).map(h => `${h.page}: "${h.context}"`).join(" | ");
-    fail("text", list.length === 1 ? list[0].page : `${list.length} pages`, "built HTML", `"${name}" found`, shown + (list.length > 3 ? ` | and ${list.length - 3} more in measure.json` : ""));
+    // Hits on one page name that page (two plants on /selftest/ordf/ were reported as "2 pages", so the self-test missed both).
+    const pages = [...new Set(list.map(h => h.page))];
+    const shown = list.slice(0, show).map(h => `${h.page}: "${h.context}"`).join(" | ");
+    fail("text", pages.length === 1 ? pages[0] : `${pages.length} pages`, "built HTML", `"${name}" found`, shown + (list.length > show ? ` | and ${list.length - show} more in measure.json` : ""));
   }
 }
 export function textAsserts() {
@@ -1384,7 +1386,7 @@ async function selfTest(browser, out) {
   const base = `http://127.0.0.1:${server.address().port}`;
   const pages = [{ type: "self-test", path: "/bad/" }, { type: "self-test heavy", path: "/heavy/" }, { type: "self-test worker", path: "/worker/" }, { type: "self-test fonts", path: "/fonts/" }];
   const start = failures.length;
-  textReport(textHits(TEXT_PLANTS, PLANT_CSS, { words: ["Kalix"] }).hits);
+  textReport(textHits(TEXT_PLANTS, PLANT_CSS, { words: ["Kalix"] }).hits, Infinity);
   try {
     const matrix = [await runType(browser, base, pages[0], dir), [], [], []];
     const phone = [];

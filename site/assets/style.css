@@ -416,11 +416,15 @@ mark { background: var(--mark); color: inherit; border-radius: 0; padding: 0 .1e
 .pagefind-ui__filter-value:hover { background: var(--accent-bg); border-radius: var(--r-sm); }
 /* Pagefind's own rules carry a scoped class: the #search prefix lets ours win. */
 /* The results fill the wrapper's reserved first screen (.search-wrap), so the footer never moves while they arrive. */
-#search { min-height: 0; position: relative; }
+/* The field's height is held before Pagefind draws it, so the start panel under it does not move (gate on ca6a906: a 0.06
+   shift at 0.9 s). */
+#search { min-height: 64px; position: relative; }
 /* The wrapper keeps a window's height for the results; before a query it holds ways in (design review pass 5, B10). Pagefind
    marks its drawer pagefind-ui__hidden while the field is empty, so the panel shows exactly then. */
 .search-wrap { min-height: 100svh; }
 .search-wrap:has(.pagefind-ui__drawer:not(.pagefind-ui__hidden)) .search-start { display: none; }
+/* An address with a query ("/sok/?q=budget") never draws the panel: the head script marks the page before it is drawn. */
+.has-q .search-start { display: none; }
 .search-start { margin-top: var(--s-6); }
 /* "Senast debatterat" sat on the chips with no gap. */
 .search-start .chips + h2 { margin-top: var(--s-6); }
@@ -553,7 +557,8 @@ details.more[open] > summary .open, details.more:not([open]) > summary .close { 
   /* /bevakning/: the three steps side by side, on the same columns as the offer cards under them. */
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-4); }
   /* /sok/: filters beside the results, so the first hits are in the first screen. */
-  .wrap.read > #search { max-width: none; }
+  .wrap.read > .search-wrap, .wrap.read > #search { max-width: none; }
+  .search-start { max-width: calc(15rem + var(--s-7) + 40rem); }
   #search .pagefind-ui__drawer { display: grid; grid-template-columns: 15rem minmax(0, 40rem); column-gap: var(--s-7); align-items: start; }
   #search .pagefind-ui__filter-panel { position: sticky; top: var(--s-4); }
   #search .pagefind-ui__form { max-width: calc(15rem + var(--s-7) + 40rem); }

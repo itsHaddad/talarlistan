@@ -57,19 +57,23 @@ function titleFrom(rest: string, again = true): string | null {
   return u.charAt(0).toUpperCase() + u.slice(1).replace(/\s+/g, " ").slice(0, 90);
 }
 
-function headingFrom(segs: Seg[], k: number): string | null {
+// `announced`: the chair has just said "vilket är:", so the next line is the heading, whatever its first word.
+function headingFrom(segs: Seg[], k: number, announced = false): string | null {
   const next = segs[k + 1], after = segs[k + 2];
   if (!next || next.s - segs[k].e > 15) return null;
   let h = next.t.trim();
   const open = h.match(ITEM_OPEN);
   if (open) return titleFrom(open[1]);
+  // "Då går vi till ärende åtta," + "vilket är biblioteksplan 2027 till 2030.": the lead-in opens the next line.
+  const said = h.match(/^(?:vilket|som)\s+är[\s,:]+/iu);
+  if (said) { h = h.slice(said[0].length); announced = true; }
   // "Då går vi in på ärende 4 av 41." "Då är vi inne på miljöbokslut och …": the chair's lead-in in one of the next two.
   for (const x of [next, after]) {
     if (!x || x.s - segs[k].e > 20) break;
     const lead = x.t.trim().match(LEAD);
     if (lead) { const tt = titleFrom(x.t.trim().slice(lead[0].length)); if (tt) return tt; }
   }
-  if (!HEADING.test(h) || h.split(/\s+/).length > 22) return null;
+  if ((!announced && !HEADING.test(h)) || h.split(/\s+/).length > 22) return null;
   // The chair trails off and says it again ("Delårsrapport, års..." "Första delårsrapport 2026 med årsprognos för …").
   if (/(?:\.\.\.|…)$/.test(h) && after && after.s - next.e <= 10) { const again = titleFrom(after.t.trim()); if (again) return again; }
   if (!/[.?!]$/.test(h) && after && /^[a-zåäö]/.test(after.t.trim()) && after.t.split(/\s+/).length <= 12) h += " " + after.t.trim();
@@ -101,7 +105,12 @@ export function inferAgenda(segs: Seg[]): { start: number; raw: string }[] {
       if (v && v === lastN && prev?.n === v && /^\d+\. Punkt \d+$/.test(prev.raw)) { const tt = titleFrom(num[2]); if (tt) prev.raw = `${v}. ${tt}`; continue; }
       if (!v || v <= lastN || v > lastN + 15 || v > 80) continue;
       n = v; hit = true;
-      title = titleFrom(num[2]) ?? (bare(num[2]) || brokenOff(num[2]) || ASIDE.test(num[2]) ? headingFrom(segs, k) : null);
+      title = titleFrom(num[2]) ?? (bare(num[2]) || brokenOff(num[2]) || ASIDE.test(num[2]) ? headingFrom(segs, k, /(?:vilket\s+är|som\s+är\s*:)[\s.,:;!?]*$/iu.test(num[2])) : null);
+      // A short heading the next line goes on with ("vilken detaljplan" + "för del av Södra viken 18, Climate Arena").
+      const go = segs[k + 1];
+      if (title && title.split(/\s+/).length <= 3 && !/[.?!:]\s*$/.test(num[2]) && go && go.s - s.e <= 2.5 && /^(?:för|av|om|till|i|med|gällande|avseende|angående)\s/u.test(go.t.trim())) {
+        const longer = titleFrom(num[2] + " " + go.t.trim()); if (longer && longer.length > title.length) title = longer;
+      }
     } else {
       const nx = t.match(NEXT);
       const inner = nx?.[1].match(INNER_NUM);

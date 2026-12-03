@@ -26,7 +26,7 @@ const MOON = `<svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill=
 
 // The one inline script: the chosen theme before first paint, and the browser bar's colour with it.
 // Its SHA-256 is in the Content-Security-Policy (vercel.json); build.ts checks they match.
-export const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t){document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==="dark"?"#101216":"#f7f6f2"})}}catch(e){}`;
+export const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t){document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==="dark"?"#101216":"#f7f6f2"})}if(/[?&]q=[^&]/.test(location.search))document.documentElement.classList.add("has-q")}catch(e){}`;
 
 export type PageOpts = {
   path: string; title: string; description: string; body: string; section?: string;
