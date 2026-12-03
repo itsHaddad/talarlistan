@@ -411,7 +411,7 @@ mark { background: var(--mark); color: inherit; border-radius: 0; padding: 0 .1e
 #search.busy .busy-bar { visibility: visible; }
 #search .busy-bar span { display: block; width: 40%; height: 100%; background: var(--accent); transform: translateX(-100%); }
 @media (prefers-reduced-motion: no-preference) { #search.busy .busy-bar span { animation: sweep var(--dur-hero) var(--ease-out) infinite; } }
-@media (prefers-reduced-motion: reduce) { #search .busy-bar span { width: 100%; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #search.busy .busy-bar span { width: 100%; transform: none; } }
 @keyframes sweep { to { transform: translateX(250%); } }
 /* Pagefind draws each hit as a placeholder and fills it in when its text arrives, which pushed the hits below it
    down (CLS 0.12-0.16). Show a hit only once it and every hit above it are filled in, and keep "Visa fler träffar"

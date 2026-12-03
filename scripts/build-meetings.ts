@@ -31,7 +31,9 @@ function segments(w: any): Seg[] {
   return list.map((x: any) => ({
     s: (x.offsets?.from ?? x.start * 1000) / 1000,
     e: (x.offsets?.to ?? x.end * 1000) / 1000,
-    t: String(x.text ?? "").replace(/\s+/g, " ").trim(),
+    // Whisper writes its control tokens into the text now and then ("<|nospeech|> Varsågod …", Halmstad 22 October 2026),
+    // sometimes cut off ("<|trevligt väder", Kalix 27 April 2026).
+    t: String(x.text ?? "").replace(/<\|[^|<>]*\|>/g, " ").replace(/<\|(?:nospeech)?/gi, " ").replace(/\s+/g, " ").trim(),
   })).filter((x: Seg) => x.t && !/^\[.*\]$|^\(.*\)$/.test(x.t));
 }
 
