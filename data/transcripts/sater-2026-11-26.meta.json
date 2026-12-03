@@ -1,0 +1,28 @@
+{
+ "id": "sater-2026-11-26",
+ "beam": 1,
+ "platform": "mediaflow",
+ "page": "https://play.mediaflow.com/ovp/11/69PELQNRY1",
+ "mediaid": "69PELQNRY1",
+ "title": "Kommunfullmäktige Säter 2026-11-26",
+ "description": "",
+ "chapters": [],
+ "captions": null,
+ "poster": "https://assets.mediaflowpro.com/a/fc6a7f335cf4da32e35bb04ecc5e4467/poster.jpg",
+ "from": 0,
+ "audioSec": 11743.9148125,
+ "audio": {
+  "pick": "mix",
+  "gain": 13.33,
+  "rms": {
+   "left": 1086,
+   "right": 1086,
+   "mix": 1086
+  }
+ },
+ "model": "small",
+ "whisperSec": 1809,
+ "fetchSec": 58,
+ "transcribedAt": "2026-12-03T00:53:27.423Z",
+ "shards": 5
+}

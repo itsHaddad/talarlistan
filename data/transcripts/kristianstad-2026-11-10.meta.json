@@ -1,0 +1,28 @@
+{
+ "id": "kristianstad-2026-11-10",
+ "beam": 1,
+ "platform": "mediaflow",
+ "page": "https://play.mediaflow.com/ovp/11/57SEHHMOIC",
+ "mediaid": "57SEHHMOIC",
+ "title": "Kommunfullmäktige 2026-11-10",
+ "description": "",
+ "chapters": [],
+ "captions": "https://m.mediaflow.com/vtt/57SEHHMOIC/512581",
+ "poster": "https://assets.mediaflowpro.com/a/362a32757ec6fa02d0eb7fe85838a1cc/poster.jpg",
+ "from": 0,
+ "audioSec": 14302.1656875,
+ "audio": {
+  "pick": "mix",
+  "gain": 6.65,
+  "rms": {
+   "left": 479,
+   "right": 478,
+   "mix": 477
+  }
+ },
+ "model": "small",
+ "whisperSec": 2346,
+ "fetchSec": 86,
+ "transcribedAt": "2026-12-03T00:48:05.199Z",
+ "shards": 6
+}

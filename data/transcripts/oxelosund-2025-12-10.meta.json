@@ -1,0 +1,28 @@
+{
+ "id": "oxelosund-2025-12-10",
+ "beam": 1,
+ "platform": "mediaflow",
+ "page": "https://play.mediaflow.com/ovp/11/79IB2S8M33",
+ "mediaid": "79IB2S8M33",
+ "title": "Kommunfullmäktiges sammanträde 10 december 2025",
+ "description": "",
+ "chapters": [],
+ "captions": "https://m.mediaflow.com/vtt/79IB2S8M33/388229",
+ "poster": "https://assets.mediaflowpro.com/a/8477b81cdc1632f6664c8b0bce9c615f/poster.jpg",
+ "from": 0,
+ "audioSec": 15641.8136875,
+ "audio": {
+  "pick": "mix",
+  "gain": 5.57,
+  "rms": {
+   "left": 503,
+   "right": 497,
+   "mix": 500
+  }
+ },
+ "model": "small",
+ "whisperSec": 2996,
+ "fetchSec": 75,
+ "transcribedAt": "2026-12-03T00:41:01.721Z",
+ "shards": 7
+}

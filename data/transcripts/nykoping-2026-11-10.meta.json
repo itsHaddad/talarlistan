@@ -1,0 +1,28 @@
+{
+ "id": "nykoping-2026-11-10",
+ "beam": 1,
+ "platform": "mediaflow",
+ "page": "https://play.mediaflow.com/ovp/11/60SEAN7U3D",
+ "mediaid": "60SEAN7U3D",
+ "title": "Kommunfullmäktige 10 november 2026 ",
+ "description": "",
+ "chapters": [],
+ "captions": null,
+ "poster": "https://assets.mediaflowpro.com/a/de65f326777e035f3959d468ae8c602c/poster.jpg",
+ "from": 0,
+ "audioSec": 7955.8615,
+ "audio": {
+  "pick": "left",
+  "gain": 1.83,
+  "rms": {
+   "left": 1840,
+   "right": 1,
+   "mix": 920
+  }
+ },
+ "model": "small",
+ "whisperSec": 959,
+ "fetchSec": 68,
+ "transcribedAt": "2026-12-03T00:44:45.958Z",
+ "shards": 3
+}

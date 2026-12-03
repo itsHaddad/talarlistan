@@ -1,0 +1,34 @@
+{
+ "id": "vallentuna-2026-11-09",
+ "beam": 1,
+ "platform": "mediaflow",
+ "page": "https://play.mediaflow.com/ovp/11/21PB8LCT7X",
+ "mediaid": "21PB8LCT7X",
+ "title": "9 november 2026 KF sammanträde",
+ "description": "",
+ "chapters": [
+  {
+   "title": "",
+   "start": 0,
+   "level": 0
+  }
+ ],
+ "captions": "https://m.mediaflow.com/vtt/21PB8LCT7X/511876",
+ "poster": "https://assets.mediaflowpro.com/a/f58b3e721c1d6ab12cdf0ea1da5b7096/poster.jpg",
+ "from": 0,
+ "audioSec": 13673.9998125,
+ "audio": {
+  "pick": "mix",
+  "gain": 6.4,
+  "rms": {
+   "left": 441,
+   "right": 441,
+   "mix": 441
+  }
+ },
+ "model": "small",
+ "whisperSec": 1905,
+ "fetchSec": 67,
+ "transcribedAt": "2026-12-03T00:51:49.081Z",
+ "shards": 6
+}

@@ -1,0 +1,28 @@
+{
+ "id": "gnesta-2026-11-09",
+ "beam": 1,
+ "platform": "mediaflow",
+ "page": "https://play.mediaflow.com/ovp/11/77DFW0ZFG5",
+ "mediaid": "77DFW0ZFG5",
+ "title": "Kommunfullmäktige 9 november 2026 (1)",
+ "description": "",
+ "chapters": [],
+ "captions": "https://m.mediaflow.com/vtt/77DFW0ZFG5/513364",
+ "poster": "https://assets.mediaflowpro.com/a/806a49d12ab9d80bb2122e7531816ed7/poster.jpg",
+ "from": 0,
+ "audioSec": 5172,
+ "audio": {
+  "pick": "mix",
+  "gain": 5.54,
+  "rms": {
+   "left": 731,
+   "right": 731,
+   "mix": 731
+  }
+ },
+ "model": "small",
+ "whisperSec": 1187,
+ "fetchSec": 57,
+ "transcribedAt": "2026-12-03T00:37:13.082Z",
+ "shards": 2
+}
