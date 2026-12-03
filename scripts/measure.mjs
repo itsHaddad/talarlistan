@@ -113,6 +113,7 @@ const KNOWN = [
   ["bevakning", /^\/bevakning\/$/],
   ["meeting", /^\/kommun\/[^/]+\/\d{4}-\d{2}-\d{2}\/$/],
   ["item", /^\/kommun\/[^/]+\/\d{4}-\d{2}-\d{2}\/[^/]+\/$/],
+  ["item part", /^\/kommun\/[^/]+\/\d{4}-\d{2}-\d{2}\/[^/]+\/del-\d+\/$/],
   ["kommun", /^\/kommun\/[^/]+\/$/],
   ["person", /^\/kommun\/[^/]+\/politiker\/[^/]+\/$/],
   ["topic", /^\/amne\/[^/]+\/$/],
@@ -121,8 +122,8 @@ const KNOWN = [
   ["om", /^\/om\/$/],
   ["integritet", /^\/integritet\/$/],
 ];
-const OPTIONAL = new Set(["item"]); // agenda-item pages are measured once they exist
-const ORDER = ["home", "bevakning", "meeting", "meeting (median)", "item", "kommun", "person", "topic", "amne", "kommuner", "sok", "om", "integritet", "404"];
+const OPTIONAL = new Set(["item", "item part"]); // agenda-item pages, and the later parts of a debate too long for one page
+const ORDER = ["home", "bevakning", "meeting", "meeting (median)", "item", "item part", "kommun", "person", "topic", "amne", "kommuner", "sok", "om", "integritet", "404"];
 const htmlFile = p => { const d = decodeURIComponent(p); return join(DIST, d.endsWith("/") ? d + "index.html" : d); };
 const sizeOf = f => { try { return statSync(f).size; } catch { return -1; } };
 // A path that fits no known type becomes a type of its own, named by its shape, so new page types get measured.
@@ -170,7 +171,20 @@ export const TEXT_ASSERTS = [
   { name: "0 debatter", on: "text", re: new RegExp(`(?<!\\d${SP}?)(?<![\\d.,])0${SP}+debatter`, "u") },
   // "§ 6</span> <span>6 Skattesats": the item number again at the start of its title (heading, contents, procedural line).
   { name: "repeated item number", on: "html", re: /(?:§[\s\u00a0]*|class="num">)(\d+[\w.]*)<\/span>\s*(?:<span[^>]*>)?\1(?!\d)/u },
+  // An item the chair did not number ended its breadcrumb in a bare "Punkt" (design review 2026-12-03, pass 2).
+  { name: "bare Punkt crumb", on: "html", re: /aria-current="page">Punkt</ },
 ];
+// What a page must have, by URL (design review 2026-12-03, pass 2, Småverk rule 10).
+export const PAGE_ASSERTS = [
+  { name: "pilot form without novalidate", test: (url, html) => url === "/bevakning/" && !/<form\b[^>]*\bid="pilot"[^>]*\bnovalidate\b|<form\b[^>]*\bnovalidate\b[^>]*\bid="pilot"/.test(html) },
+  { name: "empty topic page without the ranked topics", test: (url, html) => /^\/amne\/[^/]+\/$/.test(url) && html.includes('class="empty"') && !html.includes('class="rank"') },
+];
+/** Motion timing lives in the duration tokens (--dur-*, --delay-*, --step*), which the reduced-motion guards govern.
+ * A literal time anywhere else in the CSS is a duration they miss (design review 2026-12-03, pass 2). */
+export function cssTimes(css) {
+  const body = css.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/--[\w-]+\s*:[^;}]*/g, " ");
+  return [...body.matchAll(/(?<![\w.-])(?:\d*\.)?\d+m?s(?![\w-])/g)].map(m => body.slice(Math.max(0, m.index - 50), m.index + m[0].length + 10).replace(/\s+/g, " ").trim());
+}
 const toText = html => html
   .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ")
   .replace(/<[^>]+>/g, "")
@@ -184,7 +198,7 @@ function* walk(dir) {
 }
 /** Also finds the page for the INP stand-in: the largest built page with a "Läs hela inlägget" summary. */
 export function textAsserts() {
-  const hits = Object.fromEntries(TEXT_ASSERTS.map(a => [a.name, []]));
+  const hits = Object.fromEntries([...TEXT_ASSERTS, ...PAGE_ASSERTS].map(a => [a.name, []]));
   let files = 0, inpPage = null, inpSize = -1;
   for (const f of walk(DIST)) {
     files++;
@@ -197,7 +211,10 @@ export function textAsserts() {
       const m = a.re.exec(src);
       if (m) hits[a.name].push({ page: url, context: src.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40).replace(/\s+/g, " ").trim() });
     }
+    for (const a of PAGE_ASSERTS) if (a.test(url, html)) hits[a.name].push({ page: url, context: a.name });
   }
+  const cssFile = join(DIST, "assets", "style.css");
+  hits["time outside the duration tokens"] = existsSync(cssFile) ? cssTimes(readFileSync(cssFile, "utf8")).map(context => ({ page: "/assets/style.css", context })) : [];
   for (const [name, list] of Object.entries(hits)) {
     if (!list.length) continue;
     const shown = list.slice(0, 3).map(h => `${h.page}: "${h.context}"`).join(" | ");
@@ -648,6 +665,57 @@ async function inpRun(browser, base, path) {
   return r;
 }
 
+/** 8. A form (Småverk rule 10, design review 2026-12-03 pass 2): at 390, an empty submit shows a message under every
+ * field, stays on the page and draws none of the browser's own bubbles. */
+async function formRun(browser, base, path, sel = "form") {
+  const ctx = await browser.newContext(contextOptions({ ...SIZES[0], scheme: "light" }));
+  const page = await ctx.newPage();
+  const r = { path, sel };
+  try {
+    // A bubble comes with an "invalid" event outside checkValidity(): the browser's own check on submit, or reportValidity().
+    await page.addInitScript(() => {
+      window.__bubbles = 0;
+      let quiet = 0;
+      for (const C of [HTMLFormElement, HTMLInputElement, HTMLTextAreaElement, HTMLSelectElement]) {
+        const cv = C.prototype.checkValidity;
+        C.prototype.checkValidity = function () { quiet++; try { return cv.call(this); } finally { quiet--; } };
+      }
+      addEventListener("invalid", () => { if (!quiet) window.__bubbles++; }, true);
+    });
+    await page.goto(base + path, { waitUntil: "load", timeout: 60000 });
+    await page.waitForTimeout(300);
+    const form = await page.evaluate(sel => {
+      const f = document.querySelector(sel);
+      return f && { novalidate: f.noValidate, fields: f.querySelectorAll("input[name]:not([type=hidden]), textarea[name], select[name]").length };
+    }, sel);
+    if (!form) throw new Error(`no ${sel} on the page`);
+    Object.assign(r, form);
+    const href = page.url();
+    let left = 0;
+    page.on("request", q => { if (q.isNavigationRequest() && q.frame() === page.mainFrame()) left++; });
+    const button = page.locator(`${sel} [type=submit]`).first();
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    await page.waitForTimeout(800);
+    await page.waitForLoadState("load").catch(() => {});
+    r.left = left > 0 || page.url() !== href;
+    Object.assign(r, await page.evaluate(sel => ({
+      bubbles: window.__bubbles ?? 0,
+      shown: [...document.querySelectorAll(`${sel} .err`)].filter(e => e.textContent.trim() && e.getClientRects().length).length,
+    }), sel));
+  } catch (e) { r.error = String(e?.message ?? e).split("\n")[0].slice(0, 300); }
+  await ctx.close();
+  const view = "390 light, empty submit";
+  if (r.error) fail("form", path, view, "not measured", r.error);
+  else {
+    if (!r.novalidate) fail("form", path, view, "no novalidate", "the browser checks the form itself, with its own bubbles");
+    if (r.bubbles) fail("form", path, view, `${r.bubbles} browser bubble${r.bubbles > 1 ? "s" : ""}`, "invalid events outside checkValidity(): the browser's own check, or reportValidity()");
+    if (r.left) fail("form", path, view, "left the page", "an empty submit navigated away");
+    if (!(r.shown >= r.fields)) fail("form", path, view, `messages under ${r.shown} of ${r.fields} fields`, "after an empty submit, each field needs a visible message");
+  }
+  return r;
+}
+
 /** Runs fn over items, n at a time. */
 async function pool(items, n, fn) {
   const out = new Array(items.length);
@@ -728,7 +796,7 @@ function judge(pages, matrix, phone, inp) {
   }
 }
 
-const CHECK_ORDER = ["runner self-test", "build stamp", "page types", "load", "console and requests", "text", "CLS", "LCP", "bytes", "INP stand-in", "tap targets", "sideways scroll", "reduced motion", "theme toggle", "phone profile"];
+const CHECK_ORDER = ["runner self-test", "build stamp", "page types", "load", "console and requests", "text", "CLS", "LCP", "bytes", "INP stand-in", "form", "tap targets", "sideways scroll", "reduced motion", "theme toggle", "phone profile"];
 /** The same finding in several views becomes one line that names them all. */
 function grouped() {
   const map = new Map();
@@ -833,6 +901,10 @@ const SELFTEST_EXPECT = [
   ["INP stand-in", "/heavy/", /./, "a 300 ms click handler"],
   ["bytes", "/worker/", /in all.*fetch 21\d\d\.\d KB/, "2.1 MB fetched by a web worker, over the 2 MB total", /^phone/],
   ["bytes", "/fonts/", /3 font files/, "three font files of 25 KB"],
+  ["form", "/form-bubble/", /no novalidate/, "a form without novalidate"],
+  ["form", "/form-bubble/", /browser bubble/, "the browser's own bubbles on an empty submit"],
+  ["form", "/form-leave/", /left the page/, "an empty submit that leaves the page"],
+  ["form", "/form-leave/", /under 0 of 2 fields/, "an empty submit with no messages"],
 ];
 const SELFTEST_MUST_NOT = [
   ["tap targets", "/bad/", /villkoren/, "a link inside running text"],
@@ -840,7 +912,18 @@ const SELFTEST_MUST_NOT = [
   ["phone profile", "/heavy/", /./, "the phone profile's own check on a throttled load"],
   ["bytes", "/worker/", /not counted/, "a worker's requests left out of the count"],
   ["bytes", "/worker/", /of HTML, CSS and JS/, "a worker's fetches counted as first JS"],
+  ["form", "/form-good/", /./, "a form with novalidate and a message under each field"],
 ];
+// Three forms with two required fields: one left to the browser's bubbles, one that leaves the page on an empty
+// submit, and one done right (novalidate, a message under each field, no navigation).
+const formPage = (title, attrs, script = "") => `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title></head><body>
+<h1>${title}</h1><form ${attrs} action="?skickat=1"><label>A <input name="a" required></label><p class="err"></p><label>B <input name="b" required></label><p class="err"></p><button type="submit" style="min-height:44px">Skicka</button></form>${script}
+</body></html>`;
+const FORM_PAGES = {
+  "form-bubble": formPage("Bubblor", ""),
+  "form-leave": formPage("Lämnar sidan", "novalidate"),
+  "form-good": formPage("Rätt", "novalidate", `<script>document.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); document.querySelectorAll(".err").forEach(function (p) { p.textContent = "Fyll i fältet."; }); });</script>`),
+};
 // A small page whose web worker fetches 2.1 MB that does not compress, as search does with its index (over the 2 MB total).
 const WORKER_PAGE = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Arbetare</title></head><body>
 <h1>Arbetare</h1><script>new Worker("/worker.js").onmessage = function (e) { document.title = "Hämtat " + e.data; };</script>
@@ -856,7 +939,8 @@ async function selfTest(browser, out) {
   const dir = join(out, "selftest"); // screenshots of the planted faults
   const site = mkdtempSync(join(tmpdir(), "measure-selftest-"));
   mkdirSync(dir, { recursive: true });
-  for (const d of ["bad", "heavy", "worker", "fonts"]) mkdirSync(join(site, d));
+  for (const d of ["bad", "heavy", "worker", "fonts", ...Object.keys(FORM_PAGES)]) mkdirSync(join(site, d));
+  for (const [d, html] of Object.entries(FORM_PAGES)) writeFileSync(join(site, d, "index.html"), html);
   writeFileSync(join(site, "bad", "index.html"), BAD_PAGE);
   writeFileSync(join(site, "heavy", "index.html"), heavyPage(randomBytes(675 * 1024).toString("base64")));
   writeFileSync(join(site, "worker", "index.html"), WORKER_PAGE);
@@ -878,6 +962,7 @@ async function selfTest(browser, out) {
       phone.push(runs);
     }
     judge(pages, matrix, phone, await inpRun(browser, base, "/heavy/"));
+    for (const d of Object.keys(FORM_PAGES)) await formRun(browser, base, `/${d}/`);
   } finally { server.close(); }
   const found = failures.splice(start);
   const hit = ([check, page, re, , view]) => found.some(f => f.check === check && f.page === page && (!view || view.test(f.view)) && re.test(f.value + " " + f.detail));
@@ -931,6 +1016,10 @@ async function main() {
     if (text.inpPage) {
       inp = await inpRun(browser, base, text.inpPage);
       console.log(`INP stand-in ${inp.path}: clicks ${inp.clicks.map(k => ms(k.value)).join(", ")}, median ${ms(inp.value)}${inp.error ? ", " + inp.error : ""}`);
+    }
+    if (pages.some(p => p.type === "bevakning")) {
+      const f = (report.form = await formRun(browser, base, "/bevakning/", "#pilot"));
+      console.log(`form /bevakning/: novalidate ${f.novalidate}, messages under ${f.shown} of ${f.fields} fields, browser bubbles ${f.bubbles}, left the page ${f.left}${f.error ? ", " + f.error : ""}`);
     }
   } finally {
     await browser.close();

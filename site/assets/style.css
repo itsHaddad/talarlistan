@@ -287,8 +287,13 @@ a.row:hover { background: var(--accent-bg); }
 .turn .say p { margin: 0 0 .6rem; }
 .turn details > summary { cursor: pointer; color: var(--accent); font-size: .93rem; margin-top: .25rem; list-style: none; display: inline-flex; min-height: 44px; align-items: center; }
 .turn details > summary::-webkit-details-marker { display: none; }
-/* Open, the full speech replaces the excerpt instead of repeating its first sentences under it. */
-.turn .say > p:has(+ details[open]) { display: none; }
+/* A long speech is printed once: the opening, then the rest in the fold. Open, the "…" goes and "Visa mindre"
+   moves below the text where the browser lays out details as flex (Chrome 131+); elsewhere it stays above the rest. */
+.turn .say > p:has(+ details[open]) .cont { display: none; }
+.turn .say > p:has(+ details) { margin-bottom: 0; }
+.turn details[open] { display: flex; flex-direction: column; }
+.turn details[open] > summary { order: 1; }
+.turn details[open] > p:first-of-type { margin-top: .6rem; }
 .turn details[open] > summary .open { display: none; }
 .turn details:not([open]) > summary .close { display: none; }
 .turn.chair .say { border-left-color: transparent; }

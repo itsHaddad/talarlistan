@@ -3,6 +3,7 @@
 import { readdirSync, mkdirSync, cpSync, existsSync, rmSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createHash } from "node:crypto";
+import { gzipSync } from "node:zlib";
 import { esc, page, party, partyKey, partyName, NATIONAL, SITE, THEME_SCRIPT, setStatus } from "./html";
 import { TOPICS } from "../lib/topics";
 import { slugify, dateSv, clock, shortKommun } from "../lib/text";
@@ -100,7 +101,15 @@ for (const m of meetings) {
   }
 }
 const itemPath = (m: Meeting, i: Item) => (slugOf.has(i) ? `${meetingPath(m)}${slugOf.get(i)}/` : `${meetingPath(m)}#${anchorOf(m, i)}`);
-const turnUrl = (m: Meeting, i: Item, t: Turn) => `${itemPath(m, i)}#t-${Math.round(t.start)}`;
+// A debate too long for one page (UiStandard 19) is split into parts: /…/<punkt>/, /…/<punkt>/del-2/, …
+const partOf = new Map<Turn, number>();
+const partsOf = new Map<Item, Turn[][]>();
+const partPath = (m: Meeting, i: Item, k: number) => `${itemPath(m, i)}${k ? `del-${k + 1}/` : ""}`;
+const turnUrl = (m: Meeting, i: Item, t: Turn) => `${partPath(m, i, partOf.get(t) ?? 0)}#t-${Math.round(t.start)}`;
+// [from, to, path] per page of an item, for app.js to forward #t-<second> links to the page that has the speech.
+const rangesOf = (m: Meeting, i: Item, parts: Turn[][]): [number, number, string][] => parts.length < 2
+  ? [[Math.floor(i.start), Math.ceil(i.end), itemPath(m, i)]]
+  : parts.map((p, k) => [Math.floor(k ? p[0].start : i.start), k < parts.length - 1 ? Math.floor(parts[k + 1][0].start) : Math.ceil(i.end), partPath(m, i, k)]);
 const itemOf = (m: Meeting, t: Turn) => m.items.find(i => i.turns.includes(t))!;
 
 // Wind power per kommun from Vindbrukskollen (Länsstyrelserna, open data): scripts/wind.ts.
@@ -144,6 +153,16 @@ const listed = (p: { matched: boolean; party: string | null }) => p.matched || !
 const personUrl = (code: string, key: string) => { const p = people.get(code + ":" + key); return p && listed(p) ? personPath(p.kommun.slug, p.name) : null; };
 
 // ---------- text helpers ----------
+// A long speech is printed once: its opening sentences (up to n words), then the rest in a fold. Before, the
+// opening was printed twice, as the excerpt and again inside the fold (11 KB of the six-hour Ystad debate).
+function splitHead(text: string, n = 55): [string, string] {
+  const sentences = text.match(/[^.!?]+[.!?]+["”]?|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) ?? [text];
+  const head: string[] = [];
+  let w = 0;
+  for (const s of sentences) { const k = words(s); if (head.length && w + k > n) break; head.push(s); w += k; }
+  if (head.length === 1 && w > n) { const ws = head[0].split(/\s+/); return [ws.slice(0, n).join(" "), [ws.slice(n).join(" "), ...sentences.slice(1)].join(" ")]; }
+  return [head.join(" "), sentences.slice(head.length).join(" ")];
+}
 function paragraphs(text: string, per = 4): string[] {
   const sentences = text.match(/[^.!?]+[.!?]+["”]?|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) ?? [text];
   const out: string[] = [];
@@ -277,39 +296,63 @@ function turnHtml(m: Meeting, t: Turn): string {
     : `<span class="who unnamed">Talare utan namn</span>`;
   const paras = paragraphs(t.text);
   const n = words(t.text);
+  const [head, rest] = n <= 90 ? ["", ""] : splitHead(t.text);
   const body = n <= 90
     ? paras.map(p => `<p>${esc(p)}</p>`).join("")
-    : `<p>${esc(excerpt(t.text))}</p><details><summary><span class="open">Läs hela inlägget (${nf.format(n)}\u00a0ord)</span><span class="close">Visa mindre</span></summary>${paras.map(p => `<p>${esc(p)}</p>`).join("")}</details>`;
+    : `<p>${esc(head)}<span class="cont"> …</span></p><details><summary><span class="open">Läs hela inlägget (${nf.format(n)}\u00a0ord)</span><span class="close">Visa mindre</span></summary>${paragraphs(rest).map(p => `<p>${esc(p)}</p>`).join("")}</details>`;
   const chairBit = !sp && words(t.text) < UNNAMED_SPEECH;
   const label = chairBit ? "Ordföranden och övrigt" : speakerLabel(m, t);
   return `<div class="turn${sp ? "" : chairBit ? " chair" : " unnamed"}"${sp ? ` data-party="${partyKey(sp.party)}"` : ""} id="${id}" data-pagefind-title="${esc(`${label}, ${clock(t.start)}`)}"><h3>${chairBit ? "Ordföranden och övrigt" : who} ${time}</h3><div class="say">${body}</div></div>`;
 }
 
+// UiStandard 19: HTML + CSS + first JS under 120 KB compressed. A debate whose page would be heavier is split at
+// speech boundaries into the fewest parts that fit (Ystad's six-hour budget debate, 19 November 2026: 132 KB). The
+// speaking order stays whole on part 1 and links into the other parts.
+const gz = (b: string | Uint8Array) => gzipSync(typeof b === "string" ? Buffer.from(b) : b, { level: 6 }).length;
+const PAGE_GZ = 120 * 1024 - gz(readFileSync("site/assets/style.css")) - gz(readFileSync("site/assets/app.js")) - 2048; // headers and margin
+function chunks<T>(xs: T[], size: (x: T) => number, n: number): T[][] {
+  const total = xs.reduce((sum, x) => sum + size(x), 0), out: T[][] = [[]];
+  let acc = 0;
+  for (const x of xs) { if (out.length < n && out[out.length - 1].length && acc >= (total * out.length) / n) out.push([]); out[out.length - 1].push(x); acc += size(x); }
+  return out;
+}
 function itemPage(m: Meeting, i: Item, prev: Item | undefined, next: Item | undefined) {
   const kname = shortKommun(m.kommun.name);
-  const path = itemPath(m, i);
-  const ts = speechTurns(i);
+  const ts = speechTurns(i), isSpeech = new Set(ts);
   const nSpk = new Set(speakingTurns(i).map(t => t.speaker)).size;
   const shownUnnamed = (t: Turn) => !i.procedural && unnamedSpeech(t);
   const chairOnly = i.turns.filter(t => !t.speaker && !t.hidden && t.text && !shownUnnamed(t));
-  const turns = i.turns.filter(t => t.speaker || t.hidden || shownUnnamed(t)).map(t => turnHtml(m, t)).join("");
-  const chair = chairOnly.length
-    ? `<details class="procedural"><summary>Ordförandens ord och korta inpass (${nf.format(chairOnly.reduce((n, t) => n + words(t.text), 0))}\u00a0ord)</summary>${chairOnly.map(t => turnHtml(m, t)).join("")}</details>` : "";
+  const shown = i.turns.filter(t => t.speaker || t.hidden || shownUnnamed(t));
+  const html = new Map([...shown, ...chairOnly].map(t => [t, turnHtml(m, t)]));
   const parties = [...new Set(speakingTurns(i).map(t => m.speakers[t.speaker!]?.party).filter(Boolean) as string[])];
   const pager = prev || next ? `<nav class="pager" aria-label="Andra punkter på mötet">${prev ? `<a class="prev" href="${itemPath(m, prev)}"><span class="dir">Föregående punkt</span><span>${esc(itemLabel(prev))}</span></a>` : ""}${next ? `<a class="next" href="${itemPath(m, next)}"><span class="dir">Nästa punkt</span><span>${esc(itemLabel(next))}</span></a>` : ""}</nav>` : "";
-  const body = `<div class="wrap read">
-${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dateSv(m.date), meetingPath(m)], ...(i.n ? [[`§\u00a0${i.n}`, null] as [string, string | null]] : [])])}
+  const render = (parts: Turn[][], k: number) => {
+    const n = parts.length, path = partPath(m, i, k);
+    const from = k ? parts[k][0].start : -Infinity, to = k < n - 1 ? parts[k + 1][0].start : Infinity;
+    const chairs = chairOnly.filter(t => t.start >= from && t.start < to);
+    const chair = chairs.length
+      ? `<details class="procedural"><summary>Ordförandens ord och korta inpass (${nf.format(chairs.reduce((sum, t) => sum + words(t.text), 0))}\u00a0ord)</summary>${chairs.map(t => html.get(t)).join("")}</details>` : "";
+    const turns = parts[k].map(t => html.get(t)).join("");
+    const link = (t: Turn) => `${(partOf.get(t) ?? 0) === k ? "" : partPath(m, i, partOf.get(t) ?? 0)}#t-${Math.round(t.start)}`;
+    const before = parts.slice(0, k).flat().filter(t => isSpeech.has(t)).length, here = parts[k].filter(t => isSpeech.has(t)).length;
+    const partLine = n > 1 ? `<p class="small muted">Del ${k + 1} av ${n}: inlägg ${before + 1}–${before + here} av ${ts.length}.${k ? ` <a href="${partPath(m, i, 0)}">Talare i ordning</a> finns på del 1.` : ""}</p>` : "";
+    const partNav = n > 1 ? `<nav class="pager" aria-label="Delar av debatten">${k ? `<a class="prev" href="${partPath(m, i, k - 1)}"><span class="dir">Föregående del</span><span>Del ${k} av ${n}</span></a>` : ""}${k < n - 1 ? `<a class="next" href="${partPath(m, i, k + 1)}"><span class="dir">Nästa del</span><span>Del ${k + 2} av ${n}</span></a>` : ""}</nav>` : "";
+    const ranges = n > 1 ? JSON.stringify(rangesOf(m, i, parts).filter((_, j) => j !== k)) : "";
+    const label = `${itemLabel(i)}${k ? `, del ${k + 1}` : ""}`;
+    const body = `<div class="wrap read">
+${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dateSv(m.date), meetingPath(m)], ...(i.n ? [[`§\u00a0${i.n}`, k ? partPath(m, i, 0) : null] as [string, string | null]] : []), ...(k ? [[`Del ${k + 1}`, null] as [string, string | null]] : [])])}
 <div class="head" data-pagefind-ignore>
-<p class="kicker"><a href="${meetingPath(m)}">Kommunfullmäktige i ${esc(kname)}, ${nb(dateSv(m.date))}</a>${i.n ? ` · §\u00a0${esc(i.n)}` : ""}</p>
+<p class="kicker"><a href="${meetingPath(m)}">Kommunfullmäktige i ${esc(kname)}, ${nb(dateSv(m.date))}</a></p>
 <h1>${esc(itemTitle(i))}</h1>
 <ul class="facts"><li><strong>${ts.length}</strong> inlägg</li>${nSpk ? `<li><strong>${nSpk}</strong> talare</li>` : ""}<li><strong>${nb(minutes(Math.max(60, i.end - i.start)))}</strong> i inspelningen, från ${clock(i.start)}</li></ul>
+${partLine}
 </div>
 ${NOTE(m)}
-${i.topics.length ? `<div class="gap" data-pagefind-ignore>${topicChips(i.topics)}</div>` : ""}
-${ts.length > 1 ? `<section class="strip gap grow" aria-labelledby="tl"><h2 id="tl">Talare i ordning</h2><ol>${stripRows(m, ts, t => `#t-${Math.round(t.start)}`, ts.length > 12 ? 10 : ts.length)}</ol>${ts.length > 12 ? `<details class="more"><summary><span class="open">Visa alla ${ts.length} inlägg</span><span class="close">Visa färre</span></summary><ol start="11">${stripRows(m, ts, t => `#t-${Math.round(t.start)}`, ts.length, 10)}</ol></details>` : ""}</section>` : ""}
+${i.topics.length && !k ? `<div class="gap" data-pagefind-ignore>${topicChips(i.topics)}</div>` : ""}
+${ts.length > 1 && !k ? `<section class="strip gap grow" aria-labelledby="tl"><h2 id="tl">Talare i ordning</h2><ol>${stripRows(m, ts, link, ts.length > 12 ? 10 : ts.length)}</ol>${ts.length > 12 ? `<details class="more"><summary><span class="open">Visa alla ${ts.length} inlägg</span><span class="close">Visa färre</span></summary><ol start="11">${stripRows(m, ts, link, ts.length, 10)}</ol></details>` : ""}</section>` : ""}
 <div class="item" data-pagefind-body>
 <div hidden data-pagefind-ignore>
-<span data-pagefind-meta="title">${esc(`${itemLabel(i)} – ${kname}, ${dateSv(m.date)}`)}</span>
+<span data-pagefind-meta="title">${esc(`${label} – ${kname}, ${dateSv(m.date)}`)}</span>
 <span data-pagefind-filter="Kommun">${esc(kname)}</span>
 ${i.topics.map(t => `<span data-pagefind-filter="Ämne">${esc(topicLabel.get(t))}</span>`).join("")}
 ${parties.map(p => `<span data-pagefind-filter="Parti">${esc(partyName(p, m.speakers[speakingTurns(i).find(t => m.speakers[t.speaker!]?.party === p)!.speaker!]?.partyName))}</span>`).join("")}
@@ -317,15 +360,27 @@ ${parties.map(p => `<span data-pagefind-filter="Parti">${esc(partyName(p, m.spea
 ${turns || (chair ? "" : `<p class="empty">Ingen debatt i den här punkten.</p>`)}
 ${chair}
 </div>
+${partNav}
 <p class="small muted">${NAMES_FROM[m.speakersFrom ?? "chapters"]} Tiderna visar var i inspelningen inlägget börjar.</p>
-${pager}
+${pager}${ranges ? `\n<script type="application/json" id="items">${ranges.replace(/</g, "\\u003c")}</script>` : ""}
 </div>`;
-  const first = ts.find(t => t.speaker) ?? ts[0];
-  const desc = `${itemTitle(i)} i ${kname}s kommunfullmäktige ${dateSv(m.date)}: ${plural(ts.length, "inlägg", "inlägg")}${first ? `, bland annat ${speakerLabel(m, first)}` : ""}.`;
-  put(path, page({
-    path, title: `${itemTitle(i)} – ${kname}s kommunfullmäktige ${dateSv(m.date)}`, description: desc, body, section: "/kommuner/",
-    jsonld: { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dateSv(m.date), meetingPath(m)], [itemTitle(i), path]].map(([name, u], k) => ({ "@type": "ListItem", position: k + 1, name, item: SITE.url + u })) },
-  }));
+    const first = ts.find(t => t.speaker) ?? ts[0];
+    const desc = `${itemTitle(i)} i ${kname}s kommunfullmäktige ${dateSv(m.date)}${n > 1 ? `, del ${k + 1} av ${n}` : ""}: ${plural(ts.length, "inlägg", "inlägg")}${first ? `, bland annat ${speakerLabel(m, first)}` : ""}.`;
+    const title = `${itemTitle(i)}${n > 1 ? ` (del ${k + 1} av ${n})` : ""} – ${kname}s kommunfullmäktige ${dateSv(m.date)}`;
+    const crumbsLd = [["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dateSv(m.date), meetingPath(m)], [itemTitle(i), partPath(m, i, 0)], ...(k ? [[`Del ${k + 1}`, path]] : [])];
+    return { path, html: page({ path, title, description: desc, body, section: "/kommuner/", jsonld: { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbsLd.map(([name, u], j) => ({ "@type": "ListItem", position: j + 1, name, item: SITE.url + u })) } }) };
+  };
+  for (let n = 1; ; n++) {
+    const parts = n === 1 ? [shown] : chunks(shown, t => html.get(t)!.length, n);
+    for (const [k, p] of parts.entries()) for (const t of p) partOf.set(t, k);
+    for (const t of chairOnly) partOf.set(t, Math.max(0, parts.findIndex((p, k) => k === parts.length - 1 || t.start < parts[k + 1][0].start)));
+    const pages = parts.map((_, k) => render(parts, k));
+    if (pages.every(p => gz(p.html) <= PAGE_GZ) || n >= Math.min(8, shown.length)) {
+      for (const p of pages) put(p.path, p.html);
+      partsOf.set(i, parts);
+      return;
+    }
+  }
 }
 
 // ---------- meeting page (the agenda) ----------
@@ -344,7 +399,7 @@ function meetingPage(m: Meeting) {
   const topics = [...new Set(m.items.flatMap(i => i.topics))];
   const debatedItems = m.items.filter(debated);
   const desc = `Vad som sades i ${kname}s kommunfullmäktige ${dateSv(m.date)}: ${debatedItems.slice(0, 3).map(itemTitle).join(", ")}. ${spk.length} talare.`;
-  const map = JSON.stringify(m.items.filter(i => slugOf.has(i)).map(i => [Math.floor(i.start), Math.ceil(i.end), itemPath(m, i)]));
+  const map = JSON.stringify(m.items.filter(i => slugOf.has(i)).flatMap(i => rangesOf(m, i, partsOf.get(i) ?? [])));
   const body = `<div class="wrap">
 ${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dateSv(m.date), null]])}
 <div class="head">
