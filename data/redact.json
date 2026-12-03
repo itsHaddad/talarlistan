@@ -1,0 +1,4 @@
+[
+  { "meeting": "halmstad-2026-11-26", "find": "tack så mycket, Eva.", "replace": "tack så mycket, [namn].", "why": "Christofer Lundholm (M) answers the resident in public question time, 56:20. Eva Castell (SD) is a councillor, so the rule in build-meetings cannot tell the two apart." },
+  { "meeting": "sater-2026-11-26", "find": "för din information Lina", "replace": "för din information [namn]", "why": "The chair addresses the resident behind a medborgarförslag, 19:14." }
+]

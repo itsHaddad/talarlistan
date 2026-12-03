@@ -2,7 +2,7 @@
 // agenda items from level-0 chapters, speaker turns from the speaker system's chapters,
 // whisper segments assigned by time, speakers matched to Valmyndigheten's members.
 // Output: data/meetings/<id>.json. Usage: bun scripts/build-meetings.ts [id ...]
-import { readdirSync, mkdirSync, existsSync } from "node:fs";
+import { readdirSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { matchSpeaker, norm, type Member, type Speaker } from "./lib/people";
 import { findCalls } from "./lib/infer-speakers";
 import { inferAgenda } from "./lib/infer-agenda";
@@ -306,12 +306,36 @@ function build(id: string): Meeting | null {
   };
 }
 
+// Residents' names. Their own words are withheld (hidden = "public"), but a councillor's answer can still name them:
+// "Och Eva för din fråga" (Halmstad 2026-11-26, § 3). A rule takes the answer form after a withheld turn; a kept list,
+// data/redact.json, takes what the rule cannot tell from a councillor's first name ("tack så mycket, Eva.").
+const ASKER = /(\b(?:[Tt]ack|[Oo]ch|[Tt]ackar)(?:\s+så(?:\s+(?:hemskt|väldigt))?\s+mycket)?,?\s+)(\p{Lu}\p{Ll}{2,})(,?\s+för\s+(?:din|ditt|dina|er|ert|era)\s+(?:fråga|frågor|förslag|frågeställning|synpunkt|synpunkter|inlägg)(?!\p{L}))/gu;
+const NOT_A_NAME = new Set(["Herr", "Fru", "Ordförande", "Alla", "Allihop", "Ledamot"]);
+const REDACT: { meeting: string; find: string; replace: string }[] = existsSync("data/redact.json") ? JSON.parse(readFileSync("data/redact.json", "utf8")) : [];
+function redactResidents(m: Meeting): number {
+  let n = 0;
+  for (const item of m.items) {
+    const first = item.turns.findIndex(t => t.hidden === "public");
+    if (first < 0) continue;
+    for (const t of item.turns.slice(first + 1)) if (t.text) t.text = t.text.replace(ASKER, (all, a, name, b) => (NOT_A_NAME.has(name) ? all : (n++, `${a}[namn]${b}`)));
+  }
+  for (const r of REDACT.filter(r => r.meeting === m.id)) {
+    let hit = 0;
+    for (const item of m.items) for (const t of item.turns) if (t.text?.includes(r.find)) { t.text = t.text.split(r.find).join(r.replace); hit++; }
+    if (!hit) console.warn(`${m.id}: data/redact.json "${r.find}" not found; the transcript changed, check the entry`);
+    n += hit;
+  }
+  return n;
+}
+
 mkdirSync("data/meetings", { recursive: true });
 const ids = process.argv.slice(2).length ? process.argv.slice(2)
   : readdirSync("data/transcripts").filter(f => f.endsWith(".meta.json")).map(f => f.replace(".meta.json", ""));
 for (const id of ids) {
   const m = build(id);
   if (!m) continue;
+  const redacted = redactResidents(m);
+  if (redacted) console.log(`${id}: ${redacted} resident name${redacted > 1 ? "s" : ""} replaced with [namn]`);
   await Bun.write(`data/meetings/${id}.json`, JSON.stringify(m));
   const sp = Object.values(m.speakers);
   const words = m.items.reduce((n, i) => n + i.turns.reduce((k, t) => k + (t.text ? t.text.split(" ").length : 0), 0), 0);
