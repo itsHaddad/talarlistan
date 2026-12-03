@@ -190,18 +190,19 @@ function build(id: string): Meeting | null {
   }
   // Question time often has no chapter of its own and hides in the item before it (Halmstad, 26 November
   // 2026: 47 minutes of members' questions under "Val av justerare"). A procedural item with five minutes or
-  // more of named speech, where the chair speaks of questions or interpellations, gets its own item from the
-  // first such cue or named speech.
-  const QUESTION_TIME = /ledamöternas fråg|allmänhetens fråg|frågestund|interpellation|en fråga till|frågor till/i;
+  // more of speech after someone (often the chair) first speaks of questions or interpellations gets its own item from
+  // that moment. Speeches before the cue stay where they are.
+  const QUESTION_TIME = /ledamöternas fråg|allmänhetens fråg|frågestund|interpellation|en fråga till|frågor till|frågan är (ställd )?av|fråga från/i;
   const out: Item[] = [];
   for (const item of items) {
     out.push(item);
-    if (!item.procedural || item.publicQuestions) continue;
-    const named = item.turns.filter(t => t.speaker && !t.hidden).reduce((s, t) => s + t.end - t.start, 0);
-    const chairText = item.turns.filter(t => !t.speaker).map(t => t.text).join(" ");
-    if (named < 300 || !QUESTION_TIME.test(chairText)) continue;
-    const j = item.turns.findIndex(t => (t.speaker && !t.hidden) || (!t.speaker && QUESTION_TIME.test(t.text)));
+    if (!item.procedural || item.publicQuestions || /fråg|interpellation/i.test(item.title)) continue;
+    const j = item.turns.findIndex(t => !t.hidden && QUESTION_TIME.test(t.text));
     if (j < 0) continue;
+    // Five minutes of speech from the cue on (named, or unnamed and long enough to be a speech), at least one named.
+    const after = item.turns.slice(j).filter(t => !t.hidden && (t.speaker || t.text.split(/\s+/).length >= 60));
+    if (!after.some(t => t.speaker) || after.reduce((s, t) => s + t.end - t.start, 0) < 300) continue;
+    const chairText = item.turns.slice(j).filter(t => !t.speaker).map(t => t.text).join(" ");
     const rest = item.turns.splice(j);
     const isPublic = /allmänhetens fråg/i.test(chairText);
     const title = isPublic ? "Allmänhetens frågestund" : /ledamöternas fråg/i.test(chairText) ? "Ledamöternas frågestund" : /interpellation/i.test(chairText) ? (/\bfråg(a|an|or)\b/i.test(chairText) ? "Interpellationer och frågor" : "Interpellationer") : "Frågor";

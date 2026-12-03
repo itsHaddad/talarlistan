@@ -20,7 +20,7 @@ const DANGLING = /(?:går\s+vi\s+(?:då\s+|nu\s+)?vidare\s+till|vidare\s+till|g�
 const ITEM_OPEN = /^(?:ärende(?:t)?|punkt(?:en)?)\s*[,:]?\s*(.*)$/i;
 const HEADING = /^(val|fyllnadsval|kompletteringsval|motion|medborgarförslag|interpellation|fråga|frågor|politikers frågor|budget|mål och budget|taxa|taxor|avgift|avsägelse|entledigande|revidering|ändring|antagande|detaljplan|översiktsplan|årsredovisning|delårsrapport|ansvarsfrihet|reglemente|policy|riktlinjer|försäljning|köp|förvärv|bildande|investering|information|anmälan|anmälningar|rapport|svar|godkännande|fastställande|arvode|borgen|lån|uppdrag|plan|program|strategi|redovisning|beslut|förslag|upphävande|samverkansavtal|avtal|ny |nytt |nya )/i;
 
-function titleFrom(rest: string): string | null {
+function titleFrom(rest: string, again = true): string | null {
   // The chair's lead-in, in any order: "på föredragningslistan, och det är …", "är då …", "och då handlar det om …".
   let r = rest.replace(/^[\s,.:–-]+/, "");
   for (let k = 0; k < 4; k++) r = r.replace(/^(?:på\s+(?:föredragnings|dag)?(?:listan|ordningen)|och|då|nu|som\s+(?:är|heter|gäller)|vilket\s+är|det\s+vill\s+säga|gäller|det\s+är|(?:det\s+)?handlar\s+(?:det\s+)?om|är)(?!\p{L})[\s,:]*/iu, "");
@@ -29,7 +29,8 @@ function titleFrom(rest: string): string | null {
   // Agenda headings do not start with a verb, "om" or a preposition, do not end in one ("Svar på"), and do
   // not talk about "vi" or "jag".
   if (!t || t.split(/\s+/).length < 2 || /^(och|men|så|då|vi|jag|här|om|ska|skall|kan|har|är|blir|bör|måste|kommer|var|det|den|att|från|till|av|med|för|nummer|på|i)(?!\p{L})/iu.test(t)) return null;
-  if (/(?:^|\s)(på|om|av|till|för|med|och|i|från|att|som)$/i.test(t)) return null;
+  // A fragment that breaks off ("ärende åtta: val av. Val av ledamöter …") is often restarted in the next sentence.
+  if (/(?:^|\s)(på|om|av|till|för|med|och|i|från|att|som)$/i.test(t)) return again && m ? titleFrom(r.slice(m[0].length), false) : null;
   if (/\b(vi|jag|ni|du|man|vår|vårt|våra|min|mitt|mina|oss)\b/i.test(t)) return null;
   return t.charAt(0).toUpperCase() + t.slice(1).replace(/\s+/g, " ").slice(0, 90);
 }
@@ -46,6 +47,8 @@ function headingFrom(segs: Seg[], k: number): string | null {
 }
 
 const bare = (rest: string) => !rest.replace(/[\s.,:;!?–-]/g, "");
+// The sentence breaks off ("ärende åtta: val av."), so the heading follows in the next one.
+const brokenOff = (rest: string) => /(?:^|\s)(på|om|av|till|för|med|och|i|från|att|som)[\s.,:;!?]*$/i.test(rest);
 
 export function inferAgenda(segs: Seg[]): { start: number; raw: string }[] {
   const out: { start: number; raw: string; n: number | null }[] = [];
@@ -63,7 +66,7 @@ export function inferAgenda(segs: Seg[]): { start: number; raw: string }[] {
       if (v && v === lastN && prev?.n === v && /^\d+\. Punkt \d+$/.test(prev.raw)) { const tt = titleFrom(num[2]); if (tt) prev.raw = `${v}. ${tt}`; continue; }
       if (!v || v <= lastN || v > lastN + 15 || v > 80) continue;
       n = v; hit = true;
-      title = titleFrom(num[2]) ?? (bare(num[2]) ? headingFrom(segs, k) : null);
+      title = titleFrom(num[2]) ?? (bare(num[2]) || brokenOff(num[2]) ? headingFrom(segs, k) : null);
     } else {
       const nx = t.match(NEXT);
       const inner = nx?.[1].match(INNER_NUM);
@@ -71,8 +74,8 @@ export function inferAgenda(segs: Seg[]): { start: number; raw: string }[] {
         const v = /^\d+$/.test(inner[1]) ? Number(inner[1]) : WORDS[inner[1].toLowerCase()];
         if (!v || v <= lastN || v > lastN + 15 || v > 80) continue;
         n = v; hit = true;
-        title = titleFrom(inner[2]) ?? (bare(inner[2]) ? headingFrom(segs, k) : null);
-      } else if (nx) { hit = true; title = titleFrom(nx[1]) ?? (bare(nx[1]) ? headingFrom(segs, k) : null); }
+        title = titleFrom(inner[2]) ?? (bare(inner[2]) || brokenOff(inner[2]) ? headingFrom(segs, k) : null);
+      } else if (nx) { hit = true; title = titleFrom(nx[1]) ?? (bare(nx[1]) || brokenOff(nx[1]) ? headingFrom(segs, k) : null); }
       else if (DANGLING.test(t) && segs[k + 1] && ITEM_OPEN.test(segs[k + 1].t.trim())) { hit = true; title = headingFrom(segs, k); }
       // An unnumbered move needs a title, or it is too likely to be talk about "the next item".
       if (hit && !title && !n) continue;
