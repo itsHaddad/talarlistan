@@ -98,7 +98,9 @@ function kwic(text: string, re: RegExp, n = 45): string | null {
   const ti = toks.findIndex(t => t.e > m.index);
   let a = Math.max(0, ti - 18);
   for (let k = ti - 1; k >= a; k--) if (/[.?!]$/.test(toks[k].w)) { a = k + 1; break; }
-  const b = Math.min(toks.length, Math.max(a + n, ti + 10));
+  // End at the first sentence end that gives at least 25 words, so the quote stops where the speaker does.
+  let b = Math.min(toks.length, Math.max(a + n, ti + 10));
+  for (let k = ti; k < Math.min(toks.length, a + n + 15); k++) if (/[.?!]$/.test(toks[k].w) && k - a + 1 >= 25) { b = k + 1; break; }
   // Mark whole words: \w stops at å, ä and ö ("vindkraftanl|äggningar").
   const ms = m.index;
   let me = m.index + m[0].length;
