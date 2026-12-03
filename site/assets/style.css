@@ -428,7 +428,9 @@ mark { background: var(--mark); color: inherit; border-radius: 0; padding: 0 .1e
 .search-start { margin-top: var(--s-6); }
 /* "Senast debatterat" sat on the chips with no gap. */
 .search-start .chips + h2 { margin-top: var(--s-6); }
-@media (min-width: 1100px) { .search-start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); column-gap: var(--s-7); } }
+@media (min-width: 1100px) {
+  .search-start, .way-on { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); column-gap: var(--s-7); }
+}
 /* While a search loads, a line runs along the foot of the field, inside its frame (app.js). With reduced motion it
    stands still, and the status line above the hits says what is happening. */
 #search .busy-bar { position: absolute; left: var(--r-sm); right: var(--r-sm); top: 62px; height: 2px; overflow: hidden; visibility: hidden; pointer-events: none; }
@@ -567,6 +569,12 @@ details.more[open] > summary .open, details.more:not([open]) > summary .close { 
 .rail:has(> details.more[open]) > ol.window { display: none; }
 /* The 404 page's ways on: real buttons, not links in a sentence. */
 .go { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-5) 0 0; }
+/* The 404 shows the way on under its buttons: the latest meetings and the topics (design review pass 5, should-fix 1). */
+.way-on { margin-top: var(--s-7); }
+.way-on h2 { margin-top: 0; }
+@media (max-width: 1099.98px) { .way-on > div + div { margin-top: var(--s-6); } }
+/* The flex body keeps the last section's bottom margin, so /amne/ stood 106 px above the footer (should-fix 2). */
+main .wrap > :last-child, main .wrap > :last-child > :last-child { margin-bottom: 0; }
 /* A card's title link covers the card (::after); its own box is a full target too, for audits that measure the link. */
 .card h3 a { display: inline-block; padding-block: calc((var(--tap) - 1lh) / 2); margin-block: calc((1lh - var(--tap)) / 2); }
 /* The search page's line about a kommun named in the query: above the hits, its links full targets. */

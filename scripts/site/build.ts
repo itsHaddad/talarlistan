@@ -805,6 +805,13 @@ ${(() => {
   put("/amne/", page({ path: "/amne/", title: "Ämnen", description: "Debatter i kommunfullmäktige sorterade efter ämne: budget, skola, bostäder, vindkraft och mer.", body, section: "/amne/" }));
 }
 
+/** The topics of debated items, most debated first, as chips with counts (/sok/'s start panel and the 404). */
+function topicCountChips(): string {
+  const topicCount = new Map<string, number>();
+  for (const m of meetings) for (const i of m.items) if (debated(i)) for (const t of i.topics) topicCount.set(t, (topicCount.get(t) ?? 0) + 1);
+  return `<ul class="chips big">${[...topicCount].sort((a, b) => b[1] - a[1]).map(([t, n]) => `<li><a class="chip" href="/amne/${t}/">${esc(topicLabel.get(t))} <span class="n">${n}</span></a></li>`).join("")}</ul>`;
+}
+
 function searchPage(byCode: Map<string, Meeting[]>) {
   // Every kommun with its page, or null when it is not covered yet: app.js says so above the hits when the query names
   // one (cold-user round, 2026-12-03: "Ånge" gave 97 hits from other kommuner and never said Ånge is not covered).
@@ -812,13 +819,11 @@ function searchPage(byCode: Map<string, Meeting[]>) {
   // Before a query, ways in where the results will be: searches to try, the latest meetings, the topics (design review
   // pass 5, B10: the empty page was a field over 70% blank ground at 1920 × 1080). The style sheet hides them once Pagefind
   // shows its results, and the wrapper keeps the window's height, so the footer never moves.
-  const topicCount = new Map<string, number>();
-  for (const m of meetings) for (const i of m.items) if (debated(i)) for (const t of i.topics) topicCount.set(t, (topicCount.get(t) ?? 0) + 1);
   const tries = ["budget", "vindkraft", "skola", "äldreomsorg", "bostäder"];
   const start = `<section class="search-start" aria-label="Förslag">
 <div><h2>Prova</h2><ul class="chips big">${tries.map(q => `<li><a class="chip" href="/sok/?q=${encodeURIComponent(q)}">${q}</a></li>`).join("")}</ul>
 <h2>Senast debatterat</h2><ul class="list">${meetings.slice(0, 5).map(meetingRow).join("")}</ul></div>
-<div><h2>Ämnen</h2><ul class="chips big">${[...topicCount].sort((a, b) => b[1] - a[1]).map(([t, n]) => `<li><a class="chip" href="/amne/${t}/">${esc(topicLabel.get(t))} <span class="n">${n}</span></a></li>`).join("")}</ul></div>
+<div><h2>Ämnen</h2>${topicCountChips()}</div>
 </section>`;
   const body = `<div class="wrap read">
 <div class="head top-gap"><h1>Sök i debatterna</h1><p class="sub">Sök på ord, frågor eller namn. Filtrera på kommun, ämne och parti.</p></div>
@@ -873,7 +878,9 @@ searchPage(byKommun);
 prose("/om/", "Om Talarlistan", "Hur Talarlistan fungerar: inspelningar, taligenkänning, talarnamn och vad metoden inte klarar.", aboutHtml(meetings.length, byKommun.size, windMeta?.fetched ?? null), "/om/");
 put("/bevakning/", page({ path: "/bevakning/", title: "Bevakning för organisationer", description: "Få veta när din fråga tas upp i ett kommunfullmäktige, med vad som sades och av vem.", body: offerBody(SITE.api, windMail()) }));
 prose("/integritet/", "Integritet och rättelser", "Hur Talarlistan hanterar personuppgifter och hur du begär en rättelse.", privacyHtml());
-put("/404.html", page({ path: "/404.html", title: "Sidan finns inte", description: "Sidan finns inte.", noindex: true, body: `<div class="wrap read"><div class="head top-gap"><h1>Sidan finns inte</h1><p class="sub">Den kan ha flyttats eller fått ett nytt namn.</p></div><p class="go"><a class="btn" href="/sok/">Sök i debatterna</a><a class="btn ghost" href="/">Till startsidan</a></p></div>` }));
+put("/404.html", page({ path: "/404.html", title: "Sidan finns inte", description: "Sidan finns inte.", noindex: true, body: `<div class="wrap read"><div class="head top-gap"><h1>Sidan finns inte</h1><p class="sub">Den kan ha flyttats eller fått ett nytt namn.</p></div><p class="go"><a class="btn" href="/sok/">Sök i debatterna</a><a class="btn ghost" href="/">Till startsidan</a></p>
+<section class="way-on" aria-label="Vägar vidare"><div><h2>Senast debatterat</h2><ul class="list">${meetings.slice(0, 3).map(meetingRow).join("")}</ul></div>
+<div><h2>Ämnen</h2>${topicCountChips()}</div></section></div>` }));
 
 // The Content-Security-Policy in vercel.json allows the one inline script by its hash; a changed script must change both.
 const themeHash = `'sha256-${createHash("sha256").update(THEME_SCRIPT).digest("base64")}'`;
