@@ -8,7 +8,7 @@ const MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "
 export function dateFrom(s: string): string | null {
   const iso = s.match(/(20\d\d)-(\d\d)-(\d\d)/);
   if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
-  const sv = s.toLowerCase().match(/(\d{1,2})\s+(januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december)\s+(20\d\d)/);
+  const sv = s.toLowerCase().match(/(\d{1,2})\s+(januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december),?\s+(20\d\d)/);
   if (sv) return `${sv[3]}-${String(MONTHS.indexOf(sv[2]) + 1).padStart(2, "0")}-${sv[1].padStart(2, "0")}`;
   const num = s.match(/\b(\d{1,2})\/(\d{1,2})\s*(20\d\d)?\b/);
   return num && num[3] ? `${num[3]}-${num[2].padStart(2, "0")}-${num[1].padStart(2, "0")}` : null;

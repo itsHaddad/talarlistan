@@ -26,7 +26,7 @@ async function mfMedia(url: string): Promise<Media | null> {
     hls: j.hlss?.[0]?.src ?? null, mp4: j.mp4s?.sort((a: any, b: any) => a.size - b.size)[0]?.src ?? null,
     captions: j.subtitles?.find((s: any) => /^sv/.test(s.lang))?.src ?? null, poster: j.poster ?? null,
     chapters: (j.chapters ?? []).map((c: any) => ({ title: String(c.title ?? c.text ?? ""), start: Number(c.start ?? c.time ?? 0), level: 0 })),
-    live: j.type !== "VOD", duration: Number(j.duration) || null,
+    live: j.type === "EVENT" ? !(j.finished && (j.hlss ?? []).length) : j.type !== "VOD", duration: Number(j.duration) || null,
   };
 }
 

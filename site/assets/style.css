@@ -234,3 +234,6 @@ details.more[open] > summary { margin-bottom: .5rem; }
 @media (max-width: 640px), (pointer: coarse) {
   .toc a { min-height: 44px; align-items: center; }
 }
+.quote a.who.unnamed { color: var(--muted); font-weight: 600; }
+.quote p.also { margin-top: .6rem; font-size: .92rem; color: var(--muted); }
+.quote p.also a { color: var(--ink-2); display: inline-block; padding-block: .7rem; margin-block: -.7rem; }

@@ -1,5 +1,7 @@
 // Topics for agenda items. Titles decide; debate text only adds a topic when it is said often.
-export type Topic = { slug: string; label: string; title: RegExp; text?: RegExp };
+// min: how many times the debate must say it for the topic to apply. Common words need 4; a word as
+// specific as "vindkraft" counts the first time ("Nej till ytterligare vindkraft" in a budget debate).
+export type Topic = { slug: string; label: string; title: RegExp; text?: RegExp; min?: number };
 
 export const TOPICS: Topic[] = [
   { slug: "budget", label: "Budget och skatt", title: /budget|skattesats|skatte|ekonomisk plan|delårsrapport|årsredovisning|bokslut|ombudgeter|investering|låneram|borgen|taxa|taxor|avgift|tilläggsanslag/i },
@@ -8,7 +10,7 @@ export const TOPICS: Topic[] = [
   { slug: "socialtjanst", label: "Socialtjänst", title: /socialtjänst|ekonomiskt bistånd|försörjningsstöd|barn och unga|individ- och familj|missbruk/i },
   { slug: "bostader", label: "Bostäder och byggande", title: /detaljplan|bostad|bostäder|bygg|exploater|översiktsplan|planprogram|markanvisning|fastighet|stadsbyggnad/i },
   { slug: "trygghet", label: "Trygghet och brott", title: /trygg|brott|polis|kamera|ordningsvakt|våld|kriminal|narkotika|krisberedskap|räddningstjänst/i, text: /\b(tryggheten|brottsligheten|gängen|skjutningar)\b/gi },
-  { slug: "vindkraft", label: "Vindkraft", title: /vindkraft|vindbruk|vindpark|vindkraftverk|tillstyrk/i, text: /\bvindkraft\w*/gi },
+  { slug: "vindkraft", label: "Vindkraft", title: /vindkraft|vindbruk|vindpark|vindkraftverk|tillstyrk/i, text: /\bvind(?:kraft|park|bruk)\p{L}*/giu, min: 1 },
   { slug: "energi", label: "Energi och klimat", title: /energi|klimat|solcell|solpark|elnät|laddinfrastruktur|fjärrvärme|utsläpp|miljö|biogas|kärnkraft/i, text: /\b(klimatet|elpriset|kärnkraft\w*|solceller)\b/gi },
   { slug: "trafik", label: "Trafik och kollektivtrafik", title: /trafik|buss|järnväg|\btåg|cykel|gata|gator|väg|parkering|hamn|flygplats/i },
   { slug: "vatten", label: "Vatten och avlopp", title: /vatten|avlopp|\bVA\b|dagvatten|reningsverk|avfall|renhåll/i },
@@ -26,7 +28,7 @@ export function topicsFor(title: string, text: string): string[] {
   const out = new Set<string>();
   for (const t of TOPICS) {
     if (t.title.test(title)) out.add(t.slug);
-    else if (t.text && (text.match(t.text)?.length ?? 0) >= 4) out.add(t.slug);
+    else if (t.text && (text.match(t.text)?.length ?? 0) >= (t.min ?? 4)) out.add(t.slug);
   }
   return [...out];
 }

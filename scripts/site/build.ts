@@ -92,7 +92,7 @@ function skipGreeting(text: string): string {
 }
 /** About n words around the first match of re, from the start of its sentence, the match marked. HTML. */
 function kwic(text: string, re: RegExp, n = 45): string | null {
-  const m = new RegExp(re.source, "i").exec(text);
+  const m = new RegExp(re.source, re.flags.includes("u") ? "iu" : "i").exec(text);
   if (!m) return null;
   const toks = [...text.matchAll(/\S+/g)].map(t => ({ s: t.index!, e: t.index! + t[0].length, w: t[0] }));
   const ti = toks.findIndex(t => t.e > m.index);
@@ -311,12 +311,20 @@ function topicQuote(m: Meeting, i: Item, slug: string): string {
     // first real speech, after its courtesies.
     const topic = TOPICS.find(t => t.slug === slug)!;
     const re = topic.text ?? topic.title;
-    const count = (t: Turn) => t.text.match(new RegExp(re.source, "gi"))?.length ?? 0;
+    const all = new RegExp(re.source, re.flags.includes("u") ? "giu" : "gi");
+    const count = (t: Turn) => t.text.match(all)?.length ?? 0;
     const best = [...ts].sort((a, b) => count(b) - count(a))[0];
-    const pick = best && count(best) > 0 ? best : ts.find(t => words(t.text) > 25) ?? ts[0];
-    const sp = pick ? m.speakers[pick.speaker!] : null;
+    const unnamed = speechTurns(i).filter(t => !t.speaker).sort((a, b) => count(b) - count(a))[0];
+    const pick = best && count(best) > 0 ? best : unnamed && count(unnamed) > 0 ? unnamed : ts.find(t => words(t.text) > 25) ?? ts[0];
+    const sp = pick?.speaker ? m.speakers[pick.speaker] : null;
     const quote = pick ? (count(pick) > 0 ? kwic(pick.text, re) : esc(excerpt(skipGreeting(pick.text), 45))) : null;
-    return `<div class="quote"><div class="src"><a href="${meetingPath(m)}#p-${i.n ? i.n.replace(/\./g, "-") : m.items.indexOf(i)}">${esc(shortKommun(m.kommun.name))}, ${dateSv(m.date)} · ${esc(itemLabel(i))}</a> · ${plural(ts.length, "inlägg", "inlägg")}</div>${pick && sp && quote ? `<p><a class="who" href="${meetingPath(m)}#t-${Math.round(pick.start)}">${esc(sp.name)}</a> ${party(sp.party, sp.partyName)}: ${quote}</p>` : ""}</div>`;
+    // Everyone else who said it, once each, linked to where they said it.
+    const seen = new Set([pick?.speaker]);
+    const others = ts.filter(t => t !== pick && count(t) > 0 && !seen.has(t.speaker) && seen.add(t.speaker)).map(t => {
+      const o = m.speakers[t.speaker!];
+      return `<a href="${meetingPath(m)}#t-${Math.round(t.start)}">${esc(o.name)}</a>${o.party ? ` (${esc(o.party)})` : ""}`;
+    });
+    return `<div class="quote"><div class="src"><a href="${meetingPath(m)}#p-${i.n ? i.n.replace(/\./g, "-") : m.items.indexOf(i)}">${esc(shortKommun(m.kommun.name))}, ${dateSv(m.date)} · ${esc(itemLabel(i))}</a> · ${plural(ts.length, "inlägg", "inlägg")}</div>${pick && quote ? `<p><a class="who${sp ? "" : " unnamed"}" href="${meetingPath(m)}#t-${Math.round(pick.start)}">${sp ? esc(sp.name) : "Talare utan namn"}</a>${sp ? " " + party(sp.party, sp.partyName) : ""}: ${quote}</p>` : ""}${others.length ? `<p class="also">Tog också upp det: ${others.join(", ")}.</p>` : ""}</div>`;
 }
 /** The newest wind debate, as an example of what an alert holds. */
 function windExample(): string {
