@@ -1,58 +1,523 @@
 {
- "about": "Reviewed cuts: the chair's words (and a guest's or the next speaker's) that the sentence rules in scripts/build-meetings.ts leave inside a turn under a member's name. Each entry was read in the transcript (design review pass 4, B7; 2026-12-03). A turn is found by meeting, speaker and start (within 2 s); split gives the text where each part begins and whose it is: chair (shown as Ordföranden och övrigt), unnamed (Talare utan namn), speaker, or drop (the recogniser's junk). first says whose the opening part is (default: the speaker's). The build stops if an entry no longer matches its turn.",
- "cuts": [
-  {"meeting":"gavle-2026-11-23","at":7320,"speaker":"Peter Johansson","first":"chair","why":"The whole turn is the chair asking the assembly to decide: \"jag finner att talarlistan är tom och frågar därför om fullmäktige redan går till beslut\"."},
-  {"meeting":"varberg-2026-09-22","at":6972,"speaker":"Håkan Cullberg","split":[["Tack för det. Då har jag ingen talare på talarlistan.","chair"]],"why":"After \"Jag yrkar bifall på förslaget.\" the chair closes the debate and puts the motion."},
-  {"meeting":"vadstena-2026-11-24","at":1983,"speaker":"Karolina Hoff","split":[["Konsensus. Kan vi besluta.","chair"]],"why":"Her nomination \"Vi föreslår Frida Edholm\" is followed by the chair putting it to the meeting."},
-  {"meeting":"nykoping-2026-11-10","at":4085,"speaker":"Tommy Jonsson","split":[["Tommy Jonsson Ordet är fortfarande fritt","chair"]],"why":"After \"Så tack för det Jonas!\" the chair takes the decision, the adjournment for the SKR vote and the roll call."},
-  {"meeting":"vilhelmina-2026-11-30","at":20301,"speaker":"Åsa Össbo","split":[["Tackar, det var ju inga förslag","chair"]],"why":"After \"Prioriteringsmässigt också.\" the chair asks whether the information can be noted."},
-  {"meeting":"vilhelmina-2026-11-30","at":15589,"speaker":"Eric Axelsson","split":[["Ja, jag höll på att säga att talar Lissan Tomme","chair"]],"why":"After his motion the chair reads out the speaking order."},
-  {"meeting":"vilhelmina-2026-11-30","at":16078,"speaker":"Isak Strömberg","split":[["Ingen har begärt ordet kan vi avsluta","chair"]],"why":"His short speech ends with \"Tacka.\"; the chair then closes the debate and sets the voting order."},
-  {"meeting":"vastervik-2026-11-02","at":20590,"speaker":"Akko Karlsson","split":[["Tack så mycket och då har vi avslutat den inledande rundan.","chair"]],"why":"After her \"Tack!\" the chair closes the opening round."},
-  {"meeting":"vastervik-2026-11-02","at":3894,"speaker":"Jon Sjölander","split":[["Vi har ytterligare en som har begärt ordet","chair"]],"why":"After his question the chair gives the floor to Fredrik, whose first words follow."},
-  {"meeting":"vastervik-2026-11-02","at":27187,"speaker":"Daniel Gynnerfelt","split":[["Nu har vi ingen mer talare anmäld under denna punkt.","chair"]],"why":"After his \"Tack!\" the chair closes the item."},
-  {"meeting":"laholm-2026-03-31","at":3402,"speaker":"Bertil Johansson","split":[["Ja, då var talarlistan tom.","chair"]],"why":"The chair closes the item and calls Matilda for item 2."},
-  {"meeting":"lerum-2026-11-19","at":1200,"speaker":"Vincent Nordgren","split":[["Då är Kristoffer Gärdesmed föreslagen.","chair"]],"why":"His nomination is followed by the chair's election and the next call."},
-  {"meeting":"lerum-2026-11-19","at":11767,"speaker":"Dennis Ramberg","split":[["Tack så mycket! Och jag vill påminna ledamöterna","chair"]],"why":"After his \"Tack!\" the chair reminds the members of the replik rules."},
-  {"meeting":"lerum-2026-11-19","at":14465,"speaker":"Fredrik Ängdervik","split":[["Jag har tagit emot frågan och jag ska överlägga med presidiet.","chair"]],"why":"He asks the chair a procedural question; the chair's answer follows."},
-  {"meeting":"lerum-2026-11-19","at":17604,"speaker":"Christian Eberstein","split":[["Replik av Bjørn Savincent Nordgren","chair"]],"why":"The chair calls Vincent Nordgren's replik; his first sentence follows."},
-  {"meeting":"ulricehamn-2026-10-29","at":8459,"speaker":"Ruza Källström","split":[["Ingen mer talare anmäld? Gå till beslut.","chair"]],"why":"The chair takes the decision and opens the elections."},
-  {"meeting":"halmstad-2026-11-26","at":7362,"speaker":"Christofer Lundholm","split":[["Tack för det Christoffer Lundholm. Man får bjuda på ett skratt ibland.","chair"]],"why":"After his \"Tack!\" the chair sums up the motions and runs the vote."},
-  {"meeting":"habo-2026-11-23","at":1715,"speaker":"Robin Jansson Eriksson","split":[["Då är tallistan tom.","chair"]],"why":"After his motion the chair runs the vote."},
-  {"meeting":"toreboda-2026-10-26","at":4351,"speaker":"Johan Cord","first":"chair","why":"The whole turn is the chair putting the motions against each other and calling the vote."},
-  {"meeting":"kalix-2026-04-27","at":1368,"speaker":"Anette Wernersson","split":[["Har jag ingen med på talarlistan vad jag kan se.","chair"]],"why":"After her speech the chair thanks the presenter and takes the roll call, with the exchange about a substitute's seat."},
-  {"meeting":"hudiksvall-2026-02-23","at":7953,"speaker":"Ulrica Högbergh","split":[["Tack för det. Då går ordet till Lina Jonsson","chair"]],"why":"The chair's hand-over and time reminder end the turn."},
-  {"meeting":"kiruna-2026-11-09","at":2047,"speaker":"Gunnar Selberg","split":[["Tack Gunnar. Nu innan jag släpper in näste man på talarlistan","chair"]],"why":"The chair thanks him and explains the replik rules."},
-  {"meeting":"kiruna-2026-11-09","at":2578,"speaker":"Gunnar Selberg","split":[["Så då är det replikskifte? Nej avslutande replikskifte?","chair"]],"why":"The chair's question about the replik exchange, then a short exchange from the floor."},
-  {"meeting":"kiruna-2026-11-09","at":2630,"speaker":"Sten Nylén","split":[["Så, då är det här replikskiftet avslärendet.","chair"]],"why":"After his sentence the chair ends the exchange and calls the next speaker."},
-  {"meeting":"vastervik-2026-06-16","at":2324,"speaker":"Elin Sjölander Landerdahl","first":"chair","split":[["Tack för ordförande! Jag tänkte att idag prata","unnamed"]],"why":"She chairs the meeting and calls the auditor Per Sverud, whose report followed under her name; he is not an elected member, so it is shown without a name."},
-  {"meeting":"vastervik-2026-06-16","at":14017,"speaker":"Elin Sjölander Landerdahl","first":"chair","why":"The chair's call \"Förslag till beslut, Sofie, varsågod.\""},
-  {"meeting":"katrineholm-2026-11-16","at":10599,"speaker":"Victoria Barrsäter","first":"chair","split":[["Ja men tack. Ja men jag vill bara tacka för svaret","unnamed"],["Tack så mycket. Johan Söderberg verkar däremot nöjd.","chair"]],"why":"The chair gives Alexander a replik; his words followed under her name."},
-  {"meeting":"katrineholm-2026-11-16","at":20820,"speaker":"Victoria Barrsäter","split":[["Tack så mycket. Och det blev ingen ytterligare replik","chair"]],"why":"After her replik the chair closes the exchange and calls the next speaker."},
-  {"meeting":"hudiksvall-2026-02-23","at":8118,"speaker":"Stefan Nordin","split":[["Ja, vi kanske inte ska vara för kraftiga i uttryck","chair"]],"why":"The chair reacts to the quote he read out (cold-user check, 3 Dec)."},
-  {"meeting":"hudiksvall-2026-02-23","at":7724,"speaker":"Sven Bergström","split":[["Tack, Stefan Nordin.","chair"]],"why":"The start of the chair's call \"Stefan Nordin har då begärt replik\" (cold-user check)."},
-  {"meeting":"hudiksvall-2026-02-23","at":8369,"speaker":"Gunnar Canslätt","first":"chair","split":[["Tack ordförande! Det jag tänkte nämna","speaker"]],"why":"\"Senast.\" ends the chair's \"Sist på talarlistan.\" (cold-user check)."},
-  {"meeting":"hudiksvall-2026-03-30","at":2736,"speaker":"Peter Lagerqvist","split":[["Ja, fortsätt fortfarande fritt.","chair"]],"why":"The chair: \"ordet är fortfarande fritt\" (cold-user check)."},
-  {"meeting":"hudiksvall-2026-10-19","at":2421,"speaker":"Gunnar Canslätt","first":"drop","split":[["Jag gjorde en liten notering här","speaker"],["Har du något yrkande?","chair"]],"why":"The opening is the recogniser's junk (\"ordförand\" \"ordförand\" …); the chair asks for his motion at the end (cold-user check)."},
-  {"meeting":"hudiksvall-2026-02-23","at":7826,"speaker":"Peter Asp-Vilén","split":[["Vi har inte heller. Det har vi inte. Det har vi inte heller. Det har vi inte.","drop"]],"why":"The recogniser looping on his last sentence (cold-user check)."},
-  {"meeting":"gavle-2026-11-23","at":7111,"speaker":"Peter Johansson","split":[["Tackar, Peter.","chair"]],"why":"The chair thanks him by name. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"koping-2026-11-09","at":2132,"speaker":"Fredrik Andersson","split":[["Då är replik begärd på Fredrik Anderssons inlägg","chair"]],"why":"The chair announces the replik on his speech. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"ulricehamn-2026-10-29","at":7527,"speaker":"Mikael Dahl","split":[["Då har vi Mikael Levander","chair"]],"why":"The chair calls the next speaker. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"ostersund-2026-11-16","at":5254,"speaker":"Anna Hildebrand","split":[["Tack så mycket Anna, då ska vi ha upp","chair"]],"why":"The chair thanks her and calls the answer. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"kiruna-2026-11-09","at":8662,"speaker":"Christer Vinsa","split":[["Tack för den lilla informationen, Christer.","chair"]],"why":"The chair thanks him by name. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"ystad-2026-11-19","at":3555,"speaker":"Jan-Åke Isaksson","split":[["Tack så mycket Jan-Åke Isaksson, Sverigedemokraterna.","chair"]],"why":"The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"ystad-2026-11-19","at":6497,"speaker":"Anne Olofsdotter","split":[["Tack så mycket Ann-Ingolfsdotter, Moderaterna.","chair"]],"why":"The chair thanks her by name and party. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"ystad-2026-11-19","at":9565,"speaker":"Anders Malmquist","split":[["Tack för det Anders Malmquist, Socialdemokraterna.","chair"]],"why":"The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"ystad-2026-11-19","at":12450,"speaker":"Kevin Rasmussen","split":[["För det, Kevin Rasmusson, Socialdemokraterna.","chair"]],"why":"The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"ystad-2026-11-19","at":26144,"speaker":"Kim Grahn","split":[["Det är Kim Grahn, Socialdemokraterna.","chair"]],"why":"The chair thanks her by name and party (misheard). (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"ystad-2026-11-19","at":29175,"speaker":"Sverker Meyer","split":[["Vad det är Sverker och Meijer?","chair"]],"why":"The chair thanks him by name (misheard). (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"ystad-2026-11-19","at":30317,"speaker":"Magnus Arling","split":[["Tack för det Magnus Arling, Socialdemokraterna!","chair"]],"why":"The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"lerum-2026-11-19","at":15290,"speaker":"Glenn Sjögren","split":[["Tack, Glenn Sjögren, Sverigedemokraterna.","chair"]],"why":"The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"vastervik-2026-06-16","at":4890,"speaker":"Leif Svensson","split":[["Tack Leif Harald Hjal Mårt Nilsson","chair"]],"why":"The chair thanks him and calls Harald Hjalmarsson. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"vastervik-2026-06-16","at":14820,"speaker":"Gunnar Jansson","split":[["Tack så mycket Gunnar!","chair"]],"why":"The chair thanks him by name. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"halmstad-2026-10-22","at":9917,"speaker":"Morgan Gripson","split":[["Christoffer Lundholm och replik på dig Morgan.","chair"]],"why":"The chair gives Christoffer Lundholm a replik. (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"kalix-2026-04-27","at":10008,"speaker":"Inga-Lis Samuelsson","split":[["Tack för det Inga-Lis!","chair"]],"why":"The chair thanks her by name (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"kalix-2026-04-27","at":17309,"speaker":"Inga-Lis Samuelsson","split":[["Tack för det Inga-Lis! Föredömligt inom tiden.","chair"]],"why":"The chair thanks her by name and notes the time (thanks-by-name sweep, 3 Dec)"},
-  {"meeting":"vastervik-2026-11-02","at":8200,"speaker":"Harald Hjalmarsson","split":[["Tack och nu har Anders sagt vi behöver få det.","chair"]],"why":"The chair thanks him and gives the floor to Anders Axklo (thanks-by-name sweep, 3 Dec)"}
- ]
+  "about": "Reviewed cuts: the chair's words (and a guest's or the next speaker's) that the sentence rules in scripts/build-meetings.ts leave inside a turn under a member's name. Each entry was read in the transcript (design review pass 4, B7; 2026-12-03). A turn is found by meeting, speaker and start (within 2 s); split gives the text where each part begins and whose it is: chair (shown as Ordföranden och övrigt), unnamed (Talare utan namn), speaker, or drop (the recogniser's junk). first says whose the opening part is (default: the speaker's). The build stops if an entry no longer matches its turn.",
+  "cuts": [
+    {
+      "meeting": "vadstena-2026-11-24",
+      "at": 1983,
+      "speaker": "Karolina Hoff",
+      "split": [
+        [
+          "Konsensus. Kan vi besluta.",
+          "chair"
+        ]
+      ],
+      "why": "Her nomination \"Vi föreslår Frida Edholm\" is followed by the chair putting it to the meeting."
+    },
+    {
+      "meeting": "vilhelmina-2026-11-30",
+      "at": 15589,
+      "speaker": "Eric Axelsson",
+      "split": [
+        [
+          "Ja, jag höll på att säga att talar Lissan Tomme",
+          "chair"
+        ]
+      ],
+      "why": "After his motion the chair reads out the speaking order."
+    },
+    {
+      "meeting": "vilhelmina-2026-11-30",
+      "at": 16078,
+      "speaker": "Isak Strömberg",
+      "split": [
+        [
+          "Ingen har begärt ordet kan vi avsluta",
+          "chair"
+        ]
+      ],
+      "why": "His short speech ends with \"Tacka.\"; the chair then closes the debate and sets the voting order."
+    },
+    {
+      "meeting": "vastervik-2026-11-02",
+      "at": 20590,
+      "speaker": "Akko Karlsson",
+      "split": [
+        [
+          "Tack så mycket och då har vi avslutat den inledande rundan.",
+          "chair"
+        ]
+      ],
+      "why": "After her \"Tack!\" the chair closes the opening round."
+    },
+    {
+      "meeting": "vastervik-2026-11-02",
+      "at": 3894,
+      "speaker": "Jon Sjölander",
+      "split": [
+        [
+          "Vi har ytterligare en som har begärt ordet",
+          "chair"
+        ]
+      ],
+      "why": "After his question the chair gives the floor to Fredrik, whose first words follow."
+    },
+    {
+      "meeting": "vastervik-2026-11-02",
+      "at": 27187,
+      "speaker": "Daniel Gynnerfelt",
+      "split": [
+        [
+          "Nu har vi ingen mer talare anmäld under denna punkt.",
+          "chair"
+        ]
+      ],
+      "why": "After his \"Tack!\" the chair closes the item."
+    },
+    {
+      "meeting": "lerum-2026-11-19",
+      "at": 1200,
+      "speaker": "Vincent Nordgren",
+      "split": [
+        [
+          "Då är Kristoffer Gärdesmed föreslagen.",
+          "chair"
+        ]
+      ],
+      "why": "His nomination is followed by the chair's election and the next call."
+    },
+    {
+      "meeting": "lerum-2026-11-19",
+      "at": 11767,
+      "speaker": "Dennis Ramberg",
+      "split": [
+        [
+          "Tack så mycket! Och jag vill påminna ledamöterna",
+          "chair"
+        ]
+      ],
+      "why": "After his \"Tack!\" the chair reminds the members of the replik rules."
+    },
+    {
+      "meeting": "lerum-2026-11-19",
+      "at": 14543,
+      "speaker": "Christian Eberstein",
+      "split": [
+        [
+          "Jag har tagit emot frågan och jag ska överlägga med presidiet.",
+          "chair"
+        ]
+      ],
+      "why": "He asks the chair a procedural question at the end of his replik; the chair's answer follows."
+    },
+    {
+      "meeting": "ulricehamn-2026-10-29",
+      "at": 8459,
+      "speaker": "Ruza Källström",
+      "split": [
+        [
+          "Ingen mer talare anmäld? Gå till beslut.",
+          "chair"
+        ]
+      ],
+      "why": "The chair takes the decision and opens the elections."
+    },
+    {
+      "meeting": "halmstad-2026-11-26",
+      "at": 7362,
+      "speaker": "Christofer Lundholm",
+      "split": [
+        [
+          "Tack för det Christoffer Lundholm. Man får bjuda på ett skratt ibland.",
+          "chair"
+        ]
+      ],
+      "why": "After his \"Tack!\" the chair sums up the motions and runs the vote."
+    },
+    {
+      "meeting": "habo-2026-11-23",
+      "at": 1715,
+      "speaker": "Robin Jansson Eriksson",
+      "split": [
+        [
+          "Då är tallistan tom.",
+          "chair"
+        ]
+      ],
+      "why": "After his motion the chair runs the vote."
+    },
+    {
+      "meeting": "kalix-2026-04-27",
+      "at": 1368,
+      "speaker": "Anette Wernersson",
+      "split": [
+        [
+          "Har jag ingen med på talarlistan vad jag kan se.",
+          "chair"
+        ]
+      ],
+      "why": "After her speech the chair thanks the presenter and takes the roll call, with the exchange about a substitute's seat."
+    },
+    {
+      "meeting": "kiruna-2026-11-09",
+      "at": 2047,
+      "speaker": "Gunnar Selberg",
+      "split": [
+        [
+          "Tack Gunnar. Nu innan jag släpper in näste man på talarlistan",
+          "chair"
+        ]
+      ],
+      "why": "The chair thanks him and explains the replik rules."
+    },
+    {
+      "meeting": "kiruna-2026-11-09",
+      "at": 2578,
+      "speaker": "Gunnar Selberg",
+      "split": [
+        [
+          "Så då är det replikskifte? Nej avslutande replikskifte?",
+          "chair"
+        ]
+      ],
+      "why": "The chair's question about the replik exchange, then a short exchange from the floor."
+    },
+    {
+      "meeting": "kiruna-2026-11-09",
+      "at": 2630,
+      "speaker": "Sten Nylén",
+      "split": [
+        [
+          "Så, då är det här replikskiftet avslärendet.",
+          "chair"
+        ]
+      ],
+      "why": "After his sentence the chair ends the exchange and calls the next speaker."
+    },
+    {
+      "meeting": "vastervik-2026-06-16",
+      "at": 2324,
+      "speaker": "Elin Sjölander Landerdahl",
+      "first": "chair",
+      "split": [
+        [
+          "Tack för ordförande! Jag tänkte att idag prata",
+          "unnamed"
+        ]
+      ],
+      "why": "She chairs the meeting and calls the auditor Per Sverud, whose report followed under her name; he is not an elected member, so it is shown without a name."
+    },
+    {
+      "meeting": "vastervik-2026-06-16",
+      "at": 14017,
+      "speaker": "Elin Sjölander Landerdahl",
+      "first": "chair",
+      "why": "The chair's call \"Förslag till beslut, Sofie, varsågod.\""
+    },
+    {
+      "meeting": "katrineholm-2026-11-16",
+      "at": 10599,
+      "speaker": "Victoria Barrsäter",
+      "first": "chair",
+      "split": [
+        [
+          "Ja men tack. Ja men jag vill bara tacka för svaret",
+          "unnamed"
+        ],
+        [
+          "Tack så mycket. Johan Söderberg verkar däremot nöjd.",
+          "chair"
+        ]
+      ],
+      "why": "The chair gives Alexander a replik; his words followed under her name."
+    },
+    {
+      "meeting": "katrineholm-2026-11-16",
+      "at": 20820,
+      "speaker": "Victoria Barrsäter",
+      "split": [
+        [
+          "Tack så mycket. Och det blev ingen ytterligare replik",
+          "chair"
+        ]
+      ],
+      "why": "After her replik the chair closes the exchange and calls the next speaker."
+    },
+    {
+      "meeting": "hudiksvall-2026-02-23",
+      "at": 8118,
+      "speaker": "Stefan Nordin",
+      "split": [
+        [
+          "Ja, vi kanske inte ska vara för kraftiga i uttryck",
+          "chair"
+        ]
+      ],
+      "why": "The chair reacts to the quote he read out (cold-user check, 3 Dec)."
+    },
+    {
+      "meeting": "hudiksvall-2026-02-23",
+      "at": 7724,
+      "speaker": "Sven Bergström",
+      "split": [
+        [
+          "Tack, Stefan Nordin.",
+          "chair"
+        ]
+      ],
+      "why": "The start of the chair's call \"Stefan Nordin har då begärt replik\" (cold-user check)."
+    },
+    {
+      "meeting": "hudiksvall-2026-02-23",
+      "at": 8369,
+      "speaker": "Gunnar Canslätt",
+      "first": "chair",
+      "split": [
+        [
+          "Tack ordförande! Det jag tänkte nämna",
+          "speaker"
+        ]
+      ],
+      "why": "\"Senast.\" ends the chair's \"Sist på talarlistan.\" (cold-user check)."
+    },
+    {
+      "meeting": "hudiksvall-2026-03-30",
+      "at": 2736,
+      "speaker": "Peter Lagerqvist",
+      "split": [
+        [
+          "Ja, fortsätt fortfarande fritt.",
+          "chair"
+        ]
+      ],
+      "why": "The chair: \"ordet är fortfarande fritt\" (cold-user check)."
+    },
+    {
+      "meeting": "hudiksvall-2026-10-19",
+      "at": 2421,
+      "speaker": "Gunnar Canslätt",
+      "first": "drop",
+      "split": [
+        [
+          "Jag gjorde en liten notering här",
+          "speaker"
+        ],
+        [
+          "Har du något yrkande?",
+          "chair"
+        ]
+      ],
+      "why": "The opening is the recogniser's junk (\"ordförand\" \"ordförand\" …); the chair asks for his motion at the end (cold-user check)."
+    },
+    {
+      "meeting": "hudiksvall-2026-02-23",
+      "at": 7826,
+      "speaker": "Peter Asp-Vilén",
+      "split": [
+        [
+          "Vi har inte heller. Det har vi inte. Det har vi inte heller. Det har vi inte.",
+          "drop"
+        ]
+      ],
+      "why": "The recogniser looping on his last sentence (cold-user check)."
+    },
+    {
+      "meeting": "ystad-2026-11-19",
+      "at": 6497,
+      "speaker": "Anne Olofsdotter",
+      "split": [
+        [
+          "Tack så mycket Ann-Ingolfsdotter, Moderaterna.",
+          "chair"
+        ]
+      ],
+      "why": "The chair thanks her by name and party. (thanks-by-name sweep, 3 Dec)"
+    },
+    {
+      "meeting": "ystad-2026-11-19",
+      "at": 9565,
+      "speaker": "Anders Malmquist",
+      "split": [
+        [
+          "Tack för det Anders Malmquist, Socialdemokraterna.",
+          "chair"
+        ]
+      ],
+      "why": "The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"
+    },
+    {
+      "meeting": "ystad-2026-11-19",
+      "at": 29175,
+      "speaker": "Sverker Meyer",
+      "split": [
+        [
+          "Vad det är Sverker och Meijer?",
+          "chair"
+        ]
+      ],
+      "why": "The chair thanks him by name (misheard). (thanks-by-name sweep, 3 Dec)"
+    },
+    {
+      "meeting": "lerum-2026-11-19",
+      "at": 15290,
+      "speaker": "Glenn Sjögren",
+      "split": [
+        [
+          "Tack, Glenn Sjögren, Sverigedemokraterna.",
+          "chair"
+        ]
+      ],
+      "why": "The chair thanks him by name and party. (thanks-by-name sweep, 3 Dec)"
+    },
+    {
+      "meeting": "kalix-2026-04-27",
+      "at": 17309,
+      "speaker": "Inga-Lis Samuelsson",
+      "split": [
+        [
+          "Tack för det Inga-Lis! Föredömligt inom tiden.",
+          "chair"
+        ]
+      ],
+      "why": "The chair thanks her by name and notes the time (thanks-by-name sweep, 3 Dec)"
+    },
+    {
+      "meeting": "vastervik-2026-11-02",
+      "at": 8200,
+      "speaker": "Harald Hjalmarsson",
+      "split": [
+        [
+          "Tack och nu har Anders sagt vi behöver få det.",
+          "chair"
+        ]
+      ],
+      "why": "The chair thanks him and gives the floor to Anders Axklo (thanks-by-name sweep, 3 Dec)"
+    },
+    {
+      "meeting": "ystad-2026-11-19",
+      "at": 24551,
+      "speaker": "Marcus Bräutigam",
+      "first": "chair",
+      "why": "The chapter for his replik starts after it: his one sentence is in the chair's call before, and this turn is the chair closing the debate and opening kultur och fritid. (runner's wider grammar, 3 Dec)"
+    },
+    {
+      "meeting": "vilhelmina-2026-11-30",
+      "at": 21691,
+      "speaker": "Eric Axelsson",
+      "split": [
+        [
+          "Det här kan betyda att en del måste byta ut sina lappar.",
+          "chair"
+        ]
+      ],
+      "why": "After his nomination the chair explains the new ballots and calls the roll for the vote. (runner's wider grammar, 3 Dec)"
+    },
+    {
+      "meeting": "lekeberg-2026-11-30",
+      "at": 9486,
+      "speaker": "Mikael Bergdahl",
+      "split": [
+        [
+          "Tack för det Mikael.",
+          "chair"
+        ]
+      ],
+      "why": "After his point of order the chair adjourns, resumes and draws the lots. (runner's wider grammar, 3 Dec)"
+    },
+    {
+      "meeting": "kalix-2026-04-27",
+      "at": 21136,
+      "speaker": "Linda Frohm",
+      "split": [
+        [
+          "Vi måste få in texten här.",
+          "chair"
+        ]
+      ],
+      "why": "After her motion the chair reads out the motion to refer back and puts it to the meeting. (runner's wider grammar, 3 Dec)"
+    },
+    {
+      "meeting": "sunne-2026-11-23",
+      "at": 4886,
+      "speaker": "Henrik Frykberger",
+      "split": [
+        [
+          "Tack så mycket, Biörran, ordet.",
+          "chair"
+        ]
+      ],
+      "why": "After his motion the chair calls Tina Book and takes the Green Party's protocol note. (runner's wider grammar, 3 Dec)"
+    },
+    {
+      "meeting": "lerum-2026-11-19",
+      "at": 11029,
+      "speaker": "Eva Andersson",
+      "split": [
+        [
+          "Det tar vi till oss.",
+          "chair"
+        ]
+      ],
+      "why": "The chair's answer to her request about the microphones. (runner's wider grammar, 3 Dec)"
+    },
+    {
+      "meeting": "lerum-2026-11-19",
+      "at": 14465,
+      "speaker": "Fredrik Ängdervik",
+      "split": [
+        [
+          "Kort rationering!",
+          "chair"
+        ]
+      ],
+      "why": "The chair's \"Kort ajournering! Då provar vi igen.\" (misheard) after his \"Tack!\", when the microphones failed. (runner's wider grammar, 3 Dec)"
+    },
+    {
+      "meeting": "hudiksvall-2026-02-23",
+      "at": 9366,
+      "speaker": "Caroline Schmidt",
+      "split": [
+        [
+          "Tack för det! Jag ska bara säga",
+          "chair"
+        ]
+      ],
+      "why": "After her \"Tack!\" the chair comments on the motion and calls Henrik Berglund Persson. (runner's wider grammar, 3 Dec)"
+    },
+    {
+      "meeting": "lekeberg-2026-11-30",
+      "at": 6364,
+      "speaker": "Caroline Elfors",
+      "split": [
+        [
+          "Tack så mycket för det Caroline.",
+          "chair"
+        ]
+      ],
+      "why": "After her budget speech the chair thanks her, closes the list and runs the vote on the budgets (runner's wider grammar, 3 Dec)."
+    },
+    {
+      "meeting": "gavle-2026-11-23",
+      "at": 27276,
+      "speaker": "Richard Carlsson",
+      "split": [
+        [
+          "Tackar, då har Anders Ekman",
+          "chair"
+        ]
+      ],
+      "why": "After his speech the chair gives Anders Ekman the floor by word of mouth (runner's wider grammar, 3 Dec)."
+    },
+    {
+      "meeting": "soderkoping-2026-11-16",
+      "at": 10893,
+      "speaker": "Martin Sjölander",
+      "split": [
+        [
+          "Jag lämnar ordet till Malin",
+          "chair"
+        ]
+      ],
+      "why": "His motion is followed by the chair's call to Malin Östh and her thanks (runner's wider grammar, 3 Dec)."
+    }
+  ]
 }

@@ -327,7 +327,8 @@ function turnHtml(m: Meeting, t: Turn): string {
     ? paragraphs(text).map(p => `<p>${esc(p)}</p>`).join("")
     : `<p>${esc(head)}<span class="cont"> …</span></p><details><summary><span class="open">Läs hela inlägget (${nf.format(n)}\u00a0ord)</span><span class="close">Visa mindre</span></summary>${paragraphs(rest).map(p => `<p>${esc(p)}</p>`).join("")}</details>`;
   // The chair's words moved out of members' turns, and turns without a name that are mostly procedure, are the chair's.
-  const chairBit = !sp && (!!t.chair || words(t.text) < UNNAMED_SPEECH);
+  // A member's words after a call are marked chair: false and stay "Talare utan namn" (design review pass 5, B8).
+  const chairBit = !sp && (t.chair === true || (t.chair !== false && words(t.text) < UNNAMED_SPEECH));
   const label = chairBit ? "Ordföranden och övrigt" : speakerLabel(m, t);
   return `<div class="turn${sp ? "" : chairBit ? " chair" : " unnamed"}"${sp ? ` data-party="${partyKey(sp.party)}"` : ""} id="${id}" data-pagefind-title="${esc(`${label}, ${clock(t.start)}`)}"><h3>${chairBit ? "Ordföranden och övrigt" : who} ${time}</h3><div class="say">${body}</div></div>`;
 }
@@ -448,10 +449,11 @@ function meetingPage(m: Meeting) {
     const inner = `<span class="num">${i.n ? `§\u00a0${esc(i.n)}` : ""}</span><span class="title">${esc(itemTitle(i))}</span>${n ? `<span class="cnt">${nb(plural(n, "inlägg", "inlägg"))}</span>` : ""}${who}${slugOf.has(i) ? shareBar(m, i.turns, null) : ""}`;
     return `<li id="${anchorOf(m, i)}">${slugOf.has(i) ? `<a class="row" href="${itemPath(m, i)}">${inner}</a>` : `<div class="row quiet">${inner}</div>`}</li>`;
   };
-  // Four or more points in a row without debate are one item, two columns wide on a wide screen, so a long run of one-line
-  // rows does not leave half the page empty (design review pass 4, B3: Tanum has 31 in a row, Halmstad 28).
+  // Two or more points in a row without debate are one item, two columns wide on a wide screen, so a run of one-line rows
+  // does not leave half the page empty (design review pass 4, B3: Tanum has 31 in a row, Halmstad 28; pass 5, B3: a run of
+  // two at the end of Halmstad 2026-10-15 and Sunne 2026-11-23 left 360 px of one side empty).
   const out: string[] = []; let run: string[] = [];
-  const flush = () => { if (run.length >= 4) out.push(`<li class="quiet-run"><ol>${run.join("")}</ol></li>`); else out.push(...run); run = []; };
+  const flush = () => { if (run.length >= 2) out.push(`<li class="quiet-run"><ol>${run.join("")}</ol></li>`); else out.push(...run); run = []; };
   for (const i of m.items) { if (slugOf.has(i)) { flush(); out.push(row(i)); } else run.push(row(i)); }
   flush();
   const rows = out.join("");
@@ -807,9 +809,21 @@ function searchPage(byCode: Map<string, Meeting[]>) {
   // Every kommun with its page, or null when it is not covered yet: app.js says so above the hits when the query names
   // one (cold-user round, 2026-12-03: "Ånge" gave 97 hits from other kommuner and never said Ånge is not covered).
   const list = kommuner.map(k => [k.name, byCode.has(k.code) ? `/kommun/${kSlug(k.code)}/` : null]);
+  // Before a query, ways in where the results will be: searches to try, the latest meetings, the topics (design review
+  // pass 5, B10: the empty page was a field over 70% blank ground at 1920 × 1080). The style sheet hides them once Pagefind
+  // shows its results, and the wrapper keeps the window's height, so the footer never moves.
+  const topicCount = new Map<string, number>();
+  for (const m of meetings) for (const i of m.items) if (debated(i)) for (const t of i.topics) topicCount.set(t, (topicCount.get(t) ?? 0) + 1);
+  const tries = ["budget", "vindkraft", "skola", "äldreomsorg", "bostäder"];
+  const start = `<section class="search-start" aria-label="Förslag">
+<div><h2>Prova</h2><ul class="chips big">${tries.map(q => `<li><a class="chip" href="/sok/?q=${encodeURIComponent(q)}">${q}</a></li>`).join("")}</ul>
+<h2>Senast debatterat</h2><ul class="list">${meetings.slice(0, 5).map(meetingRow).join("")}</ul></div>
+<div><h2>Ämnen</h2><ul class="chips big">${[...topicCount].sort((a, b) => b[1] - a[1]).map(([t, n]) => `<li><a class="chip" href="/amne/${t}/">${esc(topicLabel.get(t))} <span class="n">${n}</span></a></li>`).join("")}</ul></div>
+</section>`;
   const body = `<div class="wrap read">
 <div class="head top-gap"><h1>Sök i debatterna</h1><p class="sub">Sök på ord, frågor eller namn. Filtrera på kommun, ämne och parti.</p></div>
-<div id="search" data-kommuner="${esc(JSON.stringify(list))}"></div>
+<div class="search-wrap"><div id="search" data-kommuner="${esc(JSON.stringify(list))}"></div>
+${start}</div>
 <noscript><p>Sökningen behöver JavaScript. Bläddra bland <a href="/kommuner/">kommunerna</a>, <a href="/amne/">ämnena</a> eller <a href="/moten/">alla möten</a> i stället.</p></noscript>
 </div>`;
   put("/sok/", page({

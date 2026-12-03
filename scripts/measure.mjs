@@ -181,7 +181,7 @@ export function pickPages() {
   else fail("page types", "/404.html", "dist", "missing", "dist/404.html was not built");
   const rank = t => (ORDER.includes(t) ? ORDER.indexOf(t) : ORDER.length);
   pages.sort((a, b) => rank(a.type) - rank(b.type) || a.type.localeCompare(b.type));
-  return { pages, counts: Object.fromEntries([...groups].map(([t, l]) => [t, l.length])) };
+  return { pages, counts: Object.fromEntries([...groups].map(([t, l]) => [t, l.length])), meetings: (groups.get("meeting") ?? []).map(p => p.path) };
 }
 
 // ---------- 9. text asserts over every built HTML file ----------
@@ -268,11 +268,39 @@ const DEAD_PAGE = "link to a page that is not there";
 // Any turn not on that list fails, and so does an entry that matches nothing.
 const CHAIR_EDGE = "the chair's words at the edge of a member's turn";
 const CHAIR_EDGES_OK = "data/chair-edges-ok.json";
-const CHAIR_WORDS = [/varsågod/i, /har begärt ordet/i, /går ordet (?:vidare )?till/i, /kan vi (?:då )?(?:besluta|anse)/i, /replikskifte/i, /går vi (?:vidare )?till talarlistan/i, /jag finner att/i, /votering/i, /därefter [A-ZÅÄÖ][a-zåäöé]+ [A-ZÅÄÖ]/];
+const CHAIR_WORDS = [/varsågod/i, /har begärt ordet/i, /går ordet (?:vidare )?till/i, /kan vi (?:då )?(?:besluta|anse)/i, /replikskifte/i, /går vi (?:vidare )?till talarlistan/i, /jag finner (?:där |då |därmed |nu )?att/i, /\b(?:ger|lämnar) (?:jag |vi )?(?:över )?ordet (?:först |nu |då |vidare )?till/i, /\bsvarar gör\b/i, /votering/i, /därefter [A-ZÅÄÖ][a-zåäöé]+ [A-ZÅÄÖ]/,
+  // The wider grammar (design review pass 5, B7): replik calls, the list running out, adjourning, moving to an item, the decision.
+  /replik (?:begärd|begärt) (?:av|från)|(?:har|med) replik på|får replik\b|vilka repliker|begär(?:t|s)? (?:replik|genmäle)/iu,
+  /(?:ingen|inga|inget|inte (?:fler|några))(?: fler| mer| ytterligare| nyttigare)?(?: talare)? på talarlistan|näste? (?:man|talare|person) på talarlistan|första (?:person|talare) på talarlistan|går vi vidare på talarlistan/iu,
+  /ajourner\p{L}*|bryta för (?:fika|kaffe)|fikan har kommit/iu,
+  /(?:^|[.!?¶] )(?:och )?(?:då |nu )?(?:går|gå|tar) (?:vi )?(?:vidare )?(?:till )?(?:punkt|ärende)(?: nummer)? \d+/iu,
+  /kan vi (?:då )?(?:med [^.?!]{1,30} )?(?:besluta|anse)|är det (?:då )?fullmäktiges mening|kan (?:då )?fullmäktige (?:också )?(?:besluta|fastställa)|frågar (?:jag )?fullmäktige|debatten (?:är )?(?:därmed )?avslutad|avslutar vi debatten|klubbar vi/iu,
+  // The cold user's phrasings (re-check of 2ca0a7c, 2026-12-03).
+  /\b[Dd]å får (?:du|\p{Lu}\p{Ll}+(?: \p{Lu}\p{Ll}+)?) (?:sin (?:andra |första |tredje |sista )?|en |ingen )?replik/u,
+  /\bhar (?:då )?(?:\p{Lu}\p{Ll}+[ ,]+(?:och )?){1,6}begärt ordet/u,
+  /kommer ordet att gå till|göra sig redo|nästa anmälda talare|lämnar jag (?:över )?ordet till/iu,
+  /talarlistan,? (?:är |var )?tom\b|(?:är|var) talarlistan tom|redo att gå till beslut|kan vi (?:därmed |då )?avsluta (?:överläggningen|debatten)|propositionen godtas/iu,
+  /(?:^|[.!?¶] )(?:och )?(?:då )?beslutar (?:då )?(?:kommun)?fullmäktige\b/iu,
+  /\bvarsol\b|häng kvar/iu, /(?:^|[.!?] )(?:och )?(?:då )?(?:inget|ingen) (?:mer |fler )?(?:genmäle|replik)\b/iu];
+// A member's words in the chair's turn (design review pass 5, B8): after the first call in a turn shown as "Ordföranden och
+// övrigt", 12 words or more that hold what a member says and the chair does not. True exceptions (a chair who speaks to the
+// matter) go on data/chair-edges-ok.json under "chairTurns", with the reason.
+const CHAIR_MEMBER = "a member's words in the chair's turn";
+const SPEECH_OPENS = /^(?:(?:ja|jo|nej|okej|men),?\s+)?(?:tack\p{L}*,?\s+(?:så mycket,?\s+)?(?:fru |herr )?(?:ordförande|presidi\p{L}*)|(?:fru |herr )?ordförande\b|ärade|presidi|bästa|kära|god (?:kväll|morgon|eftermiddag)|hej)/iu;
+const CALL = /varsågo\p{L}*|\bordet\b|begär\p{L}*|replik|genmäle|välkommen (?:fram|upp)/iu;
+// Only what a member says of their own: the chair's vote propositions ("Bifall till motionen är nej.") and summaries ("Ida
+// Friberg som yrkar bifall till motionen") are the chair's.
+const MEMBER_SAYS = /\b(?:jag|vi) (?:yrkar|vill (?:yrka|börja|bara|också|säga)|tycker|anser|menar|föreslår)\b|(?:^|[.!?] )(?:och |så )?yrka(?:r)? (?:bifall|avslag|återremiss)/iu;
+// The meeting's opening inside a debate (design review pass 5, B9: Arboga's tertial report opened with the welcome and the
+// roll call): a debate page whose first turn opens with it, unless the item is the opening itself.
+const OPENING_IN_DEBATE = "the meeting's opening inside a debate";
+const MEETING_OPENING = /välkomna? till (?:dagens |kvällens |vårt |detta )?(?:sammanträde|möte)|vi börjar (?:nu )?med upprop/i;
+const OPENING_ITEM = /^(?:inledning|hela mötet)$|öppna\p{L}*|upprop|mötets/iu;
 /** The text checks over built pages ({ url, html }), the stylesheet and the names list. Also finds the page for the INP
  * stand-in: the largest built page with a "Läs hela inlägget" summary. */
-export function textHits(pages, css, namesOk = {}, chairOk = {}) {
-  const hits = Object.fromEntries([...TEXT_ASSERTS, ...PAGE_ASSERTS, { name: RESIDENT }, { name: DEAD_LINK }, { name: DEAD_PAGE }, { name: CHAIR_EDGE }].map(a => [a.name, []]));
+export function textHits(pages, css, namesOk = {}, chairOk = {}, memberOk = {}) {
+  const hits = Object.fromEntries([...TEXT_ASSERTS, ...PAGE_ASSERTS, { name: RESIDENT }, { name: DEAD_LINK }, { name: DEAD_PAGE }, { name: CHAIR_EDGE }, { name: CHAIR_MEMBER }, { name: OPENING_IN_DEBATE }].map(a => [a.name, []]));
+  const memberSeen = new Set();
   const ids = new Map(), maps = new Map(), links = [], pageLinks = [], edges = [];
   let files = 0, inpPage = null, inpSize = -1;
   for (const { url, html } of pages) {
@@ -291,9 +319,22 @@ export function textHits(pages, css, namesOk = {}, chairOk = {}) {
     ids.set(url, new Set(Array.from(html.matchAll(/\sid="([^"]+)"/g), m => m[1])));
     const map = /<script type="application\/json" id="items">([\s\S]*?)<\/script>/.exec(html);
     if (map) try { maps.set(url, JSON.parse(map[1])); } catch { hits[DEAD_LINK].push({ page: url, context: "its #items map is not JSON" }); }
+    let first = true;
     for (const m of html.matchAll(/<div class="turn([^"]*)"[^>]*data-pagefind-title="([^"]*)"[^>]*>[\s\S]*?<div class="say">([\s\S]*?)<\/div><\/div>/g)) {
-      if (/\b(?:chair|unnamed|hidden)\b/.test(m[1])) continue;
       const say = toText(m[3].replace(/<summary>[\s\S]*?<\/summary>/g, " ").replace(/<span class="cont">[^<]*<\/span>/g, "")).replace(/\s+/g, " ").trim();
+      if (first && /^\/kommun\/[^/]+\/\d{4}-\d{2}-\d{2}\/[^/]+\/$/.test(url)) {
+        const h1 = toText(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? "").replace(/\s+/g, " ").trim();
+        const o = MEETING_OPENING.exec(say.slice(0, 400));
+        if (o && !OPENING_ITEM.test(h1)) hits[OPENING_IN_DEBATE].push({ page: url, context: `"${h1}" opens with "${say.slice(Math.max(0, o.index - 30), o.index + o[0].length + 30)}"` });
+      }
+      first = false;
+      if (/\bchair\b/.test(m[1])) {
+        const ss = say.match(/[^.!?]+[.!?]*/g) ?? [], k = ss.findIndex(x => CALL.test(x)), rest = k < 0 ? "" : ss.slice(k + 1).join(" ").trim();
+        const words = (rest.match(/\p{L}+/gu) ?? []).length, mm = MEMBER_SAYS.exec(rest), key = `${url} ${toText(m[2])}`;
+        if (words >= 12 && mm) { if (memberOk[key]) memberSeen.add(key); else hits[CHAIR_MEMBER].push({ page: url, context: `${toText(m[2])}: "${ss[k].trim().slice(0, 60)}" then "${rest.slice(Math.max(0, mm.index - 50), mm.index + 60)}"` }); }
+      }
+      // A turn without a name is a member's statement when it opens like a speech ("Ordförande, ledamöter …").
+      if (/\b(?:chair|hidden)\b/.test(m[1]) || (/\bunnamed\b/.test(m[1]) && !SPEECH_OPENS.test(say))) continue;
       const head = say.slice(0, 140), tail = say.slice(-220), re = CHAIR_WORDS.find(r => r.test(head) || r.test(tail));
       if (re) edges.push({ page: url, key: `${url} ${toText(m[2])}`, context: `${toText(m[2])}: ${re.test(head) ? head.slice(0, 110) + "…" : "…" + tail.slice(-110)}` });
     }
@@ -317,6 +358,7 @@ export function textHits(pages, css, namesOk = {}, chairOk = {}) {
     const ok = chairOk[e.key];
     if (ok) { listed[ok.kind] = (listed[ok.kind] ?? 0) + 1; seen.add(e.key); } else hits[CHAIR_EDGE].push({ page: e.page, context: e.context });
   }
+  for (const k of Object.keys(memberOk)) if (!memberSeen.has(k)) hits[CHAIR_MEMBER].push({ page: k.slice(0, k.indexOf(" ")), context: `listed in ${CHAIR_EDGES_OK} under chairTurns but no longer found: ${k.slice(k.indexOf(" ") + 1)}` });
   for (const k of Object.keys(chairOk)) if (!seen.has(k)) hits[CHAIR_EDGE].push({ page: k.slice(0, k.indexOf(" ")), context: `listed in ${CHAIR_EDGES_OK} but no longer found: ${k.slice(k.indexOf(" ") + 1)}` });
   hits["time outside the duration tokens"] = css == null ? [] : cssTimes(css).map(context => ({ page: "/assets/style.css", context }));
   hits["space outside the spacing tokens"] = css == null ? [] : cssSpaces(css).map(context => ({ page: "/assets/style.css", context }));
@@ -335,8 +377,8 @@ function textReport(hits) {
 }
 export function textAsserts() {
   const cssFile = join(DIST, "assets", "style.css");
-  const chairOk = existsSync(CHAIR_EDGES_OK) ? JSON.parse(readFileSync(CHAIR_EDGES_OK, "utf8")).turns ?? {} : {};
-  const r = textHits(builtPages(), existsSync(cssFile) ? readFileSync(cssFile, "utf8") : null, existsSync(NAMES_OK) ? JSON.parse(readFileSync(NAMES_OK, "utf8")) : {}, chairOk);
+  const okFile = existsSync(CHAIR_EDGES_OK) ? JSON.parse(readFileSync(CHAIR_EDGES_OK, "utf8")) : {};
+  const r = textHits(builtPages(), existsSync(cssFile) ? readFileSync(cssFile, "utf8") : null, existsSync(NAMES_OK) ? JSON.parse(readFileSync(NAMES_OK, "utf8")) : {}, okFile.turns ?? {}, okFile.chairTurns ?? {});
   textReport(r.hits);
   return r;
 }
@@ -560,6 +602,26 @@ export function emptySide() {
   return runs.filter(r => r.y1 - r.y0 >= 360);
 }
 
+/** The share of the first screen, in percent of its height, where nothing is drawn: no text, field, picture or bar. Lines
+ * and boxes within 6 px of each other count as one block (design review pass 5, B10: the empty /sok/ was a field over 70%
+ * blank ground at 1920 × 1080). */
+export function blankShare() {
+  const H = innerHeight, ink = [];
+  const add = b => { if (b.width > 1 && b.height > 0 && b.bottom > 0 && b.top < H) ink.push([Math.max(0, b.top - 6), Math.min(H, b.bottom + 6)]); };
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    if (!n.textContent.trim()) continue;
+    const el = n.parentElement;
+    if (!el || el.closest("[hidden], script, style") || !el.checkVisibility()) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    for (const b of r.getClientRects()) add(b);
+  }
+  for (const el of document.body.querySelectorAll('input, textarea, button, select, img, svg, canvas, video, [role="img"], [style*="--w"]')) if (el.checkVisibility()) add(el.getBoundingClientRect());
+  let blank = 0;
+  for (let y = 0; y < H; y += 4) if (!ink.some(([a, b]) => a < y + 4 && b > y)) blank += 4;
+  return Math.round(100 * Math.min(blank, H) / H);
+}
+
 /** Elements drawn while they carry `hidden`: a display rule in the CSS beats the attribute (design review pass 4, B6: an
  * empty, tinted kommun note under the search field). */
 export function hiddenDrawn() {
@@ -770,6 +832,43 @@ async function runType(browser, base, pg, out) {
   // The shortest page on a tall screen: the footer has to reach the bottom (design review pass 4, B2).
   if (pg.type === "404") views.push(await runView(browser, base, pg, v(TALL, "light", { label: "1440x1300 light" }), out));
   return views;
+}
+
+/** The empty side on every meeting page at 1366 and 1920, not only on the picks (design review pass 5, B3: two meetings
+ * outside the picks had one). Reduced motion, so the bars stand at their final width. No screenshots. */
+async function emptyEverywhere(browser, base, paths) {
+  const views = [{ ...SIZES[1], scheme: "light", reduced: true, label: "1366 light" }, { ...SIZES[2], scheme: "light", reduced: true, label: "1920 light" }];
+  const found = [];
+  await pool(paths, 4, async path => {
+    for (const v of views) {
+      const ctx = await browser.newContext(contextOptions(v));
+      const page = await ctx.newPage();
+      try {
+        await page.goto(base + path, { waitUntil: "load", timeout: 60000 });
+        await page.waitForTimeout(300);
+        const runs = await page.evaluate(emptySide);
+        if (runs.length) { found.push({ path, view: v.label, runs }); fail("empty side", path, v.label, runs.map(e => `${e.side} ${e.gap} px empty at y ${e.y0}-${e.y1}`).join("; "), "UiStandard \"No empty side\", on every meeting page"); }
+      } catch (e) { fail("load", path, v.label, `empty-side pass: ${String(e?.message ?? e).split("\n")[0].slice(0, 200)}`); }
+      await ctx.close();
+    }
+  });
+  return found;
+}
+/** The search page before a query at 1920 × 1080: more than 30% of the first screen without ink fails (design review pass 5,
+ * B10; A, 28 Oct 2026: "empty space at the bottom"). */
+async function blankRun(browser, base, path) {
+  const v = { ...SIZES[2], scheme: "light", label: "1920x1080 light" };
+  const ctx = await browser.newContext(contextOptions(v));
+  const page = await ctx.newPage();
+  const r = { path };
+  try {
+    await page.goto(base + path, { waitUntil: "load", timeout: 60000 });
+    await page.waitForTimeout(1500);
+    r.blank = await page.evaluate(blankShare);
+    if (r.blank > 30) fail("blank first screen", path, v.label, `${r.blank}% without ink`, "over 30% of the first screen before a query (design review pass 5, B10)");
+  } catch (e) { r.error = String(e?.message ?? e).split("\n")[0].slice(0, 200); fail("load", path, v.label, `blank-screen check: ${r.error}`); }
+  await ctx.close();
+  return r;
 }
 
 /** Network emulation through CDP; newer Chromium also takes the by-rule form. Returns the method that worked. */
@@ -1058,7 +1157,7 @@ function judge(pages, matrix, phone, inp) {
   }
 }
 
-const CHECK_ORDER = ["runner self-test", "build stamp", "page types", "load", "console and requests", "text", "CLS", "LCP", "bytes", "INP stand-in", "form", "tap targets", "hit areas overlap", "empty side", "top edges", "ground under the footer", "hidden but drawn", "search clear", "sideways scroll", "reduced motion", "theme toggle", "phone profile"];
+const CHECK_ORDER = ["runner self-test", "build stamp", "page types", "load", "console and requests", "text", "CLS", "LCP", "bytes", "INP stand-in", "form", "tap targets", "hit areas overlap", "empty side", "blank first screen", "top edges", "ground under the footer", "hidden but drawn", "search clear", "sideways scroll", "reduced motion", "theme toggle", "phone profile"];
 /** The same finding in several views becomes one line that names them all. */
 function grouped() {
   const map = new Map();
@@ -1175,6 +1274,8 @@ const SELFTEST_EXPECT = [
   ["tap targets", "/bad/", /Skymd länk/, "a link in a closed details whose only text beside it is display: none"],
   ["hit areas overlap", "/bad/", /Ett överlapp/, "two links whose padding reaches over each other"],
   ["empty side", "/empty/", /right \d+ px empty/, "a 44rem column in a 74rem container", /^1366 light$/],
+  ["empty side", "/empty/", /right \d+ px empty/, "the same column, in the pass over every meeting page at 1920", /^1920 light$/],
+  ["blank first screen", "/blank/", /% without ink/, "a search field over a screen of blank ground", /^1920x1080/],
   ["hidden but drawn", "/bad/", /Dold men ritad/, "a paragraph drawn while it carries hidden"],
   ["ground under the footer", "/kort/", /\d+ px/, "a short page whose footer stops high", /^1366 light$/],
   ["top edges", "/kanter/", /-32 px from h1/, "a rail 32 px above the h1 beside it", /^1366 light$/],
@@ -1183,6 +1284,9 @@ const SELFTEST_EXPECT = [
   ["text", "/selftest/fraga/", /#t-30 /, "a link to a speech that is not on its page"],
   ["text", "/selftest/ordf/", /går ordet till nästa talare/, "the chair's hand-over at the end of a member's turn"],
   ["text", "/selftest/ordf/", /speech-recogniser token.*nospeech/, "a speech-recogniser token in the chair's words"],
+  ["text", "/selftest/ordf/", /Replik begärd av Anna Berg/, "the chair's replik call at the end of a member's turn, in the wider grammar"],
+  ["text", "/selftest/ordf/", /member's words in the chair's turn.*Jag yrkar bifall/, "a member's speech after the chair's call, in the chair's turn"],
+  ["text", "/kommun/selftest/2026-01-01/3-budget/", /meeting's opening inside a debate/, "the welcome and the roll call opening a debate"],
   ["text", "/selftest/fraga/", /\/kommun\/undefined\/politiker\/x\/: no such page/, "a link to a page that does not exist"],
   ["text", "/assets/style.css", /margin: 1\.25rem 0/, "a margin of 1.25rem outside the spacing tokens"],
   ["console and requests", "/csp/", /Content Security Policy/, "an inline script against the CSP the page is served with", /^1366 light$/],
@@ -1198,6 +1302,7 @@ const SELFTEST_MUST_NOT = [
   ["form", "/form-good/", /./, "a form with novalidate and a message under each field"],
   ["hit areas overlap", "/bad/", /Kant/, "two 44 px links side by side in a row"],
   ["empty side", "/columns/", /./, "two full columns"],
+  ["blank first screen", "/columns/", /./, "two full columns of text on the first screen"],
   ["hidden but drawn", "/bad/", /Riktigt dold/, "a hidden paragraph that is not drawn"],
   ["ground under the footer", "/kort-ok/", /./, "a short page whose footer fills the window"],
   ["top edges", "/kanter-ok/", /./, "a rail level with the h1 beside it"],
@@ -1206,6 +1311,8 @@ const SELFTEST_MUST_NOT = [
   ["text", "/selftest/fraga/", /#t-(?:20|45) /, "a link to a speech on its page, and one the #items map sends on to the next part"],
   ["text", "/selftest/fraga/", /selftest\/lang\/: no such page|bevaka=x/, "a link to a page that exists, with a query and a hash"],
   ["text", "/assets/style.css", /padding: var|gap: \.1em|--s-|hover/, "token spacing, an em nudge, the token block, and a selector called gap"],
+  ["text", "/selftest/ordf/", /ajournerar oss i tio/, "the chair's own proposal before its call"],
+  ["text", "/kommun/selftest/2026-01-01/1-motets-oppnande/", /./, "the welcome in the item that is the opening"],
 ];
 // A 44rem column of text in a 74rem container, and the same container in two full columns.
 const wrapPage = (title, body) => `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>
@@ -1223,6 +1330,8 @@ Object.assign(EMPTY_PAGES, { kort: shortPage("Kort sida", false), "kort-ok": sho
 const clearPage = hides => `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rensa</title></head><body><main><form class="pagefind-ui__form"><input class="pagefind-ui__search-input" aria-label="Sök" value="Ånge"><button type="button" class="pagefind-ui__search-clear" style="min-height:44px">Rensa</button><p class="kommun-note">Ånge är inte med än.</p></form></main>
 <script>document.querySelector(".pagefind-ui__search-clear").addEventListener("click", function () { document.querySelector(".pagefind-ui__search-input").value = "";${hides ? " document.querySelector(\".kommun-note\").hidden = true;" : ""} });</script></body></html>`;
 const CLEAR_PAGES = { rensa: clearPage(false), "rensa-ok": clearPage(true) };
+// A search field over a window's height of nothing.
+const BLANK_PAGE = wrapPage("Sök", `<h1>Sök i debatterna</h1><input aria-label="Sök" style="width:30rem;min-height:44px"><div style="min-height:100svh"></div>`);
 // A withheld turn and a reply that names the resident; links to a speech on its page, to one that is not there, and to
 // one a debate's first part sends on to its second.
 // A raw margin among token spacing, an em nudge, the token block, and a selector that happens to be called gap.
@@ -1231,7 +1340,9 @@ export const TEXT_PLANTS = [
   { url: "/selftest/fraga/", html: `<main><div class="turn hidden" id="t-10"><h3>Allmänheten</h3><div class="say"><p>Inlägg från allmänheten publiceras inte.</p></div></div><div class="turn" data-party="S" id="t-20" data-pagefind-title="Susanne Andersson (S), 0:20"><h3><a class="who" href="/selftest/lang/">Susanne Andersson</a></h3><div class="say"><p>Tack för frågan. Om det var svar på din fråga, Gunnel? Det sa också Susanne Andersson, och Kalix växer.</p></div></div><a href="/selftest/fraga/#t-20">finns</a> <a href="/selftest/fraga/#t-30">saknas</a> <a href="/selftest/lang/#t-45">vidare</a> <a href="/kommun/undefined/politiker/x/">trasig</a> <a href="/selftest/lang/?bevaka=x#pilot">fråga</a></main>` },
   { url: "/selftest/lang/", html: `<main><script type="application/json" id="items">[[40,90,"/selftest/lang/del-2/"]]</script></main>` },
   { url: "/selftest/lang/del-2/", html: `<main><div class="turn" id="t-45"></div></main>` },
-  { url: "/selftest/ordf/", html: `<main><div class="turn chair" id="t-48" data-pagefind-title="Ordföranden och övrigt, 0:48"><h3>Ordföranden och övrigt</h3><div class="say"><p>&lt;|nospeech|&gt; Varsågod Per.</p></div></div><div class="turn" data-party="M" id="t-50" data-pagefind-title="Per Svensson (M), 0:50"><h3><a class="who" href="/selftest/lang/">Per Svensson</a></h3><div class="say"><p>Vi yrkar bifall till förslaget. Tack. Då går ordet till nästa talare. Varsågod!</p></div></div></main>` },
+  { url: "/selftest/ordf/", html: `<main><div class="turn chair" id="t-48" data-pagefind-title="Ordföranden och övrigt, 0:48"><h3>Ordföranden och övrigt</h3><div class="say"><p>&lt;|nospeech|&gt; Varsågod Per.</p></div></div><div class="turn" data-party="M" id="t-50" data-pagefind-title="Per Svensson (M), 0:50"><h3><a class="who" href="/selftest/lang/">Per Svensson</a></h3><div class="say"><p>Vi yrkar bifall till förslaget. Tack. Då går ordet till nästa talare. Varsågod!</p></div></div><div class="turn chair" id="t-52" data-pagefind-title="Ordföranden och övrigt, 0:52"><h3>Ordföranden och övrigt</h3><div class="say"><p>Varsågod Per. Tack ordförande. Jag yrkar bifall till förslaget om nya cykelbanor i centrum och på landsbygden.</p></div></div><div class="turn" data-party="S" id="t-54" data-pagefind-title="Eva Ek (S), 0:54"><h3><a class="who" href="/selftest/lang/">Eva Ek</a></h3><div class="say"><p>Det här är en bra satsning för hela kommunen och vi står bakom den. Tack. Replik begärd av Anna Berg, Moderaterna.</p></div></div><div class="turn chair" id="t-56" data-pagefind-title="Ordföranden och övrigt, 0:56"><h3>Ordföranden och övrigt</h3><div class="say"><p>Jag föreslår att vi ajournerar oss i tio minuter och att vi sedan går vidare. Varsågod Per.</p></div></div></main>` },
+  { url: "/kommun/selftest/2026-01-01/3-budget/", html: `<main><h1>Budget 2027</h1><div class="turn unnamed" id="t-0" data-pagefind-title="Talare utan namn, 0:00"><h3>Talare utan namn</h3><div class="say"><p>God kväll allihopa och välkomna till vårt sammanträde i kommunfullmäktige. Vi börjar med upprop.</p></div></div></main>` },
+  { url: "/kommun/selftest/2026-01-01/1-motets-oppnande/", html: `<main><h1>Mötets öppnande</h1><div class="turn unnamed" id="t-0" data-pagefind-title="Talare utan namn, 0:00"><h3>Talare utan namn</h3><div class="say"><p>God kväll allihopa och välkomna till vårt sammanträde i kommunfullmäktige. Vi börjar med upprop.</p></div></div></main>` },
 ];
 // Three forms with two required fields: one left to the browser's bubbles, one that leaves the page on an empty
 // submit, and one done right (novalidate, a message under each field, no navigation).
@@ -1259,8 +1370,8 @@ async function selfTest(browser, out) {
   const site = mkdtempSync(join(tmpdir(), "measure-selftest-"));
   mkdirSync(dir, { recursive: true });
   const CSP_PAGE = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CSP</title></head><body><h1>CSP</h1><script>document.title = "körd";</script></body></html>`;
-  for (const d of ["bad", "heavy", "worker", "fonts", "csp", ...Object.keys(FORM_PAGES), ...Object.keys(EMPTY_PAGES), ...Object.keys(CLEAR_PAGES)]) mkdirSync(join(site, d));
-  for (const [d, html] of Object.entries({ ...FORM_PAGES, ...EMPTY_PAGES, ...CLEAR_PAGES, csp: CSP_PAGE })) writeFileSync(join(site, d, "index.html"), html);
+  for (const d of ["bad", "heavy", "worker", "fonts", "csp", "blank", ...Object.keys(FORM_PAGES), ...Object.keys(EMPTY_PAGES), ...Object.keys(CLEAR_PAGES)]) mkdirSync(join(site, d));
+  for (const [d, html] of Object.entries({ ...FORM_PAGES, ...EMPTY_PAGES, ...CLEAR_PAGES, csp: CSP_PAGE, blank: BLANK_PAGE })) writeFileSync(join(site, d, "index.html"), html);
   writeFileSync(join(site, "bad", "index.html"), BAD_PAGE);
   writeFileSync(join(site, "heavy", "index.html"), heavyPage(randomBytes(675 * 1024).toString("base64")));
   writeFileSync(join(site, "worker", "index.html"), WORKER_PAGE);
@@ -1289,6 +1400,8 @@ async function selfTest(browser, out) {
       const pg = { type: "self-test", path: `/${d}/` };
       judgeView(pg, await runView(browser, base, pg, { ...SIZES[1], scheme: "light", label: "1366 light", empty: true }, dir));
     }
+    await emptyEverywhere(browser, base, ["/empty/", "/columns/"]);
+    for (const d of ["blank", "columns"]) await blankRun(browser, base, `/${d}/`);
   } finally { server.close(); }
   const found = failures.splice(start);
   const hit = ([check, page, re, , view]) => found.some(f => f.check === check && f.page === page && (!view || view.test(f.view)) && re.test(f.value + " " + f.detail));
@@ -1307,7 +1420,7 @@ async function main() {
   const report = { started: new Date().toISOString(), base_url: base0 || null, budgets: BUDGET, phone_profile: PHONE, window_ms: WINDOW_MS };
   report.build = await buildStamp(base0);
   console.log(`build stamp: dist/build.txt ${report.build.local}, expected ${report.build.expected} (${report.build.expected_from})${base0 ? `, live ${report.build.live ?? report.build.error}` : ""}`);
-  const { pages, counts } = pickPages();
+  const { pages, counts, meetings } = pickPages();
   report.counts = counts;
   console.log(`page types: ${pages.map(p => `${p.type} ${p.path}`).join(", ")}`);
   const text = textAsserts();
@@ -1332,6 +1445,13 @@ async function main() {
       return views;
     });
     console.log(`views done in ${Math.round((Date.now() - t0) / 1000)} s`);
+    const e0 = Date.now(), rest = meetings.filter(p => !pages.some(x => x.path === p));
+    report.emptyEverywhere = await emptyEverywhere(browser, base, rest);
+    console.log(`empty side on every meeting page: ${rest.length} more pages at 1366 and 1920, ${report.emptyEverywhere.length} views with an empty side, in ${Math.round((Date.now() - e0) / 1000)} s`);
+    if (pages.some(p => p.type === "sok")) {
+      const b = (report.blank = await blankRun(browser, base, "/sok/"));
+      console.log(`blank first screen /sok/ at 1920x1080 before a query: ${b.blank ?? "n/a"}% without ink${b.error ? ", " + b.error : ""}`);
+    }
     // Timing runs one at a time, with nothing else on the CPU. A page over the LCP budget gets two more runs.
     for (const pg of pages) {
       const runs = [await phoneRun(browser, base, pg)];

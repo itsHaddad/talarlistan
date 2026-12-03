@@ -9,30 +9,52 @@ export type Seg = { s: number; e: number; t: string };
 
 const WORDS: Record<string, number> = { ett: 1, en: 1, etta: 1, två: 2, tre: 3, fyra: 4, fem: 5, sex: 6, sju: 7, åtta: 8, nio: 9, tio: 10, elva: 11, tolv: 12, tretton: 13, fjorton: 14, femton: 15, sexton: 16, sjutton: 17, arton: 18, nitton: 19, tjugo: 20 };
 const NUM = String.raw`(\d{1,2}|ett|en|två|tre|fyra|fem|sex|sju|åtta|nio|tio|elva|tolv|tretton|fjorton|femton|sexton|sjutton|arton|nitton|tjugo)`;
-// A move phrase right before the item word, or the item word opening the sentence.
-const MOVE_BEFORE = String.raw`(?:(?:går|gå|tar|kommer|övergår)\s+(?:vi\s+)?(?:då\s+|nu\s+|därmed\s+|vidare\s+och\s+)*(?:in\s+på|vidare\s+(?:till|med)|över\s+till|till|upp)|(?:är|befinner)\s+vi\s+(?:nu\s+|då\s+)*(?:på|vid)|vidare\s+till|^(?:och\s+)?(?:då\s+|nu\s+)?)\s*`;
-const NUMBERED = new RegExp(MOVE_BEFORE + String.raw`(?:dagordningens\s+)?(?:punkt(?:en)?|ärende|paragraf)\s+(?:nummer\s+)?${NUM}\b(.*)`, "i");
+// A move phrase right before the item word, or the item word opening the sentence ("Då är vi inne på ärende 12",
+// "Då går vi på ärende 15", Gävle 15 June 2026).
+const MOVE_BEFORE = String.raw`(?:(?:går|gå|tar|kommer|övergår)\s+(?:vi\s+)?(?:då\s+|nu\s+|därmed\s+|vidare\s+och\s+)*(?:in\s+på|vidare\s+(?:till|med)|över\s+till|till|upp|på)|(?:är|befinner)\s+vi\s+(?:nu\s+|då\s+|inne\s+|framme\s+)*(?:på|vid)|vidare\s+till|(?:då|nu)\s+har\s+vi\s+(?:då\s+|nu\s+)?|^(?:och\s+)?(?:då\s+|nu\s+)?)\s*`;
+// The number ends where its word does ("punkten två.": \b fails after "å" without the u flag).
+const NUM_END = String.raw`(?![A-Za-zÅÄÖåäöÉé0-9])`;
+const NUMBERED = new RegExp(MOVE_BEFORE + String.raw`(?:dagordningens\s+)?(?:punkt(?:en)?|ärende|paragraf)\s+(?:nummer\s+)?${NUM}${NUM_END}(.*)`, "i");
+// The item's number opening the chair's sentence, with its title after a colon, a full stop or "är": "Beslutsärende 1 är
+// delårsrapport …", "Beslutsärende 7: Samverkansavtal …" (Nyköping 10 November 2026; Whisper also writes "Slutärende 6.").
+const HEAD_NUM = new RegExp(String.raw`(?:^|[.!?]\s+)(?:och\s+|ja,?\s+)?(?:(?:då|nu|vidare)\s+(?:så\s+)?)?(?:har\s+vi\s+(?:(?:nu|då)\s+)?(?:kommit\s+till\s+)?)?(?:\p{L}*ärende|punkt)\s+(?:nummer\s+)?${NUM}${NUM_END}\s*(?:[.:,]|\s+är\b|\s+som\s+är\b|\s+gäller\b|\s+(?=\p{Ll}{4,}))(.*)`, "iu");
 const NEXT = new RegExp(MOVE_BEFORE + String.raw`(?:nästa\s+(?:ärende|punkt)|punkten|ärendet)\b(.*)`, "i");
 // A number later in a "next item" sentence: "nästa ärende, på föredragningslistan, och det är ärende 5",
 // "nästa ärende som är nummer 16".
-const INNER_NUM = new RegExp(String.raw`(?:(?:punkt(?:en)?|ärende(?:t)?|paragraf)\s+(?:nummer\s+)?|nummer\s+)${NUM}\b(.*)`, "i");
+const INNER_NUM = new RegExp(String.raw`(?:(?:punkt(?:en)?|ärende(?:t)?|paragraf)\s+(?:nummer\s+)?|nummer\s+)${NUM}${NUM_END}(.*)`, "i");
 const DANGLING = /(?:går\s+vi\s+(?:då\s+|nu\s+)?vidare\s+till|vidare\s+till|går\s+vi\s+(?:då\s+|nu\s+)?in\s+på)\s*$/i;
 const ITEM_OPEN = /^(?:ärende(?:t)?|punkt(?:en)?)\s*[,:]?\s*(.*)$/i;
-const HEADING = /^(val|fyllnadsval|kompletteringsval|motion|medborgarförslag|interpellation|fråga|frågor|politikers frågor|budget|mål och budget|taxa|taxor|avgift|avsägelse|entledigande|revidering|ändring|antagande|detaljplan|översiktsplan|årsredovisning|delårsrapport|ansvarsfrihet|reglemente|policy|riktlinjer|försäljning|köp|förvärv|bildande|investering|information|anmälan|anmälningar|rapport|svar|godkännande|fastställande|arvode|borgen|lån|uppdrag|plan|program|strategi|redovisning|beslut|förslag|upphävande|samverkansavtal|avtal|ny |nytt |nya )/i;
+const HEADING = /^(val|fyllnadsval|kompletteringsval|motion|medborgarförslag|interpellation|fråga|frågor|politikers frågor|budget|mål och budget|taxa|taxor|avgift|avsägelse|entledigande|revidering|ändring|antagande|detaljplan|översiktsplan|årsredovisning|delårsrapport|tertial|miljöbokslut|bokslut|uppföljning|ansvarsfrihet|reglemente|policy|riktlinjer|försäljning|köp|förvärv|bildande|investering|information|anmälan|anmälningar|meddelande|delgivning|rapport|svar|godkännande|fastställande|arvode|borgen|lån|uppdrag|plan|program|strategi|redovisning|beslut|förslag|upphävande|samverkansavtal|avtal|ny |nytt |nya )/i;
+// The chair moving on to a kind of item without a number: "Då går vi vidare till medborgarförslag som får tillräckligt
+// många röster", "Och då går vi in på mandatperiodens sista behandling av motioner" (Hudiksvall 30 March, Gävle 15 June
+// 2026), "Och så meddelande om väckta motioner". Only at the start of a segment, where the chair speaks.
+const KINDS = String.raw`motion(?:er(?:na)?|en)?|medborgarförslag(?:en)?|interpellation(?:er(?:na)?|en)?|meddelanden?|anmälningar|delgivningar|frågor(?:na)?|frågestund(?:en)?|valärenden(?:a)?|avsägelser(?:na)?|fyllnadsval(?:en)?|informationsärenden(?:a)?`;
+const KIND_MOVE = new RegExp(String.raw`(?:^|[.!?]\s+)(?:(?:ja|och|så|okej)[,.!]?\s+)*(?:(?:då|nu)\s+(?:går|är|tar)\s+vi\s+(?:nu\s+|då\s+|inne\s+|vidare\s+|över\s+)*(?:in\s+på|till|på|upp)\s+((?:[A-Za-zÅÄÖåäöÉé-]+\s+){0,4}(?:${KINDS})${NUM_END}.*)|(?:och\s+)?(?:så|sen|sedan)\s+((?:meddelanden?|anmälningar|delgivningar)\s+(?:om|av|till)\s+.*))$`, "i");
+// The chair names the item in the next sentence: "Då är vi inne på miljöbokslut och då är det …", "Det är samma sak där,
+// årsredovisning ansvarsfrihet för …" (Gävle 15 June 2026).
+const LEAD = /^(?:(?:ja|och|så)[,.!]?\s+)*(?:(?:då|nu)\s+)?(?:är\s+vi\s+(?:nu\s+|då\s+)*(?:inne\s+)?på|det\s+är\s+(?:samma\s+sak\s+(?:där|här)[,\s]+)?|det\s+gäller|det\s+handlar\s+om)\s+/i;
+
+const ASIDE = /\b(?:dags för|kaffe|fika|paus|ajourn\p{L}*|rast)\b/iu;
 
 function titleFrom(rest: string, again = true): string | null {
   // The chair's lead-in, in any order: "på föredragningslistan, och det är …", "är då …", "och då handlar det om …".
   let r = rest.replace(/^[\s,.:–-]+/, "");
-  for (let k = 0; k < 4; k++) r = r.replace(/^(?:på\s+(?:föredragnings|dag)?(?:listan|ordningen)|och|då|nu|som\s+(?:är|heter|gäller)|vilket\s+är|det\s+vill\s+säga|gäller|det\s+är|(?:det\s+)?handlar\s+(?:det\s+)?om|är)(?!\p{L})[\s,:]*/iu, "");
+  for (let k = 0; k < 5; k++) r = r.replace(/^(?:på\s+(?:föredragnings|dag)?(?:listan|ordningen)|och|då|nu|som\s+(?:är|heter|gäller)|som\s+sagt|alltså|vilket\s+är|vilken|vilket|det\s+vill\s+säga|gäller|det\s+är|är\s+det|samma\s+sak\s+(?:där|här)|(?:det\s+)?handlar\s+(?:det\s+)?om|är)(?!\p{L})[\s,:]*/iu, "");
   const m = r.match(/^(.+?)(?:[.?!]|$)/);
-  const t = m?.[1]?.trim().replace(/[,;]+$/, "").replace(/^["”“'»«]+|["”“'»«]+$/g, "").trim();
+  // The heading ends where the chair goes on ("avsägelser samt fyllnadsval och jag ger ordet till …", "interpellation och
+  // den lyfter vi bort …").
+  const t = m?.[1]?.trim().replace(/,?\s+(?:och|men|så)\s+(?:då|det|den|vi|jag|så|här|nu|ni)(?![A-Za-zÅÄÖåäö]).*$/iu, "").replace(/\s+och\s+de\s+(?:publiceras|ska|kommer|har|är)(?!\p{L}).*$/iu, "").replace(/[,;]+$/, "").replace(/^["”“'»«]+|["”“'»«]+$/g, "").trim();
   // Agenda headings do not start with a verb, "om" or a preposition, do not end in one ("Svar på"), and do
-  // not talk about "vi" or "jag".
-  if (!t || t.split(/\s+/).length < 2 || /^(och|men|så|då|vi|jag|här|om|ska|skall|kan|har|är|blir|bör|måste|kommer|var|det|den|att|från|till|av|med|för|nummer|på|i)(?!\p{L})/iu.test(t)) return null;
+  // not talk about "vi" or "jag". One word is a heading only when it names a kind of item ("Interpellation").
+  if (!t || (t.split(/\s+/).length < 2 && !HEADING.test(t)) || /^(och|men|så|då|vi|jag|här|om|ska|skall|kan|har|är|blir|bör|måste|kommer|var|det|den|att|från|till|av|med|för|nummer|på|i|som|finns|återges)(?!\p{L})/iu.test(t)) return null;
+  // An aside about the break ("Strax dags för kaffe.") comes before the heading.
+  if (ASIDE.test(t)) return again && m ? titleFrom(r.slice(m[0].length), false) : null;
   // A fragment that breaks off ("ärende åtta: val av. Val av ledamöter …") is often restarted in the next sentence.
   if (/(?:^|\s)(på|om|av|till|för|med|och|i|från|att|som)$/i.test(t)) return again && m ? titleFrom(r.slice(m[0].length), false) : null;
   if (/\b(vi|jag|ni|du|man|vår|vårt|våra|min|mitt|mina|oss)\b/i.test(t)) return null;
-  return t.charAt(0).toUpperCase() + t.slice(1).replace(/\s+/g, " ").slice(0, 90);
+  // "en interpellation ställd från …" is the item "Interpellation ställd från …".
+  const u = HEADING.test(t.replace(/^(?:en|ett)\s+/i, "")) ? t.replace(/^(?:en|ett)\s+/i, "") : t;
+  return u.charAt(0).toUpperCase() + u.slice(1).replace(/\s+/g, " ").slice(0, 90);
 }
 
 function headingFrom(segs: Seg[], k: number): string | null {
@@ -41,23 +63,36 @@ function headingFrom(segs: Seg[], k: number): string | null {
   let h = next.t.trim();
   const open = h.match(ITEM_OPEN);
   if (open) return titleFrom(open[1]);
+  // "Då går vi in på ärende 4 av 41." "Då är vi inne på miljöbokslut och …": the chair's lead-in in one of the next two.
+  for (const x of [next, after]) {
+    if (!x || x.s - segs[k].e > 20) break;
+    const lead = x.t.trim().match(LEAD);
+    if (lead) { const tt = titleFrom(x.t.trim().slice(lead[0].length)); if (tt) return tt; }
+  }
   if (!HEADING.test(h) || h.split(/\s+/).length > 22) return null;
+  // The chair trails off and says it again ("Delårsrapport, års..." "Första delårsrapport 2026 med årsprognos för …").
+  if (/(?:\.\.\.|…)$/.test(h) && after && after.s - next.e <= 10) { const again = titleFrom(after.t.trim()); if (again) return again; }
   if (!/[.?!]$/.test(h) && after && /^[a-zåäö]/.test(after.t.trim()) && after.t.split(/\s+/).length <= 12) h += " " + after.t.trim();
   return titleFrom(h);
 }
 
 const bare = (rest: string) => !rest.replace(/[\s.,:;!?–-]/g, "");
-// The sentence breaks off ("ärende åtta: val av."), so the heading follows in the next one.
-const brokenOff = (rest: string) => /(?:^|\s)(på|om|av|till|för|med|och|i|från|att|som)[\s.,:;!?]*$/i.test(rest);
+// The sentence breaks off ("ärende åtta: val av."; "ärende nummer 3, som är" + "tertialuppföljning för Arboga kommun",
+// Arboga 30 May 2024), so the heading follows in the next one.
+const brokenOff = (rest: string) => /(?:^|\s)(på|om|av|till|för|med|och|i|från|att|som|(?:som|vilket|det)\s+är)[\s.,:;!?]*$/i.test(rest);
 
 export function inferAgenda(segs: Seg[]): { start: number; raw: string }[] {
   const out: { start: number; raw: string; n: number | null }[] = [];
   let lastN = 0;
   for (let k = 0; k < segs.length; k++) {
     const s = segs[k], t = s.t.trim();
-    if (out.length && s.s - out.at(-1)!.start < 20) continue;
+    // A second move within 20 s is the same item named again, unless it names a kind of item ("Då är vi inne på punkten
+    // interpellation och den lyfter vi bort …" "Och så meddelande om väckta motioner.", seven seconds apart).
+    if (out.length && s.s - out.at(-1)!.start < (KIND_MOVE.test(t) ? 5 : 20)) continue;
     let n: number | null = null, title: string | null = null, hit = false;
-    const num = t.match(NUMBERED);
+    const num = t.match(NUMBERED) ?? t.match(HEAD_NUM);
+    // "ärende 4 av 41": the count of items is not part of the title.
+    if (num) num[2] = num[2].replace(/^\s*(?:av|utav)\s+\d+(?![0-9])/i, "");
     if (num) {
       const v = /^\d+$/.test(num[1]) ? Number(num[1]) : WORDS[num[1].toLowerCase()];
       // The chair often names an item twice ("Vi går till punkt 9." … "punkten 9 och det är val av …"):
@@ -66,7 +101,7 @@ export function inferAgenda(segs: Seg[]): { start: number; raw: string }[] {
       if (v && v === lastN && prev?.n === v && /^\d+\. Punkt \d+$/.test(prev.raw)) { const tt = titleFrom(num[2]); if (tt) prev.raw = `${v}. ${tt}`; continue; }
       if (!v || v <= lastN || v > lastN + 15 || v > 80) continue;
       n = v; hit = true;
-      title = titleFrom(num[2]) ?? (bare(num[2]) || brokenOff(num[2]) ? headingFrom(segs, k) : null);
+      title = titleFrom(num[2]) ?? (bare(num[2]) || brokenOff(num[2]) || ASIDE.test(num[2]) ? headingFrom(segs, k) : null);
     } else {
       const nx = t.match(NEXT);
       const inner = nx?.[1].match(INNER_NUM);
@@ -77,6 +112,7 @@ export function inferAgenda(segs: Seg[]): { start: number; raw: string }[] {
         title = titleFrom(inner[2]) ?? (bare(inner[2]) || brokenOff(inner[2]) ? headingFrom(segs, k) : null);
       } else if (nx) { hit = true; title = titleFrom(nx[1]) ?? (bare(nx[1]) || brokenOff(nx[1]) ? headingFrom(segs, k) : null); }
       else if (DANGLING.test(t) && segs[k + 1] && ITEM_OPEN.test(segs[k + 1].t.trim())) { hit = true; title = headingFrom(segs, k); }
+      else { const km = t.match(KIND_MOVE); if (km) { hit = true; title = titleFrom(km[1] ?? km[2]); } }
       // An unnumbered move needs a title, or it is too likely to be talk about "the next item".
       if (hit && !title && !n) continue;
     }

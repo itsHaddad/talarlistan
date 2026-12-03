@@ -12,7 +12,7 @@ import { slugify } from "./lib/text";
 
 type Seg = { s: number; e: number; t: string };
 type Chapter = { title: string; start: number; level: number };
-export type Turn = { start: number; end: number; speaker: string | null; label: string | null; text: string; hidden?: "public" | "unidentified"; chair?: true; spoke?: number };
+export type Turn = { start: number; end: number; speaker: string | null; label: string | null; text: string; hidden?: "public" | "unidentified"; chair?: boolean; spoke?: number };
 export type Item = { n: string | null; title: string; start: number; end: number; procedural: boolean; publicQuestions: boolean; topics: string[]; turns: Turn[] };
 export type Meeting = {
   id: string; kommun: { code: string; name: string; slug: string }; date: string; title: string;
@@ -53,7 +53,9 @@ function dedupe(segs: Seg[]): Seg[] {
 // "Jag finner att …"), so it stayed in that speaker's turn: 68 of 1,663 named turns on 2026-12-03, one of them a
 // V member credited with SD and M's motion "Nej till ytterligare vindkraft". Such a segment starts a chair turn,
 // moved back over at most two chair lead-ins ("Ingen mer har begärt ordet", "Vi har två yrkanden").
-const CHAIR_DECIDES = /\b(kan (kommun)?fullmäktige (besluta|bifalla|godkänna|anta|avslå|ställa sig)|ställer (kommun)?fullmäktige sig bakom|finner (jag )?att (det finns )?(en )?majoritet|jag finner att (kommun)?fullmäktige|ställer proposition|propositionsordning|ordet är fritt|vilka önskar|den som (vill|önskar) bifalla|ni som (anser|vill) (att )?bifalla)/i;
+// Also the list running out and the question before a decision ("Talarlistan, Tom, kommunfullmäktige är redo att gå till
+// beslut", Gävle 15 June 2026; "Är vi redo att gå till beslut?" inside 34 members' turns on 2026-12-03).
+const CHAIR_DECIDES = /\b(kan (då )?(kommun)?fullmäktige (också )?(besluta|bifalla|godkänna|anta|avslå|fastställa|ställa sig)|frågar (jag )?(kommun)?fullmäktige (om|ifall)|ställer (kommun)?fullmäktige sig bakom|finner (jag )?att (det finns )?(en )?majoritet|jag finner att (kommun)?fullmäktige|ställer proposition|propositionsordning|ordet är fritt|vilka önskar|den som (vill|önskar) bifalla|ni som (anser|vill) (att )?bifalla|(redo|beredda?) att gå till beslut|talarlistan,? (är |var )?tom\b|(är|var) talarlistan tom|kan vi (därmed |då |nu )?avsluta (överläggningen|debatten)|propositionen godtas|är det (då )?fullmäktiges mening|(då|nu) är det nästa (motion|ärende|punkt|interpellation|fråga))/i;
 const CHAIR_LEADS = /\b(ingen (mer|fler|annan) (har )?(begärt|anmält|är anmäld)|debatten är (avslutad|slut)|(vi|då) går (vi )?till beslut|vi har (ett|två|tre|fyra|följande) (förslag|yrkanden?)|har jag uppfattat|jag uppfattar att|yrkandena? (har|är) )/i;
 
 function chairTakeovers(segs: Seg[], named: number[], chair: number[]): number[] {
@@ -88,7 +90,9 @@ const NAMED_CALL = new RegExp([
   "(?:^|[\\s,])(?:[Dd]ärefter|[Ss]edan|[Oo]ch sen|[Nn]äst på tur|[Nn]ästa talare är) (?:är det |har vi |kommer |till |[Hh]åll(?:er|a) sig )?\\p{Lu}\\p{Ll}+(?:[ -]\\p{Lu}\\p{Ll}+)+",
   "\\b[Oo]rdet (?:vidare )?(?:till|åt) \\p{Lu}\\p{Ll}",
   "^(?:(?:[Oo]ch )?(?:[Nn]u |[Dd]å )?(?:[Hh]ar|[Ää]r det)\\s+)?\\p{Lu}\\p{Ll}+(?:[ -]\\p{Lu}\\p{Ll}+)+,\\s*(?:\\p{Lu}\\p{Ll}+(?:erna|partiet)|[A-ZÅÄÖ]{1,3})\\b(?:[,.!]?\\s*(?:(?:och |som (?:är värd|får|har|vill ha) (?:en )?)?(?:vars\u00E5go\\p{L}*|replik\\p{L}*|genm\u00E4le|d\u00E4refter|sedan)\\b.*)?)?[.!?]?$",
-  "\\b[Hh]ar \\p{Lu}\\p{Ll}+(?: \\p{Lu}\\p{Ll}+){0,2},? (?:\\p{Lu}\\p{Ll}+(?:erna|partiet),? )?begärt (?:ordet|replik|genmäle)",
+  "\\b[Hh]ar (?:då )?\\p{Lu}\\p{Ll}+(?: \\p{Lu}\\p{Ll}+){0,2},? (?:(?:som |från )?\\p{L}+(?:erna|partiet),? )?begärt (?:ordet|replik|genmäle)",
+  "\\b[Dd]å har vi \\p{Lu}\\p{Ll}+(?:[ -]\\p{Lu}\\p{Ll}+)+(?:,? (?:från )?\\p{Lu}\\p{Ll}+(?:erna|partiet))?[.!]?$",
+  "\\b[Hh]ar vi (?:en )?replik (?:från |av )?\\p{Lu}\\p{Ll}+",
   "\\b[Vv]ill \\p{Lu}\\p{Ll}+(?: \\p{Lu}\\p{Ll}+)? ställa en (?:följd)?fråga",
   "\\b[Hh]ar (?:\\p{Lu}\\p{Ll}+ )+(?:en )?(?:replik|genmäle)\\b",
   "\\b(?:[Dd]är hittar vi|[Dd]å tar vi) \\p{Lu}\\p{Ll}+(?:[ -]\\p{Lu}\\p{Ll}+)+",
@@ -96,11 +100,18 @@ const NAMED_CALL = new RegExp([
   "\\b[Vv]i börjar (?:då |nu )?med \\p{Lu}\\p{Ll}+(?:[ -]\\p{Lu}\\p{Ll}+)+",
   "\\b[Dd]å står \\p{Lu}\\p{Ll}+(?:[ -]\\p{Lu}\\p{Ll}+)+",
   "\\p{Lu}\\p{Ll}+(?: \\p{Lu}\\p{Ll}+)+,? begär(?:t|s)? (?:ordet|replik|genmäle)",
+  // "Då får Victor Öberg sin andra replik.", "Ja, och då får Viktor Öberg svara.", "Och då får Ulrika börja" (design
+  // review pass 5, B7, and the cold user's re-check of 2ca0a7c).
+  "\\b[Dd]å får \\p{Lu}\\p{Ll}+(?:[ -]\\p{Lu}\\p{Ll}+)* (?:svara|börja|ordet|sin (?:andra |första |tredje |sista )?replik|en replik|replik)\\b",
+  "\\p{Lu}\\p{Ll}+(?:[ -]\\p{Lu}\\p{Ll}+)* (?:har (?:en )?replik på (?:dig|er)|får (?:en |sin (?:andra |första )?)?replik)\\b",
+  "^\\p{Lu}\\p{Ll}+(?: \\p{Lu}\\p{Ll}+){0,2},? (?:\\p{L}+(?:erna|partiet),? )?replik[.!]?$",
 ].join("|"), "u");
-const HAND = /varsågo\p{L}*|(?<!\b(?:jag|vi) )har begärt (?:ordet|replik|genmäle)|begär(?:s|t)? (?:ordet|replik|genmäle) (?:av|från)|(?:ordet|replik|genmäle) (?:har )?begärts (?:av|från)|har begärts av|(?:(?:ger|lämnar)(?: jag)?(?: över)? |går )ordet (?:vidare |istället |sedan |nu )?(?:till|över)|ordet går (?:vidare |istället |sedan |nu )?(?:till|över)|kommer ordet (?:att )?gå (?:vidare )?till|nästa (?:talare|person på talarlistan)|\bpå tur\b|vilka repliker|replik på (?:det|detta)|vill (?:också )?replikera|välkommen (?:fram|upp)\b|välkomna(?:r)? (?:jag |vi )?(?:upp|fram)\b|^vars(?:[,.!]|$)|(?:inga|ingen) (?:fler|mer|annan) som (?:begär|begärt|önskar|vill ha) ordet/iu;
+const HAND = /\bbegär replik en gång till\b|vill du ta (?:din|en) replik|är det så att (?:du|\p{Lu}\p{Ll}+) begär (?:replik|ordet)|varsågo\p{L}*|(?<!\b(?:jag|vi) )har begärt (?:ordet|replik|genmäle)|begär(?:s|t)? (?:ordet|replik|genmäle) (?:av|från)|(?:ordet|replik|genmäle) (?:har )?begärts (?:av|från)|har begärts av|(?:(?:ger|lämnar)(?: jag| vi)?(?: över)? |går )ordet (?:vidare |istället |sedan |nu |över |först )?(?:till|över)|ordet går (?:vidare |istället |sedan |nu )?(?:till|över)|kommer ordet (?:att )?gå (?:vidare )?till|nästa (?:anmälda )?(?:talare|person på talarlistan)|näste? (?:man|talare|person) på talarlistan|(?:vår )?första (?:person|talare) på talarlistan|\bpå tur\b|(?:replik|genmäle) (?:begärd|begärt|begärs) (?:av|från)|(?<!\b(?:jag|vi) )(?:har|med) (?:en )?replik på (?:dig|er)\b|begärt replik på dig|(?<!\b(?:jag|vi) )får (?:en |sin (?:andra |första |tredje |sista )?|ingen )?replik\b|\bvarsol\b|vilka repliker|går vi vidare på talarlistan|(?<!\b(?:jag|vi) )(?:har|med) (?:en )?replik på \p{Lu}|^(?:och )?(?:med )?replik på \p{Lu}|\bdå får du (?:ingen |en |sin \p{L}+ )?replik|^(?!.*\bjag\b).*\bbegär(?:t|s)? (?:ordet|replik|genmäle)[.!?]?$|replik på (?:det|detta)|vill (?:också )?replikera|välkommen (?:fram|upp)\b|välkomna(?:r)? (?:jag |vi )?(?:upp|fram)\b|^vars(?:[,.!]|$)|(?:inga|ingen) (?:fler|mer|annan) som (?:begär|begärt|önskar|vill ha) ordet/iu;
+// A call where no speaker system marks the turns (past the chapters' end): the words after it are someone else's.
+const TAIL_CALL = { test: (x: string) => HAND.test(x) || NAMED_CALL.test(x) };
 // A decision, or a point after which no member goes on in the same turn: the list is empty, the exchange is closed, the
 // floor is open, the debate is over.
-const STOP = /talarlistan är (?:tom|slut|uttömd)|är talarlistan (?:tom|slut)|(?:inga|ingen) (?:fler|mer) (?:på|i) talarlistan|replikskiftet (?:\p{L}+ ){0,6}(?:är |var )?(?:avslutat|över|slut)\b|(?:är|var) (?:det )?(?:här )?replikskiftet(?: också)? (?:avslutat|över|slut)|tack för (?:det )?replikskiftet|avsluta (?:det )?replikskiftet|ingen (?:mer |fler |annan )?(?:har )?begärt ordet|ordet är fritt|lämnar (?:jag )?ordet fritt|debatten (?:är )?(?:avslutad|slut)|anse debatten|kan vi (?:då )?anse (?:debatten|interpellation|frågan|den här|denna|det här|den delen)|lägga (?:\p{L}+ ){0,4}till handlingarna|vi går (?:vidare |tillbaka )?(?:på|till) talarlistan|finner (?:jag )?(?:därmed |då )?att (?:vi|fullmäktige|kommunfullmäktige|ärendet) (?:har |ska |beslutat|bifall|avslag|antagit|avgör|avgjort|valt|godkänt|anser|återremitt|vill )|\d+ ja-?röster|ja-?röster och|nej-?röster|\bvoter(?:ing|a)\b|omröstning (?:är )?begärd|begär(?:s|t)? omröstning|propositionsordning|ställer (?:jag )?proposition|(?:redo|beredda?) att gå till beslut|kan (?:vi|fullmäktige|kommunfullmäktige) (?:då |nu )?gå till beslut/iu;
+const STOP = /^(?:och )?(?:då )?frågar jag (?:kommun)?fullmäktige[.?!]?$|^(?:kommun)?fullmäktige beslutar (?:enligt|att)\b|\blämnar vi (?:det |detta )?(?:här )?replikskifte\p{L}*|\b(?:går|gå) (?:vi )?tillbaka till talarl\p{L}*|\btar tillbaka talarlistan|\binte (?:att )?(?:någon|några) (?:mer|fler|annan|ytterligare) (?:som )?(?:har )?(?:satt upp sig|anmält sig|begärt ordet)|redo att gå till beslut|\bslut på talare\b|\bsluttalat\b|(?:till)?frågar (?:jag )?(?:kommun)?fullmäktige (?:om|ifall)\b|^(?:och )?(?:då )?(?:inget|ingen) (?:mer |fler )?(?:genmäle|replik)\b|\b(?:ser|finns) (?:jag )?inte (?:att det (?:är|finns) |några )?(?:fler|flera)(?: talare)? på (?:tal)?listan|talarlistan,? (?:är |var )?(?:tom|slut|uttömd)\b|(?:är|var) talarlistan (?:tom|slut)|kan vi (?:därmed |då |nu )?avsluta (?:överläggningen|debatten)|avslutar vi (?:därmed )?debatten|^(?:(?:och|så) )?(?:då )?beslutar (?:då )?(?:kommun)?fullmäktige\b|ajournera\p{L}* (?:vi |oss\b|\p{L}*mötet|\p{L}*sammanträdet)|kan vi (?:då )?anse\b|^(?:och )?(?:då |nu )?(?:går|gå|tar) (?:vi )?(?:vidare )?(?:till )?(?:punkt|ärende)(?: nummer)? \d+|\bdå avslutar vi\b|(?:vi )?har (?:fler|flera|ytterligare) (?:talare )?på talarlistan|ajourneras|ajournera sig|bryta för (?:fika|kaffe)|fikan har kommit|propositionen godtas|godtas (?:den )?propositionen|är det (?:då )?fullmäktiges mening|klubbar vi|kan vi (?:då )?med [^.?!]{1,30} (?:besluta|anse)|(?:ingen|inga|inget|inte (?:fler|några))(?: fler| mer| ytterligare| nyttigare)?(?: talare)? på talarlistan|inte att det är fler på talarlistan|(?:inga|ingen) (?:fler|mer) (?:på|i) talarlistan|replikskiftet (?:\p{L}+ ){0,6}(?:är |var )?(?:avslutat|över|slut)\b|(?:är|var) (?:det )?(?:här )?replikskiftet(?: också)? (?:avslutat|över|slut)|tack för (?:det )?replikskiftet|avsluta (?:det )?replikskiftet|ingen (?:mer |fler |annan )?(?:har )?begärt ordet|ordet är fritt|lämnar (?:jag )?ordet fritt|debatten (?:är )?(?:därmed )?(?:avslutad|slut)|anse debatten|kan vi (?:då )?anse (?:debatten|interpellation|frågan|den här|denna|det här|den delen)|lägga (?:\p{L}+ ){0,4}till handlingarna|vi går (?:vidare |tillbaka )?(?:på|till) talarlistan|finner (?:jag )?(?:därmed |då )?att (?:vi|fullmäktige|kommunfullmäktige|ärendet) (?:har |ska |beslutat|bifall|avslag|antagit|avgör|avgjort|valt|godkänt|anser|återremitt|vill )|\d+ ja-?röster|ja-?röster och|nej-?röster|\bvoter(?:ing|a)\b|omröstning (?:är )?begärd|begär(?:s|t)? omröstning|propositionsordning|ställer (?:jag )?proposition|(?:redo|beredda?) att gå till beslut|kan (?:vi|fullmäktige|kommunfullmäktige) (?:då |nu )?gå till beslut/iu;
 const CHAIR_SENTENCE = new RegExp([
   "talarlistan är (?:tom|slut|uttömd)|är talarlistan (?:tom|slut)|(?:inga|ingen) (?:fler|mer) (?:på|i) talarlistan",
   "(?:går|gå) (?:vi )?(?:vidare |tillbaka )?(?:på|till|in på) talarlistan",
@@ -110,13 +121,21 @@ const CHAIR_SENTENCE = new RegExp([
   "\\b(?:(?:går|gå|börjar|fortsätter|tar) vi|vi (?:går|börjar|fortsätter|tar)) (?:nu |då )?(?:vidare )?(?:till|med|på|upp) (?:punkt(?:en)?|ärende|beslutsär[ae]nde|paragraf) (?:nummer )?\\d+|\\b(?:då|nu) har vi (?:punkt(?:en)?|ärende) (?:nummer )?\\d+|kan vi (?:då |nu )?lämna (?:den|denna|den här) punkten",
   "^(?:ja, )?(?:då|nu) (?:ska|går) vi (?:gå )?vidare\\b",
   "sätt på mick\\p{L}*|slå på mick\\p{L}*",
+  // "Går vidare till punkt 9, riktlinjer för …", "Vi har kommit till punkt 10", "… kan Christoffer Dahlgren göra sig redo",
+  // replacements announced ("Emanuel Fyrbacken utgår, och Vänsterpartiet har ingen ersättare", "… och ersätts av Maud Linde").
+  "^(?:och )?(?:då |nu )?(?:går|gå) vidare till (?:punkt|ärende)|vi har (?:nu )?kommit till (?:punkt|ärende)|göra sig redo|gör dig redo",
+  "^(?:och )?(?:då )?ni har hört (?:valberedningens |presidiets |kommunstyrelsens )?förslag(?:et)?\\b",
+  "^frågeställare (?:är|blir) |\\boch svarar gör\\b",
+  "protokollsanteckning\\p{L}* (?:från|av) .{0,40}?(?:lämnas|läggs) (?:in|till)|kan du lämna in (?:en |din )?protokollsanteckning|önskar du (?:presentera|läsa upp) (?:den|det)",
+  "på (?:ditt|ert|hans|hennes|det|\\p{Lu}\\p{Ll}+s) (?:inlägg|anförande\\p{L}*),? (?:så )?har (?:då )?.{0,90}?begärt (?:replik|ordet)|\\b(?:ska vi|vi ska) (?:nu )?gå (?:vidare )?till (?:punkt|ärende)|går vi över till",
+  "\\butgår\\b.{0,60}\\bersättare|lämnat (?:mötet|sammanträdet)|(?:,|och) (?:ersätts|ersatts) av (?!(?:en|ett|den|det|de|nya?|andra)\\b)|tjänstgör(?:ande)? istället för",
   "håll(?:er|a) sig\\b.{0,80}\\bberedd|^beredd\\b",
   "(?:önska|önskar) (?:er |alla |er alla )?(?:en )?(?:glad|trevlig|god|skön)|syns (?:efter|nästa|igen)|listan (?:är )?slut för (?:i ?dag|i ?kväll)|förklarar (?:mötet|sammanträdet) (?:för )?avslutat",
   "det föreligger (?:då |alltså )?(?:inget|bara ett|ett|två) (?:annat |enda )?förslag|^(?:och )?då har vi (?:bara |alltså |nu )?(?:ett|två|tre|fyra) (?:förslag|yrkanden?)|^vi ska (?:nu |då )?välja|finner (?:jag )?att så är fallet",
   "(?:då )?finns (?:det )?(?:endast|bara|enbart) (?:ett förslag|kommunstyrelsens)",
   "kan (?:då |nu |alltså )?(?:vi|fullmäktige|kommunfullmäktige) (?:då |nu |alltså )?(?:(?:kommun)?fullmäktige )?(?:besluta|bifalla|godkänna|anta|avslå|välja|göra så|anse att)",
   "är det rätt uppfattat|har jag uppfattat|jag uppfattar att|^beslut enligt|är det (?:så )?beslutat",
-  "ni har hört (?:\\p{L}+ )?förslag|finns det (?:några |fler |andra )?(?:förslag|yrkanden)|är det (?:ytterligare |fler )?någon (?:mer |annan )?som (?:har yrkat|yrkar)",
+  "(?:ni har|har ni) hört (?:\\p{L}+ )?(?:\\p{L}+ )?(?:\\p{L}+ )?(?:förslag|yrkande)|finns det (?:några |fler |andra )?(?:förslag|yrkanden)|är det (?:ytterligare |fler )?någon (?:mer |annan )?som (?:har yrkat|yrkar)",
   "noterar (?:inget|inga|ett|två) yrkande|inga (?:fler )?yrkanden",
   "ska vi (?:då )?(?:bifalla|besluta|avslå)",
   "finner (?:jag )?att (?:vi|fullmäktige|kommunfullmäktige|ärendet|det finns|det är|majoritet|bifall)",
@@ -135,7 +154,7 @@ type SKind = "own" | "filler" | "chair" | "hand" | "stop";
 const CALL_START = /^(?:(?:tack(?: så mycket)?(?: för det)?|ja|och|okej)[,.!]?\s+)*(?:(?:och )?(?:då|nu|sen|sedan) )?(?:går ordet|ordet går|ger jag ordet|lämnar jag (?:över )?ordet|kommer ordet|nästa talare|näst på tur|därefter)\b/iu;
 // Whisper leaves out a full stop before a new sentence but writes its first word with a capital: the chair's words start
 // there ("… i kvarteret Uppsala Tack Tack så mycket, då går ordet till Erik Pelling").
-const STARTER = /(?<=[\p{Ll}\d,]\s+)(?=(?:Tack|Tackar|Varsågo\p{L}*|Då|Därefter|Nästa|Ordet)\b)/gu;
+const STARTER = /(?<=[\p{Ll}\d,]\s+)(?=(?:Tack|Tackar|Varsågo\p{L}*|Då|Därefter|Nästa|Ordet|Nu)\b)/gu;
 const STARTS = /^(?:Tack|Tackar|Varsågo\p{L}*|Då|Därefter|Nästa|Ordet)\b/u;
 // A name or a party alone, after a call ("Då går ordet vidare till André Fors." "Sverigedemokraterna."); one word only
 // when it is a party, so the member's own "Ordförande!" after "Välkommen fram." stays theirs.
@@ -196,8 +215,12 @@ const TARGETS = [
   new RegExp(String.raw`[Hh]ar\s+${NAME},?\s+(?:${PARTY_})?(?:också\s+)?begärt`, "u"),
   new RegExp(String.raw`${NAME},?\s+(?:${PARTY_})?(?:har\s+)?(?:också\s+)?begär(?:t|s)?\s+(?:ordet|replik|genmäle)`, "u"),
   new RegExp(String.raw`[Oo]rdet\s+(?:vidare\s+|istället\s+)?(?:till|åt)\s+(?:(?:vice|förste|andre|kommunstyrelsens|ordförande[n]?|motionären|interpellanten|kommunalrådet|oppositionsrådet)\s+)*${NAME}`, "u"),
-  new RegExp(String.raw`begärts?\s+av\s+${NAME}`, "u"),
+  new RegExp(String.raw`begär(?:ts?|d)\s+av\s+${NAME}`, "u"),
+  new RegExp(String.raw`[Dd]å får\s+${NAME}\s+(?:svara|börja|ordet|sin|en|replik)`, "u"),
+  new RegExp(String.raw`${NAME}\s+(?:har (?:en )?replik på|får (?:en |sin (?:andra |första )?)?replik)`, "u"),
+  new RegExp(String.raw`(?:[Nn]äste? (?:man|talare|person) på talarlistan är|(?:[Vv]år )?[Ff]örsta (?:person|talare) på talarlistan är)\s+${NAME}`, "u"),
   new RegExp(String.raw`${NAME},?\s+(?:${PARTY_})?varsågo`, "u"),
+  new RegExp(String.raw`^${NAME},?\s+(?:${PARTY_})?replik[.!]?$`, "u"),
   new RegExp(String.raw`(?:[Nn]ästa talare är|[Nn]äst på tur(?: är)?|[Dd]å är det|[Ss]en har vi|[Oo]ch sen har vi|[Dd]å har vi|[Dd]å tar vi|[Dd]är hittar vi|[Vv]älkommen (?:fram|upp),?|[Vv]älkomna(?:r)? (?:jag |vi )?(?:upp|fram),?|[Vv]i börjar (?:då |nu )?med|[Rr]eplik (?:från|av)|[Dd]å står)\s+${NAME}`, "u"),
   new RegExp(String.raw`^(?:(?:[Oo]ch )?(?:[Nn]u |[Dd]å )?(?:[Hh]ar|[Ää]r det)\s+)?${NAME},\s*(?:\p{Lu}\p{Ll}+(?:erna|partiet)|[A-ZÅÄÖ]{1,3})\b(?:[,.!]?\s*(?:(?:och )?(?:vars\u00E5go\p{L}*|replik\p{L}*|genm\u00E4le|d\u00E4refter|sedan)\b.*)?)?[.!?]?$`, "u"),
 ];
@@ -205,7 +228,7 @@ function targetOf(x: string): string | null | undefined {
   let best: { at: number; name: string } | null = null;
   for (const re of TARGETS) { const m = x.match(re); if (m && m[1] && (!best || m.index! < best.at)) best = { at: m.index!, name: m[1] }; }
   if (best) return best.name;
-  return /varsågo\p{L}*/iu.test(x) ? null : undefined;
+  return /varsågo\p{L}*|\bvarsol\b|välkommen (?:fram|upp)|replik på dig/iu.test(x) ? null : undefined;
 }
 // A speech opens with thanks or an address ("Tack så mycket, ordförande.", "Ordförande, ledamöter, åhörare!").
 const OPENING = /^(?:(?:ja|jo|nej|okej|men),?\s+)?(?:tack|tackar|ordförande|fru ordförande|herr ordförande|ärade|presidi|bästa|kära|god (?:kväll|morgon|eftermiddag)|hej)/iu;
@@ -216,13 +239,101 @@ function mostlyChair(xs: Seg[]): boolean {
   const ss = sentencesOf(xs), all = ss.reduce((a, s) => a + s.w, 0);
   return all > 0 && ss.filter(s => s.kind !== "own").reduce((a, s) => a + s.w, 0) >= all / 2 && ss.some(procedural);
 }
-function chairEdges(turns: Turn[], segs: Seg[]): Turn[] {
-  type Out = Turn & { moved?: true };
+// Names as Whisper writes them: "Kent" for "Kenth", "Viktor" for "Wiktor", "Malmqvist" for "Malmquist".
+const fold = (x: string) => norm(x.replace(/ä/gi, "e").replace(/å/gi, "o")).replace(/ph/g, "f").replace(/th/g, "t").replace(/c/g, "k").replace(/w/g, "v").replace(/z/g, "s").replace(/(\p{L})\1/gu, "$1");
+function lev(a: string, b: string): number {
+  let p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; }
+  return p[b.length];
+}
+const nameWords = (label: string) => fold(label.replace(/\([^)]*\)/g, " ").replace(/\s+-\s+.*$/, "").replace(/-/g, " ")).split(" ").filter(x => x.length >= 3);
+/** A capitalised word of x is one of the label's names, as a whole word within a letter or two (stricter than a prefix,
+ *  which takes "personal" for "Per"). */
+function nameHit(label: string, x: string): boolean {
+  const ns = nameWords(label);
+  return (x.match(/\p{Lu}\p{Ll}+/gu) ?? []).some(w => { const a = fold(w); return ns.some(b => a === b || (b.length >= 5 && lev(a, b) <= (b.length >= 8 ? 2 : 1))); });
+}
+/** Someone calls or thanks the speaker by name: their name, and no "jag" and no nomination ("Peter Nofors heter jag",
+ *  "vi föreslår väl mig då Ola Lundberg som ordinarie" stay theirs). */
+// Only a call or a thanks: call words, names alone, or a party name at the end ("Det är Björn Heder, Moderaterna.", "Fredrik
+// Engdevik får replik.", "En vädjan att försöka hålla dig till tiden, Leif."). "Ola har nog delvis rätt där Mats.", a quote
+// ("säger: 'Det är inte sant det Gunnar säger'"), a signature ("… ledamot i kommunfullmäktige", "underskrivet av"), a
+// greeting ("Goddag, Torbjörn Johansson, ordförande kommunrevisionen.") and words to the chair stay the speaker's.
+const CALLISH = /tack|för det|så mycket|varsågod|var så god|\bvarsol\b|välkom\p{L}*|\bordet\b|replik|genmäle|talarlist\p{L}*|häng kvar|\btiden\b|\byrkat\b|begär\p{L}*|\bförslag\b|\b(?:kan|har|vill|ska|mejlar|skickar|tar) du\b|\bdu\b[^.!?]*\?|fullmäktige|din tur|först ut|ordningsfråga|\bsäga\b|\bdå (?:är|var) det \p{Lu}|\bdå har vi\b|^(?:och |så )?det är \p{Lu}|(?:demokr\p{L}*|erna|partiet|listan)\W*$/iu;
+const NAMES_ONLY = /^(?:(?:och|då|så)\s+)?\p{Lu}[\p{L}-]*(?:[ ,]+(?:och\s+)?\p{Lu}[\p{L}-]*)*[.!?,]*$/u;
+const calledByName = (label: string, x: string) => nameHit(label, x) && (CALLISH.test(x) || NAMES_ONLY.test(x)) && !/[:"”“]/.test(x)
+  && !/\b(?:jag|mig|min|mitt|mina|heter)\b/iu.test(x) && !/\b(?:föreslår|nominerar|nominera|valt|ledamot|underskriv\p{L}*|undertecknad|revision\p{L}*|goddag|god dag|god kväll|god morgon|hej)\b|\bsom (?:ersättare|ordinarie|vice|gruppledare)\b|(?:tack|fru|herr|ärade|bästa|kära)\p{L}*,? (?:så mycket,? )?(?:ordförande|presidi)/iu.test(x);
+// The speaker's own opening ("Tack presidiet och alla ni som lyssnar.", "Ordförande, ledamöter …"): no call after it.
+// What a member says and the chair does not (also the runner's check on the chair's boxes).
+const MEMBER_SAYS = /\b(?:jag|vi) (?:yrkar|vill (?:yrka|börja|bara|också|säga)|tycker|anser|menar|föreslår)\b|\byrka(?:r)? (?:bifall|avslag|återremiss)|\bbifall till\b/iu;
+// One of a list the speaker reads ("Anders Jansson, Glad. Moderaterna. Peter Johansson, Moderaterna."): not a call.
+const LISTED = /^(?:\p{Lu}[\p{L}-]+ ){1,3}\p{Lu}[\p{L}-]+, \p{Lu}[\p{L}-]+\.?$/u;
+const SPEECH_OPEN = /^(?:(?:ja|jo|nej|okej|men),?\s+)?(?:tack\p{L}*,?\s+(?:så mycket,?\s+)?(?:fru |herr )?(?:ordförande|presidi\p{L}*)|(?:fru |herr )?ordförande\b|ärade|presidi|bästa|kära|god (?:kväll|morgon|eftermiddag)|hej)/iu;
+/** "Niklas: Så underhållet …" at the head of Niklas's turn: Whisper wrote the chair's call as a label. */
+function splitLabel(S: Sent[], label: string): Sent[] {
+  for (let i = 0; i < Math.min(S.length, 4); i++) {
+    const m = S[i].t.match(/^(\p{Lu}\p{Ll}+(?: \p{Lu}\p{Ll}+)?):\s+(?=\S)/u);
+    if (!m || !nameHit(label, m[1])) continue;
+    const rest = S[i].t.slice(m[0].length);
+    S.splice(i, 1, { ...S[i], t: `${m[1]}:`, full: `${m[1]}:`, kind: "chair", w: 1 }, { ...S[i], a: S[i].a + m[0].length, t: rest, full: rest, kind: sKind(rest), w: wordCount(rest) });
+    break;
+  }
+  return S;
+}
+type Who = (name: string) => { speaker: string; label: string } | null;
+/** Names more than words: a roll call, a vote or an election list ("Och Håkan Nyman, Socialdemokraterna här.", "Östervåler
+ *  Harbo och Rut Engström, SPF Heby."), not a speech after a call. */
+const listy = (x: string) => { const w = wordCount(x); return w >= 3 && (x.match(/\p{Lu}\p{Ll}+/gu) ?? []).length >= w / 2; };
+/** A turn that holds another member's speech after the chair's call ("… Tack. Ja tack. Då har Camilla Palm begärt ordet.
+ *  Ordförande, ledamöter …", Kristianstad 10 November 2026; "Tack så mycket, Thomas. Då kommer ordet gå till Pernilla
+ *  Persson", Gävle 23 November 2026): the chapters missed a speaker. The turn is split at the call, when the call names
+ *  someone else and both sides hold at least 40 of the members' words: the chair's words, then the speech, under the one
+ *  speaker of the meeting the call names, else without a name. The segments are split at the same places, so each part
+ *  keeps exactly its sentences. */
+function splitMidCalls(turns: Turn[], segs: Seg[], who: Who): Turn[] {
+  const out: Turn[] = [];
+  const at = (x: Seg, a: number) => x.s + (x.e - x.s) * Math.min(1, a / Math.max(1, x.t.length));
+  const cut = (x: Seg, a: number) => {
+    const k = segs.indexOf(x);
+    if (k < 0 || a <= 0 || a >= x.t.length) return;
+    const tm = at(x, a);
+    segs.splice(k, 1, { ...x, e: tm, t: x.t.slice(0, a).trim() }, { ...x, s: tm, t: x.t.slice(a).trim() });
+  };
+  for (const t0 of turns) {
+    let t = t0;
+    for (let guard = 0; guard < 30; guard++) {
+      if (t.hidden || !t.text || (!t.speaker && t.chair !== false)) break;
+      const xs = segs.filter(x => (x.s + x.e) / 2 >= t.start && (x.s + x.e) / 2 < t.end);
+      const S = sentencesOf(xs), n = S.length;
+      const own = (i: number, j: number) => S.slice(i, j).reduce((a, x) => a + (x.kind === "own" ? x.w : 0), 0);
+      let hit = -1, tg: string | null | undefined;
+      for (let i = 1; i < n - 1 && hit < 0; i++) {
+        if (S[i].kind !== "hand") continue;
+        tg = targetOf(S[i].full);
+        if (!tg || nameHit(t.label ?? "", tg) || own(0, i) < 40) continue;
+        let j = i + 1; while (j < n && S[j].kind !== "own") j++;
+        if (j < n && own(j, n) >= 40 && !listy(S[j].t)) hit = i;
+      }
+      if (hit < 0 || !tg) break;
+      let c = hit; while (c > 0 && S[c - 1].kind !== "own") c--;
+      let o = hit + 1; while (o < n && S[o].kind !== "own") o++;
+      const xc = xs[S[c].k], xo = xs[S[o].k], tc = at(xc, S[c].a), to = at(xo, S[o].a);
+      cut(xo, S[o].a); cut(xc, S[c].a);
+      const text = (i: number, j: number) => S.slice(i, j).map(x => x.t).join(" ");
+      const named = who(tg), next: Turn = { start: to, end: t.end, speaker: named?.speaker ?? null, label: named?.label ?? null, text: text(o, n), ...(named ? {} : { chair: false }) };
+      out.push({ ...t, end: tc, text: text(0, c) }, { start: tc, end: to, speaker: null, label: null, text: text(c, o), chair: true });
+      t = next;
+    }
+    out.push(t);
+  }
+  return out;
+}
+function chairEdges(turns: Turn[], segs: Seg[], who: Who = () => null): Turn[] {
+  type Out = Turn & { moved?: true; own?: true };
   const out: Out[] = [];
   const segsOf = (t: Turn) => segs.filter(x => (x.s + x.e) / 2 >= t.start && (x.s + x.e) / 2 < t.end);
   // The next turn's speaker is named in the call: a word starting with the first four letters of their first or last
   // name (Whisper writes "Kenth" as "Kent", "Ötstam" for "Löthstam").
-  const fold = (x: string) => norm(x.replace(/ä/gi, "e").replace(/å/gi, "o")).replace(/ph/g, "f").replace(/th/g, "t").replace(/c/g, "k").replace(/w/g, "v").replace(/z/g, "s").replace(/(\p{L})\1/gu, "$1");
   const namedIn = (nx: Turn, text: string) => {
     const toks = fold((nx.label ?? nx.speaker ?? "").replace(/\([^)]*\)/g, " ").replace(/-/g, " ")).split(" ").filter(x => x.length >= 3);
     const ws = fold(text).split(" ");
@@ -237,10 +348,46 @@ function chairEdges(turns: Turn[], segs: Seg[]): Turn[] {
   turns.forEach((t, idx) => {
     const take = carry?.idx === idx ? carry : null;
     if (take) carry = null;
-    const xs = t.speaker && !t.hidden && t.text ? segsOf(t) : [];
+    // A long turn without a name that opens like a speech is a member's statement, with the same edges (the runner's
+    // check of 3 December: "… Tack. Tack, Janne. Då går ordet till Anna Sundberg …" ended such a turn, Gävle 2026-06-15).
+    const xs = !t.hidden && t.text && (t.speaker || (t.chair !== true && wordCount(t.text) >= 60 && SPEECH_OPEN.test(t.text.trim()))) ? segsOf(t) : [];
     if (!t.speaker && !t.hidden && t.text && wordCount(t.text) >= 60 && mostlyChair(segsOf(t))) { out.push({ ...t, moved: true }); return; }
-    if (!xs.length) { if (take) emitTake(t, take); out.push(t); return; }
-    const S = sentencesOf(xs), n = S.length;
+    if (!xs.length) {
+      if (take) emitTake(t, take);
+      // Unnamed and short: the chair's when it holds only procedure, or when it opens with a stop or the chair's words and holds
+      // nothing a member says ("Ja, då var talarlistan tom. Då vill vi passa på att tacka för en bra redovisning. … Då har vi
+      // punkten 2. Varsågod Matilda.", Laholm 31 March 2026).
+      const U = !t.speaker && !t.hidden && t.text && t.chair !== false && wordCount(t.text) < 60 ? sentencesOf(segsOf(t)) : [];
+      // A member's words after the last call in it are the member's ("… Andreas Eliasson. För ordet ordförande, jag vill börja med
+      // att yrka bifall till förslaget.", Vilhelmina 30 November 2026, 4:50:14).
+      let h = -1, o = -1, named: ReturnType<Who> = null;
+      for (let i = U.length - 2; i >= 0; i--) {
+        const bare = U[i].kind === "own" && U[i].w <= 4 && NAMES_ONLY.test(U[i].t) && !(i > 0 && NAMES_ONLY.test(U[i - 1].t)) && !!who(U[i].t);
+        if (U[i].kind !== "hand" && !bare) continue;
+        const j = SPEECH_OPEN.test(U[i + 1].t) ? i + 1 : U.findIndex((x, k) => k > i && x.kind === "own");
+        if (j > i) {
+          const tg = bare ? U[i].t : targetOf(U[i].full), nm = tg ? who(tg) : null;
+          let e = U.length; while (nm && e - 1 > j && U[e - 1].w <= 16 && calledByName(nm.label, U[e - 1].full)) e--;
+          const rest = U.slice(j, e).map(x => x.t).join(" "), quiet = U.slice(j, e).every(x => x.kind === "own" || x.kind === "filler");
+          if (quiet && (MEMBER_SAYS.test(rest) || SPEECH_OPEN.test(U[j].t) || (nm && U.slice(j, e).reduce((a, x) => a + x.w, 0) >= 6))) { h = i; o = j; named = nm; }
+        }
+        break;
+      }
+      if (h >= 0) {
+        const xsU = segsOf(t), atU = (i: number) => { const x = xsU[U[i].k]; return Math.min(t.end, Math.max(t.start, x.s + (x.e - x.s) * U[i].a / Math.max(1, x.t.length))); };
+        let e = U.length;
+        while (named && e - 1 > o && U[e - 1].w <= 16 && calledByName(named.label, U[e - 1].full)) e--;
+        const { chair: _c, ...base } = t, mid = atU(o), end = e < U.length ? atU(e) : t.end;
+        out.push({ ...base, end: mid, text: U.slice(0, o).map(y => y.t).join(" "), moved: true });
+        out.push({ ...base, start: mid, end, text: U.slice(o, e).map(y => y.t).join(" "), speaker: named?.speaker ?? null, label: named?.label ?? null, own: true });
+        if (e < U.length) out.push({ ...base, start: end, text: U.slice(e).map(y => y.t).join(" "), moved: true });
+        return;
+      }
+      const chairs = U.length > 0 && U.some(procedural) && (!U.some(x => x.kind === "own") || ((U[0].kind === "stop" || U[0].kind === "chair") && !U.some(x => SPEECH_OPEN.test(x.t) || MEMBER_SAYS.test(x.t))));
+      out.push(chairs ? { ...t, moved: true } : t);
+      return;
+    }
+    const S = splitLabel(sentencesOf(xs), t.label ?? ""), n = S.length;
     for (const x of S) if (x.kind === "filler" && /^\p{L}+\P{Lu}*\p{Lu}/u.test(x.t) && namedIn(t, x.t.replace(/^\p{L}+/u, "").replace(/\b(?:ordförande|ordföranden|presidiet|ledamöter|åhörare)\b/giu, ""))) x.kind = "chair";
     // The chair thanks the speaker by name at the end ("Tack för det, Anna Olofsdotter, Moderaterna."; "Tackar, Peter."): no
     // one thanks themself, so a short thanks naming this speaker in the turn's last 30 words is the chair's. After a call it
@@ -250,6 +397,10 @@ function chairEdges(turns: Turn[], segs: Seg[]): Turn[] {
     { let k = n - 1; while (k > 0 && S[k].kind !== "own") k--; if (k > 0 && /^\p{Lu}\p{Ll}+(?:erna|partiet)[.!]?$/u.test(S[k].t)) S[k].kind = "chair"; }
     const afterCall = (i: number) => { for (let j = i - 1; j >= 0 && S[j].kind !== "own"; j--) if (S[j].kind === "hand") return true; return false; };
     for (let i = n - 1, w = 0; i >= 0 && (w += S[i].w) <= 30; i--) if (S[i].kind === "own" && S[i].w <= 14 && /^Tack(?:ar)?\b/u.test(S[i].t) && namedIn(t, S[i].t.replace(/^\p{L}+/u, "").replace(/\b(?:ordförande|ordföranden|presidiet|ledamöter|åhörare)\b/giu, "")) && !afterCall(i)) S[i].kind = "chair";
+    // The chair names this speaker after their last words ("Då tackar vi Bo Johansson för det.", "Replik på Roger Jönsson.",
+    // "Så häng kvar lite grann Christofer."; the cold user's re-check of 2ca0a7c): no one names themself at the end.
+    const inList = (i: number) => [S[i - 1], S[i - 2]].some(p => p && p.kind === "own" && LISTED.test(p.t) && !nameHit(t.label ?? "", p.t));
+    for (let i = n - 1, w = 0; i >= 0 && (w += S[i].w) <= 30; i--) if (S[i].kind === "own" && S[i].w <= 16 && calledByName(t.label ?? "", S[i].full) && !afterCall(i) && !inList(i)) S[i].kind = "chair";
     const fo = S.findIndex(s => s.kind === "own");
     if (fo < 0) {
       if (take) emitTake(t, take);
@@ -262,10 +413,14 @@ function chairEdges(turns: Turn[], segs: Seg[]): Turn[] {
     // A segment is the turn's when its middle is; its ends can lie outside, so a cut's time is kept inside the turn.
     const at = (i: number) => { const s = S[i], x = xs[s.k]; return Math.min(t.end, Math.max(t.start, x.s + (x.e - x.s) * s.a / Math.max(1, x.t.length))); };
     // Head: the last call within the first 60 words, with the member's words after it; else the chair's run before them.
-    let mA = 0;
+    let mA = 0, opened = false;
     for (let i = 0, w = 0; i < lo; i++) {
       if (w + S[i].w > 60) break;
+      if (i >= mA && SPEECH_OPEN.test(S[i].t)) opened = true;
       if (S[i].kind === "hand") { const tg = targetOf(S[i].full); if (tg ? namedIn(t, tg) : tg === null && w <= 25) mA = i + 1; }
+      // The chair calls this speaker by name without a call word ("Agneta Hägglund.", "Då välkomnar vi Julia Nilsson,
+      // Socialdemokraterna."): a short sentence naming them before their first words.
+      if (mA <= i && !opened && i <= fo && w <= 25 && S[i].w <= 12 && calledByName(t.label ?? "", S[i].full)) mA = i + 1;
       w += S[i].w;
     }
     if (!mA && fo > 0 && S.slice(0, fo).some(procedural)) { mA = fo; while (mA > 0 && S[mA - 1].kind === "filler") mA--; }
@@ -301,11 +456,22 @@ function chairEdges(turns: Turn[], segs: Seg[]): Turn[] {
     if (take && (mA > 0 || take.rest)) emitTake(t, take);
     else if (take) { mine = `${take.text} ${mine}`; mineStart = take.start; }
     if (mA > 0) out.push({ start: t.start, end: startM, speaker: null, label: null, text: text(0, mA), moved: true });
-    out.push({ ...t, start: mineStart, end: endM, text: mine });
+    out.push({ ...t, start: mineStart, end: endM, text: mine, ...(!t.speaker && cut ? { own: true } : {}) });
     if (mB < n) {
-      const split = (toNext || self) && carryFrom < n, chairEnd = split ? at(carryFrom) : t.end;
-      out.push({ start: endM, end: chairEnd, speaker: null, label: null, text: text(mB, split ? carryFrom : n), moved: true });
-      if (split && self) out.push({ ...t, start: chairEnd, end: t.end, text: text(carryFrom, n) });
+      // The words after a late call are never the chair's (design review pass 5, B8): the next speaker's or this speaker's
+      // when the call names them, else the one speaker of the meeting it names, else no one's ("Talare utan namn").
+      const inRollCall = h1 > 0 && !HAND.test(S[h1].full) && [S[h1 - 1], S[h1 - 2]].some(p => p && (listy(p.t) || LISTED.test(p.t)));
+      const after = carryFrom >= 0 && carryFrom < n && (toNext || self || (!listy(S[carryFrom].t) && !inRollCall)), split = (toNext || self) && after, chairEnd = after ? at(carryFrom) : t.end;
+      out.push({ start: endM, end: chairEnd, speaker: null, label: null, text: text(mB, after ? carryFrom : n), moved: true });
+      if (after && !split) {
+        let k = -1;
+        for (let i = carryFrom + 1; i < n; i++) if ((S[i].kind === "stop" || S[i].kind === "hand") && S.slice(carryFrom, i).some(s => s.kind === "own")) { k = i; break; }
+        if (k > 0) { while (k > carryFrom && S[k - 1].kind !== "own") k--; while (k < n && S[k].kind === "filler") k++; }
+        const stop = k > 0 && k < n ? k : n, named = tg ? who(tg) : null;
+        out.push({ start: chairEnd, end: stop < n ? at(stop) : t.end, speaker: named?.speaker ?? null, label: named?.label ?? null, text: text(carryFrom, stop), own: true });
+        if (stop < n) out.push({ start: at(stop), end: t.end, speaker: null, label: null, text: text(stop, n), moved: true });
+      }
+      if (split && self) out.push({ ...t, start: chairEnd, end: t.end, text: text(carryFrom, n), own: true });
       else if (split) {
         // The next speaker's words run up to the chair's next stop or call ("… i samband med budgetarbetet. Tack så mycket."
         // then "Tack. Tack för det replikskiftet. Till med kommunordordningen.").
@@ -318,16 +484,21 @@ function chairEdges(turns: Turn[], segs: Seg[]): Turn[] {
   });
   // A moved part joins the chair's turn next to it, so the page does not show the chair twice in a row; never a long
   // speech without a name that is not the chair's.
-  const chairish = (t: Out) => !t.speaker && !t.hidden && (t.moved || wordCount(t.text) < 60);
+  // A part that opens like a speech ("Tack fru ordförande …") or holds words after a call is not the chair's.
+  const chairish = (t: Out) => !t.speaker && !t.hidden && !t.own && t.chair !== false && (t.moved || t.chair === true || (wordCount(t.text) < 60 && !OPENING.test(t.text)));
   const merged: Out[] = [];
   for (const t of out) {
     const prev = merged[merged.length - 1];
+    if (prev?.own && prev.speaker && prev.speaker === t.speaker && !t.hidden && Math.abs(prev.end - t.start) < 0.5) {
+      merged[merged.length - 1] = { ...t, start: prev.start, text: `${prev.text} ${t.text}` }; continue;
+    }
     if (prev && (prev.moved || t.moved) && chairish(prev) && chairish(t) && Math.abs(prev.end - t.start) < 0.5) {
       prev.end = t.end; prev.text = [prev.text, t.text].filter(Boolean).join(" "); prev.moved = true; continue;
     }
     merged.push({ ...t });
   }
-  return merged.map(({ moved, ...t }) => (moved ? { ...t, chair: true as const } : t));
+  // Words after a call stay a member's, also when short and without a name (design review pass 5, B8).
+  return merged.map(({ moved, own, ...t }) => (moved ? { ...t, chair: true } : own && !t.speaker ? { ...t, chair: false } : t));
 }
 
 function itemNumber(raw: string): { n: string | null; title: string } {
@@ -373,6 +544,38 @@ function build(id: string): Meeting | null {
   // No agenda chapters: take the items from the chair's "då går vi in på punkt 4, vilket är ...".
   let agendaFrom: Meeting["agendaFrom"] = agenda.length ? "chapters" : "none";
   if (!agenda.length) { agenda.push(...inferAgenda(segs)); if (agenda.length) agendaFrom = "inferred"; }
+  // Chapters that start late or stop early leave part of a meeting without items. Arboga 30 May 2024: the first chapter
+  // is item 4, so the tertial report's debate fell under the opening and became "Interpellationer". Hudiksvall 30 March
+  // 2026: the chapter clock runs 22 minutes ahead and the platform keeps no chapter past the video's end, so item 19
+  // held the rest of the meeting. There the items the chair names are added, and past the chapters' end (coverEnd) the
+  // speakers come from the chair's calls, as in a recording without a speaker system.
+  const coverEnd = (cal.info.titleOffset ?? 0) > 120 ? dur - cal.info.titleOffset! : Infinity;
+  if (agendaFrom === "chapters") {
+    const numOf = (raw: string) => Number(itemNumber(raw).n) || null;
+    const first = agenda[0], last = agenda[agenda.length - 1], firstN = numOf(first.raw), lastN = numOf(last.raw) ?? 0;
+    const heard = inferAgenda(segs);
+    const before = firstN && firstN > 1 ? heard.filter(h => h.start < first.start - 30 && (numOf(h.raw) ?? 0) < firstN) : [];
+    const after = heard.filter(h => h.start > Math.max(coverEnd, last.start + 60) && (numOf(h.raw) ?? Infinity) > lastN);
+    agenda.unshift(...before); agenda.push(...after);
+  }
+  // A chapter for the opening's procedure that starts after the chair announced it moves to the announcement (Kalix 27
+  // April 2026: "Precis, då är det upprop" at 0:25, the chapter at 0:38:38, so the roll call and a dispute about a seat
+  // fell under the information item before it). Only within 20 minutes, and never past the item before it.
+  if (agendaFrom === "chapters") {
+    const ANNOUNCE = "(?:^|[.!?,]\\s+)(?:(?:ja|och|så|precis|okej|bra)[,.!]?\\s+)*(?:(?:då|nu)\\s+(?:är det|blir det|har vi|går vi (?:in på|vidare till|över till|till)|tar vi|kommer vi till|börjar vi med)|vi börjar (?:nu |då )?med|dags för)\\s+(?:ett\\s+|en\\s+|punkten\\s+)?";
+    const KINDS = [
+      { title: /^upprop/iu, said: "upprop(?:et)?" },
+      { title: /^(?:val av (?:två )?)?justera?(?:re|ing)/iu, said: "(?:val av (?:två )?)?justerare|justering(?:en)?" },
+      { title: /dagordning|föredragningslist/iu, said: "(?:fastställande av |godkännande av )?(?:dagordning(?:en)?|föredragningslista(?:n)?)" },
+    ];
+    for (let i = 1; i < agenda.length; i++) {
+      const a = agenda[i], k = KINDS.find(x => x.title.test(a.raw.replace(/^\s*[\d.:)§ ]+/u, "")));
+      if (!k) continue;
+      const lo = Math.max(agenda[i - 1].start + 30, a.start - 1200), re = new RegExp(ANNOUNCE + "(?:" + k.said + ")\\b", "iu");
+      const said = segs.find(x => x.s >= lo && x.s < a.start - 10 && re.test(x.t));
+      if (said) { console.log(`  ${id}: "${a.raw}" moves to the chair's announcement at ${Math.round(said.s)} s (chapter ${Math.round(a.start)} s)`); a.start = said.s; }
+    }
+  }
   // Before the first item ("Inledning") is the sound check and the chair's opening: procedural. With no
   // agenda at all, the whole meeting is one item.
   if (!agenda.length) agenda.push({ start: 0, raw: "Hela mötet" });
@@ -417,10 +620,34 @@ function build(id: string): Meeting | null {
     }
     spk.sort((a, b) => a.start - b.start);
   }
+  // Past the chapters' end every call starts a turn: named when it names a member, without a name otherwise ("Gunnar
+  // Karlstedt, Kristdemokraterna." is not on Hudiksvall's member list, and his words ran on under Ulrica Högbergh's name).
+  const tailStarts: number[] = [];
+  if (speakersFrom === "chapters" && coverEnd < dur) {
+    for (const c of findCalls(segs, people)) {
+      const next = segs[c.at + 1];
+      if (!next || segs[c.at].s < coverEnd) continue;
+      chairStarts.push(segs[c.chairFrom].s);
+      if (!c.member || next.s - segs[c.at].e > 45) { chairStarts.push(next.s); continue; }
+      if (!spk.some(x => Math.abs(x.start - next.s) < 2)) spk.push({ start: next.s, sp: memberSpeaker(c.member) });
+    }
+    // Calls the call finder does not place ("Varsågod Ulrika.", "Ordet till Kenth Sjöberg"): named when the meeting has one
+    // speaker of that name, otherwise the words after them are no one's.
+    const knownSp = [...new Map(spk.filter(x => x.sp.matched).map(x => [x.sp.key, x.sp])).values()];
+    for (let k = 0; k + 1 < segs.length; k++) {
+      if (segs[k].s < coverEnd || !TAIL_CALL.test(segs[k].t)) continue;
+      const next = segs[k + 1], tg = targetOf(segs[k].t), hits = tg ? knownSp.filter(sp => nameHit(sp.label ?? sp.name, tg)) : [];
+      chairStarts.push(segs[k].s);
+      if (spk.some(x => Math.abs(x.start - next.s) < 2)) continue;
+      if (hits.length === 1) spk.push({ start: next.s, sp: hits[0] }); else { chairStarts.push(next.s); tailStarts.push(next.s); }
+    }
+    spk.sort((a, b) => a.start - b.start);
+  }
 
   let chairTakeoverCount = 0;
   if (process.env.NO_CHAIR_SPLIT !== "1") {
-    const extra = chairTakeovers(segs, spk.map(x => x.start), [...chairStarts, ...agenda.map(a => a.start)]);
+    // An unnamed turn after a call past the chapters' end is a speech too: the chair's decision can take it over.
+    const extra = chairTakeovers(segs, [...spk.map(x => x.start), ...tailStarts], [...chairStarts.filter(c => !tailStarts.includes(c)), ...agenda.map(a => a.start)]);
     chairStarts.push(...extra); chairTakeoverCount = extra.length;
   }
 
@@ -563,7 +790,19 @@ function build(id: string): Meeting | null {
   }
   // Splitting can leave a continuation with nothing in it.
   const kept = out.filter((i, k) => i.turns.length || i.end > i.start || k === 0);
-  for (const item of kept) item.turns = chairEdges(item.turns, segs);
+  // Whom a call names: the one speaker of the meeting with that name (a first name shared by two names no one).
+  const known = new Map<string, string>();
+  for (const item of kept) for (const t of item.turns) if (t.speaker && t.label && !t.hidden) known.set(t.speaker, t.label.replace(/\s+-\s+Replik$/i, ""));
+  const who: Who = name => {
+    const ws = name.match(/\p{Lu}\p{Ll}+/gu) ?? [];
+    const scored = [...known].map(([sp, label]) => ({ sp, label, n: ws.filter(w => nameHit(label, w)).length })).filter(x => x.n > 0);
+    const best = Math.max(0, ...scored.map(x => x.n)), top = scored.filter(x => x.n === best);
+    return top.length === 1 ? { speaker: top[0].sp, label: top[0].label } : null;
+  };
+  for (const item of kept) item.turns = chairEdges(splitMidCalls(item.turns, segs, who), segs, who);
+  // The roll call is the chair's, with the members answering and any dispute about a seat: no one's speech (Kalix 27 April
+  // 2026, 14 minutes shown as one "Talare utan namn").
+  for (const item of kept) if (/^upprop\b/iu.test(item.title)) for (const t of item.turns) if (!t.speaker && !t.hidden && t.chair !== false) t.chair = true;
   applyCuts(id, kept);
   // Speaking time is the speech in a turn, not its span: a break inside one (Ystad 2026-11-19, a fika break of 13 minutes
   // under one speaker's name) or a long silence counts only its words. A segment counts at most one second a word, plus 3.
@@ -590,10 +829,12 @@ function applyCuts(id: string, items: Item[]) {
     if (c.meeting !== id) continue;
     let hit: { item: Item; k: number } | null = null;
     for (const item of items) { const k = item.turns.findIndex(t => !!t.label?.startsWith(c.speaker) && Math.abs(t.start - c.at) <= 2); if (k >= 0) { hit = { item, k }; break; } }
-    if (!hit) throw new Error(`${id}: data/chair-cuts.json: no turn by ${c.speaker} at ${c.at}`);
+    // CUTS_REPORT=1 (while revising the rules): list every entry that no longer matches, then go on.
+    const stale = (why: string) => { if (process.env.CUTS_REPORT !== "1") throw new Error(why); console.log("STALE " + why); };
+    if (!hit) { stale(`${id}: data/chair-cuts.json: no turn by ${c.speaker} at ${c.at}`); continue; }
     const t = hit.item.turns[hit.k];
     const marks = (c.split ?? []).map(([m, as]) => ({ i: t.text.indexOf(m), as }));
-    if (marks.some(x => x.i <= 0)) throw new Error(`${id}: data/chair-cuts.json: a split's text is not in ${c.speaker}'s turn at ${c.at}`);
+    if (marks.some(x => x.i <= 0)) { stale(`${id}: data/chair-cuts.json: a split's text is not in ${c.speaker}'s turn at ${c.at}`); continue; }
     const time = (i: number) => t.start + (t.end - t.start) * i / t.text.length;
     const bounds = [{ i: 0, as: c.first ?? "speaker" }, ...marks.sort((a, b) => a.i - b.i)];
     const parts: Turn[] = bounds.map((b, j) => {
