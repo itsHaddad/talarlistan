@@ -165,6 +165,26 @@ function build(id: string): Meeting | null {
   const PUBLIC_MOVE = /(?:går\s+(?:vi\s+)?(?:nu\s+|då\s+)?(?:vidare\s+)?(?:till|på|in\s+på|över\s+till)|dags\s+för|då\s+har\s+vi|nu\s+har\s+vi|punkten|det\s+är|inne\s+på|börjar\s+(?:vi\s+)?med)\s+(?:den\s+|en\s+)?allmänhetens\s+fråg/i;
   const PUBLIC_END = /lämna(?:r|t)?\s+(?:vi\s+)?(?:nu\s+)?allmänhetens\s+fråg|inne\s+på\s+den\s+politiska\s+debatten/i;
   for (const s of segs) if (PUBLIC_MOVE.test(s.t)) chairStarts.push(s.s);
+  // A resident presenting their own citizen proposal is the public too, with no chapter of their own (Säter,
+  // 26 November 2026: "Välkommen upp!", then a resident's speech inside the chair's text). Hidden from the
+  // chair's invitation to the chair's thanks before the next procedural step ("Tack så hemskt mycket Lina!
+  // ... Förslaget till beslut är"), or to the step itself. The end is found late rather than early.
+  const PROPOSER_IN = /välkommen\s+(?:upp|fram)|vill\s+du\s+komma\s+(?:upp|fram)|(?:säga|berätta)\s+(?:något|lite|några\s+ord)\s+om\s+(?:ditt|sitt)\s+förslag|ordet\s+till\s+förslagsställaren/i;
+  const PROPOSER_CONTEXT = /medborgarförslag|förslagsställar|(?:ditt|sitt)\s+förslag|e-förslag/i;
+  const PROPOSER_STEP = /presidiet|till\s+beslut|beredningsförslag|hänskjut|överlämna|ordet\s+(?:är\s+)?fritt|nästa\s+(?:ärende|punkt|medborgarförslag)/i;
+  const PROPOSER_THANKS = /\btack\s+(?:så\s+)?(?:hemskt\s+|väldigt\s+|jätte\s*)?mycket|\btack\s+(?:för\s+(?:ditt|ert|förslaget|presentationen)|ska\s+du\s+ha)/i;
+  const proposerSpans: [number, number][] = [];
+  for (let k = 0; k < segs.length; k++) {
+    if (!PROPOSER_IN.test(segs[k].t) || !segs.slice(Math.max(0, k - 4), k + 1).some(x => PROPOSER_CONTEXT.test(x.t))) continue;
+    const a = segs[k].s;
+    const step = segs.findIndex((x, j) => j > k && x.s > a + 20 && x.s < a + 600 && PROPOSER_STEP.test(x.t));
+    let b = step < 0 ? Math.min(a + 600, dur) : segs[step].s;
+    // The latest thanks before the step, and the thanks itself is hidden too (it often names the resident).
+    if (step >= 0) for (let j = step - 1; j > k && segs[j].s > a + 20 && segs[j].s > segs[step].s - 30; j--) if (PROPOSER_THANKS.test(segs[j].t)) { b = segs[j].e; break; }
+    proposerSpans.push([a, b]); chairStarts.push(a, b);
+    while (k + 1 < segs.length && segs[k + 1].s < b) k++;
+  }
+  const inProposer = (t: number) => proposerSpans.some(([a, b]) => t >= a && t < b);
 
   const items: Item[] = agenda.map((a, i) => {
     const { n, title } = itemNumber(a.raw);
@@ -185,7 +205,7 @@ function build(id: string): Meeting | null {
       const text = segs.filter(s => (s.s + s.e) / 2 >= st && (s.s + s.e) / 2 < en).map(s => s.t).join(" ").trim();
       if (!text && !sp) continue;
       const turn: Turn = { start: st, end: en, speaker: sp?.key ?? null, label: sp?.label ?? null, text };
-      if (item.publicQuestions && !sp?.matched) { turn.hidden = "public"; turn.text = ""; }
+      if ((item.publicQuestions || inProposer(st)) && !sp?.matched) { turn.hidden = "public"; turn.text = ""; }
       else if (sp && !sp.matched && !sp.party) { turn.hidden = "unidentified"; turn.text = ""; }
       if (sp) {
         const rec = (speakers[sp.key] ??= { ...sp, seconds: 0, turns: 0 });
