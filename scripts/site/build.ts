@@ -533,7 +533,7 @@ ${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${p.kommun.slug}/`], [p.n
 <div class="item-body">
 <div class="item-head">
 <div class="head" data-pagefind-body>
-<span data-pagefind-filter="Kommun" hidden>${esc(kname)}</span>${p.party ? `<span data-pagefind-filter="Parti" hidden>${esc(partyName(p.party, p.partyName))}</span>` : ""}
+<div hidden data-pagefind-ignore><span data-pagefind-filter="Kommun">${esc(kname)}</span>${p.party ? `<span data-pagefind-filter="Parti">${esc(partyName(p.party, p.partyName))}</span>` : ""}</div>
 <div class="person-head"><h1>${esc(p.name)}</h1>${party(p.party, p.partyName)}</div>
 <p class="sub">${p.party ? esc(partyName(p.party, p.partyName)) + ", " : ""}${esc(kname)}${role ? `. ${role}.` : ""}</p>
 <ul class="facts"><li><strong>${p.said.length}</strong> inlägg</li><li><strong>${nb(minutes(p.seconds))}</strong> talartid</li><li><strong>${pm.length}</strong> ${pm.length === 1 ? "möte" : "möten"}</li></ul>
@@ -725,7 +725,7 @@ ${latestStrip()}
 <p>Kommunerna sänder sina fullmäktigemöten på webben. Talarlistan hämtar inspelningarna och skriver ut vad som sägs med maskinell taligenkänning. Namnen kommer från fullmäktiges talarsystem, eller från ordförandens ord när ordet lämnas över. Varje inlägg har en tid, så att du kan lyssna på originalet.</p>
 <p class="more"><a href="/om/">Mer om metoden och vad den inte klarar</a></p></section>
 <section class="section"><h2>För organisationer</h2>
-<p>Får du veta för sent när din fråga tas upp i en kommun? Vi bevakar debatterna och mejlar dig när frågan kommer upp.</p>
+<p>Följer du en fråga i många kommuner? Vi bevakar debatterna och mejlar dig inom en vecka efter mötet: vem som sa vad, med länk till debatten.</p>
 <p class="more"><a href="/bevakning/">Läs om bevakning</a></p></section>
 </div>
 </div>`;
