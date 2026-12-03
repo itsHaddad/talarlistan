@@ -188,11 +188,34 @@ function build(id: string): Meeting | null {
     }
     item.topics = topicsFor(item.title, item.procedural ? "" : item.turns.map(t => t.text).join(" "));
   }
+  // Question time often has no chapter of its own and hides in the item before it (Halmstad, 26 November
+  // 2026: 47 minutes of members' questions under "Val av justerare"). A procedural item with five minutes or
+  // more of named speech, where the chair speaks of questions or interpellations, gets its own item from the
+  // first such cue or named speech.
+  const QUESTION_TIME = /ledamöternas fråg|allmänhetens fråg|frågestund|interpellation|en fråga till|frågor till/i;
+  const out: Item[] = [];
+  for (const item of items) {
+    out.push(item);
+    if (!item.procedural || item.publicQuestions) continue;
+    const named = item.turns.filter(t => t.speaker && !t.hidden).reduce((s, t) => s + t.end - t.start, 0);
+    const chairText = item.turns.filter(t => !t.speaker).map(t => t.text).join(" ");
+    if (named < 300 || !QUESTION_TIME.test(chairText)) continue;
+    const j = item.turns.findIndex(t => (t.speaker && !t.hidden) || (!t.speaker && QUESTION_TIME.test(t.text)));
+    if (j < 0) continue;
+    const rest = item.turns.splice(j);
+    const isPublic = /allmänhetens fråg/i.test(chairText);
+    const title = isPublic ? "Allmänhetens frågestund" : /ledamöternas fråg/i.test(chairText) ? "Ledamöternas frågestund" : /interpellation/i.test(chairText) ? (/\bfråg(a|an|or)\b/i.test(chairText) ? "Interpellationer och frågor" : "Interpellationer") : "Frågor";
+    const q: Item = { n: null, title, start: rest[0].start, end: item.end, procedural: false, publicQuestions: isPublic, topics: [], turns: rest };
+    item.end = q.start;
+    if (isPublic) for (const t of rest) if (!(t.speaker && speakers[t.speaker]?.matched)) { t.hidden = "public"; t.text = ""; }
+    q.topics = topicsFor(q.title, rest.map(t => t.text).join(" "));
+    out.push(q);
+  }
   // Text before the first chapter or between chapters with no speaker: keep it as the chair's/procedure turn (speaker null).
   return {
     id, kommun: { code, name: kName, slug: slugify(kName) }, date: rec.date ?? meta.title.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "",
     title: meta.title, source: { platform: meta.platform ?? rec.platform ?? "quickchannel", page: rec.page ?? meta.page, mediaid: meta.mediaid, poster: meta.poster ?? null },
-    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, agendaFrom, chapterClock: cal.info, spokenCorrections, chairTakeovers: chairTakeoverCount, items, speakers,
+    durationSec: Math.round(dur), model: meta.model, transcribedAt: meta.transcribedAt, speakersFrom, agendaFrom, chapterClock: cal.info, spokenCorrections, chairTakeovers: chairTakeoverCount, items: out, speakers,
   };
 }
 
