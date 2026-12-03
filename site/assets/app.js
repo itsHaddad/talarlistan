@@ -1,6 +1,10 @@
-// Theme toggle, and an anonymous page-view count (no cookies, no identifiers).
+// Theme toggle, an anonymous page-view count (no cookies, no identifiers), the home figures, the pilot form,
+// search, and old links to a speech on a meeting page. No inline scripts besides the theme (see html.ts).
 (function () {
   var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- theme ----
   var btn = document.querySelector(".theme");
   function current() {
     var set = root.dataset.theme;
@@ -10,10 +14,11 @@
   if (btn) btn.addEventListener("click", function () {
     var next = current() === "dark" ? "light" : "dark";
     root.dataset.theme = next;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = next === "dark" ? "#101216" : "#f7f6f2"; });
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
-  // Page counts skip automated browsers and browsers marked with localStorage "smaverk:nocount" (our own).
+  // ---- page count: skips automated browsers and browsers marked with localStorage "smaverk:nocount" (our own) ----
   var api = document.body.dataset.api, own = false;
   try { own = !!localStorage.getItem("smaverk:nocount"); } catch (e) {}
   if (api && navigator.sendBeacon && !navigator.webdriver && !own && !/^(localhost|127\.|192\.168\.)/.test(location.hostname)) {
@@ -24,15 +29,84 @@
     } catch (e) {}
   }
 
-  // Open the turn named in the address (#t-1234) and make sure it is visible.
+  // ---- a speech named in the address (#t-1234) ----
+  // On a meeting page the speeches live on the agenda items' own pages: send old links there.
+  var map = document.getElementById("items");
   function reveal() {
     var id = location.hash.slice(1);
     if (!id) return;
     var el = document.getElementById(id);
+    if (!el && map && /^t-\d+$/.test(id)) {
+      var t = Number(id.slice(2)), items = [];
+      try { items = JSON.parse(map.textContent); } catch (e) {}
+      for (var i = 0; i < items.length; i++) if (t >= items[i][0] && t < items[i][1]) { location.replace(items[i][2] + "#" + id); return; }
+      return;
+    }
     if (!el) return;
     var d = el.querySelector("details");
     if (d) d.open = true;
   }
   window.addEventListener("hashchange", reveal);
   reveal();
+
+  // ---- the home figures count up once; the final value is in the HTML and holds the width ----
+  var fmt = window.Intl ? new Intl.NumberFormat("sv-SE") : null;
+  if (!reduce && window.requestAnimationFrame) document.querySelectorAll(".count[data-to]").forEach(function (c) {
+    var to = Number(c.dataset.to), val = c.querySelector(".val");
+    if (!val || !(to > 0)) return;
+    var t0 = null, dur = 900;
+    function step(now) {
+      if (t0 === null) t0 = now + 150;
+      var p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+      var n = Math.round(to * e);
+      val.textContent = fmt ? fmt.format(n) : String(n);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    val.textContent = "0";
+    requestAnimationFrame(step);
+  });
+
+  // ---- pilot form: Swedish errors under each field, a status line instead of an alert ----
+  var form = document.getElementById("pilot");
+  if (form && form.dataset.api) {
+    var MSG = {
+      name: "Skriv ditt namn.",
+      org: "Skriv vilken organisation du kommer från.",
+      email: "Skriv en e-postadress, till exempel namn@foretag.se.",
+      watch: "Berätta kort vad ni vill bevaka, till exempel ett ämne, ett projekt eller några kommuner.",
+    };
+    function check(f) {
+      var v = (f.value || "").trim(), bad = !v || (f.name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
+      var e = document.getElementById("e-" + f.name);
+      f.setAttribute("aria-invalid", bad ? "true" : "false");
+      if (e) e.textContent = bad ? MSG[f.name] || "Fyll i fältet." : "";
+      return !bad;
+    }
+    var fields = form.querySelectorAll("input[name], textarea[name]");
+    fields.forEach(function (f) { f.addEventListener("blur", function () { if (f.value) check(f); }); f.addEventListener("input", function () { if (f.getAttribute("aria-invalid") === "true") check(f); }); });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var first = null;
+      fields.forEach(function (f) { if (!check(f) && !first) first = f; });
+      if (first) { first.focus(); return; }
+      var b = form.querySelector("button[type=submit]"), st = document.getElementById("pilot-status");
+      b.disabled = true; b.textContent = "Skickar …"; if (st) st.textContent = "";
+      var data = {}; fields.forEach(function (f) { data[f.name] = f.value.trim(); });
+      fetch(form.dataset.api + "/pilot", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw 0; form.innerHTML = '<p class="ok" role="status" tabindex="-1">Tack! Vi hör av oss inom två arbetsdagar.</p>'; var ok = form.querySelector(".ok"); if (ok) ok.focus(); })
+        .catch(function () { b.disabled = false; b.textContent = "Anmäl intresse"; if (st) st.textContent = "Det gick inte att skicka just nu. Försök igen om en stund, eller mejla " + (form.dataset.contact || "oss") + "."; });
+    });
+  }
+
+  // ---- search ----
+  var box = document.getElementById("search");
+  if (box) {
+    if (!window.PagefindUI) { box.innerHTML = '<p class="empty">Sökningen kunde inte laddas. Försök igen om en stund.</p>'; return; }
+    var ui = new window.PagefindUI({
+      element: "#search", showSubResults: true, showImages: false, showEmptyFilters: false, resetStyles: false, excerptLength: 28,
+      translations: { placeholder: "Sök på ord, frågor eller namn", search_label: "Sök i debatterna", filters_label: "Filtrera", many_results: "[COUNT] träffar för ”[SEARCH_TERM]”", one_result: "1 träff för ”[SEARCH_TERM]”", zero_results: "Inga träffar för ”[SEARCH_TERM]”", load_more: "Visa fler träffar", clear_search: "Rensa", searching: "Söker efter ”[SEARCH_TERM]” …" },
+    });
+    var q = new URLSearchParams(location.search).get("q");
+    if (q) ui.triggerSearch(q);
+  }
 })();

@@ -9,21 +9,33 @@ export const SITE = {
   tagline: "Vad som sägs i Sveriges kommunfullmäktige",
 };
 
-export const PARTY_COLORS: Record<string, string> = {
-  S: "#e8112d", M: "#1b49dd", SD: "#dddd00", C: "#009933", V: "#da291c", KD: "#005ea1", L: "#6ab2e7", MP: "#83cf39",
+// The eight parties in the Riksdag get their colour (style.css, .p[data-party]); local parties share one grey.
+export const NATIONAL = ["V", "S", "MP", "C", "L", "KD", "M", "SD"] as const;
+// Everyday names; Valmyndigheten's registered names ("Arbetarepartiet-Socialdemokraterna") stay in title attributes.
+export const PARTY_NAMES: Record<string, string> = {
+  V: "Vänsterpartiet", S: "Socialdemokraterna", MP: "Miljöpartiet", C: "Centerpartiet", L: "Liberalerna", KD: "Kristdemokraterna", M: "Moderaterna", SD: "Sverigedemokraterna",
 };
-export const partyColor = (p: string | null) => (p && PARTY_COLORS[p.toUpperCase()]) || "#8a8f99";
+export const partyKey = (p: string | null) => (p && (NATIONAL as readonly string[]).includes(p.toUpperCase()) ? p.toUpperCase() : "x");
+export const partyName = (p: string | null, registered?: string | null) => (p && PARTY_NAMES[p.toUpperCase()]) || registered || p || "";
 export const party = (p: string | null, name?: string | null) =>
-  p ? `<span class="p" style="--pc:${partyColor(p)}" title="${esc(name ?? p)}">${esc(p)}</span>` : "";
+  p ? `<span class="p" data-party="${partyKey(p)}" title="${esc(partyName(p, name))}">${esc(p)}</span>` : "";
 
 const LOGO = `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="20" rx="6" fill="currentColor" opacity=".12"/><path d="M8 11h16M8 16h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M10 24l-2 5 7-5" fill="currentColor" opacity=".12"/></svg>`;
 const SUN = `<svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
 const MOON = `<svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg>`;
 
+// The one inline script: the chosen theme before first paint, and the browser bar's colour with it.
+// Its SHA-256 is in the Content-Security-Policy (vercel.json); build.ts checks they match.
+export const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t){document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==="dark"?"#101216":"#f7f6f2"})}}catch(e){}`;
+
 export type PageOpts = {
   path: string; title: string; description: string; body: string; section?: string;
   jsonld?: object; noindex?: boolean; head?: string; scripts?: string;
 };
+
+// The footer's status line, set once by build.ts from the data ("Uppdaterad 3 december 2026 · 31 kommuner · …").
+let status = "";
+export const setStatus = (s: string) => { status = s; };
 
 export function page(o: PageOpts): string {
   const full = o.path === "/" ? `${SITE.name}: ${SITE.tagline}` : `${o.title} | ${SITE.name}`;
@@ -47,8 +59,9 @@ ${o.noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/source-serif-4-650.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v=${BUILD}">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>${THEME_SCRIPT}</script>
 ${o.head ?? ""}
 ${o.jsonld ? `<script type="application/ld+json">${JSON.stringify(o.jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 </head>
@@ -60,9 +73,12 @@ ${o.jsonld ? `<script type="application/ld+json">${JSON.stringify(o.jsonld).repl
 <button class="theme" type="button" aria-label="Byt mellan ljust och mörkt läge" title="Ljust eller mörkt">${SUN}${MOON}</button>
 </div></header>
 <main id="main">${o.body}</main>
-<footer class="foot"><div class="wrap cols">
-<div><strong>${SITE.name}</strong><br>${esc(SITE.tagline)}.<br>Texterna är automatiskt transkriberade och kan innehålla fel.</div>
-<ul><li><a href="/om/">Om Talarlistan och metoden</a></li><li><a href="/bevakning/">Bevakning för organisationer</a></li><li><a href="/integritet/">Integritet och rättelser</a></li></ul>
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-about"><a class="brand" href="/">${LOGO}<span>${SITE.name}</span></a><p>${esc(SITE.tagline)}, maskinellt utskrivet från kommunernas inspelningar.</p></div>
+<nav aria-label="Om Talarlistan"><ul><li><a href="/om/">Om och metod</a></li><li><a href="/bevakning/">Bevakning</a></li><li><a href="/moten/">Alla möten</a></li><li><a href="/integritet/">Integritet och rättelser</a></li></ul></nav>
+</div>
+${status ? `<p class="status">${status}</p>` : ""}
 </div></footer>
 <script src="/assets/app.js?v=${BUILD}" defer></script>
 ${o.scripts ?? ""}

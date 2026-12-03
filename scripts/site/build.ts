@@ -1,38 +1,102 @@
 // Builds the static site into dist/ from data/meetings/*.json and the reference data.
 // Usage: bun scripts/site/build.ts [--no-search]
-import { readdirSync, mkdirSync, cpSync, existsSync, rmSync } from "node:fs";
+import { readdirSync, mkdirSync, cpSync, existsSync, rmSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { esc, page, party, partyColor, SITE } from "./html";
+import { createHash } from "node:crypto";
+import { esc, page, party, partyKey, partyName, NATIONAL, SITE, THEME_SCRIPT, setStatus } from "./html";
 import { TOPICS } from "../lib/topics";
 import { slugify, dateSv, clock, shortKommun } from "../lib/text";
 import type { Meeting, Item, Turn } from "../build-meetings";
+import { aboutHtml, offerBody, privacyHtml, CONTACT } from "./prose";
 
 const OUT = "dist";
 const files = new Map<string, string>();
+const noIndex = new Set<string>();
 const put = (path: string, html: string) => files.set(path.endsWith("/") ? path + "index.html" : path, html);
 
 // ---------- data ----------
 const kommuner = JSON.parse(await Bun.file("data/kommuner.json").text()) as { code: string; name: string; lan: string; pop: number }[];
 const members = JSON.parse(await Bun.file("data/ledamoter.json").text()) as Record<string, { kommun: string; people: { name: string; party: string; partyName: string; role: string }[] }>;
 const meetings: Meeting[] = existsSync("data/meetings")
-  ? readdirSync("data/meetings").filter(f => f.endsWith(".json")).map(f => JSON.parse(require("node:fs").readFileSync(join("data/meetings", f), "utf8")))
+  ? readdirSync("data/meetings").filter(f => f.endsWith(".json")).map(f => JSON.parse(readFileSync(join("data/meetings", f), "utf8")))
   : [];
 meetings.sort((a, b) => b.date.localeCompare(a.date) || a.kommun.name.localeCompare(b.kommun.name));
+// A break can split one agenda item into two chapters in a row: join them again.
+for (const m of meetings) {
+  const out: Item[] = [];
+  for (const i of m.items) {
+    const prev = out[out.length - 1];
+    if (prev && prev.n && prev.n === i.n && prev.title === i.title) {
+      prev.turns.push(...i.turns); prev.end = i.end; prev.topics = [...new Set([...prev.topics, ...i.topics])];
+      prev.procedural = prev.procedural && i.procedural; prev.publicQuestions = prev.publicQuestions || i.publicQuestions;
+    } else out.push(i);
+  }
+  m.items = out;
+}
+// An item taken up again later in the meeting (often for the decision) is its continuation.
+const again = new Set<Item>();
+for (const m of meetings) { const seen = new Set<string>(); for (const i of m.items) { const key = `${i.n}|${i.title}`; if (i.n && seen.has(key)) again.add(i); seen.add(key); } }
 const topicLabel = new Map(TOPICS.map(t => [t.slug, t.label]));
 const kSlug = (code: string) => slugify(kommuner.find(k => k.code === code)?.name ?? code);
-const meetingPath = (m: Meeting) => `/kommun/${m.kommun.slug}/${m.date}/`;
-const personPath = (kslug: string, name: string) => `/kommun/${kslug}/politiker/${slugify(name)}/`;
 const words = (s: string) => (s ? s.split(/\s+/).length : 0);
 // Glue a number to its unit ("13 talare", "2 h 16 min", "23 november 2026") so a line never breaks inside it.
 const nb = (s: string) => s.replace(/ /g, "\u00a0");
+const nf = new Intl.NumberFormat("sv-SE");
+const plural = (n: number, one: string, many: string) => `${nf.format(n)} ${n === 1 ? one : many}`;
+const minutes = (sec: number) => sec >= 3600 ? `${Math.floor(sec / 3600)} h ${Math.round((sec % 3600) / 60)} min` : `${Math.max(1, Math.round(sec / 60))} min`;
+const dur = (t: Turn) => Math.max(0, t.end - t.start);
+const span = (sec: number) => (sec < 59.5 ? `${Math.max(1, Math.round(sec))} s` : minutes(sec));
 const speakingTurns = (i: Item) => i.turns.filter(t => t.speaker && !t.hidden);
 // Text without a sure name: 60 words or more is a speech and stays in the running order; shorter is the
 // chair's procedure and folds away at the end of the item.
 const UNNAMED_SPEECH = 60;
 const unnamedSpeech = (t: Turn) => !t.speaker && !t.hidden && words(t.text) >= UNNAMED_SPEECH;
 const speechTurns = (i: Item) => i.turns.filter(t => (t.speaker && !t.hidden) || (!i.procedural && unnamedSpeech(t)));
-const debated = (i: Item) => speechTurns(i).length > 0;
-const nf = new Intl.NumberFormat("sv-SE");
+// A debate needs a named speech. Without one, the text is the chair reading out the proposal (195 of 394
+// such items on 3 December 2026), unless the recording names no one at all.
+const nameless = new Set<Item>();
+for (const m of meetings) if (m.speakersFrom === "none") for (const i of m.items) nameless.add(i);
+const debated = (i: Item) => speakingTurns(i).length > 0 || (nameless.has(i) && speechTurns(i).length > 0);
+const pk = (m: Meeting, t: Turn) => (t.speaker && m.speakers[t.speaker] ? partyKey(m.speakers[t.speaker].party) : "u");
+const order = (p: string | null) => { const k = (NATIONAL as readonly string[]).indexOf((p ?? "").toUpperCase()); return k < 0 ? 99 : k; };
+
+// ---------- paths ----------
+// Every debated agenda item has its own page (/kommun/<k>/<datum>/<nr>-<titel>/); the meeting page is the agenda.
+// Old links to the meeting page keep working: #p-<nr> is the agenda row, #t-<sekund> is forwarded by app.js.
+const meetingPath = (m: Meeting) => `/kommun/${m.kommun.slug}/${m.date}/`;
+const personPath = (kslug: string, name: string) => `/kommun/${kslug}/politiker/${slugify(name)}/`;
+// Some agendas repeat the item's number in its title ("6 Skattesats" as § 6); show it once.
+const bareTitle = (i: Item) => (i.n && i.title.startsWith(i.n + " ") ? i.title.slice(i.n.length + 1) : i.title);
+const itemTitle = (i: Item) => (again.has(i) ? `${bareTitle(i)} (fortsättning)` : bareTitle(i));
+const itemLabel = (i: Item) => (i.n ? `§\u00a0${i.n} ` : "") + itemTitle(i);
+// Ids and page names are unique within a meeting even when the agenda repeats a number.
+const anchors = new Map<Item, string>();
+for (const m of meetings) {
+  const used = new Set<string>();
+  for (const [k, i] of m.items.entries()) {
+    const base = `p-${i.n ? i.n.replace(/\./g, "-") : k}`;
+    let a = base, n = 2;
+    while (used.has(a)) a = `${base}-${n++}`;
+    used.add(a); anchors.set(i, a);
+  }
+}
+const anchorOf = (_m: Meeting, i: Item) => anchors.get(i)!;
+// At most 60 characters, cut between words.
+const cut60 = (s: string) => { if (s.length <= 60) return s; const k = s.slice(0, 61).lastIndexOf("-"); return (k > 30 ? s.slice(0, k) : s.slice(0, 60)).replace(/-+$/, ""); };
+const slugOf = new Map<Item, string>();
+for (const m of meetings) {
+  const used = new Set<string>();
+  for (const [k, i] of m.items.entries()) {
+    if (!debated(i)) continue;
+    const base = `${i.n ? i.n.replace(/\./g, "-") : k + 1}-${cut60(slugify(bareTitle(i))) || "punkt"}${again.has(i) ? "-fortsattning" : ""}`;
+    let s = base, n = 2;
+    while (used.has(s)) s = `${base}-${n++}`;
+    used.add(s); slugOf.set(i, s);
+  }
+}
+const itemPath = (m: Meeting, i: Item) => (slugOf.has(i) ? `${meetingPath(m)}${slugOf.get(i)}/` : `${meetingPath(m)}#${anchorOf(m, i)}`);
+const turnUrl = (m: Meeting, i: Item, t: Turn) => `${itemPath(m, i)}#t-${Math.round(t.start)}`;
+const itemOf = (m: Meeting, t: Turn) => m.items.find(i => i.turns.includes(t))!;
 
 // Wind power per kommun from Vindbrukskollen (Länsstyrelserna, open data): scripts/wind.ts.
 type WindProject = { id: string; name: string; status: string; developer: string | null; turbines: number | null; applied: string | null; decided: string | null; outcome: string | null };
@@ -55,7 +119,6 @@ function windCounts(code: string) {
   return c;
 }
 const windSource = () => `Källa: <a href="https://vbk.lansstyrelsen.se/">Vindbrukskollen</a>, Länsstyrelserna${windMeta ? `, hämtad ${dateSv(windMeta.fetched)}` : ""}.`;
-const plural = (n: number, one: string, many: string) => `${nf.format(n)} ${n === 1 ? one : many}`;
 function windSummary(c: NonNullable<ReturnType<typeof windCounts>>): string {
   return [c.samrad && `${c.samrad} i samråd`, c.inne && `${c.inne} med ansökan inne`, c.overklagad && `${c.overklagad} överklagade`, c.beviljad && `${c.beviljad} beviljade, inte byggda`, c.avslag && `${plural(c.avslag, "avslag", "avslag")} sedan ${REFUSED_SINCE}`, c.verk && plural(c.verk, "verk i drift", "verk i drift")].filter(Boolean).join(" · ");
 }
@@ -69,12 +132,13 @@ for (const m of meetings) for (const item of m.items) for (const turn of item.tu
   if (!sp) continue;
   const id = m.kommun.code + ":" + sp.key;
   const p = people.get(id) ?? { key: sp.key, name: sp.name, party: sp.party, partyName: sp.partyName, role: sp.role, matched: sp.matched, kommun: m.kommun, said: [], seconds: 0 };
-  p.said.push({ m, item, turn }); p.seconds += turn.end - turn.start;
+  p.said.push({ m, item, turn }); p.seconds += dur(turn);
   people.set(id, p);
 }
-const personUrl = (code: string, key: string) => { const p = people.get(code + ":" + key); return p ? personPath(p.kommun.slug, p.name) : null; };
+const listed = (p: { matched: boolean; party: string | null }) => p.matched || !!p.party;
+const personUrl = (code: string, key: string) => { const p = people.get(code + ":" + key); return p && listed(p) ? personPath(p.kommun.slug, p.name) : null; };
 
-// ---------- shared bits ----------
+// ---------- text helpers ----------
 function paragraphs(text: string, per = 4): string[] {
   const sentences = text.match(/[^.!?]+[.!?]+["”]?|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) ?? [text];
   const out: string[] = [];
@@ -83,11 +147,12 @@ function paragraphs(text: string, per = 4): string[] {
 }
 // "Tack, herr ordförande, ledamöter, åhörare!" opens most speeches; quotes start after it.
 const GREETING = /\b(ordförande|ordföranden|ledamöter|åhörare|varsågod|tack(?! vare)|tackar|god morgon|god kväll|god eftermiddag|goddag|hej|presidium|presidiet)\b/i;
+const SOUND_CHECK = /^\s*(hör(s|s det|s jag| ni| du| ni mig| du mig)?|hallå|testar|fungerar (det|mikrofonen)|funkar (det|mikrofonen))\b/i;
 function skipGreeting(text: string): string {
   let rest = text.trim();
   for (let k = 0; k < 3; k++) {
     const m = rest.match(/^[^.!?]*[.!?]+\s+/);
-    if (!m || m[0].split(/\s+/).length > 12 || !GREETING.test(m[0])) break;
+    if (!m || m[0].split(/\s+/).length > 12 || !(GREETING.test(m[0]) || SOUND_CHECK.test(m[0]))) break;
     rest = rest.slice(m[0].length);
   }
   return rest.length >= 40 ? rest.charAt(0).toUpperCase() + rest.slice(1) : text;
@@ -119,39 +184,83 @@ function excerpt(text: string, n = 55): string {
   if (stop > cut.length * 0.5) cut = cut.slice(0, stop + 1);
   return cut + " …";
 }
+// No one-item trails: a top-level page needs no breadcrumb (NN/g).
 const crumbs = (list: [string, string | null][]) =>
   `<nav class="crumbs" aria-label="Brödsmulor">${list.map(([l, h], i) => (i ? '<span aria-hidden="true">›</span>' : "") + (h ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`)).join("")}</nav>`;
 const topicChips = (slugs: string[], link = true) => slugs.length
   ? `<ul class="chips">${slugs.map(s => `<li>${link ? `<a class="chip" href="/amne/${s}/">${esc(topicLabel.get(s) ?? s)}</a>` : `<span class="chip">${esc(topicLabel.get(s) ?? s)}</span>`}</li>`).join("")}</ul>` : "";
-// Some agendas repeat the item's number in its title ("6 Skattesats" as § 6); show it once.
-const itemTitle = (i: Item) => (i.n && i.title.startsWith(i.n + " ") ? i.title.slice(i.n.length + 1) : i.title);
-const itemLabel = (i: Item) => (i.n ? `§\u00a0${i.n} ` : "") + itemTitle(i);
-const minutes = (sec: number) => sec >= 3600 ? `${Math.floor(sec / 3600)} h ${Math.round((sec % 3600) / 60)} min` : `${Math.max(1, Math.round(sec / 60))} min`;
+const speakerLabel = (m: Meeting, t: Turn) => { const sp = t.speaker ? m.speakers[t.speaker] : null; return sp ? `${sp.name}${sp.party ? ` (${sp.party})` : ""}` : "Talare utan namn"; };
+const NOTE = (m: Meeting) => `<div class="note" data-pagefind-ignore><p>Maskinellt utskrivet från kommunens inspelning, så fel förekommer. <a href="${esc(m.source.page)}" rel="noopener">Lyssna på inspelningen</a> innan du citerar. <a href="/om/#namn">Så kommer namnen fram</a>.</p></div>`;
 
+// ---------- pictures of a debate ----------
+/** Speaking time per party as one stacked bar, in the order the parties sit (V to SD, then local parties). */
+function shareBar(m: Meeting, turns: Turn[], label: string | null): string {
+  const by = new Map<string, number>();
+  for (const t of turns) if (t.speaker && !t.hidden) { const p = m.speakers[t.speaker]?.party ?? ""; by.set(p, (by.get(p) ?? 0) + dur(t)); }
+  const total = [...by.values()].reduce((a, b) => a + b, 0);
+  if (!total) return "";
+  const parts = [...by].sort((a, b) => order(a[0]) - order(b[0]) || b[1] - a[1]);
+  const aria = label ? `role="img" aria-label="${esc(`${label}: ${parts.map(([p, s]) => `${partyName(p) || "utan parti"} ${minutes(s)}`).join(", ")}`)}"` : `aria-hidden="true"`;
+  return `<div class="share" ${aria}>${parts.map(([p, s]) => `<span data-party="${partyKey(p)}" style="--w:${(s / total).toFixed(4)}"></span>`).join("")}</div>`;
+}
+/** Speaking time per party, as a legend under a timeline. */
+function partyLegend(m: Meeting, turns: Turn[]): string {
+  const by = new Map<string, { s: number; name: string | null }>();
+  let unnamed = 0;
+  for (const t of turns) {
+    if (t.hidden) continue;
+    const sp = t.speaker ? m.speakers[t.speaker] : null;
+    if (!sp?.party) { if (!t.speaker) unnamed += dur(t); continue; }
+    const v = by.get(sp.party) ?? { s: 0, name: sp.partyName }; v.s += dur(t); by.set(sp.party, v);
+  }
+  const parts = [...by].sort((a, b) => order(a[0]) - order(b[0]) || b[1].s - a[1].s);
+  return `<ul class="legend">${parts.map(([p, v]) => `<li>${party(p, v.name)} <span class="muted">${nb(minutes(v.s))}</span></li>`).join("")}${unnamed > 60 ? `<li><span class="p" data-party="u">?</span> <span class="muted">utan namn ${nb(minutes(unnamed))}</span></li>` : ""}</ul>`;
+}
+/** The whole meeting as a timeline: every speech where it happened, in its party's colour. */
+function timeline(m: Meeting): string {
+  const D = m.durationSec || Math.max(1, ...m.items.flatMap(i => i.turns.map(t => t.end)));
+  const turns = m.items.flatMap(speechTurns);
+  if (!turns.length) return "";
+  const segs = turns.map(t => `<span data-party="${pk(m, t)}" style="--x:${(t.start / D).toFixed(4)};--w:${(dur(t) / D).toFixed(4)}"></span>`).join("");
+  return `<section class="timeline-wrap grow" aria-labelledby="tl-h"><h2 id="tl-h" class="sr">Vem som hade ordet</h2>
+<div class="timeline" role="img" aria-label="${esc(`Inläggen under mötets ${minutes(D)}, i partiernas färger`)}">${segs}</div>
+<div class="axis" aria-hidden="true"><span>0:00</span><span>${clock(D / 2)}</span><span>${clock(D)}</span></div>
+${partyLegend(m, turns)}</section>`;
+}
+/** The talarlista of one debate: one row per speech, a bar sized by speaking time. HTML list items. */
+function stripRows(m: Meeting, ts: Turn[], link: (t: Turn) => string, max = ts.length, skip = 0): string {
+  const longest = Math.max(1, ...ts.map(dur));
+  return ts.slice(skip, max).map((t, k) => {
+    const sp = t.speaker ? m.speakers[t.speaker] : null;
+    const who = sp ? `<span class="nm">${esc(sp.name)}</span>${party(sp.party, sp.partyName)}` : `<span class="nm muted">Talare utan namn</span>`;
+    return `<li><a href="${link(t)}"><span class="who">${who}</span><span class="bar"><span data-party="${pk(m, t)}" style="--w:${(dur(t) / longest).toFixed(3)};--i:${k}"></span></span><span class="t">${nb(span(dur(t)))}</span></a></li>`;
+  }).join("");
+}
+
+// ---------- cards ----------
 /** A meeting as a card. On a kommun's own page the kommun is known, so the date is the title. */
 function meetingCard(m: Meeting, onKommunPage = false): string {
   const main = m.items.filter(i => !i.procedural && debated(i));
   const top = [...main].sort((a, b) => speechTurns(b).length - speechTurns(a).length).slice(0, 3).sort((a, b) => a.start - b.start);
   const shown = top.length ? top : m.items.filter(i => !i.procedural).slice(0, 3);
-  const topics = [...new Set(m.items.flatMap(i => i.topics))].slice(0, 4);
   const nSpk = Object.values(m.speakers).filter(s => s.matched || s.party).length;
   const title = onKommunPage ? nb(dateSv(m.date)) : esc(shortKommun(m.kommun.name));
-  const meta = onKommunPage ? `Kommunfullmäktige · ${nb(`${nSpk} talare`)} · ${nb(minutes(m.durationSec))}` : `Kommunfullmäktige, ${nb(dateSv(m.date))} · ${nb(`${nSpk} talare`)} · ${nb(minutes(m.durationSec))}`;
+  const meta = onKommunPage ? `${nb(`${nSpk} talare`)} · ${nb(minutes(m.durationSec))}` : `${nb(dateSv(m.date))} · ${nb(`${nSpk} talare`)} · ${nb(minutes(m.durationSec))}`;
   return `<article class="card">
 <h3><a href="${meetingPath(m)}">${title}</a></h3>
 <div class="meta">${meta}</div>
 ${shown.length ? `<ul class="items">${shown.map(i => `<li>${esc(itemTitle(i))}</li>`).join("")}</ul>` : ""}
-${topicChips(topics, false)}
+${shareBar(m, m.items.flatMap(i => i.turns), "Talartid per parti")}
 </article>`;
 }
 
-// ---------- meeting page ----------
+// ---------- item page (one debate) ----------
 const NAMES_FROM: Record<Meeting["speakersFrom"], string> = {
-  chapters: "Talarnas namn kommer från fullmäktiges talarsystem i sändningen.",
-  inferred: "Namnen kommer från ordförandens ord när ordet lämnas över. Där det är osäkert står inget namn.",
-  none: "Sändningen visar inte vem som talar, så inläggen står utan namn.",
+  chapters: "Namnen kommer från fullmäktiges talarsystem.",
+  inferred: "Namnen kommer från ordförandens ord när ordet lämnas över.",
+  none: "Sändningen visar inte vem som talar.",
 };
-function turnHtml(m: Meeting, t: Turn, idx: number): string {
+function turnHtml(m: Meeting, t: Turn): string {
   const sp = t.speaker ? m.speakers[t.speaker] : null;
   const id = `t-${Math.round(t.start)}`;
   const time = `<span class="t">${clock(t.start)}</span>`;
@@ -168,63 +277,81 @@ function turnHtml(m: Meeting, t: Turn, idx: number): string {
     ? paras.map(p => `<p>${esc(p)}</p>`).join("")
     : `<p>${esc(excerpt(t.text))}</p><details><summary><span class="open">Läs hela inlägget (${nf.format(n)}\u00a0ord)</span><span class="close">Visa mindre</span></summary>${paras.map(p => `<p>${esc(p)}</p>`).join("")}</details>`;
   const chairBit = !sp && words(t.text) < UNNAMED_SPEECH;
-  // id + data-pagefind-title make every speech its own search hit that links straight to it (#t-…).
-  const label = chairBit ? "Ordföranden och övrigt" : sp ? `${sp.name}${sp.party ? ` (${sp.party})` : ""}` : "Talare utan namn";
-  return `<div class="turn${sp ? "" : chairBit ? " chair" : " unnamed"}" id="${id}" data-pagefind-title="${esc(`${label}, ${clock(t.start)}`)}"><h3>${chairBit ? "Ordföranden och övrigt" : who} ${time}</h3><div class="say">${body}</div></div>`;
+  const label = chairBit ? "Ordföranden och övrigt" : speakerLabel(m, t);
+  return `<div class="turn${sp ? "" : chairBit ? " chair" : " unnamed"}"${sp ? ` data-party="${partyKey(sp.party)}"` : ""} id="${id}" data-pagefind-title="${esc(`${label}, ${clock(t.start)}`)}"><h3>${chairBit ? "Ordföranden och övrigt" : who} ${time}</h3><div class="say">${body}</div></div>`;
 }
 
-function itemHtml(m: Meeting, i: Item, idx: number): string {
-  const id = `p-${i.n ? i.n.replace(/\./g, "-") : idx}`;
-  const spk = speakingTurns(i);
-  if (!debated(i) && (i.procedural || !i.turns.some(t => t.text))) {
-    return `<section class="item procedural" id="${id}"><h2 class="small"><span class="num">${i.n ? "§\u00a0" + esc(i.n) : ""}</span> ${esc(itemTitle(i))}</h2></section>`;
-  }
-  const names = [...new Set(spk.map(t => m.speakers[t.speaker!]?.name))].filter(Boolean);
+function itemPage(m: Meeting, i: Item, prev: Item | undefined, next: Item | undefined) {
+  const kname = shortKommun(m.kommun.name);
+  const path = itemPath(m, i);
+  const ts = speechTurns(i);
+  const nSpk = new Set(speakingTurns(i).map(t => t.speaker)).size;
   const shownUnnamed = (t: Turn) => !i.procedural && unnamedSpeech(t);
   const chairOnly = i.turns.filter(t => !t.speaker && !t.hidden && t.text && !shownUnnamed(t));
-  const turns = i.turns.filter(t => t.speaker || t.hidden || shownUnnamed(t)).map((t, k) => turnHtml(m, t, k)).join("");
+  const turns = i.turns.filter(t => t.speaker || t.hidden || shownUnnamed(t)).map(t => turnHtml(m, t)).join("");
   const chair = chairOnly.length
-    ? `<details class="procedural"><summary>Ordförandens ord och korta inpass (${nf.format(chairOnly.reduce((n, t) => n + words(t.text), 0))}\u00a0ord)</summary>${chairOnly.map((t, k) => turnHtml(m, t, k)).join("")}</details>` : "";
-  return `<section class="item" id="${id}" data-pagefind-title="${esc(itemLabel(i))}">
-<header><h2>${i.n ? `<span class="num">§\u00a0${esc(i.n)}</span> ` : ""}<span>${esc(itemTitle(i))}</span></h2>
-<div class="when" data-pagefind-ignore>${clock(i.start)} in i sändningen${names.length ? ` · ${nb(`${names.length} talare`)}` : ""}</div>
-<div data-pagefind-ignore>${topicChips(i.topics)}</div></header>
+    ? `<details class="procedural"><summary>Ordförandens ord och korta inpass (${nf.format(chairOnly.reduce((n, t) => n + words(t.text), 0))}\u00a0ord)</summary>${chairOnly.map(t => turnHtml(m, t)).join("")}</details>` : "";
+  const parties = [...new Set(speakingTurns(i).map(t => m.speakers[t.speaker!]?.party).filter(Boolean) as string[])];
+  const pager = prev || next ? `<nav class="pager" aria-label="Andra punkter på mötet">${prev ? `<a class="prev" href="${itemPath(m, prev)}"><span class="dir">Föregående punkt</span><span>${esc(itemLabel(prev))}</span></a>` : ""}${next ? `<a class="next" href="${itemPath(m, next)}"><span class="dir">Nästa punkt</span><span>${esc(itemLabel(next))}</span></a>` : ""}</nav>` : "";
+  const body = `<div class="wrap read">
+${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dateSv(m.date), meetingPath(m)], [i.n ? `§\u00a0${i.n}` : "Punkt", null]])}
+<div class="head" data-pagefind-ignore>
+<p class="kicker"><a href="${meetingPath(m)}">Kommunfullmäktige i ${esc(kname)}, ${nb(dateSv(m.date))}</a>${i.n ? ` · §\u00a0${esc(i.n)}` : ""}</p>
+<h1>${esc(itemTitle(i))}</h1>
+<ul class="facts"><li><strong>${ts.length}</strong> inlägg</li>${nSpk ? `<li><strong>${nSpk}</strong> talare</li>` : ""}<li><strong>${nb(minutes(Math.max(60, i.end - i.start)))}</strong> i inspelningen, från ${clock(i.start)}</li></ul>
+</div>
+${NOTE(m)}
+${i.topics.length ? `<div class="gap" data-pagefind-ignore>${topicChips(i.topics)}</div>` : ""}
+${ts.length > 1 ? `<section class="strip gap grow" aria-labelledby="tl"><h2 id="tl">Talare i ordning</h2><ol>${stripRows(m, ts, t => `#t-${Math.round(t.start)}`, ts.length > 12 ? 10 : ts.length)}</ol>${ts.length > 12 ? `<details class="more"><summary><span class="open">Visa alla ${ts.length} inlägg</span><span class="close">Visa färre</span></summary><ol start="11">${stripRows(m, ts, t => `#t-${Math.round(t.start)}`, ts.length, 10)}</ol></details>` : ""}</section>` : ""}
+<div class="item" data-pagefind-body>
+<div hidden data-pagefind-ignore>
+<span data-pagefind-meta="title">${esc(`${itemLabel(i)} – ${kname}, ${dateSv(m.date)}`)}</span>
+<span data-pagefind-filter="Kommun">${esc(kname)}</span>
+${i.topics.map(t => `<span data-pagefind-filter="Ämne">${esc(topicLabel.get(t))}</span>`).join("")}
+${parties.map(p => `<span data-pagefind-filter="Parti">${esc(partyName(p, m.speakers[speakingTurns(i).find(t => m.speakers[t.speaker!]?.party === p)!.speaker!]?.partyName))}</span>`).join("")}
+</div>
 ${turns || (chair ? "" : `<p class="empty">Ingen debatt i den här punkten.</p>`)}
 ${chair}
-</section>`;
+</div>
+<p class="small muted">${NAMES_FROM[m.speakersFrom ?? "chapters"]} Tiderna visar var i inspelningen inlägget börjar.</p>
+${pager}
+</div>`;
+  const first = ts.find(t => t.speaker) ?? ts[0];
+  const desc = `${itemTitle(i)} i ${kname}s kommunfullmäktige ${dateSv(m.date)}: ${plural(ts.length, "inlägg", "inlägg")}${first ? `, bland annat ${speakerLabel(m, first)}` : ""}.`;
+  put(path, page({
+    path, title: `${itemTitle(i)} – ${kname}s kommunfullmäktige ${dateSv(m.date)}`, description: desc, body, section: "/kommuner/",
+    jsonld: { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dateSv(m.date), meetingPath(m)], [itemTitle(i), path]].map(([name, u], k) => ({ "@type": "ListItem", position: k + 1, name, item: SITE.url + u })) },
+  }));
 }
 
+// ---------- meeting page (the agenda) ----------
 function meetingPage(m: Meeting) {
   const kname = shortKommun(m.kommun.name);
   const spk = Object.values(m.speakers).filter(s => s.matched || s.party);
-  const debatedItems = m.items.filter(debated);
-  const toc = m.items.map((i, idx) => {
-    const id = `p-${i.n ? i.n.replace(/\./g, "-") : idx}`;
-    const n = speechTurns(i).length;
-    return `<li><a href="#${id}"><span class="num">${i.n ? esc(i.n) : ""}</span><span>${esc(itemTitle(i))}</span>${n ? `<span class="cnt">${n}\u00a0inlägg</span>` : ""}</a></li>`;
+  const withPage = m.items.filter(i => slugOf.has(i));
+  withPage.forEach((i, k) => itemPage(m, i, withPage[k - 1], withPage[k + 1]));
+  const rows = m.items.map(i => {
+    const n = slugOf.has(i) ? speechTurns(i).length : 0;
+    const names = [...new Set(speakingTurns(i).map(t => m.speakers[t.speaker!]).filter(Boolean).map(s => `${s.name}${s.party ? ` (${s.party})` : ""}`))];
+    const who = names.length ? `<span class="who">${esc(names.slice(0, 3).join(", "))}${names.length > 3 ? ` och ${names.length - 3} till` : ""}</span>` : "";
+    const inner = `<span class="num">${i.n ? `§\u00a0${esc(i.n)}` : ""}</span><span class="title">${esc(itemTitle(i))}</span>${n ? `<span class="cnt">${nb(plural(n, "inlägg", "inlägg"))}</span>` : ""}${who}${slugOf.has(i) ? shareBar(m, i.turns, null) : ""}`;
+    return `<li id="${anchorOf(m, i)}">${slugOf.has(i) ? `<a class="row" href="${itemPath(m, i)}">${inner}</a>` : `<div class="row quiet">${inner}</div>`}</li>`;
   }).join("");
   const topics = [...new Set(m.items.flatMap(i => i.topics))];
+  const debatedItems = m.items.filter(debated);
   const desc = `Vad som sades i ${kname}s kommunfullmäktige ${dateSv(m.date)}: ${debatedItems.slice(0, 3).map(itemTitle).join(", ")}. ${spk.length} talare.`;
+  const map = JSON.stringify(m.items.filter(i => slugOf.has(i)).map(i => [Math.floor(i.start), Math.ceil(i.end), itemPath(m, i)]));
   const body = `<div class="wrap">
 ${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${m.kommun.slug}/`], [dateSv(m.date), null]])}
-<div class="head" data-pagefind-ignore>
+<div class="head">
 <h1>Kommunfullmäktige i ${esc(kname)}, <span class="nw">${dateSv(m.date)}</span></h1>
 <ul class="facts"><li><strong>${m.items.length}</strong> punkter</li><li><strong>${debatedItems.length}</strong> med debatt</li><li><strong>${spk.length}</strong> talare</li><li><strong>${nb(minutes(m.durationSec))}</strong> inspelning</li></ul>
 </div>
-<div class="note read" data-pagefind-ignore><p>Texten är maskinellt utskriven från kommunens inspelning och kan innehålla fel. ${NAMES_FROM[m.speakersFrom ?? "chapters"]} <a href="${esc(m.source.page)}" rel="noopener">Lyssna på inspelningen</a> innan du citerar. Tiderna visar var i sändningen inlägget börjar.</p></div>
-${topics.length ? `<div data-pagefind-ignore style="margin-bottom:1.5rem">${topicChips(topics)}</div>` : ""}
-<div class="layout">
-<aside class="toc" data-pagefind-ignore><h2>Dagordning</h2><ol>${toc}</ol></aside>
-<div class="read" data-pagefind-body>
-<div hidden data-pagefind-ignore>
-<span data-pagefind-meta="title">${esc(kname)}, ${dateSv(m.date)}</span>
-<span data-pagefind-filter="Kommun">${esc(kname)}</span>
-${topics.map(t => `<span data-pagefind-filter="Ämne">${esc(topicLabel.get(t))}</span>`).join("")}
-${[...new Set(spk.map(s => s.party).filter(Boolean))].map(p => `<span data-pagefind-filter="Parti">${esc(p)}</span>`).join("")}
-</div>
-${m.items.map((i, idx) => itemHtml(m, i, idx)).join("\n")}
-</div>
-</div>
+<div class="read">${NOTE(m)}</div>
+${timeline(m)}
+<section aria-labelledby="ag"><h2 id="ag" class="sr">Dagordning</h2><ol class="agenda">${rows}</ol></section>
+${topics.length ? `<section class="section"><h2>Ämnen på mötet</h2>${topicChips(topics)}</section>` : ""}
+<script type="application/json" id="items">${map.replace(/</g, "\\u003c")}</script>
 </div>`;
   put(meetingPath(m), page({
     path: meetingPath(m), title: `Kommunfullmäktige i ${kname}, ${dateSv(m.date)}`, description: desc, body, section: "/kommuner/",
@@ -244,7 +371,7 @@ function windSection(code: string, ms: Meeting[]): string {
   return `<section class="section" id="vindkraft"><h2>Vindkraft</h2>
 <p class="sub">${windSummary(c)}</p>
 ${list.length ? `<ul class="list">${list.slice(0, SHOW).map(p => `<li><span>${esc(p.name)}${p.developer && !/ej registrerad|saknas/i.test(p.developer) ? ` <span class="muted">· ${esc(p.developer.trim())}</span>` : ""}</span><span class="r">${WIND_LABEL[p.status]}${p.status === "Tillståndsansökan avslagen" && p.decided ? ` ${p.decided.slice(0, 4)}` : ""}${p.turbines ? ` · ${plural(p.turbines, "verk", "verk")}` : ""}</span></li>`).join("")}</ul>${list.length > SHOW ? `<p class="small muted">Och ${list.length - SHOW} till.</p>` : ""}` : ""}
-${debates.length ? `<p>Vindkraft i fullmäktige: ${debates.map(({ m, i }) => `<a href="${meetingPath(m)}#p-${i.n ? i.n.replace(/\./g, "-") : m.items.indexOf(i)}">${esc(itemLabel(i))}</a> (${dateSv(m.date)})`).join(", ")}.</p>` : ""}
+${debates.length ? `<p>Vindkraft i fullmäktige: ${debates.map(({ m, i }) => `<a href="${itemPath(m, i)}">${esc(itemLabel(i))}</a> (${dateSv(m.date)})`).join(", ")}.</p>` : ""}
 <p class="small muted">${windSource()} <a href="/amne/vindkraft/">Vindkraft i alla kommuner</a>.</p>
 </section>`;
 }
@@ -253,24 +380,26 @@ function seatsHtml(code: string): string {
   if (!list.length) return "";
   const by = new Map<string, { n: number; name: string }>();
   for (const p of list) by.set(p.party, { n: (by.get(p.party)?.n ?? 0) + 1, name: p.partyName });
-  const sorted = [...by].sort((a, b) => b[1].n - a[1].n);
-  return `<section class="section"><h2>Mandat 2026–2030</h2>
-<div class="seats" role="img" aria-label="${esc(sorted.map(([p, v]) => `${v.name} ${v.n}`).join(", "))}">${sorted.map(([p, v]) => `<span style="width:${(v.n / list.length) * 100}%;--pc:${partyColor(p)}" title="${esc(v.name)}: ${v.n}"></span>`).join("")}</div>
-<ul class="legend">${sorted.map(([p, v]) => `<li>${party(p, v.name)} ${esc(v.name)} <span class="muted">${v.n}</span></li>`).join("")}</ul>
-<p class="small muted" style="margin-top:.6rem">${list.length} ledamöter. Källa: Valmyndigheten.</p></section>`;
+  // Left to right as the blocs sit (V to SD), local parties after, so the bar reads politically, not by size.
+  const sorted = [...by].sort((a, b) => order(a[0]) - order(b[0]) || b[1].n - a[1].n);
+  return `<section class="section grow"><h2>Mandat 2026–2030</h2>
+<div class="seats" role="img" aria-label="${esc(sorted.map(([p, v]) => `${partyName(p, v.name)} ${v.n}`).join(", "))}">${sorted.map(([p, v]) => `<span data-party="${partyKey(p)}" style="--w:${(v.n / list.length).toFixed(4)}" title="${esc(partyName(p, v.name))}: ${v.n}"></span>`).join("")}</div>
+<ul class="legend">${sorted.map(([p, v]) => `<li>${party(p, v.name)} ${esc(partyName(p, v.name))} <span class="muted">${v.n}</span></li>`).join("")}</ul>
+<p class="small muted more">${list.length} ledamöter. Källa: Valmyndigheten.</p></section>`;
 }
 
 function kommunPage(code: string, ms: Meeting[]) {
   const k = ms[0].kommun; const kname = shortKommun(k.name);
-  const ppl = [...people.values()].filter(p => p.kommun.code === code).sort((a, b) => b.seconds - a.seconds);
+  const ppl = [...people.values()].filter(p => p.kommun.code === code && listed(p)).sort((a, b) => b.seconds - a.seconds);
   const topicCount = new Map<string, number>();
-  for (const m of ms) for (const i of m.items) for (const t of i.topics) topicCount.set(t, (topicCount.get(t) ?? 0) + 1);
+  for (const m of ms) for (const i of m.items) if (debated(i)) for (const t of i.topics) topicCount.set(t, (topicCount.get(t) ?? 0) + 1);
+  const longest = Math.max(1, ...ppl.map(p => p.seconds));
   const body = `<div class="wrap">
 ${crumbs([["Kommuner", "/kommuner/"], [kname, null]])}
 <div class="head"><h1>${esc(kname)}s kommunfullmäktige</h1>
-<p class="sub">${ms.length === 1 ? "1 möte transkriberat" : `${ms.length} möten transkriberade`} · ${nb(`${ppl.length} talare`)}</p></div>
+<p class="sub">${ms.length === 1 ? "1 möte utskrivet" : `${ms.length} möten utskrivna`} · ${nb(`${ppl.length} talare`)}</p></div>
 <section class="section"><h2>Möten</h2><div class="grid">${ms.map(m => meetingCard(m, true)).join("")}</div></section>
-${ppl.length ? `<section class="section"><h2>Talare</h2><ul class="list">${ppl.slice(0, 40).map(p => `<li><span><a href="${personPath(k.slug, p.name)}">${esc(p.name)}</a> ${party(p.party, p.partyName)}</span><span class="r">${nb(`${p.said.length} inlägg`)} · ${nb(minutes(p.seconds))}</span></li>`).join("")}</ul>${ppl.length > 40 ? `<p class="small muted">Och ${ppl.length - 40} till.</p>` : ""}</section>` : ""}
+${ppl.length ? `<section class="section grow"><h2>Talare</h2><p class="small muted">Talartid på mötena här, längst först.</p><ol class="rank">${ppl.slice(0, 25).map((p, k) => `<li><a href="${personPath(k.slug, p.name)}"><span class="nm">${esc(p.name)} ${party(p.party, p.partyName)}</span><span class="bar"><span data-party="${partyKey(p.party)}" style="--w:${(p.seconds / longest).toFixed(3)};--i:${k}"></span></span><span class="v">${nb(span(p.seconds))}</span></a></li>`).join("")}</ol>${ppl.length > 25 ? `<details class="more"><summary><span class="open">Visa alla ${ppl.length} talare</span><span class="close">Visa färre</span></summary><ul class="list">${ppl.slice(25).map(p => `<li><span><a href="${personPath(k.slug, p.name)}">${esc(p.name)}</a> ${party(p.party, p.partyName)}</span><span class="r">${nb(plural(p.said.length, "inlägg", "inlägg"))} · ${nb(minutes(p.seconds))}</span></li>`).join("")}</ul></details>` : ""}</section>` : ""}
 ${topicCount.size ? `<section class="section"><h2>Ämnen</h2><ul class="chips big">${[...topicCount].sort((a, b) => b[1] - a[1]).map(([t, n]) => `<li><a class="chip" href="/amne/${t}/">${esc(topicLabel.get(t))} <span class="n">${n}</span></a></li>`).join("")}</ul></section>` : ""}
 ${windSection(code, ms)}
 ${seatsHtml(code)}
@@ -279,6 +408,12 @@ ${seatsHtml(code)}
 }
 
 // ---------- person page ----------
+const SHOW_QUOTES = 20;
+/** A long list of quotes: the first rows shown, the rest one tap away. */
+function quoteList(rows: string[], more: string): string {
+  if (!rows.length) return "";
+  return `<div class="quotes">${rows.slice(0, SHOW_QUOTES).join("")}${rows.length > SHOW_QUOTES ? `<details class="more"><summary><span class="open">${esc(more)} (${rows.length - SHOW_QUOTES})</span><span class="close">Visa färre</span></summary>${rows.slice(SHOW_QUOTES).join("")}</details>` : ""}</div>`;
+}
 function personPage(p: typeof people extends Map<any, infer V> ? V : never) {
   const kname = shortKommun(p.kommun.name);
   const path = personPath(p.kommun.slug, p.name);
@@ -286,21 +421,25 @@ function personPage(p: typeof people extends Map<any, infer V> ? V : never) {
   const topicCount = new Map<string, number>();
   for (const s of p.said) for (const t of s.item.topics) topicCount.set(t, (topicCount.get(t) ?? 0) + 1);
   const said = [...p.said].sort((a, b) => b.m.date.localeCompare(a.m.date) || a.turn.start - b.turn.start);
-  const nMeetings = new Set(p.said.map(s => s.m.id)).size;
+  const perMeeting = new Map<string, { m: Meeting; s: number; n: number }>();
+  for (const s of p.said) { const v = perMeeting.get(s.m.id) ?? { m: s.m, s: 0, n: 0 }; v.s += dur(s.turn); v.n++; perMeeting.set(s.m.id, v); }
+  const pm = [...perMeeting.values()].sort((a, b) => b.m.date.localeCompare(a.m.date));
+  const longest = Math.max(1, ...pm.map(v => v.s));
   const body = `<div class="wrap read">
 ${crumbs([["Kommuner", "/kommuner/"], [kname, `/kommun/${p.kommun.slug}/`], [p.name, null]])}
 <div class="head" data-pagefind-body>
-<span data-pagefind-filter="Kommun" hidden>${esc(kname)}</span>${p.party ? `<span data-pagefind-filter="Parti" hidden>${esc(p.party)}</span>` : ""}
+<span data-pagefind-filter="Kommun" hidden>${esc(kname)}</span>${p.party ? `<span data-pagefind-filter="Parti" hidden>${esc(partyName(p.party, p.partyName))}</span>` : ""}
 <div class="person-head"><h1>${esc(p.name)}</h1>${party(p.party, p.partyName)}</div>
-<p class="sub">${p.partyName ? esc(p.partyName) + ", " : ""}${esc(kname)}${role ? `. ${role}.` : ""}</p>
-<ul class="facts"><li><strong>${p.said.length}</strong> inlägg</li><li><strong>${nb(minutes(p.seconds))}</strong> talartid</li><li><strong>${nMeetings}</strong> ${nMeetings === 1 ? "möte" : "möten"}</li></ul>
+<p class="sub">${p.party ? esc(partyName(p.party, p.partyName)) + ", " : ""}${esc(kname)}${role ? `. ${role}.` : ""}</p>
+<ul class="facts"><li><strong>${p.said.length}</strong> inlägg</li><li><strong>${nb(minutes(p.seconds))}</strong> talartid</li><li><strong>${pm.length}</strong> ${pm.length === 1 ? "möte" : "möten"}</li></ul>
 </div>
-${topicCount.size ? `<div style="margin-bottom:1.5rem">${topicChips([...topicCount].sort((a, b) => b[1] - a[1]).map(([t]) => t))}</div>` : ""}
+<section class="grow gap"><h2 class="sr">Talartid per möte</h2><ol class="rank">${pm.map((v, k) => `<li><a href="${meetingPath(v.m)}"><span class="nm">${nb(dateSv(v.m.date))}</span><span class="bar"><span data-party="${partyKey(p.party)}" style="--w:${(v.s / longest).toFixed(3)};--i:${k}"></span></span><span class="v">${nb(span(v.s))}</span></a></li>`).join("")}</ol></section>
+${topicCount.size ? `<div class="gap">${topicChips([...topicCount].sort((a, b) => b[1] - a[1]).map(([t]) => t))}</div>` : ""}
 <h2>Inlägg</h2>
-${said.map(s => `<div class="quote"><div class="src"><a href="${meetingPath(s.m)}#t-${Math.round(s.turn.start)}">${dateSv(s.m.date)} · ${esc(itemLabel(s.item))}</a></div><p>${esc(excerpt(skipGreeting(s.turn.text), 60))}</p></div>`).join("")}
-<p class="small muted">Texten är maskinellt transkriberad. Hela inläggen finns på mötessidorna.</p>
+${quoteList(said.map(s => `<div class="quote"><div class="src"><a href="${turnUrl(s.m, s.item, s.turn)}">${nb(dateSv(s.m.date))} · ${esc(itemLabel(s.item))}</a> <span class="t">${clock(s.turn.start)}</span></div><p>${esc(excerpt(skipGreeting(s.turn.text), 60))}</p></div>`), "Visa fler inlägg")}
+<p class="small muted">Maskinellt utskrivet. Hela inläggen finns på punkternas sidor.</p>
 </div>`;
-  put(path, page({ path, title: `${p.name}${p.party ? ` (${p.party})` : ""}, ${kname}`, description: `Vad ${p.name}${p.party ? ` (${p.party})` : ""} har sagt i ${kname}s kommunfullmäktige: ${p.said.length} inlägg.`, body, section: "/kommuner/" }));
+  put(path, page({ path, title: `${p.name}${p.party ? ` (${p.party})` : ""}, ${kname}`, description: `Vad ${p.name}${p.party ? ` (${p.party})` : ""} har sagt i ${kname}s kommunfullmäktige: ${plural(p.said.length, "inlägg", "inlägg")}.`, body, section: "/kommuner/" }));
 }
 
 // ---------- topic pages ----------
@@ -310,44 +449,86 @@ function topicPage(slug: string) {
   for (const m of meetings) for (const i of m.items) if (i.topics.includes(slug) && debated(i)) hits.push({ m, i });
   const extra = slug === "vindkraft" ? windBlock() : "";
   const after = slug === "vindkraft" ? windKommuner() : "";
+  const perK = new Map<string, { name: string; slug: string; n: number }>();
+  for (const { m } of hits) { const v = perK.get(m.kommun.code) ?? { name: shortKommun(m.kommun.name), slug: m.kommun.slug, n: 0 }; v.n++; perK.set(m.kommun.code, v); }
+  const ranked = [...perK.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, "sv"));
+  const top = ranked[0]?.n ?? 1;
+  const rank = ranked.length > 1 ? `<section class="grow gap" aria-labelledby="pk"><h2 id="pk">Debatter per kommun</h2><ol class="rank">${ranked.slice(0, 12).map((v, k) => `<li><a href="/kommun/${v.slug}/"><span class="nm">${esc(v.name)}</span><span class="bar"><span style="--w:${(v.n / top).toFixed(3)};--i:${k}"></span></span><span class="v">${nf.format(v.n)}</span></a></li>`).join("")}</ol>${ranked.length > 12 ? `<p class="small muted">Och ${plural(ranked.length - 12, "kommun", "kommuner")} till.</p>` : ""}</section>` : "";
   const body = `<div class="wrap read">
 ${crumbs([["Ämnen", "/amne/"], [label, null]])}
-<div class="head"><h1>${esc(label)}</h1>${hits.length ? `<p class="sub">${plural(hits.length, "debatt", "debatter")} i ${plural(new Set(hits.map(h => h.m.kommun.code)).size, "kommun", "kommuner")}</p>` : ""}</div>
+<div class="head"><h1>${esc(label)}</h1>${hits.length ? `<p class="sub">${plural(hits.length, "debatt", "debatter")} i ${plural(perK.size, "kommun", "kommuner")}</p>` : ""}</div>
 ${extra}
-${hits.map(({ m, i }) => topicQuote(m, i, slug)).join("") || `<p class="empty">Inga debatter i det här ämnet än.</p>`}
+${rank}
+${hits.length ? `<h2>Vad som sades</h2>${quoteList(hits.map(({ m, i }) => topicQuote(m, i, slug)), "Visa fler debatter")}` : `<p class="empty">Inga debatter om ${esc(label.toLowerCase())} än. Talarlistan lägger till nya möten varje vecka. Vill du få veta när ämnet tas upp, <a href="/bevakning/">läs om bevakning</a>.</p>`}
 ${after}
 </div>`;
-  put(`/amne/${slug}/`, page({ path: `/amne/${slug}/`, title: `${label} i kommunfullmäktige`, description: `Debatter om ${label.toLowerCase()} i Sveriges kommunfullmäktige, med vad politikerna sa.`, body, section: "/amne/" }));
+  const path = `/amne/${slug}/`;
+  if (!hits.length) noIndex.add(path);
+  put(path, page({ path, title: `${label} i kommunfullmäktige`, description: `Debatter om ${label.toLowerCase()} i Sveriges kommunfullmäktige, med vad politikerna sa.`, body, section: "/amne/", noindex: !hits.length }));
   return hits.length;
+}
+/** The best turn for a topic in one debate, and the quote from it. */
+function topicPick(m: Meeting, i: Item, slug: string) {
+  const ts = speakingTurns(i);
+  const topic = TOPICS.find(t => t.slug === slug)!;
+  const re = topic.text ?? topic.title;
+  const all = new RegExp(re.source, re.flags.includes("u") ? "giu" : "gi");
+  const count = (t: Turn) => t.text.match(all)?.length ?? 0;
+  // The named speech where the topic comes up the most, shown around its first mention; otherwise the
+  // first real speech, after its courtesies.
+  const best = [...ts].sort((a, b) => count(b) - count(a))[0];
+  const unnamed = speechTurns(i).filter(t => !t.speaker).sort((a, b) => count(b) - count(a))[0];
+  const pick = best && count(best) > 0 ? best : unnamed && count(unnamed) > 0 ? unnamed : ts.find(t => words(t.text) > 25) ?? ts[0];
+  const quote = pick ? (count(pick) > 0 ? kwic(pick.text, re) : esc(excerpt(skipGreeting(pick.text), 45))) : null;
+  return { ts, pick, quote, count };
 }
 /** One debate on a topic: where it was, and the named speech where the topic comes up the most. */
 function topicQuote(m: Meeting, i: Item, slug: string): string {
-    const ts = speakingTurns(i);
-    // The named speech where the topic comes up the most, shown around its first mention; otherwise the
-    // first real speech, after its courtesies.
-    const topic = TOPICS.find(t => t.slug === slug)!;
-    const re = topic.text ?? topic.title;
-    const all = new RegExp(re.source, re.flags.includes("u") ? "giu" : "gi");
-    const count = (t: Turn) => t.text.match(all)?.length ?? 0;
-    const best = [...ts].sort((a, b) => count(b) - count(a))[0];
-    const unnamed = speechTurns(i).filter(t => !t.speaker).sort((a, b) => count(b) - count(a))[0];
-    const pick = best && count(best) > 0 ? best : unnamed && count(unnamed) > 0 ? unnamed : ts.find(t => words(t.text) > 25) ?? ts[0];
-    const sp = pick?.speaker ? m.speakers[pick.speaker] : null;
-    const quote = pick ? (count(pick) > 0 ? kwic(pick.text, re) : esc(excerpt(skipGreeting(pick.text), 45))) : null;
-    // Everyone else who said it, once each, linked to where they said it.
-    const seen = new Set([pick?.speaker]);
-    const others = ts.filter(t => t !== pick && count(t) > 0 && !seen.has(t.speaker) && seen.add(t.speaker)).map(t => {
-      const o = m.speakers[t.speaker!];
-      return `<a href="${meetingPath(m)}#t-${Math.round(t.start)}">${esc(o.name)}</a>${o.party ? ` (${esc(o.party)})` : ""}`;
-    });
-    // Count every speech shown on the meeting page, named or not, so a debate never reads "0 inlägg".
-    const nSpeeches = speechTurns(i).length;
-    return `<div class="quote"><div class="src"><a href="${meetingPath(m)}#p-${i.n ? i.n.replace(/\./g, "-") : m.items.indexOf(i)}">${esc(shortKommun(m.kommun.name))}, ${nb(dateSv(m.date))} · ${esc(itemLabel(i))}</a> · ${nb(plural(nSpeeches, "inlägg", "inlägg"))}</div>${pick && quote ? `<p><a class="who${sp ? "" : " unnamed"}" href="${meetingPath(m)}#t-${Math.round(pick.start)}">${sp ? esc(sp.name) : "Talare utan namn"}</a>${sp ? " " + party(sp.party, sp.partyName) : ""}: ${quote}</p>` : ""}${others.length ? `<p class="also">Tog också upp det: ${others.join(", ")}.</p>` : ""}</div>`;
+  const { ts, pick, quote, count } = topicPick(m, i, slug);
+  const sp = pick?.speaker ? m.speakers[pick.speaker] : null;
+  // Everyone else who said it, once each, linked to where they said it.
+  const seen = new Set([pick?.speaker]);
+  const others = ts.filter(t => t !== pick && count(t) > 0 && !seen.has(t.speaker) && seen.add(t.speaker)).map(t => {
+    const o = m.speakers[t.speaker!];
+    return `<a href="${turnUrl(m, i, t)}">${esc(o.name)}</a>${o.party ? ` (${esc(o.party)})` : ""}`;
+  });
+  const nSpeeches = speechTurns(i).length;
+  return `<div class="quote"><div class="src"><a href="${itemPath(m, i)}">${esc(shortKommun(m.kommun.name))}, ${nb(dateSv(m.date))} · ${esc(itemLabel(i))}</a> · ${nb(plural(nSpeeches, "inlägg", "inlägg"))}</div>${pick && quote ? `<p><a class="who${sp ? "" : " unnamed"}" href="${turnUrl(m, i, pick)}">${sp ? esc(sp.name) : "Talare utan namn"}</a>${sp ? " " + party(sp.party, sp.partyName) : ""} <span class="t">${clock(pick.start)}</span>: ${quote}</p>` : ""}${others.length ? `<p class="also">Tog också upp det: ${others.join(", ")}.</p>` : ""}</div>`;
 }
-/** The newest wind debate, as an example of what an alert holds. */
-function windExample(): string {
-  for (const m of meetings) for (const i of m.items) if (i.topics.includes("vindkraft") && debated(i)) return topicQuote(m, i, "vindkraft");
-  return "";
+
+// ---------- the example alert on /bevakning/ ----------
+// Pinned: a debate where parties disagree about a named wind park, quoted verbatim from the transcript.
+// Each quote is checked against the speaker's own text at build time and left out if it is not there.
+const MAIL_PIN = { meeting: "katrineholm-2026-11-16", item: "5", quotes: [
+  { who: "Eva Callhammar", text: "Vi säger nej till den planerade vindkraftsparken i Ramsjöhult" },
+  { who: "Tony Rosendahl", text: "Och det är också av stor vikt, vill jag poängtera, att vindkraften, där den byggs ut, också förenas med lokal nytta." },
+] };
+function windMail(): string {
+  const m = meetings.find(x => x.id === MAIL_PIN.meeting);
+  const i = m?.items.find(x => x.n === MAIL_PIN.item);
+  if (!m || !i || !slugOf.has(i)) { console.warn("bevakning: the pinned example is missing; no example shown"); return ""; }
+  const topic = TOPICS.find(t => t.slug === "vindkraft")!;
+  const re = new RegExp((topic.text ?? topic.title).source, "iu");
+  const mentions = speechTurns(i).filter(t => re.test(t.text));
+  const parties = [...new Set(mentions.map(t => m.speakers[t.speaker ?? ""]?.party).filter(Boolean) as string[])].sort((a, b) => order(a) - order(b));
+  const hits = MAIL_PIN.quotes.map(q => {
+    const t = speakingTurns(i).find(t => m.speakers[t.speaker!]?.name === q.who && t.text.includes(q.text));
+    if (!t) { console.warn(`bevakning: pinned quote not found for ${q.who}`); return ""; }
+    const sp = m.speakers[t.speaker!];
+    const end = /[.!?]$/.test(q.text) ? "" : " …";
+    return `<div class="hit"><div class="src"><b>${esc(sp.name)}</b> ${party(sp.party, sp.partyName)} <a href="${turnUrl(m, i, t)}">${clock(t.start)}</a></div><p>”${esc(q.text)}${end}”</p></div>`;
+  }).filter(Boolean);
+  if (!hits.length) return "";
+  const kname = shortKommun(m.kommun.name);
+  const day = dateSv(m.date).replace(/ \d{4}$/, "");
+  return `<article class="mail" aria-label="Exempel på ett larm">
+<header><span>Från: <b>Talarlistan</b></span><span>Ämne: <b>Vindkraft i ${esc(kname)}: ${plural(mentions.length, "inlägg", "inlägg")} i fullmäktige ${esc(day)}</b></span></header>
+<div class="body">
+<p>Vindkraft togs upp i ${esc(kname)}s kommunfullmäktige ${dateSv(m.date)}, under ${esc(itemLabel(i))}.${parties.length ? ` Partier som tog upp det: ${parties.map(p => esc(p)).join(", ")}.` : ""}</p>
+${hits.join("\n")}
+<a href="${itemPath(m, i)}">Läs hela debatten</a>
+</div>
+</article>`;
 }
 function windBlock(): string {
   return `<div class="note"><p><strong>Kommunerna avgör.</strong> Ett vindkraftsprojekt får bara tillstånd om kommunen tillstyrker det (miljöbalken 16 kap. 4 §). Under 2025 sa kommunerna nej till 43 av de 46 projekt de tog ställning till, enligt <a href="https://mb.cision.com/Public/155/4317738/84b17ae511624e72.pdf">Westander Klimat och Energis genomgång</a> från februari 2026. Här syns vad som sägs när frågan tas upp i fullmäktige. <a href="/bevakning/">Bevakning för projektörer</a>.</p></div>`;
@@ -363,108 +544,148 @@ function windKommuner(): string {
   return `<section class="section"><h2>Var projekten finns</h2>
 <p class="small muted">${rows.length} kommuner har vindkraftsprojekt i samråd, med ansökan inne eller överklagade. Länkade kommuner har fullmäktige på Talarlistan. ${windSource()}</p>
 <ul class="list">${rows.slice(0, TOP).map(li).join("")}</ul>
-${rows.length > TOP ? `<details class="more"><summary>Visa alla ${rows.length} kommuner</summary><ul class="list">${rows.slice(TOP).map(li).join("")}</ul></details>` : ""}
+${rows.length > TOP ? `<details class="more"><summary><span class="open">Visa alla ${rows.length} kommuner</span><span class="close">Visa färre</span></summary><ul class="list">${rows.slice(TOP).map(li).join("")}</ul></details>` : ""}
 </section>`;
 }
 
 // ---------- index pages ----------
-function homePage() {
-  const nItems = meetings.reduce((n, m) => n + m.items.filter(debated).length, 0);
-  const nTurns = meetings.reduce((n, m) => n + m.items.reduce((k, i) => k + speakingTurns(i).length, 0), 0);
-  const covered = new Set(meetings.map(m => m.kommun.code));
+const count = (n: number) => `<b class="count" data-to="${n}"><span class="ghost" aria-hidden="true">${nf.format(n)}</span><span class="val">${nf.format(n)}</span></b>`;
+/** The newest debate worth showing: the most debated item of the newest meeting that has one with 4 or more speeches. */
+function latestStrip(): string {
+  for (const m of meetings) {
+    const i = [...m.items].filter(x => slugOf.has(x) && !x.procedural).sort((a, b) => speechTurns(b).length - speechTurns(a).length)[0];
+    if (!i || speechTurns(i).filter(t => t.speaker).length < 4) continue;
+    const ts = speechTurns(i);
+    const MAX = 8;
+    const named = ts.filter(t => t.speaker && words(t.text) > 40);
+    const q = named.find(t => /[.!?]/.test(skipGreeting(t.text))) ?? named[0];
+    const qsp = q?.speaker ? m.speakers[q.speaker] : null;
+    return `<section class="strip grow" aria-labelledby="latest-h">
+<h2 id="latest-h">Senast i fullmäktige</h2>
+<p class="ctx"><a href="${itemPath(m, i)}">${esc(itemTitle(i))}</a><span class="when">${esc(shortKommun(m.kommun.name))}, ${nb(dateSv(m.date))} · ${nb(plural(ts.length, "inlägg", "inlägg"))}</span></p>
+<ol>${stripRows(m, ts, t => turnUrl(m, i, t), MAX)}</ol>
+${ts.length > MAX ? `<p class="rest">Och ${plural(ts.length - MAX, "inlägg", "inlägg")} till.</p>` : ""}
+${q && qsp ? `<blockquote><p>”${esc(excerpt(skipGreeting(q.text), 32))}”</p><footer>${esc(qsp.name)} ${party(qsp.party, qsp.partyName)} · <a href="${turnUrl(m, i, q)}">Läs hela debatten</a></footer></blockquote>` : ""}
+</section>`;
+  }
+  return "";
+}
+function homePage(nTurns: number, nKommuner: number) {
   const topicCount = new Map<string, number>();
   for (const m of meetings) for (const i of m.items) if (debated(i)) for (const t of i.topics) topicCount.set(t, (topicCount.get(t) ?? 0) + 1);
   const body = `<div class="wrap">
 <section class="hero">
+<div>
 <h1>Vad sades i fullmäktige?</h1>
-<p class="lead">Talarlistan gör debatterna i Sveriges kommunfullmäktige sökbara. Se vem som sa vad i vilken fråga, med länk till kommunens egen inspelning.</p>
+<p class="lead">Debatterna i Sveriges kommunfullmäktige, sökbara: vem som sa vad, i vilken fråga, med tid i kommunens inspelning.</p>
 <form class="search" action="/sok/" method="get" role="search"><label class="sr" for="q">Sök i debatterna</label><input id="q" name="q" type="search" placeholder="Sök på ord, frågor eller namn" autocomplete="off"><button class="btn" type="submit">Sök</button></form>
-<div class="stats"><span><b>${nf.format(meetings.length)}</b> möten</span><span><b>${nf.format(covered.size)}</b> kommuner</span><span><b>${nf.format(nTurns)}</b> inlägg</span><span><b>${nf.format(nItems)}</b> debatterade punkter</span></div>
+<ul class="stats"><li>${count(meetings.length)} möten</li><li>${count(nKommuner)} kommuner</li><li>${count(nTurns)} inlägg</li></ul>
+</div>
+${latestStrip()}
 </section>
-<section class="section"><h2>Senaste mötena</h2><div class="grid">${meetings.slice(0, 9).map(m => meetingCard(m)).join("")}</div>
-<p class="more"><a href="/kommuner/">Alla kommuner</a></p></section>
+<section class="section"><h2>Senaste mötena</h2><div class="grid latest">${meetings.slice(0, 6).map(m => meetingCard(m)).join("")}</div>
+<p class="more"><a href="/moten/">Alla möten</a></p></section>
 <section class="section"><h2>Ämnen</h2><ul class="chips big">${[...topicCount].sort((a, b) => b[1] - a[1]).map(([t, n]) => `<li><a class="chip" href="/amne/${t}/">${esc(topicLabel.get(t))} <span class="n">${n}</span></a></li>`).join("")}</ul></section>
 <section class="section read"><h2>Så fungerar det</h2>
-<p>Kommunerna sänder sina fullmäktigemöten på webben. Talarlistan hämtar inspelningarna och låter en svensk taligenkänningsmodell från Kungliga biblioteket skriva ut vad som sägs. Namnen kommer från fullmäktiges talarsystem, eller från ordförandens ord när ordet lämnas över. Varje inlägg har en tid, så att du kan lyssna på originalet.</p>
+<p>Kommunerna sänder sina fullmäktigemöten på webben. Talarlistan hämtar inspelningarna och skriver ut vad som sägs med maskinell taligenkänning. Namnen kommer från fullmäktiges talarsystem, eller från ordförandens ord när ordet lämnas över. Varje inlägg har en tid, så att du kan lyssna på originalet.</p>
 <p class="more"><a href="/om/">Mer om metoden och vad den inte klarar</a></p></section>
 <section class="section read"><h2>För organisationer</h2>
-<p>Får du veta för sent när din fråga tas upp i en kommun? Vi bevakar debatterna och mejlar dig när frågan kommer upp. <a href="/bevakning/">Läs om bevakning</a>.</p></section>
+<p>Får du veta för sent när din fråga tas upp i en kommun? Vi bevakar debatterna och mejlar dig när frågan kommer upp.</p>
+<p class="more"><a href="/bevakning/">Läs om bevakning</a></p></section>
 </div>`;
   put("/", page({ path: "/", title: SITE.name, description: "Sök i vad som sägs i Sveriges kommunfullmäktige. Vem sa vad, i vilken fråga, med länk till inspelningen.", body, jsonld: { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, potentialAction: { "@type": "SearchAction", target: `${SITE.url}/sok/?q={q}`, "query-input": "required name=q" } } }));
 }
 
-function kommunerPage() {
-  const byCode = new Map<string, Meeting[]>();
-  for (const m of meetings) byCode.set(m.kommun.code, [...(byCode.get(m.kommun.code) ?? []), m]);
+function meetingsPage() {
+  const body = `<div class="wrap read">
+<div class="head top-gap"><h1>Alla möten</h1><p class="sub">${plural(meetings.length, "möte", "möten")}, det senaste först.</p></div>
+<ul class="list">${meetings.map(m => {
+    const n = m.items.filter(debated).length;
+    return `<li><span><a href="${meetingPath(m)}">${esc(shortKommun(m.kommun.name))}</a></span><span class="r">${nb(dateSv(m.date))} · ${nb(plural(n, "debatterad punkt", "debatterade punkter"))}</span></li>`;
+  }).join("")}</ul>
+</div>`;
+  put("/moten/", page({ path: "/moten/", title: "Alla möten", description: "Alla kommunfullmäktigemöten på Talarlistan, det senaste först.", body }));
+}
+
+function kommunerPage(byCode: Map<string, Meeting[]>) {
   const lans = [...new Set(kommuner.map(k => k.lan))].sort((a, b) => a.localeCompare(b, "sv"));
+  const covered = kommuner.filter(k => byCode.has(k.code)).sort((a, b) => a.name.localeCompare(b.name, "sv"));
   const body = `<div class="wrap">
-${crumbs([["Kommuner", null]])}
-<div class="head"><h1>Kommuner</h1><p class="sub">${byCode.size} av 290 kommuner är med. Fler läggs till varje vecka.</p></div>
-${lans.map(lan => `<section class="section"><h2>${esc(lan)}</h2><ul class="list">${kommuner.filter(k => k.lan === lan).sort((a, b) => a.name.localeCompare(b.name, "sv")).map(k => {
+<div class="head top-gap"><h1>Kommuner</h1><p class="sub">${byCode.size} av 290 kommuner är med. Fler läggs till varje vecka.</p></div>
+<section class="section"><h2>Med på Talarlistan</h2><ul class="chips big">${covered.map(k => { const ms = byCode.get(k.code)!; return `<li><a class="chip" href="/kommun/${kSlug(k.code)}/">${esc(k.name)} <span class="n">${ms.length}</span></a></li>`; }).join("")}</ul>
+<p class="small muted more">Saknas din kommun? <a href="mailto:${CONTACT}?subject=${encodeURIComponent("Lägg till en kommun")}">Skriv till oss</a>, så lägger vi till den om inspelningarna går att hämta.</p></section>
+<section class="section"><h2>Alla kommuner efter län</h2>
+${lans.map(lan => `<details class="more"><summary><span class="open">${esc(lan)} (${kommuner.filter(k => k.lan === lan).filter(k => byCode.has(k.code)).length} av ${kommuner.filter(k => k.lan === lan).length})</span><span class="close">${esc(lan)}</span></summary><ul class="list">${kommuner.filter(k => k.lan === lan).sort((a, b) => a.name.localeCompare(b.name, "sv")).map(k => {
     const ms = byCode.get(k.code);
-    return `<li>${ms ? `<a href="/kommun/${kSlug(k.code)}/">${esc(k.name)}</a>` : `<span class="muted">${esc(k.name)}</span>`}<span class="r">${ms ? `${ms.length} ${ms.length === 1 ? "möte" : "möten"}, senast ${dateSv(ms[0].date)}` : "Inte med än"}</span></li>`;
-  }).join("")}</ul></section>`).join("")}
+    return `<li>${ms ? `<a href="/kommun/${kSlug(k.code)}/">${esc(k.name)}</a>` : `<span class="muted">${esc(k.name)}</span>`}<span class="r">${ms ? `${plural(ms.length, "möte", "möten")}, senast ${nb(dateSv(ms[0].date))}` : "Inte med än"}</span></li>`;
+  }).join("")}</ul></details>`).join("")}
+</section>
 </div>`;
   put("/kommuner/", page({ path: "/kommuner/", title: "Kommuner", description: "Alla Sveriges 290 kommuner och vilka fullmäktigemöten som finns på Talarlistan.", body, section: "/kommuner/" }));
 }
 
 function topicsIndex(counts: Map<string, number>) {
   const body = `<div class="wrap read">
-${crumbs([["Ämnen", null]])}
-<div class="head"><h1>Ämnen</h1><p class="sub">Punkterna på dagordningen sorterade efter ämne.</p></div>
-<ul class="list">${TOPICS.map(t => `<li><a href="/amne/${t.slug}/">${esc(t.label)}</a><span class="r">${counts.get(t.slug) ?? 0} debatter</span></li>`).join("")}</ul>
+<div class="head top-gap"><h1>Ämnen</h1><p class="sub">Punkterna på dagordningen sorterade efter ämne.</p></div>
+<ul class="list">${TOPICS.map(t => { const n = counts.get(t.slug) ?? 0; return `<li>${n ? `<a href="/amne/${t.slug}/">${esc(t.label)}</a>` : `<span class="muted">${esc(t.label)}</span>`}<span class="r">${n ? plural(n, "debatt", "debatter") : "inga debatter än"}</span></li>`; }).join("")}</ul>
 </div>`;
   put("/amne/", page({ path: "/amne/", title: "Ämnen", description: "Debatter i kommunfullmäktige sorterade efter ämne: budget, skola, bostäder, vindkraft och mer.", body, section: "/amne/" }));
 }
 
 function searchPage() {
   const body = `<div class="wrap read">
-${crumbs([["Sök", null]])}
-<div class="head"><h1>Sök i debatterna</h1><p class="sub">Sök på ord, frågor eller namn. Filtrera på kommun, ämne och parti.</p></div>
+<div class="head top-gap"><h1>Sök i debatterna</h1><p class="sub">Sök på ord, frågor eller namn. Filtrera på kommun, ämne och parti.</p></div>
 <div id="search"></div>
+<noscript><p>Sökningen behöver JavaScript. Bläddra bland <a href="/kommuner/">kommunerna</a>, <a href="/amne/">ämnena</a> eller <a href="/moten/">alla möten</a> i stället.</p></noscript>
 </div>`;
   put("/sok/", page({
     path: "/sok/", title: "Sök", description: "Sök i vad som sägs i Sveriges kommunfullmäktige.", body, section: "/sok/", noindex: true,
     head: `<link rel="stylesheet" href="/pagefind/pagefind-ui.css">`,
-    scripts: `<script src="/pagefind/pagefind-ui.js"></script><script>
-window.addEventListener("DOMContentLoaded",function(){var ui=new PagefindUI({element:"#search",showSubResults:true,showImages:false,showEmptyFilters:false,resetStyles:false,excerptLength:28,translations:{placeholder:"Sök på ord, frågor eller namn",search_label:"Sök i debatterna",many_results:"[COUNT] träffar för ”[SEARCH_TERM]”",one_result:"1 träff för ”[SEARCH_TERM]”",zero_results:"Inga träffar för ”[SEARCH_TERM]”",load_more:"Visa fler träffar"}});var q=new URLSearchParams(location.search).get("q");if(q)ui.triggerSearch(q);});
-</script>`,
+    scripts: `<script src="/pagefind/pagefind-ui.js"></script>`,
   }));
 }
 
 function prose(path: string, title: string, description: string, html: string, section?: string) {
-  put(path, page({ path, title, description, section, body: `<div class="wrap read prose">${crumbs([[title, null]])}<div class="head"><h1>${esc(title)}</h1></div>${html}</div>` }));
+  put(path, page({ path, title, description, section, body: `<div class="wrap read prose"><div class="head top-gap"><h1>${esc(title)}</h1></div>${html}</div>` }));
 }
 
 // ---------- build ----------
 const byKommun = new Map<string, Meeting[]>();
 for (const m of meetings) byKommun.set(m.kommun.code, [...(byKommun.get(m.kommun.code) ?? []), m]);
+const nTurns = meetings.reduce((n, m) => n + m.items.reduce((k, i) => k + speakingTurns(i).length, 0), 0);
+const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+setStatus(`Uppdaterad ${nb(dateSv(today))} · ${nb(plural(byKommun.size, "kommun", "kommuner"))} · ${nb(plural(meetings.length, "möte", "möten"))} · ${nb(plural(nTurns, "inlägg", "inlägg"))}`);
 for (const m of meetings) meetingPage(m);
 for (const [code, ms] of byKommun) kommunPage(code, ms);
-for (const p of people.values()) if (p.matched || p.party) personPage(p);
+for (const p of people.values()) if (listed(p)) personPage(p);
 const tcounts = new Map<string, number>();
 for (const t of TOPICS) tcounts.set(t.slug, topicPage(t.slug));
 topicsIndex(tcounts);
-homePage();
-kommunerPage();
+homePage(nTurns, byKommun.size);
+meetingsPage();
+kommunerPage(byKommun);
 searchPage();
-const { aboutHtml, offerHtml, privacyHtml } = await import("./prose");
 prose("/om/", "Om Talarlistan", "Hur Talarlistan fungerar: inspelningar, taligenkänning, talarnamn och vad metoden inte klarar.", aboutHtml(meetings.length, byKommun.size, windMeta?.fetched ?? null), "/om/");
-prose("/bevakning/", "Bevakning för organisationer", "Få veta när din fråga tas upp i ett kommunfullmäktige, med vad som sades och av vem.", offerHtml(SITE.api, windExample()));
+put("/bevakning/", page({ path: "/bevakning/", title: "Bevakning för organisationer", description: "Få veta när din fråga tas upp i ett kommunfullmäktige, med vad som sades och av vem.", body: offerBody(SITE.api, windMail()) }));
 prose("/integritet/", "Integritet och rättelser", "Hur Talarlistan hanterar personuppgifter och hur du begär en rättelse.", privacyHtml());
-put("/404.html", page({ path: "/404.html", title: "Sidan finns inte", description: "Sidan finns inte.", noindex: true, body: `<div class="wrap read"><div class="head" style="margin-top:3rem"><h1>Sidan finns inte</h1><p class="sub">Den kan ha flyttats. <a href="/">Till startsidan</a> eller <a href="/sok/">sök</a>.</p></div></div>` }));
+put("/404.html", page({ path: "/404.html", title: "Sidan finns inte", description: "Sidan finns inte.", noindex: true, body: `<div class="wrap read"><div class="head top-gap"><h1>Sidan finns inte</h1><p class="sub">Den kan ha flyttats. <a href="/">Till startsidan</a> eller <a href="/sok/">sök</a>.</p></div></div>` }));
+
+// The Content-Security-Policy in vercel.json allows the one inline script by its hash; a changed script must change both.
+const themeHash = `'sha256-${createHash("sha256").update(THEME_SCRIPT).digest("base64")}'`;
+const vercel = readFileSync("vercel.json", "utf8");
+if (vercel.includes("Content-Security-Policy") && !vercel.includes(themeHash)) { console.error(`vercel.json: the CSP lacks the theme script's hash ${themeHash}`); process.exit(1); }
 
 if (existsSync(OUT)) rmSync(OUT, { recursive: true });
 for (const [p, html] of files) { const f = join(OUT, p); mkdirSync(dirname(f), { recursive: true }); await Bun.write(f, html); }
 cpSync("site/assets", join(OUT, "assets"), { recursive: true });
-const urls = [...files.keys()].filter(p => !p.includes("404") && !p.startsWith("/sok/")).map(p => p.replace(/index\.html$/, ""));
+const urls = [...files.keys()].map(p => p.replace(/index\.html$/, "")).filter(p => !p.includes("404") && !p.startsWith("/sok/") && !noIndex.has(p));
 await Bun.write(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE.url}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 await Bun.write(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
 // Which commit is live: Vercel builds from an upload without .git, so the deploy passes BUILD_COMMIT
 // (bunx vercel deploy --build-env BUILD_COMMIT=$(git rev-parse HEAD)); a local build asks git.
 const gitHead = () => { const p = Bun.spawnSync(["git", "rev-parse", "HEAD"], { stdout: "pipe", stderr: "pipe" }); return p.exitCode === 0 ? p.stdout.toString().trim() : null; };
 await Bun.write(join(OUT, "build.txt"), (process.env.BUILD_COMMIT || gitHead() || "unknown") + "\n");
-console.log(`${files.size} pages: ${meetings.length} meetings, ${byKommun.size} kommuner, ${[...people.values()].filter(p => p.matched || p.party).length} people`);
+console.log(`${files.size} pages: ${meetings.length} meetings, ${slugOf.size} debates, ${byKommun.size} kommuner, ${[...people.values()].filter(listed).length} people`);
 
 if (!process.argv.includes("--no-search")) {
   const p = Bun.spawnSync(["bunx", "pagefind@1", "--site", OUT, "--force-language", "sv"], { stdout: "pipe", stderr: "pipe" });
