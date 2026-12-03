@@ -230,7 +230,7 @@ details.more[open] > summary { margin-bottom: .5rem; }
 .pagefind-ui__filter-value { min-height: 44px; align-items: center; }
 .pagefind-ui__filter-label { flex: 1; min-height: 44px; display: flex; align-items: center; }
 .list > li > a, .list > li > span > a, .crumbs a { min-width: 44px; }
-.turn h3 a.who { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
+.turn h3 a.who { display: inline-block; padding-block: .8rem; margin-block: -.8rem; }
 @media (max-width: 640px), (pointer: coarse) {
   .toc a { min-height: 44px; align-items: center; }
 }
