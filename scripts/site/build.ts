@@ -156,13 +156,19 @@ const personUrl = (code: string, key: string) => { const p = people.get(code + "
 // ---------- text helpers ----------
 // A long speech is printed once: its opening sentences (up to n words), then the rest in a fold. Before, the
 // opening was printed twice, as the excerpt and again inside the fold (11 KB of the six-hour Ystad debate).
+/** The opening of a long speech: whole sentences, cut at the sentence end nearest n words between word 30 and 90,
+ * with at least 20 words left for the fold. A speech with no such cut is printed whole (design review pass 3: 16 of
+ * 2,395 openings stopped mid-sentence and the rest went on in lower case). */
 function splitHead(text: string, n = 55): [string, string] {
-  const sentences = text.match(/[^.!?]+[.!?]+["”]?|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) ?? [text];
-  const head: string[] = [];
-  let w = 0;
-  for (const s of sentences) { const k = words(s); if (head.length && w + k > n) break; head.push(s); w += k; }
-  if (head.length === 1 && w > n) { const ws = head[0].split(/\s+/); return [ws.slice(0, n).join(" "), [ws.slice(n).join(" "), ...sentences.slice(1)].join(" ")]; }
-  return [head.join(" "), sentences.slice(head.length).join(" ")];
+  const sentences = text.match(/[^.!?]+[.!?]+["”]?|[^.!?]+$/g)?.map(x => x.trim()).filter(Boolean) ?? [text];
+  const total = words(text);
+  let w = 0, best = -1, bestW = 0;
+  for (let k = 0; k < sentences.length - 1; k++) {
+    w += words(sentences[k]);
+    if (w > 90) break;
+    if (w >= 30 && total - w >= 20 && (best < 0 || Math.abs(w - n) < Math.abs(bestW - n))) { best = k; bestW = w; }
+  }
+  return best < 0 ? [text, ""] : [sentences.slice(0, best + 1).join(" "), sentences.slice(best + 1).join(" ")];
 }
 function paragraphs(text: string, per = 4): string[] {
   const sentences = text.match(/[^.!?]+[.!?]+["”]?|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) ?? [text];
@@ -252,12 +258,23 @@ function timeline(m: Meeting): string {
 </section>`;
 }
 /** The talarlista of one debate: one row per speech, a bar sized by speaking time. HTML list items. */
-function stripRows(m: Meeting, ts: Turn[], link: (t: Turn) => string, max = ts.length, skip = 0): string {
-  const longest = Math.max(1, ...ts.map(dur));
-  return ts.slice(skip, max).map((t, k) => {
+/** A speaking order's rows: consecutive speeches by the same person are one row, their time summed, linking to the
+ * first (Ystad § 17 listed Jennie Littgren at 1 s, 9 s and 20 s in a row; design review pass 3). */
+function runs(ts: Turn[]): { t: Turn; sec: number }[] {
+  const rows: { t: Turn; sec: number }[] = [];
+  for (const t of ts) {
+    const last = rows[rows.length - 1];
+    if (last && t.speaker && last.t.speaker === t.speaker) last.sec += dur(t); else rows.push({ t, sec: dur(t) });
+  }
+  return rows;
+}
+function stripRows(m: Meeting, ts: Turn[], link: (t: Turn) => string, max = Infinity, skip = 0): string {
+  const rows = runs(ts);
+  const longest = Math.max(1, ...rows.map(r => r.sec));
+  return rows.slice(skip, max).map(({ t, sec }, k) => {
     const sp = t.speaker ? m.speakers[t.speaker] : null;
     const who = sp ? `<span class="nm">${esc(sp.name)}</span>${party(sp.party, sp.partyName)}` : `<span class="nm muted">Talare utan namn</span>`;
-    return `<li><a href="${link(t)}"><span class="who">${who}</span><span class="bar"><span data-party="${pk(m, t)}" style="--w:${(dur(t) / longest).toFixed(3)};--i:${k}"></span></span><span class="t">${nb(span(dur(t)))}</span></a></li>`;
+    return `<li><a href="${link(t)}"><span class="who">${who}</span><span class="bar"><span data-party="${pk(m, t)}" style="--w:${(sec / longest).toFixed(3)};--i:${k}"></span></span><span class="t">${nb(span(sec))}</span></a></li>`;
   }).join("");
 }
 
@@ -295,11 +312,11 @@ function turnHtml(m: Meeting, t: Turn): string {
   const who = sp
     ? `${url ? `<a class="who" href="${url}">${esc(sp.name)}</a>` : esc(sp.name)} ${party(sp.party, sp.partyName)}`
     : `<span class="who unnamed">Talare utan namn</span>`;
-  const paras = paragraphs(t.text);
-  const n = words(t.text);
-  const [head, rest] = n <= 90 ? ["", ""] : splitHead(t.text);
-  const body = n <= 90
-    ? paras.map(p => `<p>${esc(p)}</p>`).join("")
+  const text = t.text.replace(/^(\P{L}*)(\p{Ll})/u, (_, lead, c) => lead + c.toUpperCase());
+  const n = words(text);
+  const [head, rest] = n <= 90 ? [text, ""] : splitHead(text);
+  const body = !rest
+    ? paragraphs(text).map(p => `<p>${esc(p)}</p>`).join("")
     : `<p>${esc(head)}<span class="cont"> …</span></p><details><summary><span class="open">Läs hela inlägget (${nf.format(n)}\u00a0ord)</span><span class="close">Visa mindre</span></summary>${paragraphs(rest).map(p => `<p>${esc(p)}</p>`).join("")}</details>`;
   const chairBit = !sp && words(t.text) < UNNAMED_SPEECH;
   const label = chairBit ? "Ordföranden och övrigt" : speakerLabel(m, t);
@@ -343,7 +360,11 @@ function itemPage(m: Meeting, i: Item, prev: Item | undefined, next: Item | unde
     // Desktop (design review pass 3, E1): the speeches in a reading column, the speaking order in a rail beside them
     // that stays in view. Phone: the same blocks in this order, the speaking order above the speeches as before. Every
     // part has the rail; a row links to the part that holds its speech.
-    const rail = ts.length > 1 ? `<aside class="rail strip gap grow" aria-labelledby="tl"><h2 id="tl">Talare i ordning</h2><ol>${stripRows(m, ts, link, ts.length > 12 ? 10 : ts.length)}</ol>${ts.length > 12 ? `<details class="more"><summary><span class="open">Visa alla ${ts.length} inlägg</span><span class="close">Visa färre</span></summary><ol start="11">${stripRows(m, ts, link, ts.length, 10)}</ol></details>` : ""}</aside>` : "";
+    // A later part's rail starts at that part's first speaker; "Visa alla" shows the whole order in place of the ten.
+    const rows = runs(ts), railFrom = k ? Math.max(0, rows.findIndex(r => (partOf.get(r.t) ?? 0) === k)) : 0;
+    const rail = ts.length > 1 ? `<aside class="rail strip gap grow" aria-labelledby="tl"><h2 id="tl">Talare i ordning</h2>${rows.length > 12
+      ? `<ol class="window"${railFrom ? ` start="${railFrom + 1}"` : ""}>${stripRows(m, ts, link, railFrom + 10, railFrom)}</ol><details class="more"><summary><span class="open">Visa alla ${ts.length} inlägg</span><span class="close">Visa färre</span></summary><ol>${stripRows(m, ts, link)}</ol></details>`
+      : `<ol>${stripRows(m, ts, link)}</ol>`}</aside>` : "";
     // One speech has no speaking order. On a desktop its rail shows the meeting's biggest other debates instead, or the
     // kommun's other meetings when this is the meeting's only debate (a quarter of all debates have one speech); a phone
     // has the crumbs and the pager for that, so it is hidden there.
@@ -631,7 +652,7 @@ function windMail(): string {
   if (!hits.length) return "";
   const kname = shortKommun(m.kommun.name);
   const day = dateSv(m.date).replace(/ \d{4}$/, "");
-  return `<article class="mail" aria-label="Exempel på ett larm">
+  return `<article class="mail" data-demo aria-label="Exempel på ett larm">
 <header><span>Från: <b>Talarlistan</b></span><span>Ämne: <b>Vindkraft i ${esc(kname)}: ${plural(mentions.length, "inlägg", "inlägg")} i fullmäktige ${esc(day)}</b></span></header>
 <div class="body">
 <p>Vindkraft nämndes under ${esc(itemLabel(i))}.${parties.length ? ` Partier som tog upp det: ${parties.map(p => esc(p)).join(", ")}.` : ""}</p>
@@ -673,7 +694,7 @@ function latestStrip(): string {
     const named = ts.filter(t => t.speaker && words(t.text) > 40);
     const q = named.find(t => /[.!?]/.test(skipGreeting(t.text))) ?? named[0];
     const qsp = q?.speaker ? m.speakers[q.speaker] : null;
-    return `<section class="strip latest grow" aria-labelledby="latest-h">
+    return `<section class="strip latest grow" data-demo aria-labelledby="latest-h">
 <h2 id="latest-h">Senast i fullmäktige</h2>
 <p class="ctx"><a href="${itemPath(m, i)}">${esc(itemTitle(i))}</a><span class="when">${esc(shortKommun(m.kommun.name))}, ${nb(dateSv(m.date))} · ${nb(plural(ts.length, "inlägg", "inlägg"))}</span></p>
 <ol>${stripRows(m, rows, t => turnUrl(m, i, t), MAX)}</ol>
@@ -817,7 +838,7 @@ searchPage();
 prose("/om/", "Om Talarlistan", "Hur Talarlistan fungerar: inspelningar, taligenkänning, talarnamn och vad metoden inte klarar.", aboutHtml(meetings.length, byKommun.size, windMeta?.fetched ?? null), "/om/");
 put("/bevakning/", page({ path: "/bevakning/", title: "Bevakning för organisationer", description: "Få veta när din fråga tas upp i ett kommunfullmäktige, med vad som sades och av vem.", body: offerBody(SITE.api, windMail()) }));
 prose("/integritet/", "Integritet och rättelser", "Hur Talarlistan hanterar personuppgifter och hur du begär en rättelse.", privacyHtml());
-put("/404.html", page({ path: "/404.html", title: "Sidan finns inte", description: "Sidan finns inte.", noindex: true, body: `<div class="wrap read"><div class="head top-gap"><h1>Sidan finns inte</h1><p class="sub">Den kan ha flyttats. <a href="/">Till startsidan</a> eller <a href="/sok/">sök</a>.</p></div></div>` }));
+put("/404.html", page({ path: "/404.html", title: "Sidan finns inte", description: "Sidan finns inte.", noindex: true, body: `<div class="wrap read"><div class="head top-gap"><h1>Sidan finns inte</h1><p class="sub">Den kan ha flyttats eller fått ett nytt namn.</p></div><p class="go"><a class="btn" href="/sok/">Sök i debatterna</a><a class="btn ghost" href="/">Till startsidan</a></p></div>` }));
 
 // The Content-Security-Policy in vercel.json allows the one inline script by its hash; a changed script must change both.
 const themeHash = `'sha256-${createHash("sha256").update(THEME_SCRIPT).digest("base64")}'`;
@@ -832,7 +853,12 @@ await Bun.write(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?
 await Bun.write(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
 // Which commit is live: Vercel builds from an upload without .git, so the deploy passes BUILD_COMMIT
 // (bunx vercel deploy --build-env BUILD_COMMIT=$(git rev-parse HEAD)); a local build asks git.
-const gitHead = () => { const p = Bun.spawnSync(["git", "rev-parse", "HEAD"], { stdout: "pipe", stderr: "pipe" }); return p.exitCode === 0 ? p.stdout.toString().trim() : null; };
+const gitHead = () => {
+  const p = Bun.spawnSync(["git", "rev-parse", "HEAD"], { stdout: "pipe", stderr: "pipe" });
+  if (p.exitCode !== 0) return null;
+  const dirty = Bun.spawnSync(["git", "status", "--porcelain", "--untracked-files=no"], { stdout: "pipe", stderr: "pipe" }).stdout.toString().trim();
+  return p.stdout.toString().trim() + (dirty ? "-dirty" : "");
+};
 await Bun.write(join(OUT, "build.txt"), (process.env.BUILD_COMMIT || gitHead() || "unknown") + "\n");
 console.log(`${files.size} pages: ${meetings.length} meetings, ${slugOf.size} debates, ${byKommun.size} kommuner, ${[...people.values()].filter(listed).length} people`);
 
