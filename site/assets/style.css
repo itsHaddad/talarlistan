@@ -422,6 +422,8 @@ mark { background: var(--mark); color: inherit; border-radius: 0; padding: 0 .1e
 .search-wrap { min-height: 100svh; }
 .search-wrap:has(.pagefind-ui__drawer:not(.pagefind-ui__hidden)) .search-start { display: none; }
 .search-start { margin-top: var(--s-6); }
+/* "Senast debatterat" sat on the chips with no gap. */
+.search-start .chips + h2 { margin-top: var(--s-6); }
 @media (min-width: 1100px) { .search-start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); column-gap: var(--s-7); } }
 /* While a search loads, a line runs along the foot of the field, inside its frame (app.js). With reduced motion it
    stands still, and the status line above the hits says what is happening. */
