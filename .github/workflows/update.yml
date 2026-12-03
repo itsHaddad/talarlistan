@@ -1,0 +1,45 @@
+# Weekly: find new council recordings, queue the latest meeting per kommun that is not transcribed yet, and
+# start the transcription. merge.yml takes over when that run finishes.
+name: update
+
+on:
+  schedule:
+    - cron: "0 4 * * 2" # Tuesdays 04:00 UTC: most councils meet on Monday evenings
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  queue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Find recordings
+        run: bun scripts/recordings.ts
+      - name: Queue new meetings
+        id: q
+        run: |
+          name="weekly-$(date -u +%F)"
+          # At most 40 recordings: one run's matrix holds 256 jobs, and a meeting is about five shards.
+          bun scripts/queue.ts "$name" --per 1 --max 40
+          n=$(jq length "queue/$name.json" 2>/dev/null || echo 0)
+          echo "batch=queue/$name.json" >> "$GITHUB_OUTPUT"
+          echo "shards=$n" >> "$GITHUB_OUTPUT"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/recordings.json queue/
+          git diff --cached --quiet || git commit -m "Weekly: new recordings and queue"
+          git push
+      - name: Start transcription
+        if: steps.q.outputs.shards != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/transcribe.yml/dispatches" \
+            -f ref=main -f "inputs[batch]=${{ steps.q.outputs.batch }}" -f "inputs[model]=small" -f "inputs[beam]=1"

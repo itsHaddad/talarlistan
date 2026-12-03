@@ -1,0 +1,34 @@
+# When a transcription run ends: merge its shards into whole transcripts, rebuild the meeting files and
+# commit them. Runs on partial success too; a meeting with a missing shard is left out until a re-run.
+name: merge
+
+on:
+  workflow_run:
+    workflows: [transcribe]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  merge:
+    if: github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Merge transcripts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bun scripts/fetch-transcripts.ts ${{ github.event.workflow_run.id }}
+      - name: Build meetings
+        run: bun scripts/build-meetings.ts
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/transcripts data/meetings
+          git diff --cached --quiet || git commit -m "Transcripts and meetings from run ${{ github.event.workflow_run.id }}"
+          git pull --rebase -q && git push

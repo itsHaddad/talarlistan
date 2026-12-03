@@ -11,7 +11,7 @@ on:
         required: true
       model:
         description: 'small | medium | large'
-        default: 'medium'
+        default: 'small'
       from:
         description: 'Start at this second (benchmarks)'
         default: '0'
@@ -20,7 +20,7 @@ on:
         default: '0'
       beam:
         description: 'Beam size; 1 = greedy'
-        default: '5'
+        default: '1'
 
 permissions:
   contents: read
