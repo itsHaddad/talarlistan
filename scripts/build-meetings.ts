@@ -73,6 +73,79 @@ function chairTakeovers(segs: Seg[], named: number[], chair: number[]): number[]
   return out;
 }
 
+// The speaker system switches a chapter a sentence early or late, so the chair's procedure sits at the start or end of
+// a member's turn: "Talarlistan är tom och vi har alltså bifallsyrkanden från Adam Rydstedt … Kan vi då besluta enligt
+// kommunstyrelsens förslag?" was a whole turn under Adam Rydstedt's name (Hudiksvall 23 February 2026, § 7; cold-user
+// round, 2026-12-03), and 56 turns ended with "Kan vi besluta enligt förslaget?". Whole Whisper segments of procedure
+// at either edge go to the chair; a turn with nothing else becomes the chair's. A segment that mixes the member's
+// words with the chair's stays with the member, so a turn is never cut inside the member's own sentences.
+const CHAIR_PROC = new RegExp([
+  "talarlistan är (?:tom|slut|uttömd)|är talarlistan (?:tom|slut)",
+  "(?:beredda?|redo) att gå till beslut",
+  "kan (?:då |nu |alltså )?(?:vi|fullmäktige|kommunfullmäktige) (?:då |nu |alltså )?(?:(?:kommun)?fullmäktige )?(?:gå till beslut|besluta|bifalla|godkänna|anta|avslå|välja)",
+  "är det rätt uppfattat|har jag uppfattat|jag uppfattar att|omröstning (?:är )?begärd|^beslut enligt",
+  "ni har hört (?:\\p{L}+ )?förslag|finns det (?:några |fler |andra )?(?:förslag|yrkanden)|är det (?:ytterligare |fler )?någon (?:mer |annan )?som (?:har yrkat|yrkar)",
+  "\\d+ ja-?röster|ja-?röster och|nej-?röster",
+  "ska vi (?:då )?(?:bifalla|besluta|avslå)",
+  "(?:bifalls|avslags|återremiss|tilläggs)?yrkanden? (?:från|av) ",
+  "(?:har )?yrkats bifall av|med bifall av",
+  "ställer (?:jag )?proposition|propositionsordning",
+  "finner (?:jag )?att (?:vi|fullmäktige|kommunfullmäktige|ärendet|det finns|det är|majoritet|bifall)",
+  "(?:vi|då) går (?:vi )?till beslut",
+  "debatten? (?:är )?(?:avslutad|slut)",
+  "ingen (?:mer|fler|annan) (?:har )?(?:begärt|anmält|är anmäld)|inga (?:fler|mer) talare",
+  "ordet är fritt",
+  "replikskiftet (?:\\p{L}+ ){0,8}är (?:avslutat|över|slut)|(?:då )?går vi (?:tillbaka |vidare )?(?:till|på) talarlistan",
+  "frågar (?:jag )?(?:alltså |därför |då )?(?:kommun)?fullmäktige",
+  "(?:vi )?har (?:bara |alltså |då )?(?:ett|två|tre) (?:förslag|yrkanden?)|det finns (?:bara )?ett förslag",
+].join("|"), "iu");
+const HANDOVER = /varsågo\p{L}*|begär(?:t|s)? (?:ordet|replik)|nästa talare|(?:ger jag|går) ordet (?:till|vidare)|\bhar ordet\b|lämnar (?:jag )?ordet (?:till|över)/iu;
+const FILLER = /^(?:tack(?:\s+så(?:\s+(?:hemskt|väldigt|jätte))?\s+mycket)?(?:\s+för\s+(?:det|ordet))?|ja|nej|bra|okej|då\s+gör\s+vi\s+så|då\s+är\s+det\s+(?:så\s+)?beslutat|så\s+beslutas?|beslutat)[\s.!?…,]*$/i;
+// The chair reading out who speaks next: "Då är det Peter Asp-Wilén, Sverigedemokraterna. Därefter Ulrika Högberg."
+const NEXT_SPEAKER = /^(?:[Oo]ch )?(?:[Dd]ärefter|[Ss]edan|[Ee]fter (?:det|henne|honom)|[Dd]å är det|[Nn]ästa är)\s+(?:till\s+|är det\s+|kommer\s+|har vi\s+)?\p{Lu}\p{Ll}+(?:[ -]\p{Lu}\p{Ll}+)+/u;
+type Kind = "speech" | "chair" | "handover" | "filler";
+function segKind(t: string): Kind {
+  const ss = t.match(/[^.!?…]+[.!?…]*/g)?.map(x => x.trim()).filter(Boolean) ?? [];
+  if (ss.every(x => FILLER.test(x))) return "filler";
+  if (!ss.every(x => FILLER.test(x) || CHAIR_PROC.test(x) || HANDOVER.test(x) || NEXT_SPEAKER.test(x))) return "speech";
+  return ss.some(x => CHAIR_PROC.test(x)) ? "chair" : "handover";
+}
+function chairEdges(turns: Turn[], segs: Seg[]): Turn[] {
+  const out: (Turn & { moved?: true })[] = [];
+  const join = (xs: Seg[]) => xs.map(x => x.t).join(" ").trim();
+  for (const t of turns) {
+    if (!t.speaker || t.hidden || !t.text) { out.push(t); continue; }
+    const xs = segs.filter(x => (x.s + x.e) / 2 >= t.start && (x.s + x.e) / 2 < t.end);
+    const ks = xs.map(x => segKind(x.t));
+    // Whisper cuts sentences into segments: one that starts in lower case after a segment that ends mid-sentence goes
+    // on with that segment ("… bifallsyrkanden från Adam Rydstedt" + "och Moderaterna till förslaget.").
+    for (let k = 1; k < xs.length; k++) if (/^\P{L}*\p{Ll}/u.test(xs[k].t) && !/[.!?…]\P{L}*$/u.test(xs[k - 1].t)) ks[k] = ks[k - 1];
+    const procedure = (k: Kind) => k === "chair" || k === "handover";
+    if (!xs.length || !ks.some(procedure)) { out.push(t); continue; }
+    if (!ks.includes("speech")) { out.push({ ...t, speaker: null, label: null, moved: true }); continue; }
+    // The member's part runs from the first to the last segment of their own words; fillers next to it stay theirs.
+    let a = ks.indexOf("speech"), b = ks.lastIndexOf("speech") + 1;
+    while (a > 0 && ks[a - 1] === "filler") a--;
+    while (b < xs.length && ks[b] === "filler") b++;
+    if (!ks.slice(0, a).some(procedure)) a = 0;
+    if (!ks.slice(b).some(procedure)) b = xs.length;
+    const start = a ? xs[a].s : t.start, end = b < xs.length ? xs[b].s : t.end;
+    if (a) out.push({ start: t.start, end: start, speaker: null, label: null, text: join(xs.slice(0, a)), moved: true });
+    out.push({ ...t, start, end, text: a || b < xs.length ? join(xs.slice(a, b)) : t.text });
+    if (b < xs.length) out.push({ start: end, end: t.end, speaker: null, label: null, text: join(xs.slice(b)), moved: true });
+  }
+  // A moved part joins the chair's turn right next to it, so the page does not show the chair twice in a row.
+  const merged: (Turn & { moved?: true })[] = [];
+  for (const t of out) {
+    const prev = merged[merged.length - 1];
+    if (prev && (prev.moved || t.moved) && !prev.speaker && !t.speaker && !prev.hidden && !t.hidden && Math.abs(prev.end - t.start) < 0.5) {
+      prev.end = t.end; prev.text = [prev.text, t.text].filter(Boolean).join(" "); continue;
+    }
+    merged.push({ ...t });
+  }
+  return merged.map(({ moved, ...t }) => t);
+}
+
 function itemNumber(raw: string): { n: string | null; title: string } {
   const m = raw.match(/^(\d+(?:\.\d+)*)\.?\s+(.*)$/) ?? raw.match(/^§\s*(\d+)\s*(.*)$/);
   if (!m) return { n: null, title: raw };
@@ -300,6 +373,7 @@ function build(id: string): Meeting | null {
   }
   // Splitting can leave a continuation with nothing in it.
   const kept = out.filter((i, k) => i.turns.length || i.end > i.start || k === 0);
+  for (const item of kept) item.turns = chairEdges(item.turns, segs);
   // Text before the first chapter or between chapters with no speaker: keep it as the chair's/procedure turn (speaker null).
   return {
     id, kommun: { code, name: kName, slug: slugify(kName) }, date: rec.date ?? meta.title.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "",

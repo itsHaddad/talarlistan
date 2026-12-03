@@ -78,6 +78,9 @@
   // ---- pilot form: Swedish errors under each field, a status line instead of an alert ----
   var form = document.getElementById("pilot");
   if (form) {
+    // "Be om Ånge" on the search page links here with ?bevaka=Ånge: the kommun is filled in, the rest is the visitor's.
+    var want = new URLSearchParams(location.search).get("bevaka"), watch = document.getElementById("f-watch");
+    if (want && watch && !watch.value) watch.value = want.slice(0, 60) + " kommun";
     var MSG = {
       name: "Skriv ditt namn.",
       org: "Skriv vilken organisation du kommer från.",
@@ -125,7 +128,37 @@
       var msg = box.querySelector(".pagefind-ui__message");
       box.classList.toggle("busy", (!!msg && /^Söker/.test(msg.textContent)) || !!box.querySelector(".pagefind-ui__loading"));
     }).observe(box, { childList: true, subtree: true, characterData: true });
+    // A kommun named in the query gets a line above the hits: a link to its page, or the plain fact that it is not covered
+    // yet and a way to ask for it. Names that are also common words ("Mark", "Berg", "Vara") count only as the whole query.
+    var kommuner = []; try { kommuner = JSON.parse(box.dataset.kommuner || "[]"); } catch (e) {}
+    var covered = kommuner.filter(function (k) { return k[1]; }).length;
+    var COMMON = { ale: 1, berg: 1, bjuv: 1, habo: 1, heby: 1, hjo: 1, kil: 1, lund: 1, mark: 1, mora: 1, nora: 1, orsa: 1, osby: 1, sala: 1, vara: 1 };
+    var lc = function (s) { return s.toLocaleLowerCase("sv").replace(/[^a-z0-9åäöéü -]+/g, " ").replace(/\s+/g, " ").trim(); };
+    var html = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+    var note = document.createElement("p"); note.className = "kommun-note"; note.setAttribute("role", "status"); note.hidden = true;
+    var kommunIn = function (q) {
+      var n = " " + lc(q) + " ", best = null;
+      kommuner.forEach(function (k) {
+        var name = lc(k[0]), whole = [name, name + "s", name + " kommun", name + "s kommun"].indexOf(lc(q)) >= 0;
+        var inside = !COMMON[name] && (n.indexOf(" " + name + " ") >= 0 || n.indexOf(" " + name + "s ") >= 0);
+        if ((whole || inside) && (!best || name.length > lc(best[0]).length)) best = k;
+      });
+      return best;
+    };
+    var showNote = function (q) {
+      var k = q ? kommunIn(q) : null;
+      if (!k) { note.hidden = true; note.textContent = ""; return; }
+      var name = html(k[0]);
+      note.innerHTML = k[1]
+        ? "<span><b>" + name + "</b> är med.</span> <a href=\"" + k[1] + "\">Alla möten och debatter i " + name + "</a>"
+        : "<span><b>" + name + "</b> är inte med än: Talarlistan har " + covered + " av " + kommuner.length + " kommuner, så träffarna nedan kommer från andra kommuner.</span> <a href=\"/bevakning/?bevaka=" + encodeURIComponent(k[0]) + "#pilot\">Be om " + name + "</a> <a href=\"/kommuner/\">Se vilka som är med</a>";
+      note.hidden = false;
+    };
+    var place = function () { var f = box.querySelector(".pagefind-ui__form"), d = box.querySelector(".pagefind-ui__drawer"); if (f && note.parentNode !== f) f.appendChild(note); if (f && d && note.nextSibling !== d) f.insertBefore(note, d); };
+    place();
+    box.addEventListener("input", function (e) { if (e.target.matches && e.target.matches(".pagefind-ui__search-input")) showNote(e.target.value); });
+    new MutationObserver(place).observe(box, { childList: true, subtree: true });
     var q = new URLSearchParams(location.search).get("q");
-    if (q) ui.triggerSearch(q);
+    if (q) { ui.triggerSearch(q); showNote(q); }
   }
 })();

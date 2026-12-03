@@ -544,3 +544,7 @@ details.more[open] > summary .open, details.more:not([open]) > summary .close { 
 .go { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-5) 0 0; }
 /* A card's title link covers the card (::after); its own box is a full target too, for audits that measure the link. */
 .card h3 a { display: inline-block; padding-block: calc((var(--tap) - 1lh) / 2); margin-block: calc((1lh - var(--tap)) / 2); }
+/* The search page's line about a kommun named in the query: above the hits, its links full targets. */
+#search .kommun-note { flex-basis: 100%; margin: var(--s-3) 0 0; padding: var(--s-2) var(--s-4); border-radius: var(--r-sm); background: var(--accent-bg); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-4); }
+#search .kommun-note > span { flex-basis: 100%; padding-block: var(--s-2) 0; }
+#search .kommun-note a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }

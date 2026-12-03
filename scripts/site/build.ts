@@ -785,10 +785,13 @@ ${(() => {
   put("/amne/", page({ path: "/amne/", title: "Ämnen", description: "Debatter i kommunfullmäktige sorterade efter ämne: budget, skola, bostäder, vindkraft och mer.", body, section: "/amne/" }));
 }
 
-function searchPage() {
+function searchPage(byCode: Map<string, Meeting[]>) {
+  // Every kommun with its page, or null when it is not covered yet: app.js says so above the hits when the query names
+  // one (cold-user round, 2026-12-03: "Ånge" gave 97 hits from other kommuner and never said Ånge is not covered).
+  const list = kommuner.map(k => [k.name, byCode.has(k.code) ? `/kommun/${kSlug(k.code)}/` : null]);
   const body = `<div class="wrap read">
 <div class="head top-gap"><h1>Sök i debatterna</h1><p class="sub">Sök på ord, frågor eller namn. Filtrera på kommun, ämne och parti.</p></div>
-<div id="search"></div>
+<div id="search" data-kommuner="${esc(JSON.stringify(list))}"></div>
 <noscript><p>Sökningen behöver JavaScript. Bläddra bland <a href="/kommuner/">kommunerna</a>, <a href="/amne/">ämnena</a> eller <a href="/moten/">alla möten</a> i stället.</p></noscript>
 </div>`;
   put("/sok/", page({
@@ -834,7 +837,7 @@ topicsIndex(tcounts);
 homePage(nTurns, byKommun.size);
 meetingsPage();
 kommunerPage(byKommun);
-searchPage();
+searchPage(byKommun);
 prose("/om/", "Om Talarlistan", "Hur Talarlistan fungerar: inspelningar, taligenkänning, talarnamn och vad metoden inte klarar.", aboutHtml(meetings.length, byKommun.size, windMeta?.fetched ?? null), "/om/");
 put("/bevakning/", page({ path: "/bevakning/", title: "Bevakning för organisationer", description: "Få veta när din fråga tas upp i ett kommunfullmäktige, med vad som sades och av vem.", body: offerBody(SITE.api, windMail()) }));
 prose("/integritet/", "Integritet och rättelser", "Hur Talarlistan hanterar personuppgifter och hur du begär en rättelse.", privacyHtml());
