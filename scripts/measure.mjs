@@ -371,6 +371,9 @@ export async function motionFinals() {
   for (const a of anims) add(a.effect && a.effect.target, a.effect && a.effect.pseudoElement, a.animationName || a.transitionProperty || a.id || "animation", endless(a));
   for (const e of m.animEls) add(e.el, e.pseudo, e.name, false);
   await Promise.race([Promise.all(anims.filter(a => !endless(a)).map(a => a.finished.catch(() => null))), new Promise(r => setTimeout(r, 5000))]);
+  // A long stagger can outlast the wait (Ystad's six-hour debate: 243 bars, some at scaleX 0.998 after 5 s). Jump
+  // those to their end, so the recorded state is where full motion ends and not where it happened to be.
+  for (const a of anims) if (!endless(a) && a.playState !== "finished") try { a.finish(); } catch { /* not finishable */ }
   return [...seen.values()].map(t => ({ path: t.path, pseudo: t.pseudo, name: t.name, infinite: t.infinite, desc: t.desc, state: t.infinite ? null : h.state(t.el, t.pseudo) }));
 }
 
