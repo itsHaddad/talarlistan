@@ -1,0 +1,469 @@
+{
+ "id": "halmstad-2026-10-22",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/B2vjpfuMCHOrNhL5vrQb0A",
+ "mediaid": "B2vjpfuMCHOrNhL5vrQb0A",
+ "title": "Kommunfullmäktige",
+ "description": "torsdagen den 22 oktober 2026.",
+ "chapters": [
+  {
+   "title": "Mötet öppnar",
+   "start": 865.53417,
+   "level": 0
+  },
+  {
+   "title": "Kommunrevisionen informerar",
+   "start": 1225.694165,
+   "level": 0
+  },
+  {
+   "title": "Torbjörn Johansson (C)",
+   "start": 1226.562211,
+   "level": 1
+  },
+  {
+   "title": "Peter Nofors (S)",
+   "start": 1347.19854,
+   "level": 1
+  },
+  {
+   "title": "Ledamöternas frågestund",
+   "start": 1918.352716,
+   "level": 0
+  },
+  {
+   "title": "Ann-Charlott Mankell (HFH)",
+   "start": 1938.789463,
+   "level": 1
+  },
+  {
+   "title": "Stefan Pålsson (S)",
+   "start": 2012.513561,
+   "level": 1
+  },
+  {
+   "title": "Willy Schütt (V)",
+   "start": 2168.634758,
+   "level": 1
+  },
+  {
+   "title": "Urszula Hansson (S)",
+   "start": 2277.194497,
+   "level": 1
+  },
+  {
+   "title": "Christofer Lundholm (M)",
+   "start": 2470.473824,
+   "level": 1
+  },
+  {
+   "title": "Stefan Pålsson (S)",
+   "start": 2513.570175,
+   "level": 1
+  },
+  {
+   "title": "Christofer Lundholm (M)",
+   "start": 2625.186006,
+   "level": 1
+  },
+  {
+   "title": "Johnny Bodmar (KD)",
+   "start": 2685.863722,
+   "level": 1
+  },
+  {
+   "title": "1 Val av justerare",
+   "start": 2886.945259,
+   "level": 0
+  },
+  {
+   "title": "2 Anmälningsärenden",
+   "start": 2929.664308,
+   "level": 0
+  },
+  {
+   "title": "3 Valärenden",
+   "start": 2942.569769,
+   "level": 0
+  },
+  {
+   "title": "4 Beslut om bolagsordning, styrelse och lekmannarevisor med suppleant i Oskarström Valhalla Fastigheterna AB",
+   "start": 2990.498205,
+   "level": 0
+  },
+  {
+   "title": "5 Revidering av bolagsordning i Halmstad Koltrasten AB",
+   "start": 3073.548309,
+   "level": 0
+  },
+  {
+   "title": "6 Delårsbokslut 2 för Halmstads kommun januari - augusti 2026",
+   "start": 3126.309827,
+   "level": 0
+  },
+  {
+   "title": "Torbjörn Johansson (C)",
+   "start": 3173.853736,
+   "level": 1
+  },
+  {
+   "title": "Ella Kardemark (KD)",
+   "start": 3236.615864,
+   "level": 1
+  },
+  {
+   "title": "7 Beslut om skattesats för år 2027",
+   "start": 3358.365106,
+   "level": 0
+  },
+  {
+   "title": "Christofer Lundholm (M)",
+   "start": 3409.021128,
+   "level": 1
+  },
+  {
+   "title": "Stefan Pålsson (S) - Replik",
+   "start": 3568.55365,
+   "level": 1
+  },
+  {
+   "title": "Christofer Lundholm (M) - Genmäle",
+   "start": 3659.829696,
+   "level": 1
+  },
+  {
+   "title": "8 Antagande av taxa enligt miljöbalken",
+   "start": 3751.448224,
+   "level": 0
+  },
+  {
+   "title": "Carin Sundin (M)",
+   "start": 3823.838891,
+   "level": 1
+  },
+  {
+   "title": "Ella Kardemark (KD)",
+   "start": 3932.135346,
+   "level": 1
+  },
+  {
+   "title": "Victor Rundqvist (C)",
+   "start": 3970.659482,
+   "level": 1
+  },
+  {
+   "title": "Hanne Göransson (MP)",
+   "start": 4085.225125,
+   "level": 1
+  },
+  {
+   "title": "9 Antagande av kommunfullmäktiges vattentjänstplan för Halmstads kommun",
+   "start": 4155.037643,
+   "level": 0
+  },
+  {
+   "title": "Martin Lindqvist (MP)",
+   "start": 4208.618142,
+   "level": 1
+  },
+  {
+   "title": "12 Motion om lunch till självkostnadspris för ålderspensionärer i Halmstads kommuns kommunala grundskolor",
+   "start": 4404.416929,
+   "level": 0
+  },
+  {
+   "title": "Åsa Nilsson (SD)",
+   "start": 4442.936217,
+   "level": 1
+  },
+  {
+   "title": "Magnus Rinbom (S)",
+   "start": 4762.311326,
+   "level": 1
+  },
+  {
+   "title": "Willy Schütt (V)",
+   "start": 4855.291549,
+   "level": 1
+  },
+  {
+   "title": "Alexandra Olsen Olander (SD)",
+   "start": 4894.631602,
+   "level": 1
+  },
+  {
+   "title": "Luis Soto (V)",
+   "start": 4913.431642,
+   "level": 1
+  },
+  {
+   "title": "Eva Sjögren (M)",
+   "start": 4932.191627,
+   "level": 1
+  },
+  {
+   "title": "Willy Schütt (V) - Replik",
+   "start": 5003.871668,
+   "level": 1
+  },
+  {
+   "title": "Eva Sjögren (M) - Genmäle",
+   "start": 5040.202806,
+   "level": 1
+  },
+  {
+   "title": "Åsa Nilsson (SD) - Replik",
+   "start": 5068.227962,
+   "level": 1
+  },
+  {
+   "title": "Eva Sjögren (M) - Genmäle",
+   "start": 5082.176964,
+   "level": 1
+  },
+  {
+   "title": "Jenny Sjöstedt (S)",
+   "start": 5109.981671,
+   "level": 1
+  },
+  {
+   "title": "Ann-Charlott Mankell (HFH)",
+   "start": 5192.160167,
+   "level": 1
+  },
+  {
+   "title": "Hanne Göransson (MP)",
+   "start": 5226.186921,
+   "level": 1
+  },
+  {
+   "title": "Johnny Bodmar (KD)",
+   "start": 5305.559162,
+   "level": 1
+  },
+  {
+   "title": "13 Motion för att bidra till en ekonomiskt hållbar flygplats",
+   "start": 5499.604215,
+   "level": 0
+  },
+  {
+   "title": "Christofer Lundholm (M)",
+   "start": 5540.144723,
+   "level": 1
+  },
+  {
+   "title": "Lars Larsson (SD)",
+   "start": 5623.372134,
+   "level": 1
+  },
+  {
+   "title": "Lars-Göran Nilsson (KD)",
+   "start": 5740.557812,
+   "level": 1
+  },
+  {
+   "title": "Lars Larsson (SD) - Replik",
+   "start": 5881.032867,
+   "level": 1
+  },
+  {
+   "title": "Dag Hultefors (M)",
+   "start": 5925.361043,
+   "level": 1
+  },
+  {
+   "title": "Mathilda Lilja Christiansson (M)",
+   "start": 6363.245007,
+   "level": 1
+  },
+  {
+   "title": "Stefan Pålsson (S)",
+   "start": 6412.614752,
+   "level": 1
+  },
+  {
+   "title": "Dag Hultefors (M) - Replik",
+   "start": 6596.523565,
+   "level": 1
+  },
+  {
+   "title": "Stefan Pålsson (S) - Genmäle",
+   "start": 6669.190606,
+   "level": 1
+  },
+  {
+   "title": "Christofer Lundholm (M) - Replik",
+   "start": 6727.952739,
+   "level": 1
+  },
+  {
+   "title": "Roger Krook (HFH)",
+   "start": 6834.501237,
+   "level": 1
+  },
+  {
+   "title": "Hanne Göransson (MP)",
+   "start": 6875.781175,
+   "level": 1
+  },
+  {
+   "title": "Christofer Lundholm (M) - Replik",
+   "start": 6936.307312,
+   "level": 1
+  },
+  {
+   "title": "Hanne Göransson (MP) - Genmäle",
+   "start": 6990.94857,
+   "level": 1
+  },
+  {
+   "title": "Lars Larsson (SD) - Replik",
+   "start": 7070.167409,
+   "level": 1
+  },
+  {
+   "title": "Hanne Göransson (MP) - Genmäle",
+   "start": 7120.371561,
+   "level": 1
+  },
+  {
+   "title": "Niclas Bexelius (L)",
+   "start": 7155.326686,
+   "level": 1
+  },
+  {
+   "title": "Dag Hultefors (M) - Replik",
+   "start": 7218.569436,
+   "level": 1
+  },
+  {
+   "title": "Niclas Bexelius (L) - Genmäle",
+   "start": 7337.666291,
+   "level": 1
+  },
+  {
+   "title": "Dag Hultefors (M) - Replik",
+   "start": 7392.4102,
+   "level": 1
+  },
+  {
+   "title": "Kim Karlsson (S)",
+   "start": 7472.642242,
+   "level": 1
+  },
+  {
+   "title": "14 Motion om HVB-hem i egen regi",
+   "start": 9447.729184,
+   "level": 0
+  },
+  {
+   "title": "Åsa Nilsson (SD)",
+   "start": 9500.080304,
+   "level": 1
+  },
+  {
+   "title": "Tord Johansson (S)",
+   "start": 9683.678828,
+   "level": 1
+  },
+  {
+   "title": "Morgan Gripson (HFH)",
+   "start": 9917.370981,
+   "level": 1
+  },
+  {
+   "title": "Christofer Lundholm (M) - Replik",
+   "start": 9983.254248,
+   "level": 1
+  },
+  {
+   "title": "15 Motion om att uppföra en badbrygga på Östra stranden",
+   "start": 10105.462287,
+   "level": 0
+  },
+  {
+   "title": "Lars Larsson (SD)",
+   "start": 10149.112871,
+   "level": 1
+  },
+  {
+   "title": "Kim Pettersson (KD)",
+   "start": 10274.678223,
+   "level": 1
+  },
+  {
+   "title": "Anita A'son Strandahl (M)",
+   "start": 10374.833578,
+   "level": 1
+  },
+  {
+   "title": "Hanne Göransson (MP)",
+   "start": 10501.620844,
+   "level": 1
+  },
+  {
+   "title": "16 Motion om att restaurera obelisken i Fyllebro",
+   "start": 10630.076581,
+   "level": 0
+  },
+  {
+   "title": "Lars Larsson (SD)",
+   "start": 10666.519305,
+   "level": 1
+  },
+  {
+   "title": "Sandra Löberg Erlandsson (S)",
+   "start": 10772.068162,
+   "level": 1
+  },
+  {
+   "title": "Lars Larsson (SD) - Replik",
+   "start": 10920.078981,
+   "level": 1
+  },
+  {
+   "title": "Sandra Löberg Erlandsson (S) - Genmäle",
+   "start": 10974.401808,
+   "level": 1
+  },
+  {
+   "title": "Christofer Lundholm (M)",
+   "start": 10997.80815,
+   "level": 1
+  },
+  {
+   "title": "17 Motion om att stötta ungas jaktintress",
+   "start": 11178.266909,
+   "level": 0
+  },
+  {
+   "title": "Christofer Lundholm (M)",
+   "start": 11223.238908,
+   "level": 1
+  },
+  {
+   "title": "Niklas Johansson (SD)",
+   "start": 11343.572131,
+   "level": 1
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/Q/0/Q0BOp7bnEf2Dxmbv7JQarw_webvtt.vtt?auth=7Fpng879X8ZKdd2nPm9j6XRiyA8PX2kSdoumOoY4_y0VevUsP6cKXYYwR7pnM9kMzuvqQAbhMzgdlYuChw7Z9Mi4XRLUMS7w1_AJ1ltloWw",
+ "poster": "https://qcdn.screen9.com/acc/2/N/2Nqg6R-C16WtQymvkhj9_A_image/image.jpg?v=1",
+ "from": 0,
+ "audioSec": 11614.992875,
+ "audio": {
+  "pick": "mix",
+  "gain": 2.84,
+  "rms": {
+   "left": 1114,
+   "right": 1114,
+   "mix": 1114
+  }
+ },
+ "model": "small",
+ "whisperSec": 2283,
+ "fetchSec": 162,
+ "transcribedAt": "2026-12-03T00:29:09.641Z",
+ "shards": 5
+}

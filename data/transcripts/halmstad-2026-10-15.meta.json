@@ -1,0 +1,89 @@
+{
+ "id": "halmstad-2026-10-15",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/shADHIXFqfhECLRQAVpTXg",
+ "mediaid": "shADHIXFqfhECLRQAVpTXg",
+ "title": "Kommunfullmäktige",
+ "description": "torsdagen den 15 oktober 2026.",
+ "chapters": [
+  {
+   "title": "Mötet öppnar",
+   "start": 837.780656,
+   "level": 0
+  },
+  {
+   "title": "1 Val av justerare",
+   "start": 1300.603524,
+   "level": 0
+  },
+  {
+   "title": "2 Val av kommunfullmäktiges presidium",
+   "start": 1318.922154,
+   "level": 0
+  },
+  {
+   "title": "3 Val av kommunfullmäktiges valberedning",
+   "start": 1516.738351,
+   "level": 0
+  },
+  {
+   "title": "4 Val av kommunstyrelse",
+   "start": 1654.368788,
+   "level": 0
+  },
+  {
+   "title": "5 Val av kommunråd",
+   "start": 2830.059611,
+   "level": 0
+  },
+  {
+   "title": "6 Val krisledningsnämnd",
+   "start": 2923.165775,
+   "level": 0
+  },
+  {
+   "title": "7 Val av kommunrevision",
+   "start": 2989.104766,
+   "level": 0
+  },
+  {
+   "title": "8 Anmälan av gruppledare i kommunfullmäktige",
+   "start": 3110.506704,
+   "level": 0
+  },
+  {
+   "title": "9 Val av ledamöter i kommun- och regionledningsforum i Region Halland",
+   "start": 3171.547271,
+   "level": 0
+  },
+  {
+   "title": "10 Valärenden",
+   "start": 3218.969486,
+   "level": 0
+  },
+  {
+   "title": "11 Anmälan om ändrat gruppledarskap",
+   "start": 3254.741315,
+   "level": 0
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/A/i/AitCc3ZOez9ghlZG-QO5Sw_webvtt.vtt?auth=8RW6AQ9mEyqqkwNgDliOBe8o3ZH16b5_G2ea7zONeBpCECK2o4MQfBKwIxVsEU8n7RzwRSZxmrt0s_-nLeReKnKVlNBE7Va_PEKlgHRjKJY",
+ "poster": "https://qcdn.screen9.com/acc/2/N/2Nqg6R-C16WtQymvkhj9_A_image/image.jpg?v=1",
+ "from": 0,
+ "audioSec": 3485.013375,
+ "audio": {
+  "pick": "mix",
+  "gain": 2.29,
+  "rms": {
+   "left": 1637,
+   "right": 1638,
+   "mix": 1637
+  }
+ },
+ "model": "small",
+ "whisperSec": 523,
+ "fetchSec": 179,
+ "transcribedAt": "2026-12-03T00:31:37.338Z",
+ "shards": 2
+}
