@@ -88,12 +88,17 @@ const audio = { pick, gain: Number(gain.toFixed(2)), rms: { left: Math.round(rms
 console.log(`audio ${(audioSec / 60).toFixed(1)} min fetched in ${dl.sec.toFixed(0)} s; channels ${JSON.stringify(audio.rms)} -> ${pick}, gain ${audio.gain}`);
 
 const bin = join(homedir(), "whisper/bin/whisper-cli");
-const w = await run([
+// Under a second of audio: the shard starts past the end of a recording shorter than its stated length
+// (Heby 2026-11-24, shard 03 at 2 h). Whisper cannot read an empty WAV, and one failed shard leaves the whole
+// meeting out of the merge, so an empty shard is an empty transcript.
+const empty = frames < 16000;
+if (empty) await Bun.write(join(out, `${name}.json`), JSON.stringify({ transcription: [] }));
+const w = empty ? { sec: 0 } : await run([
   bin, "-m", join(homedir(), `models/kb-whisper-${model}-q5_0.bin`), "-f", wav, "-l", "sv", "-t", String(threads),
   "--vad", "-vm", join(homedir(), "models/ggml-silero-v5.1.2.bin"), "-bs", beam, "-oj", "-of", join(out, name), "-np",
 ], "whisper");
-const rtf = w.sec / audioSec;
-console.log(`whisper ${model} beam ${beam}: ${w.sec.toFixed(0)} s for ${(audioSec / 60).toFixed(1)} min, ${(1 / rtf).toFixed(1)}x real time`);
+const rtf = w.sec / Math.max(1, audioSec);
+if (!empty) console.log(`whisper ${model} beam ${beam}: ${w.sec.toFixed(0)} s for ${(audioSec / 60).toFixed(1)} min, ${(1 / rtf).toFixed(1)}x real time`);
 
 await Bun.write(join(out, `${name}.meta.json`), JSON.stringify({
   id, shard, beam: Number(beam), platform: media.platform, page: media.page, mediaid: media.mediaid, title: media.title, description: media.description,
