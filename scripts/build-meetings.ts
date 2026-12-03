@@ -312,7 +312,9 @@ function splitMidCalls(turns: Turn[], segs: Seg[], who: Who): Turn[] {
         tg = targetOf(S[i].full);
         if (!tg || nameHit(t.label ?? "", tg) || own(0, i) < 40) continue;
         let j = i + 1; while (j < n && S[j].kind !== "own") j++;
-        if (j < n && own(j, n) >= 40 && !listy(S[j].t)) hit = i;
+        // A list of names after the call is a vote or a roll call, not a speech; a sentence that thanks or addresses the chair
+        // is not a list ("Ove Bengtsson, Socialdemokraterna, varsågod! Ordet, eller Bertil, tack! Ja, det är …", Laholm).
+        if (j < n && own(j, n) >= 40 && !(listy(S[j].t) && !/(?<!\p{L})(?:tack|ordet|ordförande)(?!\p{L})/iu.test(S[j].t))) hit = i;
       }
       if (hit < 0 || !tg) break;
       let c = hit; while (c > 0 && S[c - 1].kind !== "own") c--;
