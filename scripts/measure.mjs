@@ -18,7 +18,9 @@ import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import zlib from "node:zlib";
 
-export const BUDGET = { cls: 0.1, lcpMs: 2500, bytes: 120 * 1024, inpMs: 200, tap: 44 };
+// Bytes follow UiStandard line 19: "HTML + CSS + first JS under 120 KB compressed; at most 2 font files under 60 KB;
+// ... under 2 MB total before interaction". Fonts and what a page fetches later (search's index) are not first JS.
+export const BUDGET = { cls: 0.1, lcpMs: 2500, bytes: 120 * 1024, fontFiles: 2, fontBytes: 60 * 1024, total: 2 * 1024 * 1024, inpMs: 200, tap: 44 };
 const SIZES = [
   { name: "390", width: 390, height: 844, mobile: true },
   { name: "1366", width: 1366, height: 768, mobile: false },
@@ -700,7 +702,12 @@ function judge(pages, matrix, phone, inp) {
     const lcp = lcps.length ? median(lcps) : null;
     if (lcp == null) fail("LCP", pg.path, PHONE_VIEW, "not measured", p.lcpError ?? "no largest-contentful-paint entry");
     else if (lcp > BUDGET.lcpMs) fail("LCP", pg.path, PHONE_VIEW, `${(lcp / 1000).toFixed(2)} s`, `budget ${BUDGET.lcpMs / 1000} s; median of ${lcps.map(t => (t / 1000).toFixed(2)).join(", ")} s; element ${p.lcp?.el}`);
-    if (p.bytes > BUDGET.bytes) fail("bytes", pg.path, PHONE_VIEW, kb(p.bytes), `budget ${kb(BUDGET.bytes)}; ` + Object.entries(p.byType).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${kb(n)}`).join(", "));
+    const by = p.byType, core = (by.document ?? 0) + (by.stylesheet ?? 0) + (by.script ?? 0);
+    const fonts = p.requests.filter(q => q.type === "font" && !q.failed), fontBytes = fonts.reduce((n, q) => n + (q.bytes ?? 0), 0);
+    const breakdown = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${kb(n)}`).join(", ");
+    if (core > BUDGET.bytes) fail("bytes", pg.path, PHONE_VIEW, `${kb(core)} of HTML, CSS and JS`, `budget ${kb(BUDGET.bytes)} (UiStandard 19); ${breakdown}`);
+    if (fonts.length > BUDGET.fontFiles || fontBytes >= BUDGET.fontBytes) fail("bytes", pg.path, PHONE_VIEW, `${fonts.length} font files, ${kb(fontBytes)}`, `budget ${BUDGET.fontFiles} files under ${kb(BUDGET.fontBytes)} (UiStandard 19)`);
+    if (p.bytes > BUDGET.total) fail("bytes", pg.path, PHONE_VIEW, `${kb(p.bytes)} in all`, `budget ${kb(BUDGET.total)} before interaction (UiStandard 19); ${breakdown}`);
     if (p.unfinished?.length) fail("bytes", pg.path, PHONE_VIEW, `${p.unfinished.length} requests not counted`, `still loading, or without a size, 20 s after load: ${p.unfinished.slice(0, 4).join(", ")}`);
     if (p.cls > BUDGET.cls) fail("CLS", pg.path, PHONE_VIEW, p.cls.toFixed(3), clsDetail(p));
     // The runner checks its own throttle: Chromium adds the latency while the body is read, so the document cannot
@@ -821,17 +828,24 @@ const SELFTEST_EXPECT = [
   ["LCP", "/heavy/", /./, "a heading after 675 KB"],
   ["bytes", "/heavy/", /./, "675 KB on the wire"],
   ["INP stand-in", "/heavy/", /./, "a 300 ms click handler"],
-  ["bytes", "/worker/", /fetch 20\d\.\d KB/, "200 KB fetched by a web worker", /^phone/],
+  ["bytes", "/worker/", /in all.*fetch 21\d\d\.\d KB/, "2.1 MB fetched by a web worker, over the 2 MB total", /^phone/],
+  ["bytes", "/fonts/", /3 font files/, "three font files of 25 KB"],
 ];
 const SELFTEST_MUST_NOT = [
   ["tap targets", "/bad/", /villkoren/, "a link inside running text"],
   ["reduced motion", "/bad/", /okgrow|okclip/, "bars that rest at none and grow to scaleX(1) or inset(0) with full motion"],
   ["phone profile", "/heavy/", /./, "the phone profile's own check on a throttled load"],
   ["bytes", "/worker/", /not counted/, "a worker's requests left out of the count"],
+  ["bytes", "/worker/", /of HTML, CSS and JS/, "a worker's fetches counted as first JS"],
 ];
-// A small page whose web worker fetches 200 KB that does not compress, as search does with its index.
+// A small page whose web worker fetches 2.1 MB that does not compress, as search does with its index (over the 2 MB total).
 const WORKER_PAGE = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Arbetare</title></head><body>
 <h1>Arbetare</h1><script>new Worker("/worker.js").onmessage = function (e) { document.title = "Hämtat " + e.data; };</script>
+</body></html>`;
+// Three fonts of 25 KB, one over the file limit and 75 KB over the size limit. They do not decode; only bytes count.
+const FONTS_PAGE = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Typsnitt</title>
+<style>@font-face { font-family: a; src: url(/a.woff2) format("woff2"); } @font-face { font-family: b; src: url(/b.woff2) format("woff2"); } @font-face { font-family: c; src: url(/c.woff2) format("woff2"); }</style></head><body>
+<h1>Typsnitt</h1><p style="font-family:a">A</p><p style="font-family:b">B</p><p style="font-family:c">C</p>
 </body></html>`;
 const WORKER_JS = `fetch("/blob.bin").then(function (r) { return r.arrayBuffer(); }).then(function (b) { postMessage(b.byteLength); });\n`;
 
@@ -839,19 +853,21 @@ async function selfTest(browser, out) {
   const dir = join(out, "selftest"); // screenshots of the planted faults
   const site = mkdtempSync(join(tmpdir(), "measure-selftest-"));
   mkdirSync(dir, { recursive: true });
-  for (const d of ["bad", "heavy", "worker"]) mkdirSync(join(site, d));
+  for (const d of ["bad", "heavy", "worker", "fonts"]) mkdirSync(join(site, d));
   writeFileSync(join(site, "bad", "index.html"), BAD_PAGE);
   writeFileSync(join(site, "heavy", "index.html"), heavyPage(randomBytes(675 * 1024).toString("base64")));
   writeFileSync(join(site, "worker", "index.html"), WORKER_PAGE);
   writeFileSync(join(site, "worker.js"), WORKER_JS);
-  writeFileSync(join(site, "blob.bin"), randomBytes(200 * 1024));
+  writeFileSync(join(site, "blob.bin"), randomBytes(2150 * 1024));
+  writeFileSync(join(site, "fonts", "index.html"), FONTS_PAGE);
+  for (const n of ["a", "b", "c"]) writeFileSync(join(site, n + ".woff2"), randomBytes(25 * 1024));
   writeFileSync(join(site, "404.html"), "<!doctype html><title>404</title>");
   const server = await serveDist(site);
   const base = `http://127.0.0.1:${server.address().port}`;
-  const pages = [{ type: "self-test", path: "/bad/" }, { type: "self-test heavy", path: "/heavy/" }, { type: "self-test worker", path: "/worker/" }];
+  const pages = [{ type: "self-test", path: "/bad/" }, { type: "self-test heavy", path: "/heavy/" }, { type: "self-test worker", path: "/worker/" }, { type: "self-test fonts", path: "/fonts/" }];
   const start = failures.length;
   try {
-    const matrix = [await runType(browser, base, pages[0], dir), [], []];
+    const matrix = [await runType(browser, base, pages[0], dir), [], [], []];
     const phone = [];
     for (const pg of pages) {
       const runs = [await phoneRun(browser, base, pg)];
