@@ -1,0 +1,169 @@
+{
+ "id": "ulricehamn-2026-10-22",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/cqmEdnvTKb-WWLOFbHXjWg",
+ "mediaid": "G9k1FFE1hHnQ7wWqHoBDMA",
+ "title": "Kommunfullmäktige 2026-10-22",
+ "description": "",
+ "chapters": [
+  {
+   "title": "1. Information",
+   "start": 270.4050000000002,
+   "level": 0
+  },
+  {
+   "title": "2. Val av presidium i kommunfullmäktige",
+   "start": 360.4050000000002,
+   "level": 0
+  },
+  {
+   "title": "Dario Mihajlovic (NU) - Ordningsfråga",
+   "start": 516.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Anna Vallin (S)",
+   "start": 1218.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Sebastian Gustavsson (M)",
+   "start": 1298.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Mikael Levander (NU)",
+   "start": 1348.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "3. Val av valberedning samt beredningsledare och vice beredningsledare",
+   "start": 1487.4050000000002,
+   "level": 0
+  },
+  {
+   "title": "Sebastian Gustavsson (M)",
+   "start": 1547.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Mikael Levander (NU)",
+   "start": 1578.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Matthias Nordgren (V)",
+   "start": 1602.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Mattias Bengtsson (SD)",
+   "start": 1623.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Anna Vallin (S)",
+   "start": 1654.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Martin Brandhill (L)",
+   "start": 1675.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Mikael Dahl (C)",
+   "start": 1700.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Örjan Wallin (KD)",
+   "start": 1724.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "4. Val av arvodesberedning samt beredningsledare och vice beredningsledare",
+   "start": 1858.4050000000002,
+   "level": 0
+  },
+  {
+   "title": "Sebastian Gustavsson (M)",
+   "start": 1905.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Örjan Wallin (KD)",
+   "start": 1940.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Anna Vallin (S)",
+   "start": 1976.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Martin Brandhill (L)",
+   "start": 1996.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Mattias Bengtsson (SD)",
+   "start": 2020.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Mikael Dahl (C)",
+   "start": 2043.4050000000002,
+   "level": 1
+  },
+  {
+   "title": "Mikael Levander (NU)",
+   "start": 2057.405,
+   "level": 1
+  },
+  {
+   "title": "Matthias Nordgren (V)",
+   "start": 2075.405,
+   "level": 1
+  },
+  {
+   "title": "Ingemar Bast (MP)",
+   "start": 2092.405,
+   "level": 1
+  },
+  {
+   "title": "5. Sammanträdestider 2026 kommunfullmäktige",
+   "start": 2163.405,
+   "level": 0
+  },
+  {
+   "title": "Staffan Engblom (SD) - Ordningsfråga",
+   "start": 2215.405,
+   "level": 1
+  },
+  {
+   "title": "Wiktor Öberg (M)",
+   "start": 2292.405,
+   "level": 1
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/1/X/1X3_sLhH4u5CnsiO_hMgKw_webvtt.vtt?auth=G8jztNkijOFOJvxeGUuS-_QJlJgapB0lVH1ELB0r7h-sbnDBUHWX70cR_5ausQkCNcHGhrGa75QCSPN0TvaRR0uHDECafjj5WC0aKDnOKcU",
+ "poster": "https://qcdn.screen9.com/acc/a/C/aCaomoLOJguYYgzQZ2D5dg_image/image.jpg?v=4",
+ "from": 0,
+ "audioSec": 2450.355375,
+ "audio": {
+  "pick": "mix",
+  "gain": 3.09,
+  "rms": {
+   "left": 1155,
+   "right": 1155,
+   "mix": 1153
+  }
+ },
+ "model": "small",
+ "whisperSec": 459,
+ "fetchSec": 176,
+ "transcribedAt": "2026-12-03T01:16:57.600Z",
+ "shards": 1
+}

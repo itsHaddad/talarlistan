@@ -1,0 +1,74 @@
+{
+ "id": "toreboda-2026-10-20",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/qzJ3_j8taz49Rgr1MD9MWw",
+ "mediaid": "tQqRbiKYUCX4w1_9JXnJcw",
+ "title": "Kommunfullmäktige 2026-10-20",
+ "description": "",
+ "chapters": [
+  {
+   "title": "1. Upprop",
+   "start": 619,
+   "level": 0
+  },
+  {
+   "title": "2. Val av protokollsjusterare",
+   "start": 824,
+   "level": 0
+  },
+  {
+   "title": "3. Godkännande av dagordning",
+   "start": 853,
+   "level": 0
+  },
+  {
+   "title": "4. Handlingar att anmäla",
+   "start": 888,
+   "level": 0
+  },
+  {
+   "title": "5. Valärende avseende kommunfullmäktiges presidium mandatperioden 2026-2030",
+   "start": 909,
+   "level": 0
+  },
+  {
+   "title": "6. Val av kommunfullmäktiges valberedning mandatperioden 2026-2030",
+   "start": 1066,
+   "level": 0
+  },
+  {
+   "title": "7. Fyllnadsval avseende begravningsombud resterande mandatperioden 2023-2026",
+   "start": 1563,
+   "level": 0
+  },
+  {
+   "title": "8. Valärende avseende begravningsombud mandatperioden 2026-2030",
+   "start": 1664,
+   "level": 0
+  },
+  {
+   "title": "9. Valärende avseende vigselförrättare mandatperioden 2026-2030",
+   "start": 1692,
+   "level": 0
+  }
+ ],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/img/t/Q/tQqRbiKYUCX4w1_9JXnJcw_image/image.jpg?v=3",
+ "from": 0,
+ "audioSec": 1829.9414375,
+ "audio": {
+  "pick": "mix",
+  "gain": 1,
+  "rms": {
+   "left": 7029,
+   "right": 7029,
+   "mix": 7028
+  }
+ },
+ "model": "small",
+ "whisperSec": 484,
+ "fetchSec": 116,
+ "transcribedAt": "2026-12-03T01:15:19.391Z",
+ "shards": 1
+}

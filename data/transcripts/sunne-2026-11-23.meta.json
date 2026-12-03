@@ -1,0 +1,28 @@
+{
+ "id": "sunne-2026-11-23",
+ "beam": 1,
+ "platform": "mediaflow",
+ "page": "https://play.mediaflow.com/ovp/11/83QB7TIGB5",
+ "mediaid": "83QB7TIGB5",
+ "title": "Oklippt 23 november 2026 – Kommunfullmäktige Sunne",
+ "description": "",
+ "chapters": [],
+ "captions": "https://m.mediaflow.com/vtt/83QB7TIGB5/519611",
+ "poster": "https://assets.mediaflowpro.com/a/b77f7b99f99de11338a2b7237377b9a4/poster.jpg",
+ "from": 0,
+ "audioSec": 13346.0693125,
+ "audio": {
+  "pick": "mix",
+  "gain": 2.02,
+  "rms": {
+   "left": 919,
+   "right": 1636,
+   "mix": 1271
+  }
+ },
+ "model": "small",
+ "whisperSec": 2520,
+ "fetchSec": 74,
+ "transcribedAt": "2026-12-03T01:11:24.481Z",
+ "shards": 6
+}

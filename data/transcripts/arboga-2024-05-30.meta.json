@@ -1,0 +1,109 @@
+{
+ "id": "arboga-2024-05-30",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/DoQe0hF7doc0p-gKKw0U_g",
+ "mediaid": "eqyCsvUdteD94oshEW_fpg",
+ "title": "Kommunfullmäktiges sammanträde 2024-05-30",
+ "description": "Kommunfullmäktiges sammanträde 2024-05-30",
+ "chapters": [
+  {
+   "title": "4. Årsredovisning 2023 för kommunstyrelsens stiftelser, information",
+   "start": 734.532,
+   "level": 0
+  },
+  {
+   "title": "5. Redovisning av kommunalt partistöd Arboga kommun år 2023",
+   "start": 758.532,
+   "level": 0
+  },
+  {
+   "title": "6. Årsredovisning 2023, VafabMiljö Kommunalförbund",
+   "start": 790.532,
+   "level": 0
+  },
+  {
+   "title": "7. Årsredovisning 2023, Västra Mälardalens Kommunalförbund",
+   "start": 863.532,
+   "level": 0
+  },
+  {
+   "title": "8. Årsredovisning 2023, Samordningsförbundet Västra Mälardalen",
+   "start": 946.532,
+   "level": 0
+  },
+  {
+   "title": "9. Verksamhetsberättelser för kommunens råd 2023",
+   "start": 1017.532,
+   "level": 0
+  },
+  {
+   "title": "10. Svar på Grundläggande granskning 2023 information",
+   "start": 1051.5320000000002,
+   "level": 0
+  },
+  {
+   "title": "11. Svar på granskning av bokslut och årsredovisning för Arboga kommun 2023, information",
+   "start": 1083.5320000000002,
+   "level": 0
+  },
+  {
+   "title": "12. Inlösen intjänad pensionsrätt för förmånsbestämda pensionsförmåner",
+   "start": 1110.5320000000002,
+   "level": 0
+  },
+  {
+   "title": "13. Återremiss, Taxa för utryckning vid larm (vårdoch omsorgstaxa)",
+   "start": 1197.5320000000002,
+   "level": 0
+  },
+  {
+   "title": "14. Återrapportering av uppdrag - Riktlinjer för ledamöter i nämnder och förbund",
+   "start": 1232.5320000000002,
+   "level": 0
+  },
+  {
+   "title": "15. Program med mål och riktlinjer för kommunala angelägenheter som upphandlas och utförs av privata utförare",
+   "start": 1700.5320000000002,
+   "level": 0
+  },
+  {
+   "title": "16. Uppföljning av omorganisation -arbetsmarknadsinsatser, försörjningsstöd och vuxenutbildning",
+   "start": 1735.5320000000002,
+   "level": 0
+  },
+  {
+   "title": "17. Interpellation - Vad händer nu med samordningen av fritids- och kulturfrågorna?",
+   "start": 1770.5320000000002,
+   "level": 0
+  },
+  {
+   "title": "18. Entledigande samt kompletteringsval, ersättare i socialnämnden",
+   "start": 1834.5320000000002,
+   "level": 0
+  },
+  {
+   "title": "19. Meddelanden till kommunfullmäktige",
+   "start": 1877.5320000000002,
+   "level": 0
+  }
+ ],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/img/e/q/eqyCsvUdteD94oshEW_fpg_image/image.jpg?v=5",
+ "from": 0,
+ "audioSec": 2819.0418125,
+ "audio": {
+  "pick": "mix",
+  "gain": 1.86,
+  "rms": {
+   "left": 3150,
+   "right": 3150,
+   "mix": 3148
+  }
+ },
+ "model": "small",
+ "whisperSec": 310,
+ "fetchSec": 152,
+ "transcribedAt": "2026-12-03T00:19:27.403Z",
+ "shards": 1
+}

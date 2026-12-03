@@ -1,0 +1,434 @@
+{
+ "id": "hudiksvall-2026-02-23",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/b4A1mIBTNja09CzlFV59Lg",
+ "mediaid": "dVcBrCEkbZvSUNNakEgplA",
+ "title": "Kommunfullmäktige 2026-02-23",
+ "description": "",
+ "chapters": [
+  {
+   "title": "1. Upprop och val av justeringsförrättare",
+   "start": 1831,
+   "level": 0
+  },
+  {
+   "title": "2. Allmänhetens frågestund 2026",
+   "start": 1864,
+   "level": 0
+  },
+  {
+   "title": "3. Ledamöters frågestund 2026",
+   "start": 1873,
+   "level": 0
+  },
+  {
+   "title": "Margareta Stark (C)",
+   "start": 1935,
+   "level": 1
+  },
+  {
+   "title": "Henrik Berglund Persson (S)",
+   "start": 1997,
+   "level": 1
+  },
+  {
+   "title": "Margareta Stark (C) - Replik",
+   "start": 2086,
+   "level": 1
+  },
+  {
+   "title": "Henrik Berglund Persson (S)",
+   "start": 2124,
+   "level": 1
+  },
+  {
+   "title": "4. Information kring kommunens företagande, näringsliv och turism",
+   "start": 2143,
+   "level": 0
+  },
+  {
+   "title": "3. Ledamöters frågestund 2026",
+   "start": 2155,
+   "level": 0
+  },
+  {
+   "title": "Peter Lagerqvist (M)",
+   "start": 2267,
+   "level": 1
+  },
+  {
+   "title": "Per Svensson (S)",
+   "start": 2351,
+   "level": 1
+  },
+  {
+   "title": "4. Information kring kommunens företagande, näringsliv och turism",
+   "start": 2400,
+   "level": 0
+  },
+  {
+   "title": "Caroline Schmidt (C)",
+   "start": 4644,
+   "level": 1
+  },
+  {
+   "title": "Margareta Stark (C)",
+   "start": 4856,
+   "level": 1
+  },
+  {
+   "title": "Daniel Fors (S)",
+   "start": 4944,
+   "level": 1
+  },
+  {
+   "title": "Gunnar Canslätt (KD)",
+   "start": 5045,
+   "level": 1
+  },
+  {
+   "title": "Jonas Holm (M)",
+   "start": 5196,
+   "level": 1
+  },
+  {
+   "title": "Emelie Gustafsson (M)",
+   "start": 5408,
+   "level": 1
+  },
+  {
+   "title": "5. Revisionsrapport - Granskning förnyelse/underhåll av VA-ledningsnätet",
+   "start": 5551,
+   "level": 0
+  },
+  {
+   "title": "6. Informationssäkerhetspolicy",
+   "start": 6448,
+   "level": 0
+  },
+  {
+   "title": "Mikael Löthstam (S)",
+   "start": 6467,
+   "level": 1
+  },
+  {
+   "title": "7. Taxa för upplåtelse av offentlig plats och kommunal mark",
+   "start": 6523,
+   "level": 0
+  },
+  {
+   "title": "Adam Rydstedt (M)",
+   "start": 6578,
+   "level": 1
+  },
+  {
+   "title": "8. Taxa för avfall 2026",
+   "start": 6593,
+   "level": 0
+  },
+  {
+   "title": "9. Taxa för offentliga toaletter",
+   "start": 6625,
+   "level": 0
+  },
+  {
+   "title": "10. Köp av fastigheten Hudiksvall Risberg 1:2",
+   "start": 6644,
+   "level": 0
+  },
+  {
+   "title": "9. Taxa för offentliga toaletter",
+   "start": 6650,
+   "level": 0
+  },
+  {
+   "title": "10. Köp av fastigheten Hudiksvall Risberg 1:2",
+   "start": 6664,
+   "level": 0
+  },
+  {
+   "title": "Mikael Löthstam (S)",
+   "start": 6713,
+   "level": 1
+  },
+  {
+   "title": "Kent Sjöberg (KD)",
+   "start": 6782,
+   "level": 1
+  },
+  {
+   "title": "11. Ställningstagande till ansökan om Vindkraftspark Tigerberget",
+   "start": 6812,
+   "level": 0
+  },
+  {
+   "title": "Sven Bergström-Trolin (C)",
+   "start": 6883,
+   "level": 1
+  },
+  {
+   "title": "Adam Rydstedt (M)",
+   "start": 7185,
+   "level": 1
+  },
+  {
+   "title": "Mikael Löthstam (S)",
+   "start": 7299,
+   "level": 1
+  },
+  {
+   "title": "Lina Johnsson (MP)",
+   "start": 7434,
+   "level": 1
+  },
+  {
+   "title": "Kent Sjöberg (KD)",
+   "start": 7570,
+   "level": 1
+  },
+  {
+   "title": "Stefan Nordin (SD)",
+   "start": 7606,
+   "level": 1
+  },
+  {
+   "title": "Sven Bergström-Trolin (C) - Replik",
+   "start": 7882,
+   "level": 1
+  },
+  {
+   "title": "Stefan Nordin (SD) - Replik",
+   "start": 7952,
+   "level": 1
+  },
+  {
+   "title": "Peter Asp-Vilén (SD)",
+   "start": 7985,
+   "level": 1
+  },
+  {
+   "title": "Ulrica Högbergh (V)",
+   "start": 8113,
+   "level": 1
+  },
+  {
+   "title": "Lina Johnsson (MP)",
+   "start": 8236,
+   "level": 1
+  },
+  {
+   "title": "Stefan Nordin (SD)",
+   "start": 8276,
+   "level": 1
+  },
+  {
+   "title": "Kent Sjöberg (KD)",
+   "start": 8385,
+   "level": 1
+  },
+  {
+   "title": "Gunnar Canslätt (KD)",
+   "start": 8538,
+   "level": 1
+  },
+  {
+   "title": "12. Val av ledamot i kultur- och fritidsnämnden, efter Najib Bege (S) som entledigats",
+   "start": 9043,
+   "level": 0
+  },
+  {
+   "title": "Jim Svensk Larm (S)",
+   "start": 9145,
+   "level": 1
+  },
+  {
+   "title": "22. Motion - Inför Lotsmodellen",
+   "start": 9471,
+   "level": 0
+  },
+  {
+   "title": "Caroline Schmidt (C)",
+   "start": 9526,
+   "level": 1
+  },
+  {
+   "title": "Henrik Berglund Persson (S)",
+   "start": 9698,
+   "level": 1
+  },
+  {
+   "title": "Adam Rydstedt (M)",
+   "start": 9877,
+   "level": 1
+  },
+  {
+   "title": "Caroline Schmidt (C)",
+   "start": 10026,
+   "level": 1
+  },
+  {
+   "title": "23. Motion - Återköp av fjärrvärmeverket",
+   "start": 10140,
+   "level": 0
+  },
+  {
+   "title": "Ruben Andreén (SD)",
+   "start": 10181,
+   "level": 1
+  },
+  {
+   "title": "Mikael Löthstam (S)",
+   "start": 10469,
+   "level": 1
+  },
+  {
+   "title": "Ruben Andreén (SD) - Replik",
+   "start": 10544,
+   "level": 1
+  },
+  {
+   "title": "Mikael Löthstam (S) - Replik",
+   "start": 10599,
+   "level": 1
+  },
+  {
+   "title": "Peter Asp-Vilén (SD)",
+   "start": 10669,
+   "level": 1
+  },
+  {
+   "title": "Ruben Andreén (SD)",
+   "start": 10689,
+   "level": 1
+  },
+  {
+   "title": "24. Interpellation gällande hur kommunen säkerställer en långsiktigt hållbar förvaltning av den tätortsnära skogen",
+   "start": 11076,
+   "level": 0
+  },
+  {
+   "title": "25. Interpellation angående hemlöshet och kommunens ansvar",
+   "start": 11084,
+   "level": 0
+  },
+  {
+   "title": "Ulrica Högbergh (V)",
+   "start": 11121,
+   "level": 1
+  },
+  {
+   "title": "Henrik Berglund Persson (S)",
+   "start": 11275,
+   "level": 1
+  },
+  {
+   "title": "Ulrica Högbergh (V)",
+   "start": 11547,
+   "level": 1
+  },
+  {
+   "title": "Anna-Carin Keisu (S)",
+   "start": 11730,
+   "level": 1
+  },
+  {
+   "title": "Ulrica Högbergh (V)",
+   "start": 11897,
+   "level": 1
+  },
+  {
+   "title": "Henrik Berglund Persson (S)",
+   "start": 11962,
+   "level": 1
+  },
+  {
+   "title": "26. Interpellation om att som MR-kommun implementera ny socialtjänstlag",
+   "start": 12010,
+   "level": 0
+  },
+  {
+   "title": "Margareta Stark (C)",
+   "start": 15683,
+   "level": 1
+  },
+  {
+   "title": "Mikael Löthstam (S)",
+   "start": 15875,
+   "level": 1
+  },
+  {
+   "title": "Jesse Ljung (C)",
+   "start": 16424,
+   "level": 1
+  },
+  {
+   "title": "Adam Rydstedt (M)",
+   "start": 16620,
+   "level": 1
+  },
+  {
+   "title": "Jesse Ljung (C) - Replik",
+   "start": 16824,
+   "level": 1
+  },
+  {
+   "title": "Ulrica Högbergh (V)",
+   "start": 16910,
+   "level": 1
+  },
+  {
+   "title": "Adam Rydstedt (M)",
+   "start": 17047,
+   "level": 1
+  },
+  {
+   "title": "27. Interpellation - Barngruppernas storlek i förskolan och personalens arbetsmiljö",
+   "start": 17142,
+   "level": 0
+  },
+  {
+   "title": "Linda Östblom (C)",
+   "start": 17166,
+   "level": 1
+  },
+  {
+   "title": "28. Medborgarförslag som fått tillräckligt många röster 2026",
+   "start": 17211,
+   "level": 0
+  },
+  {
+   "title": "28. Medborgarförslag som fått tillräckligt många röster 2026",
+   "start": 17212,
+   "level": 0
+  },
+  {
+   "title": "29. Meddelande om väckta motioner 2026",
+   "start": 17307,
+   "level": 0
+  },
+  {
+   "title": "Ulrica Högbergh (V)",
+   "start": 17335,
+   "level": 1
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/H/O/HOjTEM7uZv8c1mnxJOYseg_webvtt.vtt?auth=RgDuYiT7npNN1Hxl7Tzds2mwgOgVD9P7D5q2-Pz_ozGuGNLPmFH53y_XSusy08FXzgr76ZcYJKxPj8aV1KoV_swvW0JL7nwniNsx0xKTSrA",
+ "poster": "https://qcdn.screen9.com/acc/Z/N/ZN202_3VmzSNG5bgig3--A_image/image.jpg?v=0",
+ "from": 0,
+ "audioSec": 17879.899125,
+ "audio": {
+  "pick": "mix",
+  "gain": 5.83,
+  "rms": {
+   "left": 520,
+   "right": 520,
+   "mix": 520
+  }
+ },
+ "model": "small",
+ "whisperSec": 2354,
+ "fetchSec": 149,
+ "transcribedAt": "2026-12-03T00:42:58.048Z",
+ "shards": 8
+}

@@ -1,0 +1,159 @@
+{
+ "id": "katrineholm-2026-09-21",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/_CiuDEvRAw6rbS0KnB1ZXw",
+ "mediaid": "T0uxafURaov3RMbXmJXy0g",
+ "title": "Fullmäktige i Katrineholm 2026-09-21",
+ "description": "",
+ "chapters": [
+  {
+   "title": "1. Protokollsjustering",
+   "start": 968,
+   "level": 0
+  },
+  {
+   "title": "2. Sammanträdets laga tillkomst",
+   "start": 989,
+   "level": 0
+  },
+  {
+   "title": "3. Fastställande av dagordning",
+   "start": 1009,
+   "level": 0
+  },
+  {
+   "title": "4. Bestämmelser om omställningsstöd, pension och familjeskydd för förtroendevalda (OPF KR 26)",
+   "start": 1021,
+   "level": 0
+  },
+  {
+   "title": "5. Detaljplan för utökning av Djulö camping, Katrineholms kommun",
+   "start": 1101,
+   "level": 0
+  },
+  {
+   "title": "Anneli Hedberg (S)",
+   "start": 1129,
+   "level": 1
+  },
+  {
+   "title": "Nicklas Adamsson (MP)",
+   "start": 1471,
+   "level": 1
+  },
+  {
+   "title": "Bertil Karlsson (C)",
+   "start": 1743,
+   "level": 1
+  },
+  {
+   "title": "Mica Vemic (SD)",
+   "start": 1851,
+   "level": 1
+  },
+  {
+   "title": "Ewa Callhammar (L)",
+   "start": 1869,
+   "level": 1
+  },
+  {
+   "title": "Tony Rosendahl (V)",
+   "start": 1915,
+   "level": 1
+  },
+  {
+   "title": "Alexander Forss (KD)",
+   "start": 1980,
+   "level": 1
+  },
+  {
+   "title": "Fredrik Ahlman (M)",
+   "start": 2014,
+   "level": 1
+  },
+  {
+   "title": "6. Egenavgifter för hjälpmedel till barn under 20 år",
+   "start": 2136,
+   "level": 0
+  },
+  {
+   "title": "Johan Söderberg (S)",
+   "start": 2178,
+   "level": 1
+  },
+  {
+   "title": "7. Sammanträdesdagar 2027 - Kommunfullmäktige och kommunstyrelsen",
+   "start": 2262,
+   "level": 0
+  },
+  {
+   "title": "Alexander Forss (KD)",
+   "start": 2309,
+   "level": 1
+  },
+  {
+   "title": "Ewa Callhammar (L)",
+   "start": 2334,
+   "level": 1
+  },
+  {
+   "title": "Inger Fredriksson (C)",
+   "start": 2345,
+   "level": 1
+  },
+  {
+   "title": "Mica Vemic (SD)",
+   "start": 2395,
+   "level": 1
+  },
+  {
+   "title": "Christer Sundqvist (M)",
+   "start": 2408,
+   "level": 1
+  },
+  {
+   "title": "Tony Rosendahl (V)",
+   "start": 2458,
+   "level": 1
+  },
+  {
+   "title": "Johan Söderberg (S)",
+   "start": 2480,
+   "level": 1
+  },
+  {
+   "title": "Nicklas Adamsson (MP)",
+   "start": 2546,
+   "level": 1
+  },
+  {
+   "title": "8. Motion om kontaktcenter även i kransorterna",
+   "start": 2643,
+   "level": 0
+  },
+  {
+   "title": "9. Motion om Rätt till kostnadsfri frukost för alla elever i Katrineholms kommuns grundskolor och gymnasieskolor",
+   "start": 2674,
+   "level": 0
+  }
+ ],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/acc/o/v/ov5po38QbxcAMD3foJw8-A_image/image.jpg?v=0",
+ "from": 0,
+ "audioSec": 3059.9720625,
+ "audio": {
+  "pick": "mix",
+  "gain": 1.17,
+  "rms": {
+   "left": 2638,
+   "right": 2689,
+   "mix": 2662
+  }
+ },
+ "model": "small",
+ "whisperSec": 473,
+ "fetchSec": 213,
+ "transcribedAt": "2026-12-03T00:53:52.126Z",
+ "shards": 1
+}

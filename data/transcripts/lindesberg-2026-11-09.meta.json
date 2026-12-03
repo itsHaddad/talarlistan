@@ -1,0 +1,28 @@
+{
+ "id": "lindesberg-2026-11-09",
+ "beam": 1,
+ "platform": "mediaflow",
+ "page": "https://play.mediaflow.com/ovp/11/36IBOL5FH9",
+ "mediaid": "36IBOL5FH9",
+ "title": "Kommunfullmäktige 9 november 2026",
+ "description": "",
+ "chapters": [],
+ "captions": "https://m.mediaflow.com/vtt/36IBOL5FH9/511702",
+ "poster": "https://assets.mediaflowpro.com/a/e723203c8b5bcb5fbadcf638a52dabbb/poster.jpg",
+ "from": 0,
+ "audioSec": 7883.1793125,
+ "audio": {
+  "pick": "mix",
+  "gain": 3.95,
+  "rms": {
+   "left": 888,
+   "right": 1001,
+   "mix": 924
+  }
+ },
+ "model": "small",
+ "whisperSec": 1009,
+ "fetchSec": 84,
+ "transcribedAt": "2026-12-03T01:04:22.297Z",
+ "shards": 3
+}

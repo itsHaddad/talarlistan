@@ -1,0 +1,609 @@
+{
+ "id": "varberg-2026-09-22",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/y-4uwVjCNNqjlrdCgDcCWw",
+ "mediaid": "lJ4_hFwHs7hNqMdrDtgk4A",
+ "title": "Kommunfullmäktiges sammanträde 22 september 2026 ",
+ "description": "",
+ "chapters": [
+  {
+   "title": "1. Val av justerare",
+   "start": 209,
+   "level": 0
+  },
+  {
+   "title": "2. Anmälan av eventuella övriga ärenden",
+   "start": 216,
+   "level": 0
+  },
+  {
+   "title": "3. Anmälan av eventuellt jäv",
+   "start": 257,
+   "level": 0
+  },
+  {
+   "title": "4. Allmänhetens frågestund",
+   "start": 263,
+   "level": 0
+  },
+  {
+   "title": "5. Allmänhetens fråga om hälsoskadligt buller (KS 2026/0027-21)",
+   "start": 281,
+   "level": 0
+  },
+  {
+   "title": "6. Allmänhetens fråga om prioritering av bullerskydd (KS 2026/0027-22)",
+   "start": 580,
+   "level": 0
+  },
+  {
+   "title": "7. Allmänhetens fråga om konkurrens (KS 2026/0027-26)",
+   "start": 782,
+   "level": 0
+  },
+  {
+   "title": "8. Allmänhetens fråga om skyddsrum (KS 2026/0027-27)",
+   "start": 974,
+   "level": 0
+  },
+  {
+   "title": "9. Frågor från ledamöter",
+   "start": 1248,
+   "level": 0
+  },
+  {
+   "title": "10. Anmälan av eventuella motioner och interpellationer",
+   "start": 2091,
+   "level": 0
+  },
+  {
+   "title": "11. Motion om politiskt beslutade gränser för användning av AI i Varbergs kommun (KS 2026/0488-2)",
+   "start": 2102,
+   "level": 0
+  },
+  {
+   "title": "12. Motion om nollvision mot mäns våld mot kvinnor (KS 2026/0480-2)",
+   "start": 2110,
+   "level": 0
+  },
+  {
+   "title": "13. Motion om att införa en nollvision mot mäns våld mot kvinnor (KS 2026/0489-2)",
+   "start": 2119,
+   "level": 0
+  },
+  {
+   "title": "14. Entledigande av nämndeman vid Varbergs Tingsrätt (KS 2026/0122-14)",
+   "start": 2151,
+   "level": 0
+  },
+  {
+   "title": "15. Entledigande av nämndeman vid Varbergs Tingsrätt (KS 2026/0122-16)",
+   "start": 2178,
+   "level": 0
+  },
+  {
+   "title": "16. Övriga valärenden",
+   "start": 2196,
+   "level": 0
+  },
+  {
+   "title": "17. Köp av fastighet Ramstorp 3:73 i Veddige (KS 2026/0115-1)",
+   "start": 2280,
+   "level": 0
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 2316,
+   "level": 1
+  },
+  {
+   "title": "Anki Herdell (KD)",
+   "start": 2375,
+   "level": 1
+  },
+  {
+   "title": "David Sandrén (M)",
+   "start": 2410,
+   "level": 1
+  },
+  {
+   "title": "Andreas Havasi (SD)",
+   "start": 2443,
+   "level": 1
+  },
+  {
+   "title": "Tobias Carlsson (L)",
+   "start": 2478,
+   "level": 1
+  },
+  {
+   "title": "Lena Wennerström (C)",
+   "start": 2584,
+   "level": 1
+  },
+  {
+   "title": "Filip Zackrisson (L)",
+   "start": 2652,
+   "level": 1
+  },
+  {
+   "title": "19. Antagande av Arkitekturstrategiskt program (KS 2025/0747-8)",
+   "start": 5552,
+   "level": 0
+  },
+  {
+   "title": "Mikael Bonde (VP)",
+   "start": 6204,
+   "level": 1
+  },
+  {
+   "title": "Andreas Havasi (SD)",
+   "start": 6680,
+   "level": 1
+  },
+  {
+   "title": "Anki Herdell (KD)",
+   "start": 6782,
+   "level": 1
+  },
+  {
+   "title": "Anders Friebe (S)",
+   "start": 6902,
+   "level": 1
+  },
+  {
+   "title": "Håkan Cullberg (VP)",
+   "start": 6968,
+   "level": 1
+  },
+  {
+   "title": "18. Utökad investeringsram för Skansgatan 28 (KS 2024/0404-10)",
+   "start": 7121,
+   "level": 0
+  },
+  {
+   "title": "Kent Norberg (S)",
+   "start": 7171,
+   "level": 1
+  },
+  {
+   "title": "Olle Hällnäs (SD) - Replik",
+   "start": 7454,
+   "level": 1
+  },
+  {
+   "title": "Harald Lagerstedt (C)",
+   "start": 7522,
+   "level": 1
+  },
+  {
+   "title": "Bengt Johansson (24:7)",
+   "start": 7666,
+   "level": 1
+  },
+  {
+   "title": "Tobias Carlsson (L)",
+   "start": 7711,
+   "level": 1
+  },
+  {
+   "title": "Bengt Johansson (24:7) - Replik",
+   "start": 7889,
+   "level": 1
+  },
+  {
+   "title": "Tobias Carlsson (L) - Replik",
+   "start": 7949,
+   "level": 1
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 7990,
+   "level": 1
+  },
+  {
+   "title": "20. Avfallstaxa för hämtning av hushållsavfall 2026 (KS 2026/0333-2)",
+   "start": 8381,
+   "level": 0
+  },
+  {
+   "title": "Peter Sjöholm (M)",
+   "start": 8407,
+   "level": 1
+  },
+  {
+   "title": "21. Flytt av ansvaret för kommunens uppgifter enligt alkohollagen, lag om tobak och liknande produkter, lag om handel med vissa receptfria läkemedel samt lag om tobaksfria nikotinprodukter (KS 202...",
+   "start": 8472,
+   "level": 0
+  },
+  {
+   "title": "Lena Wennerström (C)",
+   "start": 8527,
+   "level": 1
+  },
+  {
+   "title": "David Sandrén (M)",
+   "start": 8574,
+   "level": 1
+  },
+  {
+   "title": "Sven Andersson (M)",
+   "start": 8614,
+   "level": 1
+  },
+  {
+   "title": "Mikael Bonde (VP)",
+   "start": 8887,
+   "level": 1
+  },
+  {
+   "title": "Bengt Johansson (24:7)",
+   "start": 8961,
+   "level": 1
+  },
+  {
+   "title": "David Sandrén (M) - Replik",
+   "start": 9039,
+   "level": 1
+  },
+  {
+   "title": "Morgan Börjesson (KD)",
+   "start": 9106,
+   "level": 1
+  },
+  {
+   "title": "22. Förstudie och investering för renovering och fastighetsutveckling av Kontorshuset och B-hallen, Renen 13 (KS 2026/0332-9)",
+   "start": 9547,
+   "level": 0
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 9589,
+   "level": 1
+  },
+  {
+   "title": "Tobias Carlsson (L) - Replik",
+   "start": 9714,
+   "level": 1
+  },
+  {
+   "title": "Jeanette Qvist (S) - Replik",
+   "start": 9745,
+   "level": 1
+  },
+  {
+   "title": "Filip Zackrisson (L)",
+   "start": 9793,
+   "level": 1
+  },
+  {
+   "title": "Anna Bengtsson (M)",
+   "start": 10033,
+   "level": 1
+  },
+  {
+   "title": "Mikael Bonde (VP)",
+   "start": 10090,
+   "level": 1
+  },
+  {
+   "title": "Marianne Nord Lyngdorf (L)",
+   "start": 10202,
+   "level": 1
+  },
+  {
+   "title": "Anki Herdell (KD)",
+   "start": 10244,
+   "level": 1
+  },
+  {
+   "title": "Håkan Cullberg (VP)",
+   "start": 10277,
+   "level": 1
+  },
+  {
+   "title": "Kent Norberg (S)",
+   "start": 10397,
+   "level": 1
+  },
+  {
+   "title": "23. Anläggningsarrende Varbergs tennisklubb (KS 2025/0547-3)",
+   "start": 10437,
+   "level": 0
+  },
+  {
+   "title": "24. Antagande av ändring av stadsplan för del av Värö kommun, delar av Lahall, Backa och Bua (Värö bruk), VÄ21 (KS 2025/0605-8)",
+   "start": 10474,
+   "level": 0
+  },
+  {
+   "title": "Morgan Börjesson (KD)",
+   "start": 10508,
+   "level": 1
+  },
+  {
+   "title": "Andreas Havasi (SD)",
+   "start": 10595,
+   "level": 1
+  },
+  {
+   "title": "25. Antagande av ändring av detaljplan för järnvägsomläggning m.m. i Väröbacka (VÄ77) (KS 2026/0128-6)",
+   "start": 10647,
+   "level": 0
+  },
+  {
+   "title": "26. Avtalssamverkan om e-arkiv i Halland (KS 2026/0447-2)",
+   "start": 10684,
+   "level": 0
+  },
+  {
+   "title": "27. Revidering av samverkansavtal för gemensam Patientnämnd i Halland (KS 2026/0432-2)",
+   "start": 10726,
+   "level": 0
+  },
+  {
+   "title": "28. Delårsrapport 2025 (KS 2024/0765-80)",
+   "start": 10759,
+   "level": 0
+  },
+  {
+   "title": "Bengt Johansson (24:7)",
+   "start": 10776,
+   "level": 1
+  },
+  {
+   "title": "Bengt Johansson (24:7)",
+   "start": 10868,
+   "level": 1
+  },
+  {
+   "title": "29. Kommunfullmäktiges sammanträdesdagar 2027 (KS 2026/0279-1)",
+   "start": 11053,
+   "level": 0
+  },
+  {
+   "title": "30. Budget kommunrevisionen 2027 och plan 2028-2031 (KS 2026/0425-1)",
+   "start": 11102,
+   "level": 0
+  },
+  {
+   "title": "31. Svar på motion om att arrangera demokratidagar i Varberg (KS 2024/0381-23)",
+   "start": 11144,
+   "level": 0
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 11166,
+   "level": 1
+  },
+  {
+   "title": "David Sandrén (M)",
+   "start": 11416,
+   "level": 1
+  },
+  {
+   "title": "Anu Majkvist (C)",
+   "start": 11460,
+   "level": 1
+  },
+  {
+   "title": "Lukas Axelsson Nord (S)",
+   "start": 11498,
+   "level": 1
+  },
+  {
+   "title": "Ingela Svensson (V)",
+   "start": 11666,
+   "level": 1
+  },
+  {
+   "title": "Håkan Cullberg (VP)",
+   "start": 11765,
+   "level": 1
+  },
+  {
+   "title": "Filip Zackrisson (L) - Replik",
+   "start": 11840,
+   "level": 1
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 11936,
+   "level": 1
+  },
+  {
+   "title": "Eva Pehrsson-Karlsson (C)",
+   "start": 12079,
+   "level": 1
+  },
+  {
+   "title": "Peter Stoltz (S)",
+   "start": 12210,
+   "level": 1
+  },
+  {
+   "title": "32. Svar på motion om samordning och organisering av volontärarbetet i Varbergs kommun (KS 2025/0335-8)",
+   "start": 12447,
+   "level": 0
+  },
+  {
+   "title": "Jenny Bolgert (S)",
+   "start": 12475,
+   "level": 1
+  },
+  {
+   "title": "Eva Pehrsson-Karlsson (C)",
+   "start": 12688,
+   "level": 1
+  },
+  {
+   "title": "David Sandrén (M)",
+   "start": 12804,
+   "level": 1
+  },
+  {
+   "title": "Elisabeth Mellgren (S)",
+   "start": 12862,
+   "level": 1
+  },
+  {
+   "title": "Jenny Bolgert (S)",
+   "start": 12936,
+   "level": 1
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 12997,
+   "level": 1
+  },
+  {
+   "title": "Ingela Svensson (V)",
+   "start": 13150,
+   "level": 1
+  },
+  {
+   "title": "Carl-Magnus Wikelund (C)",
+   "start": 13251,
+   "level": 1
+  },
+  {
+   "title": "33. Svar på motion om att ta fram en seniorstrategi (KS 2025/0194-9)",
+   "start": 13861,
+   "level": 0
+  },
+  {
+   "title": "Lena Wennerström (C)",
+   "start": 13886,
+   "level": 1
+  },
+  {
+   "title": "Sven Andersson (M)",
+   "start": 13981,
+   "level": 1
+  },
+  {
+   "title": "Katarina Eiderbrant (S)",
+   "start": 14006,
+   "level": 1
+  },
+  {
+   "title": "34. Svar på motion om Idrottsskola 65+ (KS 2025/0623-6)",
+   "start": 14211,
+   "level": 0
+  },
+  {
+   "title": "Eva Pehrsson-Karlsson (C)",
+   "start": 14231,
+   "level": 1
+  },
+  {
+   "title": "Linn Silverby (S)",
+   "start": 14396,
+   "level": 1
+  },
+  {
+   "title": "David Sandrén (M)",
+   "start": 14446,
+   "level": 1
+  },
+  {
+   "title": "Harald Lagerstedt (C)",
+   "start": 14505,
+   "level": 1
+  },
+  {
+   "title": "35. Svar på motion om att utöka tillgängligheten i Varberg på fästningsbadet med mera (KS 2025/0744-7)",
+   "start": 14752,
+   "level": 0
+  },
+  {
+   "title": "Daniel Karlsson (V)",
+   "start": 14772,
+   "level": 1
+  },
+  {
+   "title": "Tobias Carlsson (L)",
+   "start": 14825,
+   "level": 1
+  },
+  {
+   "title": "Filip Zackrisson (L) - Replik",
+   "start": 15008,
+   "level": 1
+  },
+  {
+   "title": "36. Svar på motion om att anordna affischplatser, s.k. Kulturtorn för annonsering om kulturevenemang och liknande (KS 2025/0740-8)",
+   "start": 15132,
+   "level": 0
+  },
+  {
+   "title": "Ingela Svensson (V)",
+   "start": 15156,
+   "level": 1
+  },
+  {
+   "title": "Linn Silverby (S)",
+   "start": 15374,
+   "level": 1
+  },
+  {
+   "title": "Bengt Johansson (24:7)",
+   "start": 15434,
+   "level": 1
+  },
+  {
+   "title": "Olle Hällnäs (SD)",
+   "start": 15526,
+   "level": 1
+  },
+  {
+   "title": "Bengt Johansson (24:7) - Replik",
+   "start": 15607,
+   "level": 1
+  },
+  {
+   "title": "Ingela Svensson (V) - Replik",
+   "start": 15663,
+   "level": 1
+  },
+  {
+   "title": "Lena Wennerström (C)",
+   "start": 15781,
+   "level": 1
+  },
+  {
+   "title": "Ingela Svensson (V) - Replik",
+   "start": 15841,
+   "level": 1
+  },
+  {
+   "title": "Linn Silverby (S)",
+   "start": 15857,
+   "level": 1
+  },
+  {
+   "title": "37. Meddelanden (KS 2026/0011-11)",
+   "start": 16143,
+   "level": 0
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/S/7/S79vEeyHl7dMhJiBdN4T9w_webvtt.vtt?auth=tCfA7JonCXYN-WTHYU2Zn9LOdur596EGfnAcCsz3Q_OUlEG3aaCy1GGM2pzgJKhC_LNDDZRNxuAijJ3lfWizt5TmQZNkK_27F6D9Uh9mH9U",
+ "poster": "https://qcdn.screen9.com/acc/l/m/lmhfgSNjVmV_2qYi4t35Ww_image/image.jpg?v=1",
+ "from": 0,
+ "audioSec": 16284.990125,
+ "audio": {
+  "pick": "mix",
+  "gain": 14,
+  "rms": {
+   "left": 289,
+   "right": 293,
+   "mix": 291
+  }
+ },
+ "model": "small",
+ "whisperSec": 3575,
+ "fetchSec": 150,
+ "transcribedAt": "2026-12-03T01:22:06.362Z",
+ "shards": 7
+}

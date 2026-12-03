@@ -1,0 +1,169 @@
+{
+ "id": "hudiksvall-2026-03-30",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/tUkFCqgWMptdtSktOtANEg",
+ "mediaid": "AMJsIkdQp5VbCo8pTmtWPA",
+ "title": "Kommunfullmäktige 2026-03-30 ",
+ "description": "",
+ "chapters": [
+  {
+   "title": "1. Upprop och val av justeringsförrättare",
+   "start": 1857,
+   "level": 0
+  },
+  {
+   "title": "2. Allmänhetens frågestund 2026",
+   "start": 1873,
+   "level": 0
+  },
+  {
+   "title": "3. Ledamöters frågestund 2026",
+   "start": 1877,
+   "level": 0
+  },
+  {
+   "title": "4. Redovisning av nämndernas/bolagens verksamhet i kommunfullmäktige 2025–2026, Fiberstaden",
+   "start": 1883,
+   "level": 0
+  },
+  {
+   "title": "5. Revisionsrapport - Uppföljande granskning av intern kontroll inkl. bolagen",
+   "start": 3760,
+   "level": 0
+  },
+  {
+   "title": "6. Revisionsrapport - Handläggningstider inom barn och ungdomsvården",
+   "start": 3784,
+   "level": 0
+  },
+  {
+   "title": "7. Revisionsrapport - Granskning av styrning och utveckling av utbildning avseende särskilt stöd",
+   "start": 4006,
+   "level": 0
+  },
+  {
+   "title": "8. Detaljplan för fastigheten Finflo 4:25, biogasanläggning",
+   "start": 4064,
+   "level": 0
+  },
+  {
+   "title": "Peter Lagerqvist (M)",
+   "start": 4101,
+   "level": 1
+  },
+  {
+   "title": "9. Markförsäljning del av Finflo 4:25",
+   "start": 4127,
+   "level": 0
+  },
+  {
+   "title": "Mikael Löthstam (S)",
+   "start": 4163,
+   "level": 1
+  },
+  {
+   "title": "Lina Johnsson (MP)",
+   "start": 4209,
+   "level": 1
+  },
+  {
+   "title": "Kent Sjöberg (KD)",
+   "start": 4229,
+   "level": 1
+  },
+  {
+   "title": "Peter Lagerqvist (M)",
+   "start": 4248,
+   "level": 1
+  },
+  {
+   "title": "Peter Asp-Vilén (SD)",
+   "start": 4265,
+   "level": 1
+  },
+  {
+   "title": "Jan-Erik Jonsson (C)",
+   "start": 4275,
+   "level": 1
+  },
+  {
+   "title": "10. Begäran om entledigande från uppdrag som ledamot i valnämnden, Erik Svensson (MP)",
+   "start": 4313,
+   "level": 0
+  },
+  {
+   "title": "Lina Johnsson (MP)",
+   "start": 4347,
+   "level": 1
+  },
+  {
+   "title": "11. Begäran om entledigande från uppdrag som nämndeman Hälsinglands tingsrätt, Wisal Abdulla (S)",
+   "start": 4400,
+   "level": 0
+  },
+  {
+   "title": "12. Begäran om entledigande från uppdrag som ersättare i kommunfullmäktige, Johan Karlsson (M)",
+   "start": 4414,
+   "level": 0
+  },
+  {
+   "title": "13. Val av ny ledamot i tekniska nämnden efter ledamot (M) som avlidit",
+   "start": 4437,
+   "level": 0
+  },
+  {
+   "title": "14. Val av ny ersättare i Norrhälsinglands miljö- och räddningsnämnd efter ersättare (M) som avlidit",
+   "start": 4449,
+   "level": 0
+  },
+  {
+   "title": "15. Rapport om avtalssamverkan 2025",
+   "start": 4458,
+   "level": 0
+  },
+  {
+   "title": "16. Revidering av Varuförsörjningspolicy med tillämpningar för Hudiksvalls kommun",
+   "start": 4486,
+   "level": 0
+  },
+  {
+   "title": "Mikael Löthstam (S)",
+   "start": 4542,
+   "level": 1
+  },
+  {
+   "title": "17. Reglemente hjälpmedelsnämnd",
+   "start": 4713,
+   "level": 0
+  },
+  {
+   "title": "18. Reglemente företagshälsovårdsnämnden",
+   "start": 4763,
+   "level": 0
+  },
+  {
+   "title": "19. Motion - Yalla Trappan",
+   "start": 4805,
+   "level": 0
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/S/3/S33SrXQG_HD5gg1iImxxgQ_webvtt.vtt?auth=4AVzkm4KmwFefRMXuPTPbxFBNvZBH1iJbUUcj9QHWdnwlDbBMPMRWf8iRHDIsXjXiEqCdFs6-xXzTYZxYaNrc1gS7DF6Pqy-2XOJ6Gf9dPI",
+ "poster": "https://qcdn.screen9.com/acc/Z/N/ZN202_3VmzSNG5bgig3--A_image/image.jpg?v=0",
+ "from": 0,
+ "audioSec": 4819.9285625,
+ "audio": {
+  "pick": "mix",
+  "gain": 10.66,
+  "rms": {
+   "left": 334,
+   "right": 334,
+   "mix": 334
+  }
+ },
+ "model": "small",
+ "whisperSec": 1081,
+ "fetchSec": 130,
+ "transcribedAt": "2026-12-03T00:49:47.267Z",
+ "shards": 2
+}

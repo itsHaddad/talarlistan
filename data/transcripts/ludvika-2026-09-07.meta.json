@@ -1,0 +1,184 @@
+{
+ "id": "ludvika-2026-09-07",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/R77HV0K1u-eZ-tzn3i2dZA",
+ "mediaid": "XL54ASqCjgcSo1Pg4D8wAA",
+ "title": "Kommunfullmäktige 7 september, 2026",
+ "description": "Kallelser, handlingar och protokoll från sammanträden med kommun­fullmäktige finns på ludvika.se/fullmäktige.",
+ "chapters": [
+  {
+   "title": "1. Val av justerare",
+   "start": 480,
+   "level": 0
+  },
+  {
+   "title": "2. Information från revisionen 2025",
+   "start": 586,
+   "level": 0
+  },
+  {
+   "title": "3. Köp av Vattenfallshuset (Samarkand)",
+   "start": 604,
+   "level": 0
+  },
+  {
+   "title": "Ida Friberg (V)",
+   "start": 676,
+   "level": 1
+  },
+  {
+   "title": "HåGe Persson (M)",
+   "start": 738,
+   "level": 1
+  },
+  {
+   "title": "4. Bildande av verksamhetsområde för vatten och spillvatten – Halvars, Ludvika kommun",
+   "start": 909,
+   "level": 0
+  },
+  {
+   "title": "Sarah Hjälm (C)",
+   "start": 956,
+   "level": 1
+  },
+  {
+   "title": "Benny Rosengren (DD)",
+   "start": 1069,
+   "level": 1
+  },
+  {
+   "title": "Leif Pettersson (S)",
+   "start": 1101,
+   "level": 1
+  },
+  {
+   "title": "HåGe Persson (M)",
+   "start": 1277,
+   "level": 1
+  },
+  {
+   "title": "Benny Rosengren (DD)",
+   "start": 1383,
+   "level": 1
+  },
+  {
+   "title": "5. Uppstart av Fritidsbanken i Ludvika",
+   "start": 1533,
+   "level": 0
+  },
+  {
+   "title": "6. Återrapport angående resultatet av social- och utbildningsnämndens utredning – Bostad först",
+   "start": 1586,
+   "level": 0
+  },
+  {
+   "title": "Ida Friberg (V)",
+   "start": 1630,
+   "level": 1
+  },
+  {
+   "title": "Håkan Frank (M)",
+   "start": 1766,
+   "level": 1
+  },
+  {
+   "title": "Ida Friberg (V)",
+   "start": 1844,
+   "level": 1
+  },
+  {
+   "title": "7. Revidering av ägardirektiv för Ludvika Stadsnät AB",
+   "start": 1971,
+   "level": 0
+  },
+  {
+   "title": "8. Arvoden 2027",
+   "start": 2005,
+   "level": 0
+  },
+  {
+   "title": "Ida Friberg (V)",
+   "start": 2058,
+   "level": 1
+  },
+  {
+   "title": "Sarah Hjälm (C)",
+   "start": 2161,
+   "level": 1
+  },
+  {
+   "title": "Åsa Wikberg (MP)",
+   "start": 2230,
+   "level": 1
+  },
+  {
+   "title": "Leif Pettersson (S)",
+   "start": 2342,
+   "level": 1
+  },
+  {
+   "title": "Jonas Wide (KD)",
+   "start": 2723,
+   "level": 1
+  },
+  {
+   "title": "9. Avsägelse av uppdrag som ersättare i kultur- och samhällsutvecklingsnämnden – Magnus Lindström (L)",
+   "start": 3989,
+   "level": 0
+  },
+  {
+   "title": "10. Avsägelse av uppdrag som ersättare i kommunstyrelsen – Magnus Lindström (L)",
+   "start": 4059,
+   "level": 0
+  },
+  {
+   "title": "11. Val av ny ersättare i miljö- och byggnadsnämnden efter Joel Forssell (S)",
+   "start": 4101,
+   "level": 0
+  },
+  {
+   "title": "12. Val av revisor till stiftelserna",
+   "start": 4118,
+   "level": 0
+  },
+  {
+   "title": "13. Redovisning av meddelanden till fullmäktige 2026",
+   "start": 4160,
+   "level": 0
+  },
+  {
+   "title": "Jonas Fürtig Hjerppe (V)",
+   "start": 4274,
+   "level": 1
+  },
+  {
+   "title": "Åsa Wikberg (MP)",
+   "start": 4349,
+   "level": 1
+  },
+  {
+   "title": "Benny Rosengren (DD)",
+   "start": 4477,
+   "level": 1
+  }
+ ],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/img/X/L/XL54ASqCjgcSo1Pg4D8wAA_image/image.jpg?v=2",
+ "from": 0,
+ "audioSec": 4689.9896874999995,
+ "audio": {
+  "pick": "mix",
+  "gain": 1.33,
+  "rms": {
+   "left": 3563,
+   "right": 3565,
+   "mix": 3552
+  }
+ },
+ "model": "small",
+ "whisperSec": 639,
+ "fetchSec": 184,
+ "transcribedAt": "2026-12-03T01:08:15.536Z",
+ "shards": 2
+}

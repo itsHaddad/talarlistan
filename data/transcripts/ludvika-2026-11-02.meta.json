@@ -1,0 +1,164 @@
+{
+ "id": "ludvika-2026-11-02",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/mYzXF9hCIqfr7UhfRyq1fg",
+ "mediaid": "pvYSjc1mfQpbewiR2jwuRQ",
+ "title": "Kommunfullmäktige 2 november, 2026",
+ "description": "Kallelser, handlingar och protokoll från sammanträden med kommun­fullmäktige finns på ludvika.se/fullmäktige.",
+ "chapters": [
+  {
+   "title": "1. Val av justerare",
+   "start": 655,
+   "level": 0
+  },
+  {
+   "title": "2. Integrationspris 2026",
+   "start": 665,
+   "level": 0
+  },
+  {
+   "title": "3. Aktuellt i kommunen",
+   "start": 1038,
+   "level": 0
+  },
+  {
+   "title": "4. Information från revisionen",
+   "start": 1842,
+   "level": 0
+  },
+  {
+   "title": "5. Delårsrapport",
+   "start": 1907,
+   "level": 0
+  },
+  {
+   "title": "Benny Rosengren (DD)",
+   "start": 1979,
+   "level": 1
+  },
+  {
+   "title": "Leif Pettersson (S)",
+   "start": 2034,
+   "level": 1
+  },
+  {
+   "title": "Benny Rosengren (DD) - Replik",
+   "start": 2218,
+   "level": 1
+  },
+  {
+   "title": "HåGe Persson (M)",
+   "start": 2247,
+   "level": 1
+  },
+  {
+   "title": "6. Taxor 2027",
+   "start": 2407,
+   "level": 0
+  },
+  {
+   "title": "7. Antagande av aktieägaravtal, bolagsordning och ägardirektiv för Västerbergslagens Energi AB",
+   "start": 2444,
+   "level": 0
+  },
+  {
+   "title": "8. Antagande av bolagsordning och ägardirektiv för Västerbergslagens Elnät AB",
+   "start": 2498,
+   "level": 0
+  },
+  {
+   "title": "Claes Söderberg (C)",
+   "start": 2545,
+   "level": 1
+  },
+  {
+   "title": "9. Revidering av regler för gåvor, uppvaktning och representation",
+   "start": 2581,
+   "level": 0
+  },
+  {
+   "title": "10. Redovisning av meddelanden till fullmäktige 2026",
+   "start": 2609,
+   "level": 0
+  },
+  {
+   "title": "11. Val av ombud till SKR:s kongress",
+   "start": 2627,
+   "level": 0
+  },
+  {
+   "title": "Åsa Bergkvist (S) - Ordningsfråga",
+   "start": 2701,
+   "level": 1
+  },
+  {
+   "title": "12. Avsägelse av uppdrag som ersättare i fullmäktige – Mustafa Hassan Elmi (S)",
+   "start": 5444,
+   "level": 0
+  },
+  {
+   "title": "13. Val av lekmannarevisor till Nordiqus Ludvika 3:21 AB",
+   "start": 5458,
+   "level": 0
+  },
+  {
+   "title": "14. Val av 1 ombud och 1 ersättare till Nordiqus Ludvika 3:21 AB",
+   "start": 5493,
+   "level": 0
+  },
+  {
+   "title": "15. Fråga till kommunalråden – Varför lämnar kommunen de åtta vägföreningarna åt sitt öde?",
+   "start": 5508,
+   "level": 0
+  },
+  {
+   "title": "Leif Pettersson (S)",
+   "start": 5551,
+   "level": 1
+  },
+  {
+   "title": "Benny Rosengren (DD)",
+   "start": 6357,
+   "level": 1
+  },
+  {
+   "title": "Leif Pettersson (S)",
+   "start": 6629,
+   "level": 1
+  },
+  {
+   "title": "Benny Rosengren (DD) - Replik",
+   "start": 6928,
+   "level": 1
+  },
+  {
+   "title": "Leif Pettersson (S) - Replik",
+   "start": 7082,
+   "level": 1
+  },
+  {
+   "title": "Benny Rosengren (DD) - Replik",
+   "start": 7168,
+   "level": 1
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/L/a/LaJ9mTjlD08aea8zA-eWNg_webvtt.vtt?auth=1ZhI_lQ_FoDrIW3E18tP6aFeJdASQM83DtIk6NsU0uweeX-UUyrSwJ5WAFgF4ccd47XT_GbIsUimZer9uvS2adG5jykSa69FsAcBVUUC1l8",
+ "poster": "https://qcdn.screen9.com/img/p/v/pvYSjc1mfQpbewiR2jwuRQ_image/image.jpg?v=2",
+ "from": 0,
+ "audioSec": 7218,
+ "audio": {
+  "pick": "mix",
+  "gain": 2.47,
+  "rms": {
+   "left": 1426,
+   "right": 1431,
+   "mix": 1402
+  }
+ },
+ "model": "small",
+ "whisperSec": 897,
+ "fetchSec": 178,
+ "transcribedAt": "2026-12-03T01:09:44.403Z",
+ "shards": 3
+}

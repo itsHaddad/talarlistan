@@ -1,0 +1,28 @@
+{
+ "id": "gavle-2026-06-15",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/jFTcM7rCxM7zfDxkud4Xcg",
+ "mediaid": "hKlsODuKMfy0vylHsZ9lPA",
+ "title": "Gävle kommunfullmäktige 15 juni 2026 del 1",
+ "description": "",
+ "chapters": [],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/acc/5/h/5hcxHeoH7lDzUCk8ZzXx3g_image/image.jpg?v=1",
+ "from": 0,
+ "audioSec": 33810,
+ "audio": {
+  "pick": "mix",
+  "gain": 6.64,
+  "rms": {
+   "left": 456,
+   "right": 457,
+   "mix": 456
+  }
+ },
+ "model": "small",
+ "whisperSec": 7096,
+ "fetchSec": 119,
+ "transcribedAt": "2026-12-03T00:18:09.711Z",
+ "shards": 14
+}

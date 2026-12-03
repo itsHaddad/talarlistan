@@ -1,0 +1,164 @@
+{
+ "id": "laholm-2026-03-31",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/b7IHYT6zfZ_kTVzIwTbc0w",
+ "mediaid": "sd2mYUtHD3OrLa1eMOD4Aw",
+ "title": "Kommunfullmäktige den 31 mars 2026",
+ "description": "",
+ "chapters": [
+  {
+   "title": "1. Information från Laholmshem AB",
+   "start": 1375,
+   "level": 0
+  },
+  {
+   "title": "Thor Gunnar Bjelland (M)",
+   "start": 3064,
+   "level": 1
+  },
+  {
+   "title": "Bertil Johansson (LP)",
+   "start": 3184,
+   "level": 1
+  },
+  {
+   "title": "Roland Norrman",
+   "start": 3367,
+   "level": 1
+  },
+  {
+   "title": "Bertil Johansson (LP)",
+   "start": 3414,
+   "level": 1
+  },
+  {
+   "title": "2. Fråga till demokrati- och organisationsberednings ordförande",
+   "start": 3503,
+   "level": 0
+  },
+  {
+   "title": "2. Fråga till demokrati- och organisationsberednings ordförande",
+   "start": 3504,
+   "level": 0
+  },
+  {
+   "title": "Thor Gunnar Bjelland (M)",
+   "start": 3553,
+   "level": 1
+  },
+  {
+   "title": "Ove Bengtsson (S) (S)",
+   "start": 3736,
+   "level": 1
+  },
+  {
+   "title": "3. Reviderad investeringsbudget 2026",
+   "start": 4003,
+   "level": 0
+  },
+  {
+   "title": "Björn Abelli (V)",
+   "start": 4089,
+   "level": 1
+  },
+  {
+   "title": "4. Budgetmässiga korrigeringar avseende företagshälsovård- ramförändringar",
+   "start": 4236,
+   "level": 0
+  },
+  {
+   "title": "Björn Abelli (V)",
+   "start": 4324,
+   "level": 1
+  },
+  {
+   "title": "Thor Gunnar Bjelland (M) - Replik",
+   "start": 4512,
+   "level": 1
+  },
+  {
+   "title": "Gudrun Pettersson (C) - Replik",
+   "start": 4537,
+   "level": 1
+  },
+  {
+   "title": "5. Godkännande av ersättning till nationellt godkänd idrottsutbildning (NIU)",
+   "start": 4603,
+   "level": 0
+  },
+  {
+   "title": "Emelie Oskarsson (C)",
+   "start": 4661,
+   "level": 1
+  },
+  {
+   "title": "Åke Hantoft (C)",
+   "start": 4777,
+   "level": 1
+  },
+  {
+   "title": "Thor Gunnar Bjelland (M) - Replik",
+   "start": 4977,
+   "level": 1
+  },
+  {
+   "title": "Ove Bengtsson (S) (S)",
+   "start": 5025,
+   "level": 1
+  },
+  {
+   "title": "Thor Gunnar Bjelland (M) - Replik",
+   "start": 5100,
+   "level": 1
+  },
+  {
+   "title": "Bertil Johansson (LP)",
+   "start": 5127,
+   "level": 1
+  },
+  {
+   "title": "Emelie Oskarsson (C) - Replik",
+   "start": 5187,
+   "level": 1
+  },
+  {
+   "title": "Åke Hantoft (C)",
+   "start": 5204,
+   "level": 1
+  },
+  {
+   "title": "Thor Gunnar Bjelland (M) - Replik",
+   "start": 5281,
+   "level": 1
+  },
+  {
+   "title": "6. Avsägelse från politiskt uppdrag",
+   "start": 5395,
+   "level": 0
+  },
+  {
+   "title": "7. Anmälningar",
+   "start": 5446,
+   "level": 0
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/l/Z/lZjhh7Zj4wRijr01_Nel_w_webvtt.vtt?auth=WvkzKdxaV9tB2rRRLCF3R_nyY0JNImTWFIJG3r-heY-KsPBE9oCljZSQdxxR0G5oTOCme2FQOeLw_2RlojknEHePNKgs9Akjb9hyP-7Ygko",
+ "poster": "https://qcdn.screen9.com/acc/f/t/ft3FlOV8c8JQniJqX0ESjA_image/image.jpg?v=0",
+ "from": 0,
+ "audioSec": 5479.9093125,
+ "audio": {
+  "pick": "mix",
+  "gain": 9.58,
+  "rms": {
+   "left": 373,
+   "right": 373,
+   "mix": 373
+  }
+ },
+ "model": "small",
+ "whisperSec": 780,
+ "fetchSec": 158,
+ "transcribedAt": "2026-12-03T01:21:56.636Z",
+ "shards": 2
+}

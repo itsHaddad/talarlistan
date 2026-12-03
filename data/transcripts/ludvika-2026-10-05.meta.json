@@ -1,0 +1,139 @@
+{
+ "id": "ludvika-2026-10-05",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/T5Qku-LP2fCNoehD_zkZvQ",
+ "mediaid": "czIdw9V2IQ-7BA7y62PixQ",
+ "title": "Kommunfullmäktige 5 oktober, 2026",
+ "description": "Kallelser, handlingar och protokoll från sammanträden med kommun­fullmäktige finns på ludvika.se/fullmäktige.",
+ "chapters": [
+  {
+   "title": "1. Val av justerare",
+   "start": 387,
+   "level": 0
+  },
+  {
+   "title": "2. Information från revisionen",
+   "start": 421,
+   "level": 0
+  },
+  {
+   "title": "3. Policy – former för medborgardialog i Ludvika kommun",
+   "start": 630,
+   "level": 0
+  },
+  {
+   "title": "Aron Knifström (MP)",
+   "start": 665,
+   "level": 1
+  },
+  {
+   "title": "4. Antagande av bredbandsstrategi 2026–2030",
+   "start": 734,
+   "level": 0
+  },
+  {
+   "title": "5. Överförmyndare i samverkan – Förslag om äskande till budget 2027",
+   "start": 776,
+   "level": 0
+  },
+  {
+   "title": "6. Upphävande av riktlinjer för arvode till gode män för ensamkommande barn",
+   "start": 816,
+   "level": 0
+  },
+  {
+   "title": "7. Motion – Ge barn och unga möjlighet till fritidsaktiviteter",
+   "start": 846,
+   "level": 0
+  },
+  {
+   "title": "Ida Friberg (V)",
+   "start": 870,
+   "level": 1
+  },
+  {
+   "title": "Leif Pettersson (S)",
+   "start": 998,
+   "level": 1
+  },
+  {
+   "title": "8. Motion – Friluftshandlingsplan",
+   "start": 1243,
+   "level": 0
+  },
+  {
+   "title": "Sarah Hjälm (C)",
+   "start": 1275,
+   "level": 1
+  },
+  {
+   "title": "Leif Pettersson (S)",
+   "start": 1493,
+   "level": 1
+  },
+  {
+   "title": "Åsa Wikberg (MP)",
+   "start": 1870,
+   "level": 1
+  },
+  {
+   "title": "Benny Rosengren (DD)",
+   "start": 1957,
+   "level": 1
+  },
+  {
+   "title": "9. Avsägelse av uppdrag som ledamot i social- och utbildningsnämnden – Amelia Sporre (MP)",
+   "start": 2947,
+   "level": 0
+  },
+  {
+   "title": "10. Avsägelse av uppdrag som suppleant i överförmyndarnämnd – Sture Lindberg (M)",
+   "start": 2993,
+   "level": 0
+  },
+  {
+   "title": "11. Avsägelse av uppdrag som ersättare i valnämnden – Johnny Karlsson (L)",
+   "start": 3034,
+   "level": 0
+  },
+  {
+   "title": "12. Val av ny ersättare i miljö- och byggnadsnämnden efter Joel Forssell (S)",
+   "start": 3058,
+   "level": 0
+  },
+  {
+   "title": "13. Redovisning av meddelanden till fullmäktige 2026",
+   "start": 3084,
+   "level": 0
+  },
+  {
+   "title": "14. Avslutning",
+   "start": 3122,
+   "level": 0
+  },
+  {
+   "title": "HåGe Persson (M)",
+   "start": 3293,
+   "level": 1
+  }
+ ],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/img/c/z/czIdw9V2IQ-7BA7y62PixQ_image/image.jpg?v=2",
+ "from": 0,
+ "audioSec": 3410.012875,
+ "audio": {
+  "pick": "mix",
+  "gain": 3.04,
+  "rms": {
+   "left": 1361,
+   "right": 1367,
+   "mix": 1336
+  }
+ },
+ "model": "small",
+ "whisperSec": 585,
+ "fetchSec": 156,
+ "transcribedAt": "2026-12-03T01:10:04.794Z",
+ "shards": 2
+}

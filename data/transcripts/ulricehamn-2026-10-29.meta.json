@@ -1,0 +1,439 @@
+{
+ "id": "ulricehamn-2026-10-29",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/HtNbLcAwtTppnvh2LQAa1Q",
+ "mediaid": "-Ai4Odqc9NHiyemuJpt02g",
+ "title": "Kommunfullmäktige 2026-10-29",
+ "description": "",
+ "chapters": [
+  {
+   "title": "1. Allmänhetens frågestund",
+   "start": 73.59699999999998,
+   "level": 0
+  },
+  {
+   "title": "2. Information",
+   "start": 97.59699999999998,
+   "level": 0
+  },
+  {
+   "title": "Ingrid Isaksson",
+   "start": 239.59699999999998,
+   "level": 1
+  },
+  {
+   "title": "Wiktor Öberg (M)",
+   "start": 1248.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "3. Inkomna avsägelser",
+   "start": 1596.5969999999998,
+   "level": 0
+  },
+  {
+   "title": "4. Inkomna motioner och Ulricehamnsförslag",
+   "start": 1671.5969999999998,
+   "level": 0
+  },
+  {
+   "title": "5. Inkomna interpellationer",
+   "start": 1754.5969999999998,
+   "level": 0
+  },
+  {
+   "title": "6. Inkomna frågor",
+   "start": 1762.5969999999998,
+   "level": 0
+  },
+  {
+   "title": "Jan-Henrik Henningsson (SD)",
+   "start": 1787.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Wiktor Öberg (M)",
+   "start": 1862.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Jan-Henrik Henningsson (SD) - Replik",
+   "start": 1884.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Wiktor Öberg (M) - Replik",
+   "start": 1922.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Jan-Henrik Henningsson (SD) - Replik",
+   "start": 1969.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Wiktor Öberg (M) - Replik",
+   "start": 2043.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "7. Interpellation till kommunstyrelsens ordförande med anledning av de fastighetsinvesteringar kommunen genomför (SD)",
+   "start": 2129.5969999999998,
+   "level": 0
+  },
+  {
+   "title": "Mattias Bengtsson (SD)",
+   "start": 2168.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Wiktor Öberg (M)",
+   "start": 2366.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Mattias Bengtsson (SD) - Replik",
+   "start": 2761.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Wiktor Öberg (M) - Replik",
+   "start": 2844.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Mattias Bengtsson (SD) - Replik",
+   "start": 2923.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Wiktor Öberg (M) - Replik",
+   "start": 3005.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Mattias Bengtsson (SD)",
+   "start": 3047.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Wiktor Öberg (M) - Replik",
+   "start": 3158.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Mattias Bengtsson (SD) - Replik",
+   "start": 3196.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Wiktor Öberg (M) - Replik",
+   "start": 3316.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Mikael Levander (NU)",
+   "start": 3359.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Mattias Bengtsson (SD)",
+   "start": 3525.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Mikael Dahl (C)",
+   "start": 3665.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "8. Ulricehamnsförslag om att införa skottpengar på vildsvin",
+   "start": 3822.5969999999998,
+   "level": 0
+  },
+  {
+   "title": "9. Revisorernas bedömning avseende delårsrapport augusti 2026",
+   "start": 3856.5969999999998,
+   "level": 0
+  },
+  {
+   "title": "Per Gustavsson (S)",
+   "start": 3903.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "10. Budget- och verksamhetsuppföljning augusti 2026",
+   "start": 3936.5969999999998,
+   "level": 0
+  },
+  {
+   "title": "Wiktor Öberg (M)",
+   "start": 3967.5969999999998,
+   "level": 1
+  },
+  {
+   "title": "Tommy Mårtensson (S)",
+   "start": 4117.597,
+   "level": 1
+  },
+  {
+   "title": "Ruza Källström (S)",
+   "start": 4239.597,
+   "level": 1
+  },
+  {
+   "title": "Mikael Levander (NU)",
+   "start": 4804.597,
+   "level": 1
+  },
+  {
+   "title": "Martin Brandhill (L)",
+   "start": 5113.597,
+   "level": 1
+  },
+  {
+   "title": "Jan-Olof Sundh (V)",
+   "start": 5258.597,
+   "level": 1
+  },
+  {
+   "title": "Dario Mihajlovic (NU)",
+   "start": 5313.597,
+   "level": 1
+  },
+  {
+   "title": "Ingemar Bast (MP)",
+   "start": 5356.597,
+   "level": 1
+  },
+  {
+   "title": "Mikael Dahl (C)",
+   "start": 5451.597,
+   "level": 1
+  },
+  {
+   "title": "11. Skattesats 2027 för Ulricehamns kommun",
+   "start": 5538.597,
+   "level": 0
+  },
+  {
+   "title": "Kevin Lindgren (S)",
+   "start": 6066.597,
+   "level": 1
+  },
+  {
+   "title": "Mikael Levander (NU)",
+   "start": 6113.597,
+   "level": 1
+  },
+  {
+   "title": "Martin Brandhill (L)",
+   "start": 6209.597,
+   "level": 1
+  },
+  {
+   "title": "12. Rapportering av ej verkställda beslut, kvartal 2 2026, SoL och LSS",
+   "start": 6280.597,
+   "level": 0
+  },
+  {
+   "title": "13. Sammanträdestider 2027 kommunfullmäktige",
+   "start": 6325.597,
+   "level": 0
+  },
+  {
+   "title": "14. Redovisning av budgetuppdrag 2026 Utvärdering av nattarbetspassen inom vård och omsorg",
+   "start": 6380.597,
+   "level": 0
+  },
+  {
+   "title": "Matthias Nordgren (V)",
+   "start": 6434.597000000001,
+   "level": 1
+  },
+  {
+   "title": "Mikael Levander (NU)",
+   "start": 6542.597000000001,
+   "level": 1
+  },
+  {
+   "title": "15. Redovisning av uppdrag från kommunalpolitiskt handlingsprogram 2023-2026 -Prioriteringsordning vid inköp av kontorsmöbler",
+   "start": 6678.597000000001,
+   "level": 0
+  },
+  {
+   "title": "Ingemar Bast (MP)",
+   "start": 6761.597000000001,
+   "level": 1
+  },
+  {
+   "title": "16. Inriktningsbeslut om kommunal förvaltarenhet",
+   "start": 6797.597000000001,
+   "level": 0
+  },
+  {
+   "title": "17. Redovisning av motioner och Ulricehamnsförslag hösten 2027",
+   "start": 6869.597000000001,
+   "level": 0
+  },
+  {
+   "title": "16. Inriktningsbeslut om kommunal förvaltarenhet",
+   "start": 6881.597000000001,
+   "level": 0
+  },
+  {
+   "title": "17. Redovisning av motioner och Ulricehamnsförslag hösten 2027",
+   "start": 6904.597000000001,
+   "level": 0
+  },
+  {
+   "title": "18. Motion om förändrad helgtjänstgöring (V)",
+   "start": 6980.597000000001,
+   "level": 0
+  },
+  {
+   "title": "Jan-Olof Sundh (V)",
+   "start": 7028.597000000001,
+   "level": 1
+  },
+  {
+   "title": "Mattias Bengtsson (SD) - Replik",
+   "start": 7214.597000000001,
+   "level": 1
+  },
+  {
+   "title": "Lars Holmin (M)",
+   "start": 7319.597000000001,
+   "level": 1
+  },
+  {
+   "title": "Matthias Nordgren (V)",
+   "start": 7390.597000000001,
+   "level": 1
+  },
+  {
+   "title": "Mikael Dahl (C)",
+   "start": 7524.597000000001,
+   "level": 1
+  },
+  {
+   "title": "Mikael Levander (NU)",
+   "start": 7579.597000000001,
+   "level": 1
+  },
+  {
+   "title": "19. Motion om kulturskolan som extra anpassning och särskilt stöd (S)",
+   "start": 7675.597000000001,
+   "level": 0
+  },
+  {
+   "title": "Anna Vallin (S)",
+   "start": 7744.597000000001,
+   "level": 1
+  },
+  {
+   "title": "20. Motion om centrumnära parkeringar (SD)",
+   "start": 7826.597000000001,
+   "level": 0
+  },
+  {
+   "title": "Jan-Henrik Henningsson (SD)",
+   "start": 7858.597000000001,
+   "level": 1
+  },
+  {
+   "title": "21. Motion om att stärka rektorns roll i våra skolor (SD)",
+   "start": 7896.597000000001,
+   "level": 0
+  },
+  {
+   "title": "Mattias Bengtsson (SD)",
+   "start": 7925.597000000001,
+   "level": 1
+  },
+  {
+   "title": "22. Motion om ordningsomdöme i skolan (SD)",
+   "start": 8023.597000000001,
+   "level": 0
+  },
+  {
+   "title": "Mattias Bengtsson (SD)",
+   "start": 8133.597000000001,
+   "level": 1
+  },
+  {
+   "title": "23. Motion om översyn och omstrukturering av fritidsverksamheten (S)",
+   "start": 8180.597000000001,
+   "level": 0
+  },
+  {
+   "title": "Anna Vallin (S)",
+   "start": 8217.597000000002,
+   "level": 1
+  },
+  {
+   "title": "24. Motion om utökad skolläkartjänst (SD)",
+   "start": 8297.597000000002,
+   "level": 0
+  },
+  {
+   "title": "Mattias Bengtsson (SD)",
+   "start": 8332.597000000002,
+   "level": 1
+  },
+  {
+   "title": "25. Motion - Ulricehamns kommun för alla åldrar (S)",
+   "start": 8423.597000000002,
+   "level": 0
+  },
+  {
+   "title": "Ruza Källström (S)",
+   "start": 8452.597000000002,
+   "level": 1
+  },
+  {
+   "title": "Örjan Wallin (KD)",
+   "start": 8561.597000000002,
+   "level": 1
+  },
+  {
+   "title": "26. Valärenden",
+   "start": 8616.597000000002,
+   "level": 0
+  },
+  {
+   "title": "Ingemar Bast (MP)",
+   "start": 8642.597000000002,
+   "level": 1
+  },
+  {
+   "title": "Mikael Levander (NU)",
+   "start": 8693.597000000002,
+   "level": 1
+  },
+  {
+   "title": "Mattias Bengtsson (SD)",
+   "start": 8760.597000000002,
+   "level": 1
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/O/c/OcVGNpJSmWkmCxrdLIUeUQ_webvtt.vtt?auth=gUgwL9FKicluit-9X9aR9aE5bA7xxzlFRDpIHVsQXLXdk4Fse6bYdYktdrPPyLvjUPW0W8rFlRIovWckePGdKPqm_8ojA6maWc9hUxEBYT8",
+ "poster": "https://qcdn.screen9.com/acc/a/C/aCaomoLOJguYYgzQZ2D5dg_image/image.jpg?v=4",
+ "from": 0,
+ "audioSec": 8857.5868125,
+ "audio": {
+  "pick": "mix",
+  "gain": 2.38,
+  "rms": {
+   "left": 1799,
+   "right": 1799,
+   "mix": 1796
+  }
+ },
+ "model": "small",
+ "whisperSec": 1718,
+ "fetchSec": 184,
+ "transcribedAt": "2026-12-03T01:17:11.356Z",
+ "shards": 4
+}

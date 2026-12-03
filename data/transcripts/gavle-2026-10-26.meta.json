@@ -1,0 +1,28 @@
+{
+ "id": "gavle-2026-10-26",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/cLfCa5eFGH_HAtWfkD8UYQ",
+ "mediaid": "8I2_jU_EQYkiQQofmEjL0g",
+ "title": "Gävle kommunfullmäktige 26 oktober 2026",
+ "description": "",
+ "chapters": [],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/acc/5/h/5hcxHeoH7lDzUCk8ZzXx3g_image/image.jpg?v=1",
+ "from": 0,
+ "audioSec": 11787.3545625,
+ "audio": {
+  "pick": "mix",
+  "gain": 4.86,
+  "rms": {
+   "left": 669,
+   "right": 670,
+   "mix": 669
+  }
+ },
+ "model": "small",
+ "whisperSec": 2152,
+ "fetchSec": 146,
+ "transcribedAt": "2026-12-03T00:19:43.338Z",
+ "shards": 5
+}

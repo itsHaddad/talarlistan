@@ -1,0 +1,84 @@
+{
+ "id": "toreboda-2026-10-26",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/7HezU17BYaaWKyBG3Ax5Qg",
+ "mediaid": "8m_7lQVkBo8ELMsVQSt_jQ",
+ "title": "Kommunfullmäktige 2026-10-26",
+ "description": "",
+ "chapters": [
+  {
+   "title": "5. Delårsrapport 2026 Töreboda",
+   "start": 484,
+   "level": 0
+  },
+  {
+   "title": "6. Revidering av finanspolicy för Töreboda kommun",
+   "start": 1618,
+   "level": 0
+  },
+  {
+   "title": "7. Utbetalning av bidrag till enskilda vägar 2026 Töreboda kommun",
+   "start": 1899,
+   "level": 0
+  },
+  {
+   "title": "8. Handlingsplan för bostadsförsörjning Töreboda 2035",
+   "start": 2290,
+   "level": 0
+  },
+  {
+   "title": "9. Rapportering av ej verkställda beslut, kvartal 2, år 2026",
+   "start": 2901,
+   "level": 0
+  },
+  {
+   "title": "10. Avveckling av tekniska omställningsnämnden MTG",
+   "start": 2935,
+   "level": 0
+  },
+  {
+   "title": "11. VA-taxa i Töreboda kommun 2027",
+   "start": 3120,
+   "level": 0
+  },
+  {
+   "title": "12. Besvarande av medborgarförslag gällande tung fordonstrafik på Inga-Lisa Johanssons gata",
+   "start": 3467,
+   "level": 0
+  },
+  {
+   "title": "13. Besvarande av medborgarförslag om att utveckla området runt Göta kanal vid gästhamnen",
+   "start": 4666,
+   "level": 0
+  },
+  {
+   "title": "14. Eventuella frågor och interpellationer",
+   "start": 4699,
+   "level": 0
+  },
+  {
+   "title": "15. Eventuella valärenden",
+   "start": 4711,
+   "level": 0
+  }
+ ],
+ "captions": null,
+ "poster": "https://qcdn.screen9.com/img/8/m/8m_7lQVkBo8ELMsVQSt_jQ_image/image.jpg?v=2",
+ "from": 0,
+ "audioSec": 4764.990125,
+ "audio": {
+  "pick": "mix",
+  "gain": 20,
+  "rms": {
+   "left": 145,
+   "right": 145,
+   "mix": 145
+  }
+ },
+ "model": "small",
+ "whisperSec": 984,
+ "fetchSec": 185,
+ "transcribedAt": "2026-12-03T01:17:06.872Z",
+ "shards": 2
+}

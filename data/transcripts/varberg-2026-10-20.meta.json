@@ -1,0 +1,389 @@
+{
+ "id": "varberg-2026-10-20",
+ "beam": 1,
+ "platform": "quickchannel",
+ "page": "https://qcnl.tv/p/0NO7pbU-6XeIYafQO3Rwmw",
+ "mediaid": "DezU4u81zKRLR_D5qVyUQw",
+ "title": "Kommunfullmäktiges sammanträde 20 oktober 2026 ",
+ "description": "",
+ "chapters": [
+  {
+   "title": "1. Val av justerare",
+   "start": 340,
+   "level": 0
+  },
+  {
+   "title": "2. Anmälan av eventuella övriga ärenden",
+   "start": 343,
+   "level": 0
+  },
+  {
+   "title": "3. Anmälan av eventuellt jäv",
+   "start": 349,
+   "level": 0
+  },
+  {
+   "title": "4. Inledning av mandatperioden 2026-2030 (KS 2026/0020-96)",
+   "start": 358,
+   "level": 0
+  },
+  {
+   "title": "5. Val av kommunfullmäktiges presidium 20 oktober 2026 - 14 oktober 2030 (KS 2026/0029-85)",
+   "start": 600,
+   "level": 0
+  },
+  {
+   "title": "6. Val till kommunfullmäktiges valberedning 20 oktober 2026 - 14 oktober 2030 (KS 2026/0029-86)",
+   "start": 710,
+   "level": 0
+  },
+  {
+   "title": "7. Allmänhetens frågestund",
+   "start": 968,
+   "level": 0
+  },
+  {
+   "title": "8. Allmänhetens fråga om sjukvården (KS 2026/0027-35)",
+   "start": 975,
+   "level": 0
+  },
+  {
+   "title": "David Sandrén (M)",
+   "start": 1076,
+   "level": 1
+  },
+  {
+   "title": "9. Frågor från ledamöter",
+   "start": 1214,
+   "level": 0
+  },
+  {
+   "title": "10. Anmälan av eventuella motioner och interpellationer",
+   "start": 1223,
+   "level": 0
+  },
+  {
+   "title": "11. Fyllnadsval av nämndeman vid Varbergs Tingsrätt (KS 2026/0122-21)",
+   "start": 1235,
+   "level": 0
+  },
+  {
+   "title": "12. Fyllnadsval av nämndeman vid Varbergs Tingsrätt (KS 2026/0122-22)",
+   "start": 1267,
+   "level": 0
+  },
+  {
+   "title": "13. Fyllnadsval av nämndeman vid Varbergs Tingsrätt (KS 2026/0122-24)",
+   "start": 1271,
+   "level": 0
+  },
+  {
+   "title": "14. Övriga valärenden",
+   "start": 1283,
+   "level": 0
+  },
+  {
+   "title": "15. Delårsrapport 2026 Varbergs kommunkoncern (KS 2025/0697-25)",
+   "start": 1325,
+   "level": 0
+  },
+  {
+   "title": "David Sandrén (M)",
+   "start": 2079,
+   "level": 1
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 2237,
+   "level": 1
+  },
+  {
+   "title": "16. Finansrapport per 31 augusti 2026 (KS 2026/0309-7)",
+   "start": 2611,
+   "level": 0
+  },
+  {
+   "title": "17. Antagande av fördjupad översiktsplan för Väröbacka (KS 2019/0299-92)",
+   "start": 2649,
+   "level": 0
+  },
+  {
+   "title": "David Sandrén (M)",
+   "start": 2668,
+   "level": 1
+  },
+  {
+   "title": "Filip Zackrisson (L)",
+   "start": 2880,
+   "level": 1
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 3009,
+   "level": 1
+  },
+  {
+   "title": "Lena Wennerström (C)",
+   "start": 3195,
+   "level": 1
+  },
+  {
+   "title": "Andreas Havasi (SD)",
+   "start": 3296,
+   "level": 1
+  },
+  {
+   "title": "Anki Herdell (KD)",
+   "start": 3438,
+   "level": 1
+  },
+  {
+   "title": "Mikael Bonde (VP)",
+   "start": 3571,
+   "level": 1
+  },
+  {
+   "title": "Karl-Johan Wiktorp (L)",
+   "start": 3745,
+   "level": 1
+  },
+  {
+   "title": "Freddie Holmström (KD)",
+   "start": 3813,
+   "level": 1
+  },
+  {
+   "title": "18. Godkännande av planprogram för Himle Verksamhetsområde (KS 2021/0190-30)",
+   "start": 4659,
+   "level": 0
+  },
+  {
+   "title": "David Sandrén (M)",
+   "start": 4688,
+   "level": 1
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 4857,
+   "level": 1
+  },
+  {
+   "title": "Andreas Havasi (SD)",
+   "start": 5050,
+   "level": 1
+  },
+  {
+   "title": "Mikael Bonde (VP)",
+   "start": 5190,
+   "level": 1
+  },
+  {
+   "title": "Jeanette Qvist (S) - Replik",
+   "start": 5309,
+   "level": 1
+  },
+  {
+   "title": "Mikael Bonde (VP) - Replik",
+   "start": 5379,
+   "level": 1
+  },
+  {
+   "title": "Freddie Holmström (KD)",
+   "start": 5387,
+   "level": 1
+  },
+  {
+   "title": "Lena Wennerström (C)",
+   "start": 5491,
+   "level": 1
+  },
+  {
+   "title": "Filip Zackrisson (L)",
+   "start": 5578,
+   "level": 1
+  },
+  {
+   "title": "19. Överföring av verksamheterna kost och städ från servicenämnden till hamn- och gatunämnden (KS 2025/0174-24)",
+   "start": 5723,
+   "level": 0
+  },
+  {
+   "title": "David Sandrén (M)",
+   "start": 5740,
+   "level": 1
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 5949,
+   "level": 1
+  },
+  {
+   "title": "Filip Zackrisson (L)",
+   "start": 6057,
+   "level": 1
+  },
+  {
+   "title": "Carl-Magnus Wikelund (C)",
+   "start": 6101,
+   "level": 1
+  },
+  {
+   "title": "Olle Hällnäs (SD)",
+   "start": 6148,
+   "level": 1
+  },
+  {
+   "title": "Freddie Holmström (KD)",
+   "start": 6189,
+   "level": 1
+  },
+  {
+   "title": "20. Uppsägning av avtal gällande samverkan mellan Varbergs kommun och Sjuhärads kommunalförbund (KS 2026/0566-1)",
+   "start": 6306,
+   "level": 0
+  },
+  {
+   "title": "Olle Hällnäs (SD)",
+   "start": 6330,
+   "level": 1
+  },
+  {
+   "title": "Filip Zackrisson (L)",
+   "start": 6357,
+   "level": 1
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 6408,
+   "level": 1
+  },
+  {
+   "title": "21. Redovisning av uppdrag från kommunfullmäktige - september 2026 (KS 2026/0099-13)",
+   "start": 6609,
+   "level": 0
+  },
+  {
+   "title": "22. Redovisning av motioner under beredning (KS 2026/0140-7)",
+   "start": 6662,
+   "level": 0
+  },
+  {
+   "title": "23. Svar på motion om att utreda möjligheten att införa gula vänskapsbänkar på strategiska platser i kommunen (KS 2025/0115-11)",
+   "start": 6701,
+   "level": 0
+  },
+  {
+   "title": "Lena Wennerström (C)",
+   "start": 6728,
+   "level": 1
+  },
+  {
+   "title": "Filip Zackrisson (L)",
+   "start": 6821,
+   "level": 1
+  },
+  {
+   "title": "Katarina Eiderbrant (S)",
+   "start": 6867,
+   "level": 1
+  },
+  {
+   "title": "Mikael Bonde (VP)",
+   "start": 6979,
+   "level": 1
+  },
+  {
+   "title": "Lena Wennerström (C) - Replik",
+   "start": 7178,
+   "level": 1
+  },
+  {
+   "title": "Mikael Bonde (VP) - Replik",
+   "start": 7247,
+   "level": 1
+  },
+  {
+   "title": "Freddie Holmström (KD)",
+   "start": 7287,
+   "level": 1
+  },
+  {
+   "title": "Sven Andersson (M)",
+   "start": 7380,
+   "level": 1
+  },
+  {
+   "title": "Mikael Bonde (VP) - Replik",
+   "start": 7396,
+   "level": 1
+  },
+  {
+   "title": "Sven Andersson (M)",
+   "start": 7419,
+   "level": 1
+  },
+  {
+   "title": "Håkan Cullberg (VP)",
+   "start": 7455,
+   "level": 1
+  },
+  {
+   "title": "24. Svar på motion om inrättande av en inköpsgranskningsfunktion (KS 2025/0572-4)",
+   "start": 7645,
+   "level": 0
+  },
+  {
+   "title": "Kent Norberg (S)",
+   "start": 7667,
+   "level": 1
+  },
+  {
+   "title": "Mikael Bonde (VP)",
+   "start": 7963,
+   "level": 1
+  },
+  {
+   "title": "Håkan Cullberg (VP)",
+   "start": 8209,
+   "level": 1
+  },
+  {
+   "title": "Lena Wennerström (C) - Replik",
+   "start": 8348,
+   "level": 1
+  },
+  {
+   "title": "Håkan Cullberg (VP) - Replik",
+   "start": 8397,
+   "level": 1
+  },
+  {
+   "title": "Jeanette Qvist (S)",
+   "start": 8436,
+   "level": 1
+  },
+  {
+   "title": "Mikael Bonde (VP)",
+   "start": 8552,
+   "level": 1
+  }
+ ],
+ "captions": "https://qcdn.screen9.com/media/g/b/gbdTCEetv3Qbqhx97ui-CQ_webvtt.vtt?auth=vvFnoohqO_7cMR_vCQzhWsKeTiTLpUigS2UBYTEHTpMHlZwKsmkBpnSrDGyfOaSDO7O1g1bsPHmwrrHIBw43HX2evnE3B0PsCrgf5Cjl88g",
+ "poster": "https://qcdn.screen9.com/acc/l/m/lmhfgSNjVmV_2qYi4t35Ww_image/image.jpg?v=1",
+ "from": 0,
+ "audioSec": 9140.0243125,
+ "audio": {
+  "pick": "mix",
+  "gain": 10.29,
+  "rms": {
+   "left": 366,
+   "right": 372,
+   "mix": 369
+  }
+ },
+ "model": "small",
+ "whisperSec": 2138,
+ "fetchSec": 130,
+ "transcribedAt": "2026-12-03T01:22:10.169Z",
+ "shards": 4
+}
