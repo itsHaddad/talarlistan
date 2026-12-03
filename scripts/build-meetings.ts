@@ -29,7 +29,7 @@ const kommuner = JSON.parse(await Bun.file("data/kommuner.json").text()) as { co
 // named only by number ("Punkt 8" is never published), or an item the chair announced in words the reader does not
 // take ("Då har vi nästa punkt som vi har bordlagt. Det är …"). Each was read in the transcript; one that no longer
 // matches stops the build.
-type AgendaFix = { meeting: string; n?: number; at?: number; title: string; why: string };
+type AgendaFix = { meeting: string; n?: number; at?: number; from?: string; title: string; why: string };
 const AGENDA_FIXES = (JSON.parse(await Bun.file("data/agenda-fixes.json").text()) as { fixes: AgendaFix[] }).fixes;
 
 function segments(w: any): Seg[] {
@@ -587,9 +587,11 @@ function build(id: string): Meeting | null {
   for (const f of AGENDA_FIXES.filter(f => f.meeting === id)) {
     if (agendaFrom !== "inferred") throw new Error(`${id}: data/agenda-fixes.json: the agenda is not read from the chair's words`);
     if (f.at === undefined) {
-      const a = agenda.find(x => x.raw === `${f.n}. Punkt ${f.n}`);
-      if (!a) throw new Error(`${id}: data/agenda-fixes.json: no untitled item ${f.n} (the reader may title it now)`);
-      a.raw = `${f.n}. ${f.title}`;
+      // A fix with "from" replaces a title the recogniser garbled ("Avsäg samt Finlandsval"); without it, the item is untitled.
+      const raw = (t: string) => f.n ? `${f.n}. ${t}` : t, was = raw(f.from ?? `Punkt ${f.n}`);
+      const a = agenda.find(x => x.raw === was);
+      if (!a) throw new Error(`${id}: data/agenda-fixes.json: no item "${was}" (the reader may title it differently now)`);
+      a.raw = raw(f.title);
     } else {
       if (agenda.some(x => Math.abs(x.start - f.at!) < 20)) throw new Error(`${id}: data/agenda-fixes.json: an item already starts near ${f.at} s`);
       agenda.push({ start: f.at, raw: f.n ? `${f.n}. ${f.title}` : f.title });

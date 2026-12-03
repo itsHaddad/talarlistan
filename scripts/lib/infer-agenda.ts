@@ -54,7 +54,9 @@ function titleFrom(rest: string, again = true): string | null {
   if (/\b(vi|jag|ni|du|man|vår|vårt|våra|min|mitt|mina|oss)\b/i.test(t)) return null;
   // "en interpellation ställd från …" is the item "Interpellation ställd från …".
   const u = HEADING.test(t.replace(/^(?:en|ett)\s+/i, "")) ? t.replace(/^(?:en|ett)\s+/i, "") : t;
-  return u.charAt(0).toUpperCase() + u.slice(1).replace(/\s+/g, " ").slice(0, 90);
+  // A heading past the cap stops at a word, marked as cut (the cap at 90 left Gävle 15 June 2026 § 11 ending "och styr").
+  const v = u.replace(/\s+/g, " "), w = v.length <= 160 ? v : v.slice(0, 160).replace(/\s+\S*$/u, "") + "…";
+  return w.charAt(0).toUpperCase() + w.slice(1);
 }
 
 // `announced`: the chair has just said "vilket är:", so the next line is the heading, whatever its first word.
