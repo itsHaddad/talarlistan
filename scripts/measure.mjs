@@ -196,15 +196,40 @@ function* walk(dir) {
     if (e.isDirectory()) yield* walk(p); else if (e.name.endsWith(".html")) yield p;
   }
 }
-/** Also finds the page for the INP stand-in: the largest built page with a "Läs hela inlägget" summary. */
-export function textAsserts() {
-  const hits = Object.fromEntries([...TEXT_ASSERTS, ...PAGE_ASSERTS].map(a => [a.name, []]));
+/** Residents' names (design review 2026-12-03, pass 3, P1). /integritet/ promises that what the public says is not
+ * published, yet a councillor's reply can name the resident who asked ("Om det var svar på din fråga, <namn>?"). On a
+ * page that withholds a resident's turn, a capitalised word in the shown speech has to be part of a speaker's name on
+ * the page or be in data/names-ok.json, where every place, organisation and person named in passing has been looked at
+ * once. A word that starts a sentence counts only before a comma ("<namn>, tack för frågan"). A new word fails until
+ * it is redacted (a rule in scripts/build-meetings.ts, or data/redact.json) or, being no resident's name, listed. */
+export function residentNames(html, ok) {
+  if (!html.includes("Inlägg från allmänheten publiceras inte")) return [];
+  const known = new Set(ok);
+  for (const m of html.matchAll(/<a class="who"[^>]*>([^<]+)<\/a>|data-pagefind-title="([^",]+)/g)) for (const w of (m[1] ?? m[2]).split(/[\s-]+/)) known.add(w);
+  const found = new Map();
+  for (const t of html.matchAll(/<div class="turn([^"]*)"[^>]*>([\s\S]*?)<\/div><\/div>/g)) {
+    if (/(?:^|\s)hidden(?:\s|$)/.test(t[1])) continue;
+    const say = toText(t[2].replace(/^[\s\S]*?<\/h3>/, "").replace(/<summary>[\s\S]*?<\/summary>|<span class="cont">[\s\S]*?<\/span>/g, "").replace(/<\/?(?:p|div|details)\b[^>]*>/g, "\n")).replace(/[ \t\u00a0]+/g, " ");
+    for (const m of say.matchAll(/(?<=[^.!?…:\n] )(\p{Lu}\p{Ll}+)|(?<=^|[.!?…:] )(\p{Lu}\p{Ll}+)(?=,)/gmu)) {
+      const w = m[1] ?? m[2];
+      if (known.has(w) || found.has(w)) continue;
+      found.set(w, say.slice(Math.max(0, m.index - 45), m.index + w.length + 25).replace(/\s+/g, " ").trim());
+    }
+  }
+  return [...found].map(([word, context]) => ({ word, context }));
+}
+const NAMES_OK = "data/names-ok.json";
+const RESIDENT = "a resident's name?";
+const DEAD_LINK = "link to a speech that is not there";
+/** The text checks over built pages ({ url, html }), the stylesheet and the names list. Also finds the page for the INP
+ * stand-in: the largest built page with a "Läs hela inlägget" summary. */
+export function textHits(pages, css, namesOk = {}) {
+  const hits = Object.fromEntries([...TEXT_ASSERTS, ...PAGE_ASSERTS, { name: RESIDENT }, { name: DEAD_LINK }].map(a => [a.name, []]));
+  const ids = new Map(), maps = new Map(), links = [];
   let files = 0, inpPage = null, inpSize = -1;
-  for (const f of walk(DIST)) {
+  for (const { url, html } of pages) {
     files++;
-    const html = readFileSync(f, "utf8");
     const text = toText(html);
-    const url = "/" + f.slice(DIST.length + 1).replace(/\\/g, "/").replace(/index\.html$/, "");
     if (html.length > inpSize && html.includes("Läs hela inlägget")) { inpPage = url; inpSize = html.length; }
     for (const a of TEXT_ASSERTS) {
       const src = a.on === "html" ? html : text;
@@ -212,15 +237,42 @@ export function textAsserts() {
       if (m) hits[a.name].push({ page: url, context: src.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40).replace(/\s+/g, " ").trim() });
     }
     for (const a of PAGE_ASSERTS) if (a.test(url, html)) hits[a.name].push({ page: url, context: a.name });
+    for (const n of residentNames(html, [...(namesOk.words ?? []), ...(namesOk.pages?.[url] ?? [])])) hits[RESIDENT].push({ page: url, context: `name? ${n.word}, in "${n.context}"` });
+    // Every #t- link has to land on its speech: on the page it names, or on the part that page's #items map sends it to
+    // (design review 2026-12-03, pass 3, D1: 47 links went nowhere).
+    ids.set(url, new Set(Array.from(html.matchAll(/\sid="([^"]+)"/g), m => m[1])));
+    const map = /<script type="application\/json" id="items">([\s\S]*?)<\/script>/.exec(html);
+    if (map) try { maps.set(url, JSON.parse(map[1])); } catch { hits[DEAD_LINK].push({ page: url, context: "its #items map is not JSON" }); }
+    for (const m of html.matchAll(/<a\b[^>]*?\shref="([^"]*#t-\d+)"[^>]*>([\s\S]*?)<\/a>/g)) links.push({ from: url, href: m[1], label: toText(m[2]).replace(/\s+/g, " ").trim().slice(0, 50) });
   }
-  const cssFile = join(DIST, "assets", "style.css");
-  hits["time outside the duration tokens"] = existsSync(cssFile) ? cssTimes(readFileSync(cssFile, "utf8")).map(context => ({ page: "/assets/style.css", context })) : [];
+  for (const l of links) {
+    const [path0, id] = l.href.split("#");
+    if (path0 && !path0.startsWith("/")) continue;
+    const path = path0 || l.from;
+    if (ids.get(path)?.has(id)) continue;
+    const t = Number(id.slice(2)), fw = maps.get(path)?.find(r => t >= r[0] && t < r[1]);
+    if (fw && ids.get(fw[2])?.has(id)) continue;
+    hits[DEAD_LINK].push({ page: l.from, context: `${l.href} ("${l.label}"): ${!ids.has(path) ? "no such page" : fw ? `the #items map sends it to ${fw[2]}, which has no ${id}` : `no ${id} on that page`}` });
+  }
+  hits["time outside the duration tokens"] = css == null ? [] : cssTimes(css).map(context => ({ page: "/assets/style.css", context }));
+  return { files, hits, inpPage };
+}
+function* builtPages() {
+  for (const f of walk(DIST)) yield { url: "/" + f.slice(DIST.length + 1).replace(/\\/g, "/").replace(/index\.html$/, ""), html: readFileSync(f, "utf8") };
+}
+/** One "text" failure per check that found something. */
+function textReport(hits) {
   for (const [name, list] of Object.entries(hits)) {
     if (!list.length) continue;
     const shown = list.slice(0, 3).map(h => `${h.page}: "${h.context}"`).join(" | ");
     fail("text", list.length === 1 ? list[0].page : `${list.length} pages`, "built HTML", `"${name}" found`, shown + (list.length > 3 ? ` | and ${list.length - 3} more in measure.json` : ""));
   }
-  return { files, hits, inpPage };
+}
+export function textAsserts() {
+  const cssFile = join(DIST, "assets", "style.css");
+  const r = textHits(builtPages(), existsSync(cssFile) ? readFileSync(cssFile, "utf8") : null, existsSync(NAMES_OK) ? JSON.parse(readFileSync(NAMES_OK, "utf8")) : {});
+  textReport(r.hits);
+  return r;
 }
 
 // ---------- in-page code: serialized into the browser, so no references to anything outside ----------
@@ -346,14 +398,14 @@ export function smallTargets(min = 44) {
     if (box.right + scrollX <= 0 || box.bottom + scrollY <= 0 || (box.width <= 1 && box.height <= 1)) continue;
     if (st.display === "inline") {
       // Chrome lays out a closed <details> when asked, so a control in one is measured as it will be once opened;
-      // its running text is hidden with it and counts too.
+      // its running text is hidden with it and counts too, if it is laid out (not display: none) (design review pass 3).
       const open = shown(el);
       let block = el.parentElement;
       while (block && /^(inline|contents)$/.test(getComputedStyle(block).display)) block = block.parentElement;
       let n = 0;
       if (block) {
         const tw = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-        for (let t = tw.nextNode(); t && n < 2; t = tw.nextNode()) if (!t.parentElement.closest(CONTROL) && (!open || shown(t.parentElement))) n += words(t.data);
+        for (let t = tw.nextNode(); t && n < 2; t = tw.nextNode()) if (!t.parentElement.closest(CONTROL) && (open ? shown(t.parentElement) : t.parentElement.getClientRects().length > 0)) n += words(t.data);
       }
       if (n >= 2) continue;
     }
@@ -377,6 +429,70 @@ export function smallTargets(min = 44) {
   return out;
 }
 export const fmtTarget = t => `${t.el} ${Math.round(t.w)}x${Math.round(t.h)} "${t.text}"`;
+/** UiStandard: no two interactive hit rectangles may overlap (the 2026-09-21 key-wipe bug); WCAG 2.2 2.5.8 counts only
+ * the part of a target no other target covers (design review 2026-12-03, pass 3, T1). Compares line fragments, so a
+ * link that wraps is not one big box over its neighbours. */
+export function overlaps(min = 1) {
+  const CONTROL = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])';
+  const els = [...document.querySelectorAll(CONTROL)].filter(el => el.checkVisibility() && !el.closest("[inert]"));
+  const frags = els.map(el => [...el.getClientRects()].filter(r => r.width > 1 && r.height > 1));
+  const name = el => (el.textContent || el.getAttribute("aria-label") || el.tagName).trim().replace(/\s+/g, " ").slice(0, 40);
+  const out = [];
+  for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
+    if (els[i].contains(els[j]) || els[j].contains(els[i])) continue;
+    let hit = null;
+    for (const a of frags[i]) {
+      for (const b of frags[j]) {
+        const x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (x > min && y > min) { hit = { x: Math.round(x), y: Math.round(y * 10) / 10 }; break; }
+      }
+      if (hit) break;
+    }
+    if (hit) out.push({ a: name(els[i]), b: name(els[j]), ...hit });
+  }
+  return out;
+}
+/** UiStandard "No empty side" (A, 2026-12-03; design review pass 3, E1), at 1366 and 1920. Ink is the text, controls,
+ * media and data bars in main, measured against the header's container. A sticky element counts down to the end of the
+ * block it sticks in, since it stays on screen there. Read in bands of 120 px, a side left empty by more than
+ * max(320 px, 30% of the container) for 360 px or more is a finding (Qa.ts's thresholds). */
+export function emptySide() {
+  const wrap = document.querySelector("header .wrap") || document.querySelector(".wrap");
+  if (!wrap) return [];
+  const cs = getComputedStyle(wrap), wb = wrap.getBoundingClientRect();
+  const cL = wb.left + parseFloat(cs.paddingLeft), cR = wb.right - parseFloat(cs.paddingRight);
+  const root = document.querySelector("main") || document.body;
+  const sticky = [...root.querySelectorAll("*")].filter(el => el.parentElement && getComputedStyle(el).position === "sticky");
+  const ink = [];
+  const add = (b, el) => {
+    if (!(b.width > 1 && b.right > 0)) return; // right > 0 drops off-canvas text such as a parked skip link
+    const s = sticky.find(s => s.contains(el));
+    ink.push([b.left, b.right, b.top + scrollY, Math.max(b.bottom, s ? s.parentElement.getBoundingClientRect().bottom : 0) + scrollY]);
+  };
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    if (!n.textContent.trim()) continue;
+    const el = n.parentElement;
+    if (!el || el.closest("[hidden], script, style") || !el.checkVisibility()) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    for (const b of r.getClientRects()) add(b, el);
+  }
+  for (const el of root.querySelectorAll('input, textarea, button, select, img, svg, canvas, video, [role="img"], [style*="--w"]')) if (el.checkVisibility()) add(el.getBoundingClientRect(), el);
+  const H = document.documentElement.scrollHeight, band = 120, minGap = Math.max(320, 0.3 * (cR - cL));
+  const runs = []; let cur = null;
+  for (let y = 0; y < H; y += band) {
+    const inb = ink.filter(r => r[3] > y && r[2] < y + band);
+    if (!inb.length) { if (cur) runs.push(cur); cur = null; continue; }
+    const gapR = cR - Math.max(...inb.map(r => r[1])), gapL = Math.min(...inb.map(r => r[0])) - cL;
+    if (gapR > minGap || gapL > minGap) {
+      const side = gapR > minGap ? "right" : "left", g = Math.round(Math.max(gapR, gapL));
+      if (cur && cur.side === side) { cur.y1 = y + band; cur.gap = Math.min(cur.gap, g); }
+      else { if (cur) runs.push(cur); cur = { side, y0: y, y1: y + band, gap: g }; }
+    } else if (cur) { runs.push(cur); cur = null; }
+  }
+  if (cur) runs.push(cur);
+  return runs.filter(r => r.y1 - r.y0 >= 360);
+}
 
 /** Full motion: what animates around load, and the state each finite animation ends in. */
 export async function motionFinals() {
@@ -499,6 +615,8 @@ async function runView(browser, base, pg, v, out) {
     if (m.clsError) r.clsError = m.clsError;
     Object.assign(r, await page.evaluate(sideways, v.width));
     if (v.tap) { step = "tap targets"; r.small = await page.evaluate(smallTargets, BUDGET.tap); }
+    step = "hit areas"; r.overlaps = await page.evaluate(overlaps);
+    if (v.empty) { step = "empty side"; r.empty = await page.evaluate(emptySide); }
     if (v.motion) { step = "motion"; r.finals = await page.evaluate(motionFinals); }
     if (v.reduced) { step = "reduced motion"; r.reduced = await page.evaluate(reducedCheck, v.finals ?? []); }
     if (v.toggle) {
@@ -516,7 +634,7 @@ async function runView(browser, base, pg, v, out) {
   w.stop();
   r.errors = [...new Set(w.list)];
   const red = r.reduced;
-  const bad = r.error || r.errors.length || r.cls > BUDGET.cls || r.sideways || r.small?.length
+  const bad = r.error || r.errors.length || r.cls > BUDGET.cls || r.sideways || r.small?.length || r.overlaps?.length || r.empty?.length
     || (red && (red.atLoad.length || red.after.length || red.running.length || red.notFinal.length || red.hidden.length));
   if (bad) {
     const f = join(out, `fail-${fileSlug(pg.type)}-${fileSlug(v.label)}.png`);
@@ -532,8 +650,8 @@ async function runType(browser, base, pg, out) {
   const v = (size, scheme, more = {}) => ({ ...size, scheme, label: `${size.name} ${scheme}`, ...more });
   const plan = [
     v(s390, "light", { tap: true, motion: true }), v(s390, "dark", { tap: true }),
-    v(s1366, "light", { toggle: true }), v(s1366, "dark", { toggle: true }),
-    v(s1920, "light"), v(s1920, "dark"),
+    v(s1366, "light", { toggle: true, empty: true }), v(s1366, "dark", { toggle: true }),
+    v(s1920, "light", { empty: true }), v(s1920, "dark"),
   ];
   const views = [];
   for (const p of plan) views.push(await runView(browser, base, pg, p, out));
@@ -740,25 +858,29 @@ const clsDetail = r => [
   ...(r.shifts ?? []).map(s => `${s.value} at ${s.t} ms${s.flagged ? " (flagged)" : ""}: ${s.nodes.join(", ")}`),
 ].filter(Boolean).join("; ");
 
+/** What one view of one page found. */
+function judgeView(pg, v) {
+  if (v.error) fail("load", pg.path, v.view, v.error);
+  if (pg.type === "404" && v.status != null && v.status !== 404) fail("load", pg.path, v.view, `HTTP ${v.status} for an unknown path`, "expected 404 with the 404 page");
+  for (const e of v.errors) fail("console and requests", pg.path, v.view, e);
+  if (v.clsError) fail("CLS", pg.path, v.view, "not measured", v.clsError);
+  if (v.cls > BUDGET.cls) fail("CLS", pg.path, v.view, v.cls.toFixed(3), clsDetail(v));
+  if (v.sideways) fail("sideways scroll", pg.path, v.view, `${v.scrollWidth} px wide in a ${v.width} px viewport`, (v.culprits ?? []).join("; "));
+  if (v.small?.length) fail("tap targets", pg.path, v.view, `${v.small.length} under ${BUDGET.tap} px`, v.small.slice(0, 4).map(fmtTarget).join("; ") + (v.small.length > 4 ? `; and ${v.small.length - 4} more in measure.json` : ""));
+  if (v.overlaps?.length) fail("hit areas overlap", pg.path, v.view, `${v.overlaps.length} pairs`, v.overlaps.slice(0, 4).map(o => `"${o.a}" and "${o.b}" share ${o.x}x${o.y} px`).join("; ") + (v.overlaps.length > 4 ? `; and ${v.overlaps.length - 4} more in measure.json` : ""));
+  if (v.empty?.length) fail("empty side", pg.path, v.view, v.empty.map(e => `${e.side} ${e.gap} px empty at y ${e.y0}-${e.y1}`).join("; "), "UiStandard \"No empty side\": over max(320 px, 30% of the container) for 360 px or more");
+  const red = v.reduced;
+  if (red) {
+    const moving = [...red.atLoad, ...red.running, ...red.after];
+    if (moving.length) fail("reduced motion", pg.path, v.view, `${moving.length} animations at or after load`, [...new Set(moving.map(a => `${a.name} on ${a.el}`))].slice(0, 4).join("; "));
+    if (red.notFinal.length) fail("reduced motion", pg.path, v.view, `${red.notFinal.length} elements not in their final state`, red.notFinal.slice(0, 4).map(n => `${n.el}: ${n.prop} ${n.now}, full motion ends at ${n.final}`).join("; "));
+    if (red.hidden.length) fail("reduced motion", pg.path, v.view, `${red.hidden.length} elements invisible at rest`, red.hidden.map(n => `${n.el} (opacity ${n.opacity}, transform ${n.transform})`).join("; "));
+  }
+}
 function judge(pages, matrix, phone, inp) {
   pages.forEach((pg, i) => {
     const views = matrix[i];
-    for (const v of views) {
-      if (v.error) fail("load", pg.path, v.view, v.error);
-      if (pg.type === "404" && v.status != null && v.status !== 404) fail("load", pg.path, v.view, `HTTP ${v.status} for an unknown path`, "expected 404 with the 404 page");
-      for (const e of v.errors) fail("console and requests", pg.path, v.view, e);
-      if (v.clsError) fail("CLS", pg.path, v.view, "not measured", v.clsError);
-      if (v.cls > BUDGET.cls) fail("CLS", pg.path, v.view, v.cls.toFixed(3), clsDetail(v));
-      if (v.sideways) fail("sideways scroll", pg.path, v.view, `${v.scrollWidth} px wide in a ${v.width} px viewport`, (v.culprits ?? []).join("; "));
-      if (v.small?.length) fail("tap targets", pg.path, v.view, `${v.small.length} under ${BUDGET.tap} px`, v.small.slice(0, 4).map(fmtTarget).join("; ") + (v.small.length > 4 ? `; and ${v.small.length - 4} more in measure.json` : ""));
-      const red = v.reduced;
-      if (red) {
-        const moving = [...red.atLoad, ...red.running, ...red.after];
-        if (moving.length) fail("reduced motion", pg.path, v.view, `${moving.length} animations at or after load`, [...new Set(moving.map(a => `${a.name} on ${a.el}`))].slice(0, 4).join("; "));
-        if (red.notFinal.length) fail("reduced motion", pg.path, v.view, `${red.notFinal.length} elements not in their final state`, red.notFinal.slice(0, 4).map(n => `${n.el}: ${n.prop} ${n.now}, full motion ends at ${n.final}`).join("; "));
-        if (red.hidden.length) fail("reduced motion", pg.path, v.view, `${red.hidden.length} elements invisible at rest`, red.hidden.map(n => `${n.el} (opacity ${n.opacity}, transform ${n.transform})`).join("; "));
-      }
-    }
+    for (const v of views) judgeView(pg, v);
     // 3. The data-theme toggle must give the colours of the system setting, and keep them after a reload.
     const at = Object.fromEntries(views.map(v => [v.view, v]));
     const L = at["1366 light"], D = at["1366 dark"];
@@ -801,7 +923,7 @@ function judge(pages, matrix, phone, inp) {
   }
 }
 
-const CHECK_ORDER = ["runner self-test", "build stamp", "page types", "load", "console and requests", "text", "CLS", "LCP", "bytes", "INP stand-in", "form", "tap targets", "sideways scroll", "reduced motion", "theme toggle", "phone profile"];
+const CHECK_ORDER = ["runner self-test", "build stamp", "page types", "load", "console and requests", "text", "CLS", "LCP", "bytes", "INP stand-in", "form", "tap targets", "hit areas overlap", "empty side", "sideways scroll", "reduced motion", "theme toggle", "phone profile"];
 /** The same finding in several views becomes one line that names them all. */
 function grouped() {
   const map = new Map();
@@ -878,7 +1000,9 @@ footer li a { font-size: 14px; }
 <main><div id="shift"></div><h1>Självtest</h1><div class="bar"></div><span class="spin">*</span><span class="okgrow"></span><span class="okclip"></span>
 <p class="reveal">Den här texten syns aldrig.</p>
 <p>Läs mer i <a href="#villkor">villkoren</a> innan du börjar.</p>
-<details><summary style="min-height:44px">Mer</summary><span class="closedwide" style="display:block;white-space:nowrap">En rad i en stängd details som aldrig bryts och är bredare än telefonen</span><p>Läs i <a href="#dold">den dolda texten</a> innan du börjar.</p><ul><li><a href="#gomd" style="font-size:14px">Gömd länk</a></li></ul></details>
+<details><summary style="min-height:44px">Mer</summary><span class="closedwide" style="display:block;white-space:nowrap">En rad i en stängd details som aldrig bryts och är bredare än telefonen</span><p>Läs i <a href="#dold">den dolda texten</a> innan du börjar.</p><ul><li><a href="#gomd" style="font-size:14px">Gömd länk</a></li></ul><p><a href="#skymd" style="font-size:14px">Skymd länk</a><span style="display:none">text som aldrig visas här alls</span></p></details>
+<div style="margin:48px 0"><a href="#o1" style="display:inline-block;padding:20px 0;margin:-20px 0">Ett överlapp</a><br><a href="#o2" style="display:inline-block;padding:20px 0;margin:-20px 0">Två överlapp</a></div>
+<nav style="display:flex;gap:8px;margin:48px 0"><a href="#k1" style="display:inline-flex;align-items:center;min-height:44px">Kant ett</a><a href="#k2" style="display:inline-flex;align-items:center;min-height:44px">Kant två</a></nav>
 <div class="wide"></div><img src="/finns-inte.png" alt=""></main>
 <footer><ul><li><a href="#om">Om sajten</a></li></ul></footer>
 <script>console.error("självtest"); setTimeout(function () { document.getElementById("shift").style.height = "400px"; }, 300);</script>
@@ -912,6 +1036,11 @@ const SELFTEST_EXPECT = [
   ["form", "/form-bubble/", /browser bubble/, "the browser's own bubbles on an empty submit"],
   ["form", "/form-leave/", /left the page/, "an empty submit that leaves the page"],
   ["form", "/form-leave/", /under 0 of 2 fields/, "an empty submit with no messages"],
+  ["tap targets", "/bad/", /Skymd länk/, "a link in a closed details whose only text beside it is display: none"],
+  ["hit areas overlap", "/bad/", /Ett överlapp/, "two links whose padding reaches over each other"],
+  ["empty side", "/empty/", /right \d+ px empty/, "a 44rem column in a 74rem container", /^1366 light$/],
+  ["text", "/selftest/fraga/", /name\? Gunnel,/, "a resident's name in the reply after a withheld turn"],
+  ["text", "/selftest/fraga/", /#t-30 /, "a link to a speech that is not on its page"],
 ];
 const SELFTEST_MUST_NOT = [
   ["tap targets", "/bad/", /villkoren/, "a link inside running text"],
@@ -922,6 +1051,23 @@ const SELFTEST_MUST_NOT = [
   ["bytes", "/worker/", /not counted/, "a worker's requests left out of the count"],
   ["bytes", "/worker/", /of HTML, CSS and JS/, "a worker's fetches counted as first JS"],
   ["form", "/form-good/", /./, "a form with novalidate and a message under each field"],
+  ["hit areas overlap", "/bad/", /Kant/, "two 44 px links side by side in a row"],
+  ["empty side", "/columns/", /./, "two full columns"],
+  ["text", "/selftest/fraga/", /name\? (?:Susanne|Andersson|Kalix|Tack|Om),/, "a speaker's own name, a listed place, and words that start a sentence"],
+  ["text", "/selftest/fraga/", /#t-(?:20|45) /, "a link to a speech on its page, and one the #items map sends on to the next part"],
+];
+// A 44rem column of text in a 74rem container, and the same container in two full columns.
+const wrapPage = (title, body) => `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>
+<style>body { margin: 0; font: 17px/1.6 sans-serif; } .wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.5rem; } .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; } p { margin: 0 0 1rem; }</style></head>
+<body><header><div class="wrap"><b>${title}</b></div></header><main class="wrap">${body}</main></body></html>`;
+const para = `<p>${"Det här stycket är långt nog att fylla en rad i en spalt på skrivbordet och lite till, så att sidan blir hög. ".repeat(4)}</p>`;
+const EMPTY_PAGES = { empty: wrapPage("Tom sida", `<div style="max-width:44rem">${para.repeat(12)}</div>`), columns: wrapPage("Två spalter", `<div class="cols"><div>${para.repeat(6)}</div><div>${para.repeat(6)}</div></div>`) };
+// A withheld turn and a reply that names the resident; links to a speech on its page, to one that is not there, and to
+// one a debate's first part sends on to its second.
+export const TEXT_PLANTS = [
+  { url: "/selftest/fraga/", html: `<main><div class="turn hidden" id="t-10"><h3>Allmänheten</h3><div class="say"><p>Inlägg från allmänheten publiceras inte.</p></div></div><div class="turn" data-party="S" id="t-20" data-pagefind-title="Susanne Andersson (S), 0:20"><h3><a class="who" href="/p/">Susanne Andersson</a></h3><div class="say"><p>Tack för frågan. Om det var svar på din fråga, Gunnel? Det sa också Susanne Andersson, och Kalix växer.</p></div></div><a href="/selftest/fraga/#t-20">finns</a> <a href="/selftest/fraga/#t-30">saknas</a> <a href="/selftest/lang/#t-45">vidare</a></main>` },
+  { url: "/selftest/lang/", html: `<main><script type="application/json" id="items">[[40,90,"/selftest/lang/del-2/"]]</script></main>` },
+  { url: "/selftest/lang/del-2/", html: `<main><div class="turn" id="t-45"></div></main>` },
 ];
 // Three forms with two required fields: one left to the browser's bubbles, one that leaves the page on an empty
 // submit, and one done right (novalidate, a message under each field, no navigation).
@@ -948,8 +1094,8 @@ async function selfTest(browser, out) {
   const dir = join(out, "selftest"); // screenshots of the planted faults
   const site = mkdtempSync(join(tmpdir(), "measure-selftest-"));
   mkdirSync(dir, { recursive: true });
-  for (const d of ["bad", "heavy", "worker", "fonts", ...Object.keys(FORM_PAGES)]) mkdirSync(join(site, d));
-  for (const [d, html] of Object.entries(FORM_PAGES)) writeFileSync(join(site, d, "index.html"), html);
+  for (const d of ["bad", "heavy", "worker", "fonts", ...Object.keys(FORM_PAGES), ...Object.keys(EMPTY_PAGES)]) mkdirSync(join(site, d));
+  for (const [d, html] of Object.entries({ ...FORM_PAGES, ...EMPTY_PAGES })) writeFileSync(join(site, d, "index.html"), html);
   writeFileSync(join(site, "bad", "index.html"), BAD_PAGE);
   writeFileSync(join(site, "heavy", "index.html"), heavyPage(randomBytes(675 * 1024).toString("base64")));
   writeFileSync(join(site, "worker", "index.html"), WORKER_PAGE);
@@ -962,6 +1108,7 @@ async function selfTest(browser, out) {
   const base = `http://127.0.0.1:${server.address().port}`;
   const pages = [{ type: "self-test", path: "/bad/" }, { type: "self-test heavy", path: "/heavy/" }, { type: "self-test worker", path: "/worker/" }, { type: "self-test fonts", path: "/fonts/" }];
   const start = failures.length;
+  textReport(textHits(TEXT_PLANTS, null, { words: ["Kalix"] }).hits);
   try {
     const matrix = [await runType(browser, base, pages[0], dir), [], [], []];
     const phone = [];
@@ -972,6 +1119,10 @@ async function selfTest(browser, out) {
     }
     judge(pages, matrix, phone, await inpRun(browser, base, "/heavy/"));
     for (const d of Object.keys(FORM_PAGES)) await formRun(browser, base, `/${d}/`);
+    for (const d of Object.keys(EMPTY_PAGES)) {
+      const pg = { type: "self-test", path: `/${d}/` };
+      judgeView(pg, await runView(browser, base, pg, { ...SIZES[1], scheme: "light", label: "1366 light", empty: true }, dir));
+    }
   } finally { server.close(); }
   const found = failures.splice(start);
   const hit = ([check, page, re, , view]) => found.some(f => f.check === check && f.page === page && (!view || view.test(f.view)) && re.test(f.value + " " + f.detail));
