@@ -20,7 +20,7 @@ const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf
 const jobs: { code: string; name: string; url: string }[] = [];
 for (const d of disc) {
   if (only && !only.includes(d.code)) continue;
-  for (const u of new Set([...(d.platforms.quickchannel ?? []), ...(d.platforms.mediaflow ?? [])])) if (platformOf(u)) jobs.push({ code: d.code, name: d.name, url: u });
+  for (const u of new Set([...(d.platforms.quickchannel ?? []), ...(d.platforms.mediaflow ?? []), ...(d.platforms.screen9 ?? [])])) if (platformOf(u)) jobs.push({ code: d.code, name: d.name, url: u });
 }
 console.error(`${jobs.length} play links from ${new Set(jobs.map(j => j.code)).size} kommuner`);
 

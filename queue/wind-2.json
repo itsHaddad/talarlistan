@@ -1,0 +1,93 @@
+[
+ {
+  "id": "halmstad-2026-10-15",
+  "shard": "00",
+  "page": "https://halmstad.screen9.tv/media/shADHIXFqfhECLRQAVpTXg/Kommunfullm%C3%A4ktige",
+  "from": 0,
+  "minutes": 47.2
+ },
+ {
+  "id": "halmstad-2026-10-15",
+  "shard": "01",
+  "page": "https://halmstad.screen9.tv/media/shADHIXFqfhECLRQAVpTXg/Kommunfullm%C3%A4ktige",
+  "from": 2830.1,
+  "minutes": 11
+ },
+ {
+  "id": "halmstad-2026-10-22",
+  "shard": "00",
+  "page": "https://halmstad.screen9.tv/media/B2vjpfuMCHOrNhL5vrQb0A/Kommunfullm%C3%A4ktige",
+  "from": 0,
+  "minutes": 41.2
+ },
+ {
+  "id": "halmstad-2026-10-22",
+  "shard": "01",
+  "page": "https://halmstad.screen9.tv/media/B2vjpfuMCHOrNhL5vrQb0A/Kommunfullm%C3%A4ktige",
+  "from": 2470.5,
+  "minutes": 38.2
+ },
+ {
+  "id": "halmstad-2026-10-22",
+  "shard": "02",
+  "page": "https://halmstad.screen9.tv/media/B2vjpfuMCHOrNhL5vrQb0A/Kommunfullm%C3%A4ktige",
+  "from": 4762.3,
+  "minutes": 41
+ },
+ {
+  "id": "halmstad-2026-10-22",
+  "shard": "03",
+  "page": "https://halmstad.screen9.tv/media/B2vjpfuMCHOrNhL5vrQb0A/Kommunfullm%C3%A4ktige",
+  "from": 7218.6,
+  "minutes": 41.1
+ },
+ {
+  "id": "halmstad-2026-10-22",
+  "shard": "04",
+  "page": "https://halmstad.screen9.tv/media/B2vjpfuMCHOrNhL5vrQb0A/Kommunfullm%C3%A4ktige",
+  "from": 9683.7,
+  "minutes": 32.2
+ },
+ {
+  "id": "halmstad-2026-11-26",
+  "shard": "00",
+  "page": "https://halmstad.screen9.tv/media/8g3O7sLTuCM7Ic1cAPDgfg/Kommunfullm%C3%A4ktige",
+  "from": 0,
+  "minutes": 42.5
+ },
+ {
+  "id": "halmstad-2026-11-26",
+  "shard": "01",
+  "page": "https://halmstad.screen9.tv/media/8g3O7sLTuCM7Ic1cAPDgfg/Kommunfullm%C3%A4ktige",
+  "from": 2549,
+  "minutes": 37.3
+ },
+ {
+  "id": "halmstad-2026-11-26",
+  "shard": "02",
+  "page": "https://halmstad.screen9.tv/media/8g3O7sLTuCM7Ic1cAPDgfg/Kommunfullm%C3%A4ktige",
+  "from": 4783,
+  "minutes": 40.8
+ },
+ {
+  "id": "halmstad-2026-11-26",
+  "shard": "03",
+  "page": "https://halmstad.screen9.tv/media/8g3O7sLTuCM7Ic1cAPDgfg/Kommunfullm%C3%A4ktige",
+  "from": 7230,
+  "minutes": 45.1
+ },
+ {
+  "id": "halmstad-2026-11-26",
+  "shard": "04",
+  "page": "https://halmstad.screen9.tv/media/8g3O7sLTuCM7Ic1cAPDgfg/Kommunfullm%C3%A4ktige",
+  "from": 9936,
+  "minutes": 35.1
+ },
+ {
+  "id": "halmstad-2026-11-26",
+  "shard": "05",
+  "page": "https://halmstad.screen9.tv/media/8g3O7sLTuCM7Ic1cAPDgfg/Kommunfullm%C3%A4ktige",
+  "from": 12039,
+  "minutes": 37.7
+ }
+]

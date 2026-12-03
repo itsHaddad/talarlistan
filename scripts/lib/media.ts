@@ -8,7 +8,14 @@ export type Media = {
   chapters: Chapter[]; live: boolean; duration: number | null;
 };
 
+/** Screen9 video sites (halmstad.screen9.tv/media/<id>/…) play the same media id through Quickchannel. */
+export function canonicalUrl(url: string): string {
+  const s9 = url.match(/screen9\.tv\/media\/([A-Za-z0-9_-]{22})(?:[/?#]|$)/);
+  return s9 ? `https://qcnl.tv/p/${s9[1]}` : url;
+}
+
 export function platformOf(url: string): Media["platform"] | null {
+  url = canonicalUrl(url);
   if (/play\.quickchannel\.com\/play\/|qcnl\.tv\/p\//.test(url)) return "quickchannel";
   if (/(play|live)\.mediaflow(pro)?\.com\/|m\.mediaflow\.com\/json\//.test(url)) return "mediaflow";
   return null;
@@ -31,6 +38,7 @@ async function mfMedia(url: string): Promise<Media | null> {
 }
 
 export async function getMedia(url: string): Promise<Media | null> {
+  url = canonicalUrl(url);
   const p = platformOf(url);
   if (p === "quickchannel") { const m = await qcMedia(url); return m ? { ...m, platform: "quickchannel", duration: null } : null; }
   if (p === "mediaflow") return mfMedia(url);
