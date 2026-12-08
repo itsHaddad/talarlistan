@@ -5,16 +5,16 @@
   "platform": "mediaflow",
   "page": "https://live.mediaflow.com/66QBBD0MZ8",
   "mediaid": "66QBBD0MZ8",
-  "duration": null,
-  "title": "Kommunfullmäktige 7 december 2026",
+  "duration": 6372,
+  "title": "7 december 2026 KF sammanträde",
   "description": "",
   "date": "2026-12-07",
   "council": true,
-  "live": true,
-  "chapters": 0,
+  "live": false,
+  "chapters": 1,
   "speakerChapters": 0,
   "captions": false,
-  "hls": false
+  "hls": true
  },
  {
   "kommun": "0115",
@@ -3345,7 +3345,7 @@
   "live": false,
   "chapters": 115,
   "speakerChapters": 61,
-  "captions": true,
+  "captions": false,
   "hls": true
  },
  {
@@ -6997,11 +6997,11 @@
   "description": "",
   "date": "2026-12-03",
   "council": true,
-  "live": true,
-  "chapters": 0,
-  "speakerChapters": 0,
-  "captions": false,
-  "hls": false
+  "live": false,
+  "chapters": 15,
+  "speakerChapters": 7,
+  "captions": true,
+  "hls": true
  },
  {
   "kommun": "1286",
@@ -11553,11 +11553,11 @@
   "description": "",
   "date": "2026-12-08",
   "council": true,
-  "live": true,
-  "chapters": 0,
-  "speakerChapters": 0,
+  "live": false,
+  "chapters": 159,
+  "speakerChapters": 151,
   "captions": false,
-  "hls": false
+  "hls": true
  },
  {
   "kommun": "1880",
@@ -11625,7 +11625,7 @@
   "chapters": 0,
   "speakerChapters": 0,
   "captions": false,
-  "hls": false
+  "hls": true
  },
  {
   "kommun": "1885",
@@ -13321,11 +13321,11 @@
   "description": "Kallelser, handlingar och protokoll från sammanträden med kommun­fullmäktige finns på ludvika.se/fullmäktige.",
   "date": "2026-12-07",
   "council": true,
-  "live": true,
-  "chapters": 0,
-  "speakerChapters": 0,
-  "captions": false,
-  "hls": false
+  "live": false,
+  "chapters": 65,
+  "speakerChapters": 46,
+  "captions": true,
+  "hls": true
  },
  {
   "kommun": "2085",
