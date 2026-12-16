@@ -1,0 +1,1360 @@
+[
+ {
+  "id": "alingsas-2026-11-04",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/3eI8UmRZWsB6IWHt_3YQdQ",
+  "from": 0,
+  "minutes": 39.5
+ },
+ {
+  "id": "alingsas-2026-11-04",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/3eI8UmRZWsB6IWHt_3YQdQ",
+  "from": 2370,
+  "minutes": 41.2
+ },
+ {
+  "id": "alingsas-2026-11-04",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/3eI8UmRZWsB6IWHt_3YQdQ",
+  "from": 4840,
+  "minutes": 39.4
+ },
+ {
+  "id": "alingsas-2026-11-04",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/3eI8UmRZWsB6IWHt_3YQdQ",
+  "from": 7203,
+  "minutes": 33
+ },
+ {
+  "id": "alingsas-2026-11-04",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/3eI8UmRZWsB6IWHt_3YQdQ",
+  "from": 9179,
+  "minutes": 47.9
+ },
+ {
+  "id": "alingsas-2026-11-04",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/3eI8UmRZWsB6IWHt_3YQdQ",
+  "from": 12053,
+  "minutes": 40.2
+ },
+ {
+  "id": "alingsas-2026-11-04",
+  "shard": "06",
+  "page": "https://qcnl.tv/p/3eI8UmRZWsB6IWHt_3YQdQ",
+  "from": 14460,
+  "minutes": 12.5
+ },
+ {
+  "id": "arboga-2024-04-11",
+  "shard": "00",
+  "page": "https://play.quickchannel.com/play/f089v8k",
+  "from": 0,
+  "minutes": 41.6
+ },
+ {
+  "id": "arboga-2024-04-11",
+  "shard": "01",
+  "page": "https://play.quickchannel.com/play/f089v8k",
+  "from": 2493,
+  "minutes": 38.6
+ },
+ {
+  "id": "arboga-2024-04-11",
+  "shard": "02",
+  "page": "https://play.quickchannel.com/play/f089v8k",
+  "from": 4800,
+  "minutes": 40.1
+ },
+ {
+  "id": "arboga-2024-04-11",
+  "shard": "03",
+  "page": "https://play.quickchannel.com/play/f089v8k",
+  "from": 7200,
+  "minutes": 38.3
+ },
+ {
+  "id": "arboga-2024-04-11",
+  "shard": "04",
+  "page": "https://play.quickchannel.com/play/f089v8k",
+  "from": 9496,
+  "minutes": 41.8
+ },
+ {
+  "id": "arboga-2024-04-11",
+  "shard": "05",
+  "page": "https://play.quickchannel.com/play/f089v8k",
+  "from": 12000,
+  "minutes": 40.1
+ },
+ {
+  "id": "arboga-2024-04-11",
+  "shard": "06",
+  "page": "https://play.quickchannel.com/play/f089v8k",
+  "from": 14400,
+  "minutes": 40.1
+ },
+ {
+  "id": "arboga-2024-04-11",
+  "shard": "07",
+  "page": "https://play.quickchannel.com/play/f089v8k",
+  "from": 16800,
+  "minutes": 25.8
+ },
+ {
+  "id": "bjuv-2026-10-15",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/81i8tysvnN4guPvCobVMCQ",
+  "from": 0,
+  "minutes": 13.3
+ },
+ {
+  "id": "borgholm-2024-05-20",
+  "shard": "00",
+  "page": "https://play.mediaflowpro.com/ovp/11/08CB60Q0X8",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "borgholm-2024-05-20",
+  "shard": "01",
+  "page": "https://play.mediaflowpro.com/ovp/11/08CB60Q0X8",
+  "from": 2400,
+  "minutes": 40.1
+ },
+ {
+  "id": "borgholm-2024-05-20",
+  "shard": "02",
+  "page": "https://play.mediaflowpro.com/ovp/11/08CB60Q0X8",
+  "from": 4800,
+  "minutes": 26
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 0,
+  "minutes": 40
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 2398,
+  "minutes": 41.8
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 4903,
+  "minutes": 40.6
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 7336,
+  "minutes": 37.9
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 9606,
+  "minutes": 36.4
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 11789,
+  "minutes": 41.6
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "06",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 14282,
+  "minutes": 42.1
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "07",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 16800,
+  "minutes": 37.7
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "08",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 19060,
+  "minutes": 42.5
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "09",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 21607,
+  "minutes": 40.1
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "10",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 24012,
+  "minutes": 42.2
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "11",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 26543,
+  "minutes": 38.2
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "12",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 28831,
+  "minutes": 39.3
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "13",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 31188,
+  "minutes": 40
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "14",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 33585,
+  "minutes": 40.7
+ },
+ {
+  "id": "danderyd-2026-11-12",
+  "shard": "15",
+  "page": "https://qcnl.tv/p/bhY7XXns7MjvEpuJEomJzg",
+  "from": 36026,
+  "minutes": 17.4
+ },
+ {
+  "id": "finspang-2026-10-15",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/yePQpb7dPtgTUa1IiRC1-Q",
+  "from": 0,
+  "minutes": 16.4
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 2400,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 4800,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 7200,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 9600,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 12000,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "06",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 14400,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "07",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 16800,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "08",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 19200,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "09",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 21600,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "10",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 24000,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "11",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 26400,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "12",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 28800,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "13",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 31200,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "14",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 33600,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "15",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 36000,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "16",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 38400,
+  "minutes": 40.1
+ },
+ {
+  "id": "gavle-2026-05-11",
+  "shard": "17",
+  "page": "https://qcnl.tv/p/sl7FL1wt_BiXqQgnx0EDmw",
+  "from": 40800,
+  "minutes": 25.4
+ },
+ {
+  "id": "habo-2026-10-19",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/aytHREgi0RBlJ-HqT9Kh5A",
+  "from": 0,
+  "minutes": 45.8
+ },
+ {
+  "id": "halmstad-2026-09-24",
+  "shard": "00",
+  "page": "https://halmstad.screen9.tv/media/6AtqGq_jZds5p8qEScCg9A/Kommunfullm%C3%A4ktige",
+  "from": 0,
+  "minutes": 40
+ },
+ {
+  "id": "halmstad-2026-09-24",
+  "shard": "01",
+  "page": "https://halmstad.screen9.tv/media/6AtqGq_jZds5p8qEScCg9A/Kommunfullm%C3%A4ktige",
+  "from": 2399,
+  "minutes": 46.3
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 2400,
+  "minutes": 40.1
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 4800,
+  "minutes": 40.1
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 7204,
+  "minutes": 40
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 9600,
+  "minutes": 40.1
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 12000,
+  "minutes": 40.6
+ },
+ {
+  "id": "haparanda-2026-11-23",
+  "shard": "06",
+  "page": "https://qcnl.tv/p/TRDQRJsfkCSWhtWRPq_Gfw",
+  "from": 14433,
+  "minutes": 25
+ },
+ {
+  "id": "hudiksvall-2025-06-16",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/PoSRrGJTaNVAxDjIMMod9A",
+  "from": 0,
+  "minutes": 36.4
+ },
+ {
+  "id": "hudiksvall-2025-06-16",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/PoSRrGJTaNVAxDjIMMod9A",
+  "from": 2181,
+  "minutes": 43.8
+ },
+ {
+  "id": "hudiksvall-2025-06-16",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/PoSRrGJTaNVAxDjIMMod9A",
+  "from": 4807,
+  "minutes": 41.7
+ },
+ {
+  "id": "hudiksvall-2025-06-16",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/PoSRrGJTaNVAxDjIMMod9A",
+  "from": 7305,
+  "minutes": 38.2
+ },
+ {
+  "id": "hudiksvall-2025-06-16",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/PoSRrGJTaNVAxDjIMMod9A",
+  "from": 9595,
+  "minutes": 40.1
+ },
+ {
+  "id": "hudiksvall-2025-06-16",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/PoSRrGJTaNVAxDjIMMod9A",
+  "from": 11999,
+  "minutes": 40.1
+ },
+ {
+  "id": "hudiksvall-2025-06-16",
+  "shard": "06",
+  "page": "https://qcnl.tv/p/PoSRrGJTaNVAxDjIMMod9A",
+  "from": 14400,
+  "minutes": 40.1
+ },
+ {
+  "id": "hudiksvall-2025-06-16",
+  "shard": "07",
+  "page": "https://qcnl.tv/p/PoSRrGJTaNVAxDjIMMod9A",
+  "from": 16803,
+  "minutes": 17.2
+ },
+ {
+  "id": "kalix-2026-02-09",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/sc5c-qyi2rFhPusQn-igUQ",
+  "from": 0,
+  "minutes": 39.1
+ },
+ {
+  "id": "kalix-2026-02-09",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/sc5c-qyi2rFhPusQn-igUQ",
+  "from": 2346,
+  "minutes": 40.7
+ },
+ {
+  "id": "kalix-2026-02-09",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/sc5c-qyi2rFhPusQn-igUQ",
+  "from": 4785,
+  "minutes": 35.2
+ },
+ {
+  "id": "kalix-2026-02-09",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/sc5c-qyi2rFhPusQn-igUQ",
+  "from": 6897,
+  "minutes": 46.9
+ },
+ {
+  "id": "kalix-2026-02-09",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/sc5c-qyi2rFhPusQn-igUQ",
+  "from": 9708,
+  "minutes": 38.3
+ },
+ {
+  "id": "kalix-2026-02-09",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/sc5c-qyi2rFhPusQn-igUQ",
+  "from": 12000,
+  "minutes": 39.9
+ },
+ {
+  "id": "kalix-2026-02-09",
+  "shard": "06",
+  "page": "https://qcnl.tv/p/sc5c-qyi2rFhPusQn-igUQ",
+  "from": 14392,
+  "minutes": 40.6
+ },
+ {
+  "id": "kalix-2026-02-09",
+  "shard": "07",
+  "page": "https://qcnl.tv/p/sc5c-qyi2rFhPusQn-igUQ",
+  "from": 16824,
+  "minutes": 39.7
+ },
+ {
+  "id": "kalix-2026-02-09",
+  "shard": "08",
+  "page": "https://qcnl.tv/p/sc5c-qyi2rFhPusQn-igUQ",
+  "from": 19200,
+  "minutes": 39.8
+ },
+ {
+  "id": "kalix-2026-02-09",
+  "shard": "09",
+  "page": "https://qcnl.tv/p/sc5c-qyi2rFhPusQn-igUQ",
+  "from": 21583,
+  "minutes": 21.4
+ },
+ {
+  "id": "katrineholm-2026-08-24",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/7XmawdiWdY57A9TswhF2uw",
+  "from": 0,
+  "minutes": 49.3
+ },
+ {
+  "id": "kiruna-2026-09-28",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/zCLsoTjc4rEKWvJRjSpTIQ",
+  "from": 0,
+  "minutes": 40.3
+ },
+ {
+  "id": "kiruna-2026-09-28",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/zCLsoTjc4rEKWvJRjSpTIQ",
+  "from": 2417,
+  "minutes": 17.8
+ },
+ {
+  "id": "koping-2026-10-26",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/3qm20tMg4wM7QYghYiDnhA",
+  "from": 0,
+  "minutes": 29.8
+ },
+ {
+  "id": "laholm-2025-12-16",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/YVHe9LMw3fD5whm2yHuunw",
+  "from": 0,
+  "minutes": 39.4
+ },
+ {
+  "id": "laholm-2025-12-16",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/YVHe9LMw3fD5whm2yHuunw",
+  "from": 2363,
+  "minutes": 40.5
+ },
+ {
+  "id": "laholm-2025-12-16",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/YVHe9LMw3fD5whm2yHuunw",
+  "from": 4790,
+  "minutes": 40.3
+ },
+ {
+  "id": "laholm-2025-12-16",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/YVHe9LMw3fD5whm2yHuunw",
+  "from": 7200,
+  "minutes": 40.1
+ },
+ {
+  "id": "laholm-2025-12-16",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/YVHe9LMw3fD5whm2yHuunw",
+  "from": 9600,
+  "minutes": 45.3
+ },
+ {
+  "id": "lerum-2026-12-10",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/jBiPu62nNaHyBSA2fZN0Og",
+  "from": 0,
+  "minutes": 35.6
+ },
+ {
+  "id": "lerum-2026-12-10",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/jBiPu62nNaHyBSA2fZN0Og",
+  "from": 2135,
+  "minutes": 44.2
+ },
+ {
+  "id": "lerum-2026-12-10",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/jBiPu62nNaHyBSA2fZN0Og",
+  "from": 4786,
+  "minutes": 40.3
+ },
+ {
+  "id": "lerum-2026-12-10",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/jBiPu62nNaHyBSA2fZN0Og",
+  "from": 7200,
+  "minutes": 38.6
+ },
+ {
+  "id": "lerum-2026-12-10",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/jBiPu62nNaHyBSA2fZN0Og",
+  "from": 9515,
+  "minutes": 47.2
+ },
+ {
+  "id": "lindesberg-2026-12-07",
+  "shard": "00",
+  "page": "https://live.mediaflow.com/18IB8LSF8I",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "lindesberg-2026-12-07",
+  "shard": "01",
+  "page": "https://live.mediaflow.com/18IB8LSF8I",
+  "from": 2400,
+  "minutes": 40.1
+ },
+ {
+  "id": "lindesberg-2026-12-07",
+  "shard": "02",
+  "page": "https://live.mediaflow.com/18IB8LSF8I",
+  "from": 4800,
+  "minutes": 40.1
+ },
+ {
+  "id": "lindesberg-2026-12-07",
+  "shard": "03",
+  "page": "https://live.mediaflow.com/18IB8LSF8I",
+  "from": 7200,
+  "minutes": 40.1
+ },
+ {
+  "id": "lindesberg-2026-12-07",
+  "shard": "04",
+  "page": "https://live.mediaflow.com/18IB8LSF8I",
+  "from": 9600,
+  "minutes": 40.1
+ },
+ {
+  "id": "lindesberg-2026-12-07",
+  "shard": "05",
+  "page": "https://live.mediaflow.com/18IB8LSF8I",
+  "from": 12000,
+  "minutes": 15.1
+ },
+ {
+  "id": "ludvika-2026-12-07",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/Vv3wT7V13wa1WD1ri_bsTg",
+  "from": 0,
+  "minutes": 38.4
+ },
+ {
+  "id": "ludvika-2026-12-07",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/Vv3wT7V13wa1WD1ri_bsTg",
+  "from": 2301,
+  "minutes": 41.1
+ },
+ {
+  "id": "ludvika-2026-12-07",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/Vv3wT7V13wa1WD1ri_bsTg",
+  "from": 4764,
+  "minutes": 40.7
+ },
+ {
+  "id": "ludvika-2026-12-07",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/Vv3wT7V13wa1WD1ri_bsTg",
+  "from": 7200,
+  "minutes": 38.8
+ },
+ {
+  "id": "ludvika-2026-12-07",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/Vv3wT7V13wa1WD1ri_bsTg",
+  "from": 9523,
+  "minutes": 45.9
+ },
+ {
+  "id": "ludvika-2026-12-07",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/Vv3wT7V13wa1WD1ri_bsTg",
+  "from": 12273,
+  "minutes": 43.2
+ },
+ {
+  "id": "nykoping-2026-12-08",
+  "shard": "00",
+  "page": "https://live.mediaflow.com/37SEJFXHW2",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "nykoping-2026-12-08",
+  "shard": "01",
+  "page": "https://live.mediaflow.com/37SEJFXHW2",
+  "from": 2400,
+  "minutes": 40.1
+ },
+ {
+  "id": "nykoping-2026-12-08",
+  "shard": "02",
+  "page": "https://live.mediaflow.com/37SEJFXHW2",
+  "from": 4800,
+  "minutes": 40.1
+ },
+ {
+  "id": "nykoping-2026-12-08",
+  "shard": "03",
+  "page": "https://live.mediaflow.com/37SEJFXHW2",
+  "from": 7200,
+  "minutes": 40.1
+ },
+ {
+  "id": "nykoping-2026-12-08",
+  "shard": "04",
+  "page": "https://live.mediaflow.com/37SEJFXHW2",
+  "from": 9600,
+  "minutes": 40.1
+ },
+ {
+  "id": "nykoping-2026-12-08",
+  "shard": "05",
+  "page": "https://live.mediaflow.com/37SEJFXHW2",
+  "from": 12000,
+  "minutes": 40.1
+ },
+ {
+  "id": "nykoping-2026-12-08",
+  "shard": "06",
+  "page": "https://live.mediaflow.com/37SEJFXHW2",
+  "from": 14400,
+  "minutes": 38.8
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 0,
+  "minutes": 41
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 2455,
+  "minutes": 40.1
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 4856,
+  "minutes": 39.6
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 7229,
+  "minutes": 40.6
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 9664,
+  "minutes": 37.1
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 11890,
+  "minutes": 41.9
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "06",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 14400,
+  "minutes": 43.1
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "07",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 16982,
+  "minutes": 36.9
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "08",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 19193,
+  "minutes": 40.2
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "09",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 21600,
+  "minutes": 40.5
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "10",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 24026,
+  "minutes": 39.6
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "11",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 26397,
+  "minutes": 40.3
+ },
+ {
+  "id": "orebro-2026-12-09",
+  "shard": "12",
+  "page": "https://qcnl.tv/p/ve8jHs-tL8rS1VzAzV6JvQ",
+  "from": 28813,
+  "minutes": 38
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 0,
+  "minutes": 39.9
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 2393,
+  "minutes": 37.7
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 4653,
+  "minutes": 34.6
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 6724,
+  "minutes": 48
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 9600,
+  "minutes": 40.4
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 12021,
+  "minutes": 39.9
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "06",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 14414,
+  "minutes": 30
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "07",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 16210,
+  "minutes": 49.5
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "08",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 19178,
+  "minutes": 41
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "09",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 21633,
+  "minutes": 39.6
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "10",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 24005,
+  "minutes": 38.6
+ },
+ {
+  "id": "ostersund-2026-10-22",
+  "shard": "11",
+  "page": "https://qcnl.tv/p/Yselof5ZhOAhVVqzwIFR-w",
+  "from": 26319,
+  "minutes": 15.1
+ },
+ {
+  "id": "oxelosund-2025-10-22",
+  "shard": "00",
+  "page": "https://live.mediaflow.com/62HBSZ7PQN",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "oxelosund-2025-10-22",
+  "shard": "01",
+  "page": "https://live.mediaflow.com/62HBSZ7PQN",
+  "from": 2400,
+  "minutes": 40.1
+ },
+ {
+  "id": "oxelosund-2025-10-22",
+  "shard": "02",
+  "page": "https://live.mediaflow.com/62HBSZ7PQN",
+  "from": 4800,
+  "minutes": 40.1
+ },
+ {
+  "id": "oxelosund-2025-10-22",
+  "shard": "03",
+  "page": "https://live.mediaflow.com/62HBSZ7PQN",
+  "from": 7200,
+  "minutes": 31
+ },
+ {
+  "id": "sater-2026-10-15",
+  "shard": "00",
+  "page": "https://live.mediaflow.com/45PEIQYRN0",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "sater-2026-10-15",
+  "shard": "01",
+  "page": "https://live.mediaflow.com/45PEIQYRN0",
+  "from": 2400,
+  "minutes": 40.1
+ },
+ {
+  "id": "sater-2026-10-15",
+  "shard": "02",
+  "page": "https://live.mediaflow.com/45PEIQYRN0",
+  "from": 4800,
+  "minutes": 40.1
+ },
+ {
+  "id": "sater-2026-10-15",
+  "shard": "03",
+  "page": "https://live.mediaflow.com/45PEIQYRN0",
+  "from": 7200,
+  "minutes": 40.1
+ },
+ {
+  "id": "sigtuna-2026-05-21",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/ALmfuf903OugpsYEfst6Dw",
+  "from": 0,
+  "minutes": 40.2
+ },
+ {
+  "id": "sigtuna-2026-05-21",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/ALmfuf903OugpsYEfst6Dw",
+  "from": 2409,
+  "minutes": 16.6
+ },
+ {
+  "id": "sodertalje-2026-10-19",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/DTiVmOLVOP2X0b4G6hkvCw",
+  "from": 0,
+  "minutes": 38.1
+ },
+ {
+  "id": "solna-2026-12-14",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/aUsMLmvwjJH4ES_TBi1DgQ",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "solna-2026-12-14",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/aUsMLmvwjJH4ES_TBi1DgQ",
+  "from": 2400,
+  "minutes": 40.1
+ },
+ {
+  "id": "solna-2026-12-14",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/aUsMLmvwjJH4ES_TBi1DgQ",
+  "from": 4800,
+  "minutes": 40.1
+ },
+ {
+  "id": "solna-2026-12-14",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/aUsMLmvwjJH4ES_TBi1DgQ",
+  "from": 7200,
+  "minutes": 51.3
+ },
+ {
+  "id": "tanum-2026-04-27",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/GrZH1yXDm4p5LJpTAyE5pQ",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "tanum-2026-04-27",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/GrZH1yXDm4p5LJpTAyE5pQ",
+  "from": 2400,
+  "minutes": 40.1
+ },
+ {
+  "id": "tanum-2026-04-27",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/GrZH1yXDm4p5LJpTAyE5pQ",
+  "from": 4800,
+  "minutes": 40.1
+ },
+ {
+  "id": "tanum-2026-04-27",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/GrZH1yXDm4p5LJpTAyE5pQ",
+  "from": 7200,
+  "minutes": 47.9
+ },
+ {
+  "id": "tanum-2026-04-27",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/GrZH1yXDm4p5LJpTAyE5pQ",
+  "from": 10069,
+  "minutes": 38.3
+ },
+ {
+  "id": "tierp-2026-12-15",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/pElQE2Fu4lt6Du860H1yyg",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "tierp-2026-12-15",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/pElQE2Fu4lt6Du860H1yyg",
+  "from": 2404.8,
+  "minutes": 38.7
+ },
+ {
+  "id": "tierp-2026-12-15",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/pElQE2Fu4lt6Du860H1yyg",
+  "from": 4725.7,
+  "minutes": 40.8
+ },
+ {
+  "id": "tierp-2026-12-15",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/pElQE2Fu4lt6Du860H1yyg",
+  "from": 7170.7,
+  "minutes": 40.7
+ },
+ {
+  "id": "tierp-2026-12-15",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/pElQE2Fu4lt6Du860H1yyg",
+  "from": 9610.7,
+  "minutes": 30.8
+ },
+ {
+  "id": "toreboda-2026-09-28",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/m21GC3gbMmJMgEUOlqNb7w",
+  "from": 0,
+  "minutes": 49.4
+ },
+ {
+  "id": "ulricehamn-2026-09-24",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/PxTJ2PpH1YHpCWOKv5nIgg",
+  "from": 0,
+  "minutes": 38.6
+ },
+ {
+  "id": "ulricehamn-2026-09-24",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/PxTJ2PpH1YHpCWOKv5nIgg",
+  "from": 2311.1,
+  "minutes": 18.6
+ },
+ {
+  "id": "uppsala-2026-10-19",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/RYPBKJMKfz9SgMFmEl20yA",
+  "from": 0,
+  "minutes": 39.6
+ },
+ {
+  "id": "uppsala-2026-10-19",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/RYPBKJMKfz9SgMFmEl20yA",
+  "from": 2374,
+  "minutes": 39.9
+ },
+ {
+  "id": "uppsala-2026-10-19",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/RYPBKJMKfz9SgMFmEl20yA",
+  "from": 4763,
+  "minutes": 48.3
+ },
+ {
+  "id": "uppsala-2026-10-19",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/RYPBKJMKfz9SgMFmEl20yA",
+  "from": 7657,
+  "minutes": 32.2
+ },
+ {
+  "id": "uppsala-2026-10-19",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/RYPBKJMKfz9SgMFmEl20yA",
+  "from": 9584,
+  "minutes": 38.8
+ },
+ {
+  "id": "uppsala-2026-10-19",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/RYPBKJMKfz9SgMFmEl20yA",
+  "from": 11908,
+  "minutes": 41.9
+ },
+ {
+  "id": "uppsala-2026-10-19",
+  "shard": "06",
+  "page": "https://qcnl.tv/p/RYPBKJMKfz9SgMFmEl20yA",
+  "from": 14422,
+  "minutes": 37.7
+ },
+ {
+  "id": "uppsala-2026-10-19",
+  "shard": "07",
+  "page": "https://qcnl.tv/p/RYPBKJMKfz9SgMFmEl20yA",
+  "from": 16684,
+  "minutes": 42
+ },
+ {
+  "id": "uppsala-2026-10-19",
+  "shard": "08",
+  "page": "https://qcnl.tv/p/RYPBKJMKfz9SgMFmEl20yA",
+  "from": 19200,
+  "minutes": 40.4
+ },
+ {
+  "id": "uppsala-2026-10-19",
+  "shard": "09",
+  "page": "https://qcnl.tv/p/RYPBKJMKfz9SgMFmEl20yA",
+  "from": 21621,
+  "minutes": 41.1
+ },
+ {
+  "id": "vallentuna-2026-12-07",
+  "shard": "00",
+  "page": "https://live.mediaflow.com/66QBBD0MZ8",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "vallentuna-2026-12-07",
+  "shard": "01",
+  "page": "https://live.mediaflow.com/66QBBD0MZ8",
+  "from": 2400,
+  "minutes": 40.1
+ },
+ {
+  "id": "vallentuna-2026-12-07",
+  "shard": "02",
+  "page": "https://live.mediaflow.com/66QBBD0MZ8",
+  "from": 4800,
+  "minutes": 26.2
+ },
+ {
+  "id": "varberg-2026-12-08",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/dy1vLTpRJWwsB2Q3Oorrvw",
+  "from": 0,
+  "minutes": 46.6
+ },
+ {
+  "id": "varberg-2026-12-08",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/dy1vLTpRJWwsB2Q3Oorrvw",
+  "from": 2795,
+  "minutes": 42.4
+ },
+ {
+  "id": "varberg-2026-12-08",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/dy1vLTpRJWwsB2Q3Oorrvw",
+  "from": 5334,
+  "minutes": 31.2
+ },
+ {
+  "id": "varberg-2026-12-08",
+  "shard": "03",
+  "page": "https://qcnl.tv/p/dy1vLTpRJWwsB2Q3Oorrvw",
+  "from": 7200,
+  "minutes": 39.4
+ },
+ {
+  "id": "varberg-2026-12-08",
+  "shard": "04",
+  "page": "https://qcnl.tv/p/dy1vLTpRJWwsB2Q3Oorrvw",
+  "from": 9562,
+  "minutes": 33
+ },
+ {
+  "id": "varberg-2026-12-08",
+  "shard": "05",
+  "page": "https://qcnl.tv/p/dy1vLTpRJWwsB2Q3Oorrvw",
+  "from": 11540,
+  "minutes": 49
+ },
+ {
+  "id": "varberg-2026-12-08",
+  "shard": "06",
+  "page": "https://qcnl.tv/p/dy1vLTpRJWwsB2Q3Oorrvw",
+  "from": 14475,
+  "minutes": 38.6
+ },
+ {
+  "id": "varberg-2026-12-08",
+  "shard": "07",
+  "page": "https://qcnl.tv/p/dy1vLTpRJWwsB2Q3Oorrvw",
+  "from": 16790,
+  "minutes": 23
+ },
+ {
+  "id": "vastervik-2026-04-13",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/wo6LD7OAgdBUpxTupYNRkQ",
+  "from": 0,
+  "minutes": 40.3
+ },
+ {
+  "id": "vastervik-2026-04-13",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/wo6LD7OAgdBUpxTupYNRkQ",
+  "from": 2414.5,
+  "minutes": 39.3
+ },
+ {
+  "id": "vastervik-2026-04-13",
+  "shard": "02",
+  "page": "https://qcnl.tv/p/wo6LD7OAgdBUpxTupYNRkQ",
+  "from": 4771,
+  "minutes": 13.9
+ },
+ {
+  "id": "ystad-2026-12-03",
+  "shard": "00",
+  "page": "https://qcnl.tv/p/zulCrs_vXVyHREJ6QCudHg",
+  "from": 0,
+  "minutes": 40.1
+ },
+ {
+  "id": "ystad-2026-12-03",
+  "shard": "01",
+  "page": "https://qcnl.tv/p/zulCrs_vXVyHREJ6QCudHg",
+  "from": 2400,
+  "minutes": 24
+ }
+]

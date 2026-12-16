@@ -13,7 +13,7 @@
   "live": false,
   "chapters": 1,
   "speakerChapters": 0,
-  "captions": false,
+  "captions": true,
   "hls": true
  },
  {
@@ -2220,11 +2220,11 @@
   "description": "",
   "date": "2026-12-14",
   "council": true,
-  "live": true,
+  "live": false,
   "chapters": 0,
   "speakerChapters": 0,
   "captions": false,
-  "hls": false
+  "hls": true
  },
  {
   "kommun": "0184",
@@ -2798,11 +2798,11 @@
   "description": "",
   "date": null,
   "council": true,
-  "live": true,
-  "chapters": 0,
-  "speakerChapters": 0,
-  "captions": false,
-  "hls": false
+  "live": false,
+  "chapters": 94,
+  "speakerChapters": 61,
+  "captions": true,
+  "hls": true
  },
  {
   "kommun": "0192",
@@ -3529,11 +3529,11 @@
   "description": "",
   "date": "2026-12-15",
   "council": true,
-  "live": true,
-  "chapters": 0,
-  "speakerChapters": 0,
+  "live": false,
+  "chapters": 105,
+  "speakerChapters": 50,
   "captions": false,
-  "hls": false
+  "hls": true
  },
  {
   "kommun": "0380",
@@ -4255,16 +4255,16 @@
   "platform": "mediaflow",
   "page": "https://live.mediaflow.com/37SEJFXHW2",
   "mediaid": "37SEJFXHW2",
-  "duration": null,
+  "duration": 16728,
   "title": "Kommunfullmäktige 8 december 2026",
   "description": "",
   "date": "2026-12-08",
   "council": true,
-  "live": true,
+  "live": false,
   "chapters": 0,
   "speakerChapters": 0,
   "captions": false,
-  "hls": false
+  "hls": true
  },
  {
   "kommun": "0480",
@@ -7201,11 +7201,11 @@
   "description": "",
   "date": null,
   "council": true,
-  "live": true,
-  "chapters": 0,
-  "speakerChapters": 0,
-  "captions": false,
-  "hls": false
+  "live": false,
+  "chapters": 36,
+  "speakerChapters": 33,
+  "captions": true,
+  "hls": true
  },
  {
   "kommun": "1287",
@@ -7848,9 +7848,9 @@
   "date": "2026-11-26",
   "council": true,
   "live": false,
-  "chapters": 150,
-  "speakerChapters": 86,
-  "captions": false,
+  "chapters": 142,
+  "speakerChapters": 73,
+  "captions": true,
   "hls": true
  },
  {
@@ -8714,11 +8714,11 @@
   "description": "",
   "date": "2026-12-08",
   "council": true,
-  "live": true,
-  "chapters": 0,
-  "speakerChapters": 0,
-  "captions": false,
-  "hls": false
+  "live": false,
+  "chapters": 104,
+  "speakerChapters": 23,
+  "captions": true,
+  "hls": true
  },
  {
   "kommun": "1383",
@@ -9360,11 +9360,11 @@
   "description": "",
   "date": "2026-12-10",
   "council": true,
-  "live": true,
-  "chapters": 0,
-  "speakerChapters": 0,
-  "captions": false,
-  "hls": false
+  "live": false,
+  "chapters": 60,
+  "speakerChapters": 45,
+  "captions": true,
+  "hls": true
  },
  {
   "kommun": "1441",
@@ -11556,7 +11556,7 @@
   "live": false,
   "chapters": 159,
   "speakerChapters": 151,
-  "captions": false,
+  "captions": true,
   "hls": true
  },
  {
@@ -11570,11 +11570,11 @@
   "description": "",
   "date": "2026-12-09",
   "council": true,
-  "live": true,
-  "chapters": 0,
-  "speakerChapters": 0,
+  "live": false,
+  "chapters": 236,
+  "speakerChapters": 204,
   "captions": false,
-  "hls": false
+  "hls": true
  },
  {
   "kommun": "1880",
@@ -11587,11 +11587,11 @@
   "description": "",
   "date": "2026-12-08",
   "council": true,
-  "live": true,
+  "live": false,
   "chapters": 0,
   "speakerChapters": 0,
   "captions": false,
-  "hls": false
+  "hls": true
  },
  {
   "kommun": "1880",
@@ -11604,11 +11604,11 @@
   "description": "",
   "date": "2026-12-09",
   "council": true,
-  "live": true,
+  "live": false,
   "chapters": 0,
   "speakerChapters": 0,
   "captions": false,
-  "hls": false
+  "hls": true
  },
  {
   "kommun": "1885",
@@ -11616,15 +11616,15 @@
   "platform": "mediaflow",
   "page": "https://live.mediaflow.com/18IB8LSF8I",
   "mediaid": "18IB8LSF8I",
-  "duration": null,
+  "duration": 12902,
   "title": "Kommunfullmäktige 7 december 2026",
   "description": "",
   "date": "2026-12-07",
   "council": true,
-  "live": true,
+  "live": false,
   "chapters": 0,
   "speakerChapters": 0,
-  "captions": false,
+  "captions": true,
   "hls": true
  },
  {
@@ -13443,7 +13443,7 @@
   "live": false,
   "chapters": 0,
   "speakerChapters": 0,
-  "captions": false,
+  "captions": true,
   "hls": true
  },
  {
