@@ -1594,7 +1594,7 @@
   "live": false,
   "chapters": 39,
   "speakerChapters": 11,
-  "captions": false,
+  "captions": true,
   "hls": true
  },
  {
@@ -3345,7 +3345,7 @@
   "live": false,
   "chapters": 115,
   "speakerChapters": 61,
-  "captions": false,
+  "captions": true,
   "hls": true
  },
  {
@@ -9445,11 +9445,11 @@
   "description": "",
   "date": "2026-12-21",
   "council": true,
-  "live": true,
-  "chapters": 0,
+  "live": false,
+  "chapters": 25,
   "speakerChapters": 0,
   "captions": false,
-  "hls": false
+  "hls": true
  },
  {
   "kommun": "1473",
@@ -11492,23 +11492,6 @@
   "hls": false
  },
  {
-  "kommun": "1783",
-  "kommunName": "Hagfors",
-  "platform": "mediaflow",
-  "page": "https://live.mediaflow.com/49SE7WEHTI",
-  "mediaid": "49SE7WEHTI",
-  "duration": null,
-  "title": "Kommunfullmäktige 21 december",
-  "description": "",
-  "date": null,
-  "council": true,
-  "live": true,
-  "chapters": 0,
-  "speakerChapters": 0,
-  "captions": false,
-  "hls": false
- },
- {
   "kommun": "1814",
   "kommunName": "Lekeberg",
   "platform": "quickchannel",
@@ -11573,7 +11556,7 @@
   "live": false,
   "chapters": 236,
   "speakerChapters": 204,
-  "captions": false,
+  "captions": true,
   "hls": true
  },
  {
